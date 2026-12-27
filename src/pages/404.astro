@@ -1,0 +1,9 @@
+---
+import Base from '@/layouts/Base.astro';
+import { published, url, SITE_NAME } from '@/lib/content';
+const list = (await published()).slice(0, 5);
+---
+<Base title={`Page not found | ${SITE_NAME}`} description="This page does not exist." noindex bodyClass="is-page">
+  <div class="doc"><header class="page-head"><h1>This page is off the map</h1><p>The address may be mistyped, or the page was part of the old site and has been retired.</p></header>
+    <div class="prose"><p><a href="/search/">Search the publication</a> or browse the <a href="/archive/">full archive</a>. The most recent articles are:</p><ul>{list.map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></div></div>
+</Base>

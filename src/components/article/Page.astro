@@ -1,0 +1,11 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { SITE_NAME } from '@/lib/content';
+import { presentBody } from '@/lib/html';
+interface Props { id: 'about' | 'manifesto' | 'editorial-policy' | 'getting-started-in-silicon-valley'; jsonLd?: object[] }
+const { id, jsonLd } = Astro.props, p = (await getEntry('pages', id))!; await render(p);
+---
+<Base title={`${p.data.title} | ${SITE_NAME}`} description={p.data.description} jsonLd={jsonLd} bodyClass="is-page">
+  <article class="doc" data-pagefind-body><header class="page-head"><h1>{p.data.title}</h1>{p.data.dateNote && <p>{p.data.dateNote}</p>}</header><div class="prose" set:html={presentBody(p.rendered!.html)} /></article>
+</Base>

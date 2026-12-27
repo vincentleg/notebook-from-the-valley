@@ -1,0 +1,34 @@
+---
+import Base from '@/layouts/Base.astro';
+import { SITE_NAME } from '@/lib/content';
+---
+<Base title={`Search | ${SITE_NAME}`} description="Search every article in Notebook from the Valley." noindex bodyClass="is-search">
+  <div class="wrap search">
+    <h1 class="vh">Search</h1>
+    <form role="search" action="/search/"><label for="q">Search all articles</label><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" /></form>
+    <p id="status" role="status"></p>
+    <ol id="results"></ol>
+    <noscript><p>Search needs JavaScript. The <a href="/archive/">archive</a> lists every article without it.</p></noscript>
+  </div>
+</Base>
+<script>
+  type Hit = { url: string; meta: { title: string }; excerpt: string; filters: Record<string, string[]> };
+  type Pagefind = { options(o: object): Promise<void>; init(): Promise<void>; debouncedSearch(q: string, o: object, ms: number): Promise<{ results: { data(): Promise<Hit> }[] } | null> };
+  const input = document.querySelector<HTMLInputElement>('#q')!, status = document.querySelector('#status')!, list = document.querySelector('#results')!;
+  let pf: Promise<Pagefind> | undefined;
+  const load = () => (pf ??= (async () => { const path = '/pagefind/pagefind.js'; const m: Pagefind = await import(/* @vite-ignore */ path); await m.options({ excerptLength: 28 }); await m.init(); return m; })());
+  const run = async (wait = 160) => {
+    const q = input.value.trim(); history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!q) { list.replaceChildren(); status.textContent = ''; return; }
+    try {
+      const r = await (await load()).debouncedSearch(q, {}, wait); if (!r || q !== input.value.trim()) return;
+      const hits = await Promise.all(r.results.slice(0, 20).map((x) => x.data())); if (q !== input.value.trim()) return;
+      status.textContent = hits.length ? `${r.results.length} ${r.results.length === 1 ? 'result' : 'results'} for “${q}”` : `Nothing found for “${q}”. Try a broader word, such as energy or robotics.`;
+      list.replaceChildren(...hits.map((h) => { const li = document.createElement('li'), t = document.createElement('h2'), a = document.createElement('a'), p = document.createElement('p'), m = document.createElement('p');
+        a.href = h.url; a.textContent = h.meta.title; t.append(a); p.className = 'excerpt'; p.innerHTML = h.excerpt; m.className = 'meta'; m.textContent = [h.filters.format?.[0], h.filters.topic?.[0]].filter(Boolean).join(', '); li.append(t, p, m); return li; }));
+    } catch { status.textContent = 'Search could not load. The archive lists every article.'; }
+  };
+  input.addEventListener('focus', load, { once: true }); input.addEventListener('input', () => run());
+  document.querySelector('.search form')!.addEventListener('submit', (e) => { e.preventDefault(); run(0); });
+  const q = new URLSearchParams(location.search).get('q'); if (q) { input.value = q; run(0); } else if (matchMedia('(pointer: fine)').matches) input.focus();
+</script>

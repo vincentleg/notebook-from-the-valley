@@ -1,0 +1,15 @@
+---
+// Cross-section diagram. Each layer names what the one above depends on.
+interface S { name: string; link: string; quote: string; article: { id: string } }
+interface Props { strata: S[]; href?: string; titles?: Record<string, string> }
+const { strata, href, titles } = Astro.props;
+---
+<ol class:list={['strata', titles && 'is-full']} style={`--n:${strata.length}`}>
+  {strata.map((s, i) => (
+    <li style={`--i:${i}`}>
+      {titles
+        ? <details name="strata" open={i === 0}><summary><span class="s-name">{s.name}</span>{s.link && <span class="s-link">{s.link}</span>}</summary><div class="s-body"><blockquote><p>{s.quote}</p></blockquote><p>From <a href={`/${s.article.id}/`}>{titles[s.article.id]}</a></p></div></details>
+        : <a href={href} tabindex="-1"><span class="s-name">{s.name}</span>{s.link && <span class="s-link">{s.link}</span>}</a>}
+    </li>
+  ))}
+</ol>

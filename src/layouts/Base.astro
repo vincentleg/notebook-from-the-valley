@@ -1,0 +1,43 @@
+---
+import literata from '@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url';
+import literataItalic from '@fontsource-variable/literata/files/literata-latin-opsz-italic.woff2?url';
+import overpass from '@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url';
+import Seo, { type Props as SeoProps } from '@/components/seo/Seo.astro';
+import Header from '@/components/navigation/Header.astro';
+import Footer from '@/components/navigation/Footer.astro';
+import '@/styles/global.css';
+interface Props extends SeoProps { home?: boolean; bodyClass?: string; topic?: string }
+const { home, bodyClass, topic, ...seo } = Astro.props;
+const faces = `@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(${literata}) format('woff2')}@font-face{font-family:Literata;font-style:italic;font-weight:200 900;font-display:swap;src:url(${literataItalic}) format('woff2')}@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(${overpass}) format('woff2')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...seo} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Notebook from the Valley" href="/feed/" />
+    <meta name="theme-color" content="#F6F7F2" />
+    <link rel="preload" href={literata} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={overpass} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={faces}></style>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass} data-topic={topic}>
+    <Header home={home} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script is:inline>
+      // Cross-page transition: the plate you click becomes the plate of the article. Nothing else moves.
+      (() => {
+        const tag = (u) => { const s = new URL(u, location).pathname.split('/')[1]; return s && document.querySelector(`[data-plate="${CSS.escape(s)}"]`); };
+        const name = (el, vt) => { if (!el || !vt) return; el.style.viewTransitionName = 'plate'; vt.finished.finally(() => (el.style.viewTransitionName = '')); };
+        addEventListener('pageswap', (e) => e.activation?.entry && name(tag(e.activation.entry.url) || tag(location.href), e.viewTransition));
+        addEventListener('pagereveal', (e) => { const from = globalThis.navigation?.activation?.from; name(tag(location.href) || (from?.url && tag(from.url)), e.viewTransition); });
+      })();
+    </script>
+  </body>
+</html>

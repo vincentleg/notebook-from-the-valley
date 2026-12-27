@@ -1,0 +1,20 @@
+---
+interface Props { title: string; url: string }
+const { title, url } = Astro.props, u = encodeURIComponent(url), t = encodeURIComponent(title);
+---
+<div class="share">
+  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} rel="noopener" target="_blank">Share on LinkedIn<span class="vh"> (opens in a new tab)</span></a>
+  <a href={`mailto:?subject=${t}&body=${u}`}>Email this article</a>
+  <button type="button" data-copy={url} hidden>Copy link</button>
+  <span role="status" class="share-status"></span>
+</div>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    b.hidden = !navigator.clipboard;
+    b.addEventListener('click', async () => {
+      const s = b.parentElement!.querySelector('[role=status]')!;
+      try { await navigator.clipboard.writeText(b.dataset.copy!); s.textContent = 'Link copied'; } catch { s.textContent = 'Copy failed. The address is in your browser bar.'; }
+      setTimeout(() => (s.textContent = ''), 4000);
+    });
+  }
+</script>

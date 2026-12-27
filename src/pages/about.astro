@@ -1,0 +1,6 @@
+---
+import { getEntry } from 'astro:content';
+import Page from '@/components/article/Page.astro';
+const a = (await getEntry('authors', 'vincent-leguide'))!.data, u = new URL('/about/', Astro.site).href;
+---
+<Page id="about" jsonLd={[{ '@type': 'ProfilePage', url: u, mainEntity: { '@type': 'Person', '@id': `${u}#vincent-leguide`, name: a.name, url: a.url, sameAs: a.sameAs, jobTitle: 'Technology professional and writer' } }]} />

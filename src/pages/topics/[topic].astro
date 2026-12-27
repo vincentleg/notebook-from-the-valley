@@ -1,0 +1,20 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Card from '@/components/editorial/Card.astro';
+import { published, SITE_NAME, type Article } from '@/lib/content';
+export async function getStaticPaths() {
+  const all = await published();
+  return (await getCollection('topics')).map((t) => ({ params: { topic: t.id }, props: { t, list: all.filter((a) => a.data.topic.id === t.id), also: all.filter((a) => a.data.secondaryTopics.some((s) => s.id === t.id)) } }));
+}
+interface Props { t: CollectionEntry<'topics'>; list: Article[]; also: Article[] }
+const { t, list, also } = Astro.props;
+---
+<Base title={`${t.data.title} | ${SITE_NAME}`} description={t.data.description} topic={t.id}>
+  <header class="topic-head"><div class="wrap"><h1>{t.data.title}</h1><p>{t.data.description}</p></div></header>
+  <div class="wrap topic-list">
+    {list[0] && <Card article={list[0]} as="h2" size="xl" plate="3/2" eager class="t-lead" />}
+    <div class="t-rest">{list.slice(1).map((a) => <Card article={a} as="h2" size="m" plate="3/2" />)}</div>
+  </div>
+  {also.length > 0 && <section class="wrap more"><h2 class="sec">Related, from other topics</h2><ul class="index">{also.map((a) => <li><a href={`/${a.data.slug}/`}>{a.data.title}</a></li>)}</ul></section>}
+</Base>

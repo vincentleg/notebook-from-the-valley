@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Mark from '../editorial/Mark.astro';
+import { TAGLINE } from '@/lib/content';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname;
+const links = [...topics.map((t) => ({ href: `/topics/${t.id}/`, label: t.data.short, full: t.data.title })), { href: '/archive/', label: 'Archive', full: 'Archive' }, { href: '/about/', label: 'About', full: 'About' }];
+const cur = (h: string) => (path === h ? 'page' : undefined);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class:list={['site-head', home && 'is-home']}>
+  {home
+    ? <div class="nameplate"><h1><a href="/" aria-current="page"><Mark size={96} class="np-mark" /><span>Notebook from the Valley</span></a></h1><p>{TAGLINE}</p></div>
+    : <a class="brand" href="/"><Mark size={34} /><span>Notebook from the Valley</span></a>}
+  <nav class="nav" aria-label="Main">
+    <ul>{links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}</ul>
+    <a class="nav-search" href="/search/" aria-current={cur('/search/')}><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.500" cy="7.500" r="5.500" /><path d="M11.500 11.500 17 17" /></svg><span>Search</span></a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </nav>
+  <div id="menu" class="menu" popover aria-label="Menu">
+    <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.full}</a></li>)}
+      <li><a href="/dossiers/the-systems-beneath-ai/">Dossier: The systems beneath AI</a></li>
+      <li><a href="/manifesto/">Manifesto</a></li><li><a href="/search/">Search</a></li><li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</header>

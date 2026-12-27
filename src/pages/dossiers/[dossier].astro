@@ -1,0 +1,18 @@
+---
+import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Card from '@/components/editorial/Card.astro';
+import Strata from '@/components/charts/Strata.astro';
+import { SITE_NAME } from '@/lib/content';
+export async function getStaticPaths() { return (await getCollection('dossiers')).map((d) => ({ params: { dossier: d.id }, props: { d } })); }
+interface Props { d: CollectionEntry<'dossiers'> }
+const { d } = Astro.props, list = (await getEntries(d.data.articles)).filter((a) => a.data.status === 'published');
+const titles = Object.fromEntries(list.map((a) => [a.id, a.data.title]));
+---
+<Base title={`${d.data.title} | ${SITE_NAME}`} description={d.data.description} topic="infrastructure-energy" bodyClass="is-dossier">
+  <div class="band dossier"><div class="wrap">
+    <header><h1>{d.data.title}</h1><p>{d.data.intro}</p></header>
+    <Strata strata={d.data.strata} titles={titles} />
+  </div></div>
+  <section class="wrap topic-list" aria-labelledby="d-h"><h2 id="d-h" class="sec">The articles, in reading order</h2><ol class="reading">{list.map((a) => <li><Card article={a} size="m" plate="3/2" /></li>)}</ol></section>
+</Base>
