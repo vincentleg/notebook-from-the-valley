@@ -81,5 +81,5 @@ Submissions, scores and deliberations of the CES and Globee awards appear nowher
 | O-1 | Official data for the full fiscal year replace a law firm's analysis |
 | Stanford DEFCON, Disrupt | Stated to be a reading of the published program |
 | Sixteen months | The four refusals told openly, with public figures. Personal and professional activity separated, also in About and the editorial policy |
-| Fourteen articles | Historical or legal context added, with sources |
+| Fifteen articles | Historical or legal context added, with sources |
 | All articles | Each is now linked from the text of at least one other; reports in the chronology lead to the ones before and after |
