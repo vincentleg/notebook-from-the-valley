@@ -1,0 +1,40 @@
+---
+// The arrival. Four sheets, from back to front: the photograph, the title, the tower lifted off the same photograph, and the relief of the strait printed in the fog.
+// The tower stands where a word space would be, so no letter is ever hidden. Positions follow the photograph: see .hero in styles/hero.css.
+import { Picture } from 'astro:assets';
+import photo from '@/assets/hero/golden-gate.jpg';
+import tower from '@/assets/hero/tower.webp';
+import relief from '@/assets/hero/relief.json';
+import credits from '@/data/photos.json';
+import { url, FORMATS, longDate, minutes, type Article } from '@/lib/content';
+interface Props { lead: Article; tagline: string }
+const { lead, tagline } = Astro.props, c = credits['golden-gate-fog'], sizes = '(min-width: 62rem) 104vw, 156svh', widths = [900, 1300, 1700, 2222];
+---
+<section class="hero" data-tint="sky" data-topic={lead.data.topic.id} aria-label="Front page">
+  <div class="hero-scene" data-plate={lead.data.slug}>
+    <Picture src={photo} alt={c.alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={widths} sizes={sizes} quality={62} loading="eager" fetchpriority="high" class="hero-img" />
+    <h1 class="hero-title"><span class="t-1"><span class="w" style="--i:0">Notebook</span></span> <span class="t-2"><span class="w" style="--i:3">from</span> <span class="w" style="--i:5">the</span></span> <span class="t-3"><span class="w" style="--i:8">Valley</span></span></h1>
+    <Picture src={tower} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes} quality={70} loading="eager" class="hero-img" />
+    <div class="hero-fog"></div>
+  </div>
+  <svg class="hero-relief" viewBox={`0 0 ${relief.w} ${relief.h}`} aria-hidden="true" focusable="false">{relief.lines.map((l, i) => <path class={l.lv === 0 ? 'shore' : l.lv < 0 ? 'deep' : undefined} style={`--i:${i}`} pathLength="1" d={l.d} />)}<path class="span" style="--i:14" pathLength="1" d="M641 296 646 350" /></svg>
+  <div class="hero-text"><p class="hero-line">{tagline}</p>
+  <div class="hero-story">
+    <h2><a href={url(lead)}>{lead.data.title}</a></h2>
+    <p class="dek">{lead.data.description}</p>
+    <p class="meta"><span class="ink">{FORMATS[lead.data.format]}</span> <time datetime={lead.data.datePublished.toISOString()}>{longDate(lead.data.datePublished)}</time> <span>{minutes(lead)} min</span></p>
+  </div>
+  </div>
+  <p class="hero-credit">Photograph: <a href={c.source}>{c.credit}</a>, <a href={c.licenceUrl}>{c.licence}</a>. In the fog, the real relief of the strait, with the bridge in red (<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>).</p>
+</section>
+<script>
+  // The sheets shift by a few pixels with the pointer, each by its own depth. Nothing runs while the pointer is still.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, on = false;
+    const step = () => { x += (tx - x) * 0.07; y += (ty - y) * 0.07; on = Math.abs(tx - x) + Math.abs(ty - y) > 0.002; hero.style.setProperty('--mx', x.toFixed(3)); hero.style.setProperty('--my', y.toFixed(3)); if (on) requestAnimationFrame(step); };
+    const go = () => { if (!on) { on = true; requestAnimationFrame(step); } };
+    hero.addEventListener('pointermove', (e) => { const b = hero.getBoundingClientRect(); tx = ((e.clientX - b.left) / b.width) * 2 - 1; ty = ((e.clientY - b.top) / b.height) * 2 - 1; go(); }, { passive: true });
+    hero.addEventListener('pointerleave', () => { tx = ty = 0; go(); });
+  }
+</script>

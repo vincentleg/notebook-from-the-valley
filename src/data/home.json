@@ -1,6 +1,8 @@
 {
+  "line": "Exploring technology, civilization and the systems shaping our future.",
   "lead": "sixteen-months-in-silicon-valley",
   "focus": ["core-virtual-earth", "from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work", "starship-flight-15-from-south-texas"],
+  "feature": { "article": "stanford-defcon-technology-and-national-security", "photo": "centrifuges", "line": "Generals, founders and a former president of Taiwan on one student program. I followed the money down to the factories, the fuel and the machines that decide alone." },
   "dossier": "sixteen-months-in-silicon-valley",
   "systems": "the-systems-beneath-ai",
   "latestCount": 5,

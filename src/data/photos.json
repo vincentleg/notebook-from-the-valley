@@ -838,5 +838,61 @@
     "focus": "50% 50%",
     "width": 1600,
     "height": 1067
+  },
+  "encina-hall": {
+    "file": "encina-hall.jpg",
+    "kind": "Photograph",
+    "alt": "A long sandstone building with arched windows at sunset, and Hoover Tower beyond the trees.",
+    "caption": "Encina Hall, where the career fair took place on October 6, with Hoover Tower behind. Photographed in October 2023.",
+    "credit": "Effeietsanders",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Encina_Hall.jpg",
+    "original": "Encina Hall.jpg",
+    "changes": "resized and recompressed",
+    "width": 1600,
+    "height": 1205
+  },
+  "baltic-trust": {
+    "file": "baltic-trust.jpg",
+    "kind": "Photograph",
+    "alt": "Officers in uniform and civilians, seen from behind, watch a small aircraft above a field at the edge of a forest.",
+    "caption": "Observers watch a counter-drone interceptor at Jaunzemi, Latvia, on August 13, 2026, during Exercise Baltic Trust. The exercise has no link to the conference.",
+    "credit": "U.S. Army, Sgt. Max Elliott",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NATO,_allies_and_industry_test_counter-drone_systems_at_Exercise_Baltic_Trust_2026_(9872118).jpg",
+    "original": "NATO, allies and industry test counter-drone systems at Exercise Baltic Trust 2026 (9872118).jpg",
+    "changes": "resized and recompressed",
+    "width": 1600,
+    "height": 1067
+  },
+  "centrifuges": {
+    "file": "centrifuges.jpg",
+    "kind": "Photograph",
+    "alt": "Hundreds of tall metal cylinders in long rows, disappearing into the dark.",
+    "caption": "Gas centrifuges for enriching uranium at Piketon, Ohio, in 1984. The plant belonged to a generation of American capacity that was not kept.",
+    "credit": "U.S. Department of Energy",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg",
+    "original": "Gas centrifuge cascade.jpg",
+    "changes": "resized and recompressed",
+    "width": 1600,
+    "height": 1280
+  },
+  "paducah-1952": {
+    "file": "paducah-1952.jpg",
+    "kind": "Photograph",
+    "alt": "Black-and-white view of a huge steel frame rising behind power lines, trucks and muddy ground.",
+    "caption": "The Paducah enrichment plant in Kentucky under construction in May 1952. General Matter has leased part of the former site.",
+    "credit": "U.S. Department of Energy",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:HD.5C.010_(11873516166).jpg",
+    "original": "HD.5C.010 (11873516166).jpg",
+    "changes": "resized and recompressed",
+    "width": 1600,
+    "height": 1279
   }
 }

@@ -47,3 +47,31 @@ test('the new figures are complete without JavaScript', async ({ browser, baseUR
   const c = await browser.newContext({ javaScriptEnabled: false }), p = await c.newPage(); await p.goto(`${baseURL}/monster-jam-oakland-the-engineers-behind-the-spectacle/`); await expect(p.locator('.tk-notes li:visible')).toHaveCount(6);
   await p.goto(`${baseURL}/core-virtual-earth/`); await expect(p.locator('.earth [data-note]').first()).toBeVisible(); await expect(p.locator('.earth .chips')).toBeHidden(); await c.close();
 });
+const DEFCON = '/stanford-defcon-technology-and-national-security/';
+test('front page opening: one readable title, clear of the menu, words apart', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 }); await page.goto('/'); await expect(page.locator('h1')).toHaveText(/Notebook\s+from the\s+Valley/);
+    const box = async (s: string) => (await page.locator(s).first().boundingBox())!, [t1, t3, nav, story] = [await box('.hero-title .t-1'), await box('.hero-title .t-3'), await box('.site-head'), await box('.hero-story')];
+    expect(t1.x, String(width)).toBeGreaterThanOrEqual(0); expect(t3.x + t3.width, String(width)).toBeLessThanOrEqual(width); expect(t3.y + t3.height * .8, String(width)).toBeLessThan(story.y); expect(nav.y).toBe(0);
+    if (width >= 1024) { const t2 = await box('.hero-title .t-2'); expect(t3.x - (t2.x + t2.width), String(width)).toBeGreaterThan(0); }
+  }
+});
+test('maps: lines are drawn when seen, stay drawn, and a place opens its reports', async ({ page }) => {
+  await page.goto('/'); const m = page.locator('.places'); await m.scrollIntoViewIfNeeded(); await expect(m).toHaveClass(/\bin\b/);
+  await expect.poll(() => m.locator('.way-line').evaluateAll((l) => l.every((p) => parseFloat(getComputedStyle(p).strokeDashoffset) === 0)), { timeout: 9000 }).toBe(true);
+  await m.locator('.pl-usa [data-way="las-vegas"] .way-dot').hover(); await expect(m.locator('.pl-panel > .on')).toContainText('Las Vegas');
+  await m.locator('.pl-usa [data-way="los-angeles"]').focus(); await expect(m.locator('.pl-panel > .on')).toContainText('Los Angeles');
+  await m.locator('.pl-inset [data-way="gilroy"] .way-dot').click(); await expect(m.locator('.pl-panel > .on')).toContainText('Gilroy'); await expect(m.locator('.pl-panel > .on a').first()).toBeVisible();
+});
+test('DEFCON figures answer the keyboard', async ({ page }) => {
+  await page.goto(DEFCON); const e = page.locator('.eco'), t = page.locator('.triad'), r = page.locator('.runs');
+  await e.scrollIntoViewIfNeeded(); await e.locator('[data-way="radiant"]').focus(); await expect(e.locator('.pl-panel > .on')).toContainText('150 hours'); await expect(e.locator('.pl-panel > .on')).toHaveCount(1);
+  await t.scrollIntoViewIfNeeded(); await t.locator('[data-way="cyber-power"]').focus(); await expect(t.locator('.pl-panel > .on')).toContainText('225,000');
+  await r.scrollIntoViewIfNeeded(); await r.locator('.runs-cut').click(); await expect(r.locator('.runs-say')).toContainText('No answer'); await r.getByRole('radio', { name: 'Edge' }).check(); await expect(r.locator('.runs-say')).toContainText('Nothing changes for the device');
+});
+test('maps and DEFCON figures are complete without JavaScript', async ({ browser, baseURL }) => {
+  const c = await browser.newContext({ javaScriptEnabled: false }), p = await c.newPage(); await p.goto(baseURL + DEFCON);
+  await expect(p.locator('.eco .pl-panel > li:visible')).toHaveCount(11); await expect(p.locator('.triad .pl-panel > li:visible')).toHaveCount(6); await expect(p.locator('.runs table')).toBeVisible(); await expect(p.locator('.runs-ctl :is(input):visible')).toHaveCount(0);
+  await p.goto(baseURL + '/'); await expect(p.locator('.pl-panel > li').last()).toBeVisible(); await expect(p.locator('h1')).toBeVisible(); await c.close();
+});

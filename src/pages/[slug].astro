@@ -27,6 +27,11 @@ import Flight from '@/components/story/Flight.astro';
 import Rework from '@/components/story/Rework.astro';
 import Baseline from '@/components/story/Baseline.astro';
 import Criteria from '@/components/story/Criteria.astro';
+import Ecosystem from '@/components/story/Ecosystem.astro';
+import HowFar from '@/components/story/HowFar.astro';
+import WhereItRuns from '@/components/story/WhereItRuns.astro';
+import Triad from '@/components/story/Triad.astro';
+import OnRecord from '@/components/story/OnRecord.astro';
 import CoreEarth from '@/components/story/CoreEarth.astro';
 import CoreFlow from '@/components/story/CoreFlow.astro';
 import CoreAgents from '@/components/story/CoreAgents.astro';
@@ -37,7 +42,7 @@ import Islands from '@/components/story/Islands.astro';
 import Dive from '@/components/story/Dive.astro';
 import Truck from '@/components/story/Truck.astro';
 import LongTable from '@/components/story/LongTable.astro';
-const parts = { CoreEarth, CoreFlow, CoreAgents, Wafer, Specs, TwoPhases, Islands, Dive, Truck, LongTable, TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
+const parts = { Ecosystem, HowFar, WhereItRuns, Triad, OnRecord, CoreEarth, CoreFlow, CoreAgents, Wafer, Specs, TwoPhases, Islands, Dive, Truck, LongTable, TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
 
 export async function getStaticPaths() {
   const all = await published();

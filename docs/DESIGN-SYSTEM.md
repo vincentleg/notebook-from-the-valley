@@ -104,3 +104,21 @@ Invented figures are always announced as such in the caption.
 | `Islands`, `Dive` | The two islands; pressure by depth |
 | `Truck` | Side view to scale, six parts to choose |
 | `LongTable` | The people of the French community article, by situation and never by name |
+
+## Front page opening, maps and DEFCON figures
+
+**Opening.** Three compositions were built and compared on real screens: the title standing between sky and tower (kept), the bridge at blue hour (a postcard), and white fog (title unreadable at the foot). `Hero.astro` stacks the photograph, the title, a cutout of the tower from the same photograph, the fog, and the real contours of the strait. The tower stands in the space between "the" and "Valley", so those words are placed in `vw`. While scrolling, the title sinks behind the bridge. A mouse moves the layers by a few pixels. Nothing waits for JavaScript.
+
+**Full-width report.** `Feature.astro` gives one article the width of the page. Article, photograph and line are chosen in `src/data/home.json`.
+
+**Maps.** `Way.astro` draws one destination: a curve traced with `stroke-dasharray` and `stroke-dashoffset`, a dot, three pulses, a name. The line stays. Every place is a link to its notes in the panel, with the pointer, a finger or the keyboard (`ways-live.ts`). Captions state that the lines show neither route nor order. Draw long lines first in the list, so that their touch area does not cover a nearer town.
+
+| Component | What it does |
+|---|---|
+| `Ecosystem` | Eleven organizations as an atlas, with problem, interest and open question for each |
+| `HowFar` | Nine companies by the kind of public evidence available |
+| `WhereItRuns` | Cloud, on-premise and edge, with the outside line cut or not |
+| `Triad` | Electricity, computing and networks: six dependencies, six documented cases |
+| `OnRecord` | Announcements before, at and after the conference |
+
+Their text is in `src/data/defcon.json`. Without JavaScript every note is shown.

@@ -1,0 +1,19 @@
+---
+// Electricity, computing and cybersecurity: six dependencies, each with a documented case.
+import data from '@/data/defcon.json';
+import '@/styles/defcon.css';
+const N: Record<string, [number, number, string]> = { power: [500, 105, 'Electricity'], compute: [815, 575, 'Computing'], cyber: [185, 575, 'Networks and security'] }, R = 92;
+const way = (a: string, b: string) => { const [x1, y1] = N[a], [x2, y2] = N[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy * 34, py = ux * 34, g = R + 16; const s = [x1 + ux * g + px, y1 + uy * g + py], e = [x2 - ux * g + px, y2 - uy * g + py], m = [(s[0] + e[0]) / 2 + px * 0.9, (s[1] + e[1]) / 2 + py * 0.9]; return `M${s.map(Math.round).join(' ')}Q${m.map(Math.round).join(' ')} ${e.map(Math.round).join(' ')}`; };
+---
+<figure class="triad wide" data-r>
+  <p class="c-title"><strong>Three systems, six ways to fail together</strong> <span>Choose an arrow</span></p>
+  <div class="eco-in">
+    <svg viewBox="0 0 1000 700" role="group" aria-label="Diagram of three systems, electricity, computing and networks, joined by six arrows. Each arrow opens a documented case.">
+      <defs><marker id="tr-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.200" markerHeight="4.200" orient="auto"><path d="M0 0 10 5 0 10z" /></marker></defs>
+      {data.triad.map((t, i) => { const d = way(t.from, t.to); return <a class="tri" href={`#to-${t.id}`} data-way={t.id} aria-label={t.title} style={`--i:${i}`}><path class="way-hit" d={d} /><path class="tri-line" pathLength="1" d={d} /><path class="tri-head" d={d} marker-end="url(#tr-a)" /></a>; })}
+      {Object.values(N).map(([x, y, l]) => <g class="tri-node"><circle cx={x} cy={y} r={R} />{l.split(' and ').map((w, i, a) => <text x={x} y={y + 11 + (i - (a.length - 1) / 2) * 34} text-anchor="middle">{i ? `and ${w}` : w}</text>)}</g>)}
+    </svg>
+    <ul class="pl-panel">{data.triad.map((t, i) => <li id={`to-${t.id}`} class={i ? undefined : 'on'}><h3>{t.title}</h3><p>{t.text}</p><p class="eco-src">Source: <a href={t.source[1]}>{t.source[0]}</a></p></li>)}</ul>
+  </div>
+</figure>
+<script>import '@/lib/ways-live';</script>

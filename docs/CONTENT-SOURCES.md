@@ -215,3 +215,41 @@ Checked on 27 December 2026. Pages of monsterjam.com and milled.com refuse autom
 | [Ultrafast frontier inference: Cerebras deep dive at Hot Chips 2026](https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026) | Cerebras, August 2026 | 1 |
 | [Cerebras launches disaggregated inference](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference) | Cerebras, November 2026 | 1 |
 | [Cerebras pairs wafer-scale engines with NVIDIA for agentic inference](https://unite.ai/cerebras-pairs-wafer-scale-engines-with-nvidia-for-agentic-inference) | Unite.AI, December 2026 | 1 |
+
+## Stanford DEFCON, rewritten report
+
+Read on 27 December 2026. TechCrunch refuses automated visits and MarineLink did not answer the last check: open both by hand.
+
+| Source | Publisher |
+|---|---|
+| [Sessions, 2026 conference](https://www.stanforddefcon.org/sessions) | Stanford DEFCON |
+| [Speakers, 2026 conference](https://www.stanforddefcon.org/speakers) | Stanford DEFCON |
+| [Students take the lead at the 4th annual Stanford Conference on Technology and National Security](https://fsi.stanford.edu/news/students-take-lead-4th-annual-stanford-conference-technology-and-national-security) | Freeman Spogli Institute, Stanford |
+| [Tsai Ing-wen and General Dan Caine headline student-led defense tech conference at Hoover](https://www.hoover.org/node/396422) | Hoover Institution |
+| [Protest at the DEFCON career fair](https://stanforddaily.com/2026/10/07/defcon-protest/) | The Stanford Daily, October 7, 2026 |
+| [Working with Taiwan key to regional stability, Tsai says](https://www.taipeitimes.com/News/front/archives/2026/10/09/2003865653) | Taipei Times, October 9, 2026 |
+| [The Gordian Knot Center for National Security Innovation at Stanford](https://steveblank.com/2021/11/30/the-gordian-knot-center-for-national-security-innovation-at-stanford/) | Steve Blank, November 2021 |
+| [Defense primer: U.S. policy on lethal autonomous weapon systems](https://www.everycrsreport.com/files/2026-03-26_IF11150_006eec6c3d4b77b2f3ae6a515751365349f721aa.html) | Congressional Research Service, March 2026 |
+| [U.S. Senate panel approves AI, autonomous weapons rules](https://www.armscontrol.org/act/2026-07/news/us-senate-panel-approves-ai-autonomous-weapons-rules) | Arms Control Association, July 2026 |
+| [ICRC renews urgent call for legally binding rules on autonomous weapons](https://www.icrc.org/en/statement/icrc-renews-urgent-call-legally-binding-rules-autonomous-weapons) | International Committee of the Red Cross, November 2026 |
+| [US Army selects five microreactor techs for deployment](https://www.world-nuclear-news.org/articles/us-army-selects-five-microreactor-vendors-to-power-bases) | World Nuclear News, August 2026 |
+| [Radiant achieves initial criticality at DOME](https://www.ans.org/news/article-8671/radiant-achieves-initial-criticality-at-dome/) | American Nuclear Society, December 2026 |
+| [DOE awards $2.7B for HALEU and LEU enrichment](https://www.ans.org/news/2026-01-06/article-7652/doe-awards-27b-for-haleu-and-leu-enrichment/) | American Nuclear Society, January 2026 |
+| [Hadrian raises $1.37 billion](https://manufacturingdive.com/news/hadrian-automation-1-4b-funding-manufacturing-workforce-growth/827136) | Manufacturing Dive, August 2026 |
+| [Hearing of June 10, 2025, commission of inquiry on public procurement](https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html) | French Senate |
+| [Commission proposes tech sovereignty package](https://digital-strategy.ec.europa.eu/en/news/commission-proposes-tech-sovereignty-package-strengthen-europes-digital-autonomy-and-resilience) | European Commission, June 2026 |
+| [MarineLink: Hadrian](https://www.marinelink.com/news/hadrian-opens-alabama-facility-support-537178) | MarineLink |
+| [TechCrunch, February 2026: Freeform](https://techcrunch.com/2026/02/19/freeform-raises-67m-series-b-to-scale-up-laser-ai-manufacturing/) | TechCrunch, February 2026 |
+| [SiliconANGLE, November 2026: Nominal](https://siliconangle.com/2026/11/09/ai-powered-hardware-testing-and-engineering-startup-nominal-r) | SiliconANGLE, November 2026 |
+| [Unmanned Airspace: CHAOS Industries](https://www.unmannedairspace.info/counter-uas-systems-and-policies/us-awards-usd6-9-million-contract-for-counter-uas-radars-in-centcom-region/) | Unmanned Airspace |
+| [Cape: Cape](https://www.cape.co/blog) | Cape |
+| [The Next Web, July 2026: K2 Space](https://thenextweb.com/news/k2-space-500-million-series-d-6-8-billion-large-satellites) | The Next Web, July 2026 |
+| [The Debrief: Chariot Defense](https://thedebrief.org/defense/army-bets-7-6-million-on-chariot-defenses-amphora-to-solve-a-growing-battlefield-energy-crisis) | The Debrief |
+| [American Nuclear Society: General Matter](https://www.ans.org/news/article-8465/general-matters-nrc-license-application-materials-publicly-available) | American Nuclear Society |
+| [DefenseScoop, October 2, 2026: Defense Innovation Unit](https://defensescoop.com/2026/10/02/travis-metz-diu-owen-west-autowarcom-pete-hegseth/) | DefenseScoop, October 2, 2026 |
+| [Power carries computing](https://www.theregister.com/2026/03/02/amazon_outages_middle_east/) | The Register |
+| [Computing weighs on power](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf) | Berkeley Lab, 2024 |
+| [An intrusion can switch off the lights](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01) | CISA, 2016 |
+| [The grid is a target in waiting](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a) | CISA, 2024 |
+| [The road to the data matters too](https://www.cisa.gov/news-events/news/cisa-and-partners-release-joint-advisory-countering-chinese-state-sponsored-actors-compromise) | CISA, 2025 |
+| [Concentration makes a larger target](https://www.tomshardware.com/tech-industry/drone-strikes-hit-three-aws-data-centers-in-the-uae-and-bahrain) | Tom’s Hardware |

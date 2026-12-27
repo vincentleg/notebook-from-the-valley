@@ -14,7 +14,7 @@ const of = (s: string) => entries.filter((e) => e.date.startsWith(s)), max = Mat
   <p class="j-note">Taller marks mean more entries below, and nothing else.</p>
   <p class="vh" role="status" id="j-count"></p>
   {[...new Set(entries.map((e) => e.date.slice(0, 7)))].map((s) => <section class="j-month" id={`m-${s}`}><h2>{name(s)}</h2><ol>{of(s).map((e) => <li data-kind={e.kind} data-topic={e.article && topics[e.article.id]}><p class="j-when"><b>{e.label}</b> <span>{e.place}</span></p><div><h3>{e.title}</h3><p>{e.text}</p>{e.article && titles[e.article.id] && <p class="j-read"><a href={`/${e.article.id}/`}>{titles[e.article.id]}</a></p>}</div></li>)}</ol></section>)}
-  <Places bay />
+  <div class="j-places"><h2>Where it took place</h2><Places /></div>
 </div>
 <script>
   const j = document.querySelector<HTMLElement>('.journey');

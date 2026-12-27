@@ -1,0 +1,8 @@
+---
+// What was announced before, at and after the conference. The middle column is the point: it is almost empty.
+import data from '@/data/defcon.json';
+import '@/styles/defcon.css';
+const cols = [['before', 'Before'], ['during', 'At the conference'], ['after', 'After']] as const, url = Object.fromEntries(data.orgs.map((o) => [o.id, o.source[1]]));
+---
+<figure class="onrec wide" data-r><p class="c-title"><strong>What was announced, and when</strong> <span>2026, public record only</span></p>
+  <div>{cols.map(([k, l], n) => <section class={`or-${k}`} style={`--i:${n}`}><h3>{l}</h3><ol>{data.record[k].map(([d, t, s]) => <li><b>{d}</b> {t}{s && <> <a href={url[s]}>Source<span class="vh"> for {d}</span></a></>}</li>)}</ol></section>)}</div></figure>

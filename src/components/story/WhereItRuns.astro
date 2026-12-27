@@ -1,0 +1,33 @@
+---
+// The same request answered in three places, and what is left of each when the line is cut. Without JavaScript the table says it all.
+import '@/styles/defcon.css';
+const cols = ['Cloud', 'On-premise', 'Edge'], rows = [
+  ['Where the model runs', 'In a shared data center, often hundreds of kilometers away', 'In a room you control', 'In the vehicle, the sensor or the machine'],
+  ['Power at hand', 'Tens of megawatts and more', 'Kilowatts to a few megawatts', 'Watts to a few hundred watts'],
+  ['If the outside line is cut', 'No answer', 'Works, without outside updates', 'Works alone, with the last model it received'],
+  ['Who can be compelled to hand over data', 'The provider, under the laws that apply to it', 'You', 'Whoever ends up holding the device'],
+  ['Its weak point', 'Many customers behind one door', 'Spare parts and people at three in the morning', 'Small models, and theft']];
+---
+<figure class="runs wide" data-r data-at="0">
+  <p class="c-title"><strong>Where the answer is computed</strong> <span>One request, three places</span></p>
+  <div class="runs-ctl"><fieldset class="chips" hidden><legend class="vh">Where the model runs</legend>{cols.map((c, i) => <label><input type="radio" name="runs" value={i} checked={!i} /><span>{c}</span></label>)}</fieldset><label class="runs-cut" hidden><input type="checkbox" /><span>Cut the outside line</span></label></div>
+  <svg viewBox="0 0 1000 300" aria-hidden="true">
+    <path class="r-line" d="M150 150H470" /><path class="r-line r-out" d="M530 150H830" /><g class="r-x"><path d="M660 128l44 44M704 128l-44 44" /></g>
+    <path class="r-go" data-k="1" pathLength="1" d="M150 150H470" /><path class="r-go" data-k="0" pathLength="1" d="M150 150H830" />
+    <g class="r-site" data-k="2"><path d="M70 185h130l-14-46H92zM112 139v-28h46v28M135 111V74M117 80l18-10 18 10" /><circle cx="98" cy="196" r="14" /><circle cx="172" cy="196" r="14" /><text x="135" y="262">Edge</text></g>
+    <g class="r-site" data-k="1"><path d="M440 90h120v122H440zM456 108h88v20h-88zM456 140h88v20h-88zM456 172h88v20h-88z" /><text x="500" y="262">On-premise</text></g>
+    <g class="r-site" data-k="0"><path d="M790 212V84h44v128M834 212V62h52v150M886 212V98h44v114M800 104h24M800 124h24M800 144h24M846 84h28M846 104h28M846 124h28M846 144h28M896 118h24M896 138h24M776 212h168" /><text x="860" y="262">Cloud</text></g>
+  </svg>
+  <p class="runs-say" aria-live="polite"></p>
+  <table><thead><tr><th scope="col"><span class="vh">Question</span></th>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead><tbody>{rows.map(([q, ...a]) => <tr><th scope="row">{q}</th>{a.map((t, i) => <td data-label={cols[i]}>{t}</td>)}</tr>)}</tbody></table>
+  <figcaption>The author’s summary. Power figures are orders of magnitude and vary widely.</figcaption>
+</figure>
+<script>
+  const f = document.querySelector<HTMLElement>('.runs');
+  if (f) {
+    const say = f.querySelector('.runs-say')!, cut = f.querySelector<HTMLInputElement>('.runs-cut input')!, T = [['The request travels to a distant data center and back.', 'No answer. The device waits for a line that is no longer there.'], ['The request stops in a room next door.', 'The answer still arrives. The room is on its own for updates and repairs.'], ['The device answers itself.', 'Nothing changes for the device, which keeps deciding with what it already knows. That is its strength, and the reason to ask who set its limits.']];
+    f.classList.add('is-live'); f.querySelectorAll<HTMLElement>('[hidden]').forEach((e) => (e.hidden = false));
+    const draw = () => { const k = +f.querySelector<HTMLInputElement>('[name=runs]:checked')!.value; f.dataset.at = String(k); f.classList.toggle('is-cut', cut.checked); say.textContent = T[k][+cut.checked]; };
+    f.addEventListener('change', draw); draw();
+  }
+</script>

@@ -1,18 +1,48 @@
 ---
-// Where the chronology took place: the continental United States, with Hawaiʻi and the Bay Area in frames of their own, each with its own scale.
-// The dots are not joined up: no order of travel is recorded. Built by scripts/maps/regions.mjs from Natural Earth.
+// Where the chronology took place: the continental United States, with Hawaiʻi, the Bay Area and South Texas in frames of their own, each with its own scale.
+// Lines join San Francisco to each place. They are schematic, a star and not an itinerary: no route or order of travel is recorded.
+// The panel takes its events from the chronology itself. Maps built by scripts/maps/regions.mjs from Natural Earth.
+import { getEntry, getEntries } from 'astro:content';
+import Way from './Way.astro';
 import maps from '@/data/regions.json';
-interface Props { bay?: boolean; teaser?: boolean }
-const { bay = false, teaser = false } = Astro.props, { usa, hawaii, valley } = maps;
-const us: Record<string, number> = { 'San Francisco Bay Area': -14, 'Los Angeles': 20, 'Las Vegas': 12 };
-const isle: Record<string, [number, number, string]> = { 'Kauaʻi': [70, 18, 'start'], 'Oʻahu': [0, -62, 'middle'], 'Molokaʻi': [10, -42, 'middle'], Maui: [66, -14, 'start'], 'Hawaiʻi Island': [30, -132, 'middle'] };
-const town: Record<string, [number, number, string]> = { Honolulu: [-14, 66, 'end'], 'Kailua-Kona': [-26, 14, 'end'], 'San Francisco': [-26, 14, 'end'], Oakland: [26, 12, 'start'], Stanford: [-24, 14, 'end'], 'Mountain View': [-20, 62, 'end'], 'San Jose': [28, -6, 'start'], Gilroy: [-24, 14, 'end'] };
+import { HERE, slug, type XY } from '@/lib/ways';
+interface Props { teaser?: boolean }
+const { teaser = false } = Astro.props, { usa, hawaii, valley, texas } = maps, DOSSIER = 'sixteen-months-in-silicon-valley';
+type L = readonly [number, number, string];
+const at = (s: { places: { name: string; at: number[] }[] }, n: string) => s.places.find((p) => p.name === n)!.at as unknown as XY;
+const sf = at(usa, 'San Francisco Bay Area'), town = at(valley, 'San Francisco');
+const US: [string, number, L][] = [['Brownsville and Starbase', 0.07, [22, 10, 'start']], ['Las Vegas', -0.14, [18, 12, 'start']], ['Los Angeles', -0.24, [-46, 56, 'start']]];
+const BAY: [string, number, L][] = [['Gilroy', 0.32, [-26, 26, 'end']], ['Oakland', 0.3, [26, 12, 'start']], ['Stanford', -0.2, [-24, 6, 'end']], ['Mountain View', 0.12, [-26, 42, 'end']], ['San Jose', 0.2, [-26, 58, 'end']]];
+const TX: [string, number, L][] = [['Brownsville', -0.14, [-6, 74, 'middle']], ['Starbase', 0.2, [4, 76, 'middle']]];
+const ISLE: Record<string, L> = { 'Kauaʻi': [70, 18, 'start'], 'Oʻahu': [6, -64, 'middle'], 'Molokaʻi': [-20, 74, 'middle'], Maui: [66, 34, 'start'], 'Hawaiʻi Island': [30, 60, 'middle'] };
+
+const entries = (await getEntry('dossiers', DOSSIER as 'the-systems-beneath-ai'))!.data.entries;
+const list = await getEntries(entries.flatMap((e) => (e.article ? [e.article] : []))), title = Object.fromEntries(list.filter((a) => a.data.status === 'published').map((a) => [a.id, a.data.title]));
+const NOTE: Record<string, string> = { 'San Francisco Bay Area': 'Where I lived, from August 2025 to December 2026.', 'Los Angeles': 'On the way back from Hawaiʻi, August 2026.', 'Kailua-Kona': 'A landing on Hawaiʻi Island, on the way to Oʻahu.', Honolulu: 'The stay on Oʻahu.' };
+const EXTRA: Record<string, [string, string][]> = { 'los-angeles': [['August', 'hawaii-below-the-surface-beyond-the-mainland']], 'kailua-kona': [['August 12', 'hawaii-below-the-surface-beyond-the-mainland']] };
+const names = ['San Francisco Bay Area', ...US.map((u) => u[0]), 'Hawaiʻi', 'Honolulu', 'Kailua-Kona', 'San Francisco', ...BAY.map((b) => b[0]), ...TX.map((t) => t[0])];
+const panel = names.map((name) => { const id = slug(name), all = HERE[id] ? entries.filter((e) => HERE[id].test(e.place)) : [], max = 4; return { id, name, note: NOTE[name], events: all.slice(0, max).map((e) => ({ when: e.label, what: e.title, slug: e.article?.id })), more: all.length - max, extra: EXTRA[id] ?? [] }; });
+const FROM = 'from San Francisco';
 ---
-<figure class:list={['j-map', 'places', teaser && 'j-teaser']} data-r>
-  <svg viewBox={`0 0 ${usa.w} ${usa.h}`} role="img" aria-label="Map of the United States with four places marked: the San Francisco Bay Area, Los Angeles, Las Vegas and the Brownsville area."><path class="bay-land" d={usa.land} /><path class="map-line" d={usa.lines} />{usa.places.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="11" /><text x={p.at[0] + 22} y={p.at[1] + (us[p.name] ?? 10)}>{p.name}</text></g>)}</svg>
-  <div class:list={['pl-insets', !bay && 'is-one']}>
-    <div class="pl-inset"><p>Hawaiʻi <span>at a larger scale</span></p><svg viewBox={`0 0 ${hawaii.w} ${hawaii.h}`} role="img" aria-label="Map of the main Hawaiian islands with Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island marked."><path class="bay-land" d={hawaii.land} />{hawaii.names.map((n) => { const [dx, dy, a] = isle[n.name]; return <text class="pl-isle" x={n.at[0] + dx} y={n.at[1] + dy} text-anchor={a}>{n.name}</text>; })}{hawaii.places.map((p, i) => { const [dx, dy, a] = town[p.name]; return <g class="bay-town" style={`--i:${i + 4}`}><circle cx={p.at[0]} cy={p.at[1]} r="15" /><text x={p.at[0] + dx} y={p.at[1] + dy} text-anchor={a}>{p.name}</text></g>; })}<g class="pl-scale"><path d={`M40 600v16h${hawaii.km100}v-16`} /><text x="40" y="582">100 km</text></g></svg></div>
-    {bay && <div class="pl-inset"><p>The Bay Area <span>at a larger scale</span></p><svg viewBox={`0 0 ${valley.w} ${valley.h}`} role="img" aria-label="Map of the San Francisco Bay Area with, from north to south, Oakland, San Francisco, Stanford, Mountain View, San Jose and Gilroy marked."><path class="bay-land" d={valley.land} />{valley.places.map((p, i) => { const [dx, dy, a] = town[p.name]; return <g class="bay-town" style={`--i:${i + 6}`}><circle cx={p.at[0]} cy={p.at[1]} r="15" /><text x={p.at[0] + dx} y={p.at[1] + dy} text-anchor={a}>{p.name}</text></g>; })}</svg></div>}
+<figure class:list={['places', teaser && 'j-teaser', Astro.slots.has('default') && 'has-intro']} data-r>
+  <div class="pl-side">
+    <slot />
+    <ul class="pl-panel">{panel.map((p, i) => <li id={`to-${p.id}`} class={i ? undefined : 'on'}><p class="pl-name">{p.name}</p>{p.note && <p class="pl-note">{p.note}</p>}
+      <ul>{p.events.map((e) => <li><span>{e.when}</span> {e.slug && title[e.slug] ? <a href={`/${e.slug}/`}>{e.what}</a> : <b>{e.what}</b>}</li>)}{p.extra.map(([w, s]) => <li><span>{w}</span> <a href={`/${s}/`}>{title[s]}</a></li>)}</ul>
+      {p.more > 0 && <p class="pl-more">{teaser ? <a href={`/dossiers/${DOSSIER}/`}>{p.more} more in the chronology</a> : `${p.more} more in the chronology above`}</p>}</li>)}</ul>
+    <p class="pl-hint" hidden>Choose a place on the maps.</p>
   </div>
-  <figcaption><strong>Where it took place.</strong> {teaser ? 'The dots mark places and not a route.' : <>{usa.places.map((p) => `${p.name}: ${p.what}`).join('. ')}. Hawaiʻi: a landing at Kailua-Kona, then a stay on Oʻahu, August 2026. The dots mark places and not a route.</>} Map: Natural Earth.</figcaption>
+  <svg class="pl-usa" viewBox={`0 0 ${usa.w} ${usa.h}`} role="group" aria-label="Map of the United States. Lines from the San Francisco Bay Area reach Las Vegas, Los Angeles, the Brownsville area and, beyond the edge of the map, Hawaiʻi.">
+    <path class="pl-land" d={usa.land} /><path class="pl-border" d={usa.lines} />
+    {US.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(usa, n)} from={sf} bow={bow} label={l} i={i} />)}
+    <Way id="hawaii" name="Hawaiʻi" at={[24, 470]} from={sf} bow={0.2} label={[26, 10, 'start']} i={3} />
+    <Way id="san-francisco-bay-area" name="San Francisco Bay Area" at={sf} label={[4, -34, 'start']} i={-1} r={13} />
+  </svg>
+  <div class="pl-insets">
+    <div class="pl-inset"><p>Hawaiʻi</p><svg viewBox={`0 0 ${hawaii.w} ${hawaii.h}`} role="group" aria-label="Map of the main Hawaiian islands with Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island."><path class="pl-land" d={hawaii.land} />{hawaii.names.map((n) => { const [dx, dy, a] = ISLE[n.name]; return <text class="pl-isle" x={n.at[0] + dx} y={n.at[1] + dy} text-anchor={a}>{n.name}</text>; })}<text class="pl-from" x="990" y="56" text-anchor="end">{FROM}</text><Way id="honolulu" name="Honolulu" at={at(hawaii, 'Honolulu')} from={[1000, 84]} bow={-0.1} label={[-16, 64, 'end']} i={4} r={15} /><Way id="kailua-kona" name="Kailua-Kona" at={at(hawaii, 'Kailua-Kona')} from={[1000, 84]} bow={0.24} label={[-28, 14, 'end']} i={5} r={15} /><g class="pl-scale"><path d={`M40 600v16h${hawaii.km100}v-16`} /><text x="40" y="582">100 km</text></g></svg></div>
+    <div class="pl-inset"><p>The Bay Area</p><svg viewBox={`0 0 ${valley.w} ${valley.h}`} role="group" aria-label="Map of the San Francisco Bay Area. Lines from San Francisco reach Oakland, Stanford, Mountain View, San Jose and Gilroy."><path class="pl-land" d={valley.land} />{BAY.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(valley, n)} from={town} bow={bow} label={l} i={i + 5} r={15} />)}<Way id="san-francisco" name="San Francisco" at={town} label={[-28, 8, 'end']} i={4} r={17} /></svg></div>
+    <div class="pl-inset"><p>South Texas</p><svg viewBox={`0 0 ${texas.w} ${texas.h}`} role="group" aria-label="Map of the mouth of the Rio Grande with Brownsville inland and Starbase on the coast."><path class="pl-land" d={texas.land} /><path class="pl-border" d={texas.lines} /><text class="pl-from" x="20" y="56">{FROM}</text>{TX.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(texas, n)} from={[0, 90]} bow={bow} label={l} i={i + 7} r={15} />)}</svg></div>
+  </div>
+  <figcaption>The lines are schematic. They join San Francisco to each place I went, and show neither the route nor the order of the trips. Each frame has its own scale. Map: Natural Earth.</figcaption>
 </figure>
+<script>import '@/lib/ways-live';</script>

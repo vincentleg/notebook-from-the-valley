@@ -1,0 +1,22 @@
+---
+// The organizations of the program that this report examines, drawn as an atlas: each domain is a hill, each organization a point on it.
+// Dashed lines are documented awards made through the Defense Innovation Unit, and nothing else.
+import data from '@/data/defcon.json';
+import '@/styles/defcon.css';
+const hill = (cx: number, cy: number, s: number, k: number) => { const p = Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2, r = (1 + 0.1 * Math.sin(t * 2 + s) + 0.07 * Math.sin(t * 3 - s * 2)) * (74 + k * 26); return [Math.round(cx + Math.cos(t) * r * 1.42), Math.round(cy + Math.sin(t) * r * 0.86)]; }); return `M${p.map((q) => q.join(' ')).join('L')}Z`; };
+const by = (id: string) => data.orgs.find((o) => o.id === id)!, lines = [['diu', 'chariot'], ['diu', 'radiant']].map(([a, b]) => `M${by(a).at.join(' ')}L${by(b).at.join(' ')}`);
+---
+<figure class="eco wide" data-r>
+  <p class="c-title"><strong>An atlas of the companies</strong> <span>Eleven organizations from the program, by domain. Choose one.</span></p>
+  <div class="eco-in">
+    <svg viewBox="-25 0 1050 800" role="group" aria-label="Map of eleven organizations grouped in five domains: factories, autonomy and sensing, networks, space and power, around two institutions.">
+      {data.domains.map(([, , x, y], n) => [3, 2, 1, 0].map((k) => <path class="eco-hill" style={`--i:${k}`} pathLength="1" d={hill(x as number, y as number, n * 1.7, k * (n === 2 || n === 3 ? 0.55 : 0.85))} />))}
+      {data.domains.map(([, label, x, y], n) => <text class="eco-domain" x={x} y={(y as number) + [-142, -142, -118, 132, 172][n]} text-anchor="middle">{label}</text>)}
+      {lines.map((d) => <path class="eco-line" d={d} />)}
+      {data.orgs.map((o, i) => <a class="eco-pt" href={`#to-${o.id}`} data-way={o.id} style={`--i:${i}`}><circle class="way-hit-dot" cx={o.at[0]} cy={o.at[1]} r="38" />{o.domain === 'center' ? <rect class="eco-dot" x={o.at[0] - 12} y={o.at[1] - 12} width="24" height="24" /> : <circle class="eco-dot" cx={o.at[0]} cy={o.at[1]} r="13" />}<text x={o.at[0]} y={o.at[1] + (o.id === 'diu' ? -26 : 44)} text-anchor="middle">{o.name}</text></a>)}
+    </svg>
+    <ul class="pl-panel">{data.orgs.map((o, i) => <li id={`to-${o.id}`} class={i ? undefined : 'on'}><h3>{o.name}</h3><p>{o.does}</p><dl><dt>The problem</dt><dd>{o.problem}</dd><dt>Why it matters here</dt><dd>{o.why}</dd><dt>What remains open</dt><dd>{o.limit}</dd></dl><p class="eco-src">Source: <a href={o.source[1]}>{o.source[0]}</a></p></li>)}</ul>
+  </div>
+  <figcaption>Dashed lines show awards made through the Defense Innovation Unit. Descriptions rest on public documents and press reports. Figures credited to a company are its own.</figcaption>
+</figure>
+<script>import '@/lib/ways-live';</script>

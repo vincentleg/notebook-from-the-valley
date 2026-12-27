@@ -11,24 +11,20 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
-## Results, 27 December 2026 (winter extension, 52 articles)
+## Results, 27 December 2026 (front page, maps and DEFCON, 52 articles)
 
-- Unit: 18 passed. Browser: 208 passed (Chromium 123, Firefox 43, WebKit 42), and one skipped by design in WebKit, where Safari does not tab to links by default. The preview indexing rule starts its own server and passed separately.
+- Unit: 19 passed. Browser: 220 passed (Chromium 127, Firefox 47, WebKit 46), and one skipped by design in WebKit, where Safari does not tab to links by default. The preview indexing rule starts its own server and passed separately.
 
-Lighthouse, default settings, headless Chrome, local build, one run each. Accessibility and best practices scored 100 on all ten. Layout shift was 0.
+Lighthouse, default settings, headless Chrome, local build, one run each. Accessibility and best practices scored 100 on all six. Layout shift was 0.
 
 | Page | Device | Performance | LCP | TBT | Transfer |
 |---|---|---|---|---|---|
-| Home | Mobile | 100 | 1.2 s | 0 ms | 314 KB |
-| Home | Desktop | 100 | 0.3 s | 0 ms | 723 KB |
-| Sixteen months, chronology | Mobile | 100 | 0.9 s | 70 ms | 209 KB |
-| CORE | Mobile | 100 | 1.8 s | 0 ms | 403 KB |
-| CORE | Desktop | 100 | 0.5 s | 0 ms | 446 KB |
-| Cerebras | Mobile | 99 | 2.3 s | 0 ms | 346 KB |
-| Hawaiʻi | Mobile | 100 | 1.8 s | 0 ms | 398 KB |
-| Gilroy | Mobile | 100 | 1.9 s | 0 ms | 811 KB |
-| Monster Jam | Mobile | 100 | 1.9 s | 60 ms | 297 KB |
-| French community | Mobile | 100 | 1.1 s | 0 ms | 330 KB |
+| Home | Mobile | 100 | 0.9 s | 10 ms | 413 KB |
+| Home | Desktop | 100 | 0.5 s | 0 ms | 769 KB |
+| Stanford DEFCON | Mobile | 100 | 1.7 s | 0 ms | 412 KB |
+| Stanford DEFCON | Desktop | 100 | 0.4 s | 0 ms | 454 KB |
+| Sixteen months, chronology | Mobile | 100 | 0.9 s | 60 ms | 215 KB |
+| Hawaiʻi | Mobile | 99 | 1.9 s | 110 ms | 404 KB |
 
 To run the three browsers side by side: `npm run preview`, then one `BASE_URL=http://localhost:4321 npx playwright test --project=…` per browser.
 

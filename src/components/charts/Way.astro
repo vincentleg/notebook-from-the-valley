@@ -1,0 +1,11 @@
+---
+// One destination on a map: the line that reaches it, its glow, the dot, the pulse and the name. The whole group is a link to its entry in the panel.
+import { arc, type XY } from '@/lib/ways';
+interface Props { id: string; name: string; at: XY; from?: XY; bow?: number; label: readonly [number, number, string]; i: number; r?: number; href?: string }
+const { id, name, at, from, bow = 0.2, label: [dx, dy, anchor], i, r = 11, href = `#to-${id}` } = Astro.props, d = from && arc(from, at, bow);
+---
+<a class:list={['way', !from && 'is-home-port']} href={href} data-way={id} style={`--i:${i}`}>
+  {d && <><path class="way-hit" d={d} /><path class="way-glow" pathLength="1" d={d} /><path class="way-line" pathLength="1" d={d} /></>}
+  <circle class="way-hit-dot" cx={at[0]} cy={at[1]} r={r * 3.2} /><circle class="way-pulse" cx={at[0]} cy={at[1]} r={r} /><circle class="way-dot" cx={at[0]} cy={at[1]} r={r} />
+  <text x={at[0] + dx} y={at[1] + dy} text-anchor={anchor}>{name}</text>
+</a>

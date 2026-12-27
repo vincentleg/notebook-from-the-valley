@@ -30,10 +30,10 @@ test('every topic has at least two articles, counting secondary ones', () => { f
 test('every article is linked from the text of another', () => { const all = every.map((a) => article(a.slug)); for (const { slug } of every) assert.ok(all.some((t, i) => every[i].slug !== slug && t.includes(`](/${slug}/)`)), slug); });
 test('Flight 15 is never confused with Flight 16', () => { const t = article('starship-flight-15-from-south-texas'), body = t.split('\n---\n')[1]; assert.match(t, /spacex\.com\/launches\/starship-flight-15/); assert.ok(body.indexOf('Flight 16') > body.indexOf('## A later flight, for the record')); assert.match(t, /eventDate: 2026-11-13/); });
 test('no visa, contract or event session is claimed', () => { assert.match(article('the-o-1-visa-earning-the-right-to-return'), /I do not have this visa/); for (const s of ['stanford-defcon-technology-and-national-security', 'inside-techcrunch-disrupt-2026']) assert.doesNotMatch(article(s).split('\n---\n')[1], /I (listened|heard|watched|sat in on|attended (the|a) (panel|session|keynote))/); });
-test('maps show places, and never a route', () => {
-  const m = JSON.parse(fs.readFileSync('src/data/regions.json', 'utf8')), names = (k) => m[k].places.map((p) => p.name), src = ['charts/Places', 'charts/Journey', 'story/Islands'].map((f) => fs.readFileSync(`src/components/${f}.astro`, 'utf8')).join('');
+test('maps join places to San Francisco by schematic lines, and say so', () => {
+  const m = JSON.parse(fs.readFileSync('src/data/regions.json', 'utf8')), names = (k) => m[k].places.map((p) => p.name), src = ['charts/Places', 'story/Islands'].map((f) => fs.readFileSync(`src/components/${f}.astro`, 'utf8')).join('');
   assert.ok(names('usa').includes('Los Angeles')); for (const n of ['Oakland', 'Gilroy']) assert.ok(names('valley').includes(n), n); for (const n of ['Honolulu', 'Kailua-Kona']) assert.ok(names('hawaii').includes(n), n);
-  assert.doesNotMatch(src, /j-way|bay-road/); assert.match(src, /not a route/);
+  assert.doesNotMatch(src, /bay-road/); assert.equal(src.match(/lines are schematic/g).length, 2); assert.equal(src.match(/neither the route nor the order/g).length, 2);
 });
 test('nothing unconfirmed is presented as experience', () => {
   const body = (s) => article(s).split('\n---\n')[1];
@@ -42,3 +42,10 @@ test('nothing unconfirmed is presented as experience', () => {
   assert.match(body('between-two-countries-the-french-community-in-california'), /I do not hold a new visa/);
 });
 test('every registered photograph is used', () => { const all = every.map((a) => article(a.slug)).join('') + fs.readFileSync('src/data/galleries.json', 'utf8') + fs.readFileSync('src/data/home.json', 'utf8') + fs.readdirSync('src/content/dossiers').map((f) => fs.readFileSync(`src/content/dossiers/${f}`, 'utf8')).join('') + fs.readFileSync('src/pages/index.astro', 'utf8'); for (const id of Object.keys(photos)) assert.ok(new RegExp(`\\b${id}\\b`).test(all), id); });
+test('the DEFCON report keeps to the public record', () => {
+  const body = fs.readFileSync('src/content/articles/stanford-defcon-technology-and-national-security.mdx', 'utf8'), data = JSON.parse(fs.readFileSync('src/data/defcon.json', 'utf8'));
+  for (const claim of ['independent journalist', 'quotes no private conversation', 'does not describe demonstrations']) assert.ok(body.includes(claim), claim);
+  assert.doesNotMatch(body, /accredit|press pass|exclusive|told me|I (listened|heard|watched) /i);
+  assert.match(data.record.during[0][1], /no public record/); for (const o of data.orgs) { assert.ok(o.limit.length > 40 && /^https:/.test(o.source[1]), o.name); }
+  for (const s of ['cerebras-supernova', 'the-rise-of-physical-ai', 'why-infrastructure', 'core-virtual-earth', 'starship-flight-15', 'what-nvidia-gtc', 'the-invisible-university']) assert.ok(body.includes(`](/${s}`), s);
+});

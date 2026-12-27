@@ -14,16 +14,15 @@ if (!calm.matches) for (const p of document.querySelectorAll('.pull p')) {
 }
 document.querySelectorAll('[data-r]').forEach((el) => seen.observe(el));
 
-// 2. The masthead. On the front page the nameplate scrolls away and the navigation stays, taking the colour of the section beneath it.
+// 2. The masthead. On the front page the navigation lies on the photograph, takes the colour of the section beneath it, and carries the name once the title has gone.
 //    In an article it steps aside while you read down, comes back when you turn up, and then carries the title.
-const head = document.querySelector<HTMLElement>('.site-head')!, home = head.classList.contains('is-home'), nav = head.querySelector<HTMLElement>('.nav')!;
+const head = document.querySelector<HTMLElement>('.site-head')!, home = head.classList.contains('is-home'), plate = document.querySelector<HTMLElement>('.hero-title .t-3');
 const title = document.querySelector<HTMLElement>('.story h1'), brand = head.querySelector('.brand-name');
 if (title && brand) { const t = document.createElement('span'); t.className = 'brand-title'; t.setAttribute('aria-hidden', 'true'); t.textContent = title.textContent; brand.after(t); }
 const zones = [...document.querySelectorAll<HTMLElement>('[data-tint]')]; let last = scrollY, queued = false, turn = scrollY;
-const measure = () => { if (home) root.style.setProperty('--np', `${-nav.offsetTop + 6}px`); };
 const run = () => {
-  queued = false; const y = scrollY, edge = home ? nav.offsetTop : 40;
-  head.classList.toggle('is-stuck', y > edge);
+  queued = false; const y = scrollY, edge = home ? 24 : 40;
+  head.classList.toggle('is-stuck', plate ? plate.getBoundingClientRect().bottom < 60 : y > edge);
   if (title) head.classList.toggle('is-reading', title.getBoundingClientRect().bottom < 0);
   if (Math.sign(y - last) !== Math.sign(last - turn)) turn = last; // direction changed here
   if (!home) { if (y < 120 || turn - y > 24) head.classList.remove('is-away'); else if (y - turn > 60) head.classList.add('is-away'); }
@@ -31,8 +30,8 @@ const run = () => {
   head.dataset.on = under?.dataset.tint ?? ''; last = y;
 };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-addEventListener('resize', () => { measure(); run(); }); document.fonts?.ready.then(measure);
-head.addEventListener('focusin', () => head.classList.remove('is-away')); measure(); run();
+addEventListener('resize', run);
+head.addEventListener('focusin', () => head.classList.remove('is-away')); run();
 
 // 3. Reading progress, with a tick where each section of the article begins.
 const bar = document.querySelector<HTMLElement>('.progress-line');

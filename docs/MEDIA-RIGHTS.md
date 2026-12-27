@@ -3,7 +3,9 @@
 | Material | Author | Status |
 |---|---|---|
 | 33 plates (16 of them article covers) and 10 open grounds | Drawn by code for this publication | Used |
-| 56 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
+| 60 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
+| Front page photograph (`src/assets/hero/golden-gate.jpg`) and the bridge tower cut out of the same picture (`tower.webp`) | Brocken Inaglory, CC BY-SA 3.0 | Used, credited on the page. The cutout is an adaptation and keeps the same licence |
+| Relief of the Golden Gate on the front page | Contours computed from Terrain Tiles on AWS (`scripts/hero/relief.mjs`) | Used, credited on the page |
 | Coastlines and borders of the maps | Natural Earth, public domain | Used |
 | Mark, favicon, social images | Made for this publication | Used |
 | Literata, Overpass | SIL Open Font License | Used |
@@ -49,6 +51,10 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [golden-gate-1933](https://commons.wikimedia.org/wiki/File:View_of_early_Golden_Gate_Bridge_construction_around_Fort_Point,_1933.jpg) | National Park Service | Public domain | Inside an article |
 | [golden-gate-fog](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg) | Brocken Inaglory | CC BY-SA 3.0 | Cover: sixteen-months-in-silicon-valley |
 | [hoover-tower](https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_November_2012_003.jpg) | King of Hearts | CC BY-SA 3.0 | Cover: stanford-defcon-technology-and-national-security |
+| [encina-hall](https://commons.wikimedia.org/wiki/File:Encina_Hall.jpg) | Effeietsanders | CC BY-SA 4.0 | In: stanford-defcon-technology-and-national-security |
+| [baltic-trust](https://commons.wikimedia.org/wiki/File:NATO,_allies_and_industry_test_counter-drone_systems_at_Exercise_Baltic_Trust_2026_(9872118).jpg) | U.S. Army, Sgt. Max Elliott | Public domain | In: stanford-defcon-technology-and-national-security |
+| [centrifuges](https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg) | U.S. Department of Energy | Public domain | In: stanford-defcon-technology-and-national-security ; front page |
+| [paducah-1952](https://commons.wikimedia.org/wiki/File:HD.5C.010_(11873516166).jpg) | U.S. Department of Energy | Public domain | In: stanford-defcon-technology-and-national-security |
 | [googleplex](https://commons.wikimedia.org/wiki/File:Googleplex_-_June_2019_%285865%29.jpg) | Gregory Varnum | CC BY-SA 4.0 | Cover: an-endless-summer-at-googles-headquarters |
 | [moscone-west](https://commons.wikimedia.org/wiki/File:Moscone_Center,_San_Francisco_%282597721410%29.jpg) | Rob Young | CC BY 2.0 | Cover: inside-techcrunch-disrupt-2026 |
 | [palace-of-fine-arts](https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_-_San_Francisco,_CA_-_DSC02408.jpg) | Daderot | CC0 | Cover: vercel-ship-2026-building-for-the-agentic-web |

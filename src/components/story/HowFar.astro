@@ -1,0 +1,9 @@
+---
+// How far each company has come, by the public record. A step says what kind of evidence exists, not how good the technology is.
+import data from '@/data/defcon.json';
+import '@/styles/defcon.css';
+const list = data.orgs.filter((o) => o.stage !== undefined).sort((a, b) => b.stage! - a.stage!), dom = Object.fromEntries(data.domains.map((d) => [d[0], d[1]]));
+---
+<figure class="far wide" data-r><table><caption><strong>How far along, by the public record</strong> <span>December 2026. The step describes the evidence and does not grade the technology.</span></caption>
+  <thead><tr><th scope="col">Company</th>{data.stages.map((s) => <th scope="col" class="far-s">{s}</th>)}<th scope="col">What the record shows</th></tr></thead>
+  <tbody>{list.map((o, i) => <tr style={`--i:${i}`}><th scope="row">{o.name} <small>{dom[o.domain]}</small></th>{data.stages.map((s, k) => <td class:list={['far-s', k <= o.stage! && 'is-past', k === o.stage && 'is-now']}>{k === o.stage && <i><span class="vh">{s}</span></i>}</td>)}<td class="far-n">{o.record}</td></tr>)}</tbody></table></figure>

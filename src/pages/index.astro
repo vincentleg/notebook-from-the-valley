@@ -3,38 +3,33 @@ import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Card from '@/components/editorial/Card.astro';
 import Plate from '@/components/editorial/Plate.astro';
+import Hero from '@/components/editorial/Hero.astro';
+import Feature from '@/components/editorial/Feature.astro';
 import Edge from '@/components/story/Edge.astro';
 import Rise from '@/components/story/Rise.astro';
 import Strata from '@/components/charts/Strata.astro';
 import Places from '@/components/charts/Places.astro';
 import home from '@/data/home.json';
-import { published, url, SITE_NAME, TAGLINE, FORMATS, longDate, shortDate, nb, minutes, type Article } from '@/lib/content';
+import { published, url, SITE_NAME, TAGLINE, FORMATS, shortDate, nb, minutes, type Article } from '@/lib/content';
 
 // The front page is edited in src/data/home.json. A story appears once; anything not placed falls through to Latest or the archive.
 const all = await published(), used = new Set<string>();
 const claim = (a: Article) => (used.add(a.data.slug), a);
 const pick = (slugs: string[]) => slugs.map((s) => all.find((a) => a.data.slug === s)).filter((a): a is Article => !!a && !used.has(a.data.slug)).map(claim);
 const [lead] = pick([home.lead]);
+const [feature] = pick([home.feature.article]);
 const placed = [home.focus, home.infrastructure, home.country, home.field, home.profiles, home.progress].map(pick);
 const [focus, infra, country, field, profiles, progress] = placed;
 const latest = all.filter((a) => !used.has(a.data.slug)).slice(0, home.latestCount).map(claim);
 const rest = all.filter((a) => !used.has(a.data.slug));
 const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai'), systems = await getEntry('dossiers', home.systems as 'the-systems-beneath-ai');
-if (!dossier || !systems || !lead) throw new Error('src/data/home.json names a lead or dossier that does not exist');
+if (!dossier || !systems || !lead || !feature) throw new Error('src/data/home.json names a lead or dossier that does not exist');
 const site = Astro.site!.href;
 const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: SITE_NAME, description: TAGLINE, inLanguage: 'en', publisher: { '@type': 'Person', name: 'Vincent Leguide', url: 'https://vincentleguide.com' } }];
 ---
 <Base title={`${SITE_NAME} | ${TAGLINE.replace('.', '')}`} description="Technology, infrastructure, ideas and the people building what comes next. An independent publication by Vincent Leguide." home jsonLd={jsonLd} bodyClass="home">
-  <section class="lead" data-tint="wood" data-topic={lead.data.topic.id} aria-label="Featured story">
-    <a class="lead-plate" href={url(lead)} tabindex="-1" aria-hidden="true"><Plate article={lead} eager decorative sizes="(min-width: 62rem) 54vw, 100vw" /></a>
-    <div class="lead-text">
-      <h2><a href={url(lead)}><Rise text={lead.data.title} /></a></h2>
-      <p class="dek">{lead.data.description}</p>
-      <p class="meta"><span class="ink">{FORMATS[lead.data.format]}</span> <time datetime={lead.data.datePublished.toISOString()}>{longDate(lead.data.datePublished)}</time> <span>{minutes(lead)} min</span></p>
-    </div>
-  </section>
+  <Hero lead={lead} tagline={home.line} />
 
-  <Edge seed={5.2} class="e-paper on-wood" />
   <section class="focus wrap" data-tint="paper" aria-labelledby="h-focus">
     <h2 id="h-focus" class="vh">In focus</h2>
     {focus[0] && <Card article={focus[0]} size="l" plate="16/10" class="f-a" />}
@@ -44,10 +39,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
 
   <Edge seed={1.1} class="e-night on-paper" />
   <section class="band" data-tint="night" aria-labelledby="h-dossier">
-    <div class="wrap band-in">
-      <div class="band-text"><h2 id="h-dossier"><a href={`/dossiers/${dossier.id}/`}>{dossier.data.title}</a></h2><p>{dossier.data.description}</p><p><a class="go" href={`/dossiers/${dossier.id}/`}>Read the dossier</a></p></div>
-      <Places teaser />
-    </div>
+    <div class="wrap"><Places teaser><h2 id="h-dossier"><a href={`/dossiers/${dossier.id}/`}>{dossier.data.title}</a></h2><p class="pl-lead">{dossier.data.description}</p><p><a class="go" href={`/dossiers/${dossier.id}/`}>Read the dossier</a></p></Places></div>
   </section>
 
   <Edge seed={3.7} class="e-paper on-night" />
@@ -56,7 +48,10 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
     <ol class="rows">{latest.map((a) => <li data-topic={a.data.topic.id}><time datetime={a.data.datePublished.toISOString()}>{shortDate(a.data.datePublished)}</time><div><h3><a href={url(a)}>{a.data.title}</a></h3><p class="dek">{a.data.description}</p></div><Plate article={a} decorative ratio="3/2" /></li>)}</ol>
   </section>
 
-  <Edge seed={6.3} class="e-red on-paper" />
+  <Edge seed={5.2} class="e-night on-paper" />
+  <Feature article={feature} photoId={home.feature.photo} line={home.feature.line} />
+
+  <Edge seed={6.3} class="e-red on-night" />
   <section class="infra" data-tint="red" data-topic="infrastructure-energy" aria-labelledby="h-infra">
     <div class="wrap infra-in">
       <h2 id="h-infra" class="sec"><a href="/topics/infrastructure-energy/">Infrastructure & Energy</a></h2>

@@ -96,3 +96,15 @@ Submissions, scores and deliberations of the CES and Globee awards appear nowher
 | Between two countries | No private person is named. Complements the articles on the French ecosystem and Thanksgiving, without repeating their figures |
 | Maps of the chronology | Los Angeles, Hawaiʻi, Oakland and Gilroy added. The line between places was removed: dots do not state an order of travel. Los Angeles is dated only by the return from Hawaiʻi, as stated in the author's text |
 | Ten existing articles | Links to the new ones added in the text |
+
+## Stanford DEFCON rewritten (awaiting validation)
+
+| Point | Decision |
+|---|---|
+| Title | "Stanford DEFCON: inside the technology shaping national security". The address and the publication date have not changed |
+| Presence | The author attended as an independent journalist and founder of this publication. No accreditation is claimed |
+| Confidentiality | Published program, official statements and press only. No private remark, no session described, no demonstration recounted |
+| Announcements | No announcement by the companies at the conference was found in public sources, and the report says so |
+| Companies | Eleven organizations, each with an open question. Company figures are attributed |
+| Critics | The protest of October 6, autonomous weapons, and the dispute between the Pentagon and Anthropic. The two court rulings are both given |
+| Links | Seven articles linked from the report. Six link back, with dated updates where the article is older |
