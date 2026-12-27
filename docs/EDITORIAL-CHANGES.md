@@ -2,7 +2,7 @@
 
 ## Made during migration
 
-No sentence of any article was rewritten.
+At that stage no sentence was rewritten.
 
 | Where | Change |
 |---|---|
@@ -13,19 +13,45 @@ No sentence of any article was rewritten.
 | Manifesto; Getting Started | Added "Written in June 2026, from California." because they speak in the present tense |
 | All | Author shown as Vincent Leguide. Language set to English |
 
-## Added: please review
+## The December 2026 revision: awaiting Vincent's approval
 
-- 26 summaries, shown under each title and in search results. WordPress had only automatic extracts, and placeholder text for "Cloud, edge…".
-- Topic, format, tags and one verbatim pull quote per article.
-- **About**, rewritten in English from the biography supplied, without present residence in California.
-- **Editorial policy**, new. It makes promises in Vincent's name.
-- Dossier "The systems beneath AI": introduction and layer names are new, quotes are verbatim.
+All 26 articles were rewritten with further reporting. The first versions are intact in `docs/originals/` (checksums in `SHA256SUMS`; `npm run verify:wp` compares them with WordPress). Each page says "Revised December 27, 2026" and, at the end, when it first appeared and under which title. Addresses and original dates did not change.
+
+Rules followed: anecdotes come from the first versions or were removed; company figures are attributed; projections are called projections; what happened after the original date goes in a box marked "Update, December 2026".
+
+| Article | What changed | Please check |
+|---|---|---|
+| AI, energy and water | **New title** (the old one said "nobody talks about"). Direct and indirect water use, The Dalles, Microsoft's closed loop | The request that operators publish figures site by site |
+| America at 250 | **New title.** Built around Trumbull's painting; a passage on what remains unfinished | The opinions on that passage |
+| Andreessen Horowitz | Size and split of the January 2026 funds; a critical section | The criticism |
+| Building AI infrastructure, Europe and Silicon Valley | Grid, heat reuse, Ireland, French exports, regulation | The tone on European slowness |
+| Cloud, edge | Rebuilt as four questions; interest declared; 42% shorter | The disclosure about your employer's business |
+| Fei-Fei Li | ImageNet told with its error rates; World Labs | |
+| Networking | Advice to a French visitor; who is not in the room | The advice is written in your name |
+| Garry's List | **New title.** What the group is, its critics, and what was reported of the evening | It relies on press reports, not on your presence |
+| Longevity | Healthspan data; a conclusion, which the first version lacked. "73 years" corrected to 71.4 (WHO, 2021). The $70 billion wearables market removed: no source found | The ending |
+| Luma | The company, and research on weak ties | |
+| NVIDIA | CUDA, revenue series, risks; the November 2026 events in an update | |
+| One year | Shorter, more concrete; a passage on housing and exclusion | That passage |
+| Sam Altman | Helion, World, the 2023 crisis, the view from Spain | The argument about concentration of influence |
+| The future will not run entirely in the cloud | The October 2025 outage, 37signals with its caveats; interest declared | The disclosure |
+| The invisible university | Map; TreeHacks corrected from "thousands" to about 1,000 of 15,000 applicants; who cannot take part | What the map says each town hosts |
+| The people who build civilization | Cable repair, Smil, Hine, access to water and power | |
+| Physical AI | BMW trial, robot counts; the 14 May event moved to an update because it is later than the article | |
+| These are my notes | 58% shorter; now says how the publication works | The commitments to readers |
+| Apple Park | **New title**: the first version already described a visit from outside. The critics' case | |
+| Waymo | Safety study with its limits, and what the car does not solve | |
+| Second age of engineering | Launch, supercomputing and employment figures; a section on what could be wrong | |
+| Four conferences | Each event in turn, sources replaced by primary ones | **Dated 3 April but covers events in May** |
+| Ambition | The French side given fairly; the cost of permanent ambition | The opinions |
+| Why infrastructure | Diagram, IEA and Berkeley Lab data, transformers, historical booms | |
+| Not specialists | A study that contradicts the thesis is now discussed | The softened thesis |
+| Y Combinator | The deal explained, with a calculator; limits of the stamp | |
+
+Also new: 26 summaries, topics, formats, tags; **About**; **Editorial policy**, with paragraphs on revisions and images that make promises in Vincent's name; the introduction and layer names of the dossier (its quotes are verbatim).
 
 ## Open questions for Vincent
 
 1. **Dates.** Nine articles appear to have been entered in June 2026 with earlier dates; see `WORDPRESS-AUDIT.md`. Two others contradict their own date. Suggested: use the real date, or add a note.
-2. **"Longevity…"** stops on "Yet dismissing the movement entirely would be a mistake." The conclusion may be missing. It is the same on WordPress.
-3. **"These are my notes…"** says "Today, I am based in Silicon Valley." Correct when written. An editor's note would help.
-4. **AI in writing.** Links tagged by ChatGPT show it was used at least for research. The policy says nothing about this; readers will value a plain sentence.
-5. **"The people who build civilization…"** ends with a double full stop, left as is.
-6. **"Inside Garry's List"** describes the Newsom discussion as upcoming, while its title suggests an account of it.
+2. **"Longevity…"** stopped mid-argument on WordPress. The revision gives it an ending: is it the one intended?
+3. **AI in writing.** Links tagged by ChatGPT show it was used for research, and this revision was drafted by an AI assistant. The policy says nothing about either. It should, before the official launch.

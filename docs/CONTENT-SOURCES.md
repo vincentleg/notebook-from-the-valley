@@ -1,18 +1,84 @@
-# Sources cited in articles
+# Sources
 
-Only one article cites external pages: the four-conferences report. Checked on 27 December 2026.
+Every article lists its own sources. This is the full set, checked on 27 December 2026.
 
-| Source | Response | Note |
+Ten of the 80 links refuse automated visits (cacm.acm.org, data.unicef.org, datacenterdynamics.com twice, emp.lbl.gov, time.com, axios.com, bls.gov, loc.gov, princeton.edu): open those by hand before the official launch.
+
+Three weak sources of the first versions (two aggregators and a transcript site) were replaced by primary ones. Four articles are personal and cite nothing.
+
+| Source | Publisher | Articles |
 |---|---|---|
-| hyundai.com newsroom | 200 | Primary source |
-| forums.developer.nvidia.com | 200 | Primary source |
-| dell.com blog (cited twice) | 403 to automated visits | Primary source; open by hand to confirm |
-| investing.com transcript | 403 to automated visits | Earnings call; NVIDIA's own transcript would be stronger |
-| bittide.aicompass.dev | 200 | Aggregator. Replace with Google's announcement of Gemini 3.5 Flash |
-| semiboard.com | 200 | Aggregator. Replace with Dell's own page |
-
-A 200 means the page opens. Whether each page supports the sentence it follows was not verified.
-
-Figures without a source, which readers may question: 73 years of global life expectancy (WHO is named, not linked) and a wearables market above $70 billion ("industry estimates") in "Longevity…"; the IEA projection in "Why infrastructure…".
-
-The dossier quotes only articles of this publication, checked word for word.
+| [California voters reject Prop 40](https://abc7news.com/post/california-voters-reject-prop-40-measure-tax-wealth-billionaires/20028513/) | ABC7 News, November 2026 | 1 |
+| [Summary of the Amazon DynamoDB service disruption in Northern Virginia](https://aws.amazon.com/message/101925/) | Amazon Web Services, October 2025 | 2 |
+| [Why did we raise $15B?](https://a16z.com/why-did-we-raise-15b/) | Andreessen Horowitz, January 2026 | 1 |
+| [Apple Park opens to employees in April](https://www.apple.com/newsroom/2017/02/apple-park-opens-to-employees-in-april/) | Apple, February 2017 | 1 |
+| [Surrender of Lord Cornwallis](https://www.aoc.gov/explore-capitol-campus/art/surrender-lord-cornwallis) | Architect of the Capitol | 1 |
+| [Altman urges stronger federal oversight of AI](https://www.nbcnewyork.com/news/national-international/openais-altman-warns-ai-has-reached-a-turning-point-urges-stronger-federal-oversight/6588627/) | Associated Press via NBC New York, December 2026 | 1 |
+| [NVIDIA’s board reinstates Jensen Huang as CEO](https://www.axios.com/2026/11/23/nvidia-board-jensen-huang-as-ceo) | Axios, November 23, 2026 | 1 |
+| [California’s billionaires tax qualifies for the November ballot](https://news.ballotpedia.org/2026/06/18/california-billionaires-tax-qualifies-for-the-november-ballot-competing-measures-pending-signature-verification/) | Ballotpedia News, June 18, 2026 | 1 |
+| [I stopped taking rapamycin](https://blueprint.bryanjohnson.com/en-au/blogs/news/i-stopped-taking-rapamycin) | Bryan Johnson, Blueprint | 1 |
+| [What the Draghi report says about EU climate action and energy](https://www.carbonbrief.org/qa-what-the-draghi-report-says-about-eu-climate-action-and-energy/) | Carbon Brief, September 2024 | 1 |
+| [Data centres metered electricity consumption 2024](https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings) | Central Statistics Office, Ireland | 1 |
+| [Paris 2024: excess data center heat used to warm Olympic swimming pools](https://datacenterknowledge.com/sustainability/paris-2024-excess-data-center-heat-used-to-warm-olympic-swimming-pools) | Data Center Knowledge | 1 |
+| [37signals and its cloud repatriation savings](https://datacenterdynamics.com/en/news/37signals-claims-it-saved-almost-2m-last-year-from-cloud-repatriation) | DataCenterDynamics | 1 |
+| [Data centers in Ireland consumed 23% of national electricity in 2025](https://www.datacenterdynamics.com/en/news/data-centers-in-ireland-consumed-23-of-national-electricity-in-2025-report/) | DataCenterDynamics, July 2026 | 1 |
+| [Dell Technologies World 2026 announcements](https://www.dell.com/en-us/blog/dell-technologies-world-2026-enterprise-ai-announcements-this-week/) | Dell Technologies, May 2026 | 1 |
+| [EU launches AI gigafactories call](https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion) | European Commission, July 30, 2026 | 1 |
+| [F.02 contributed to the production of 30,000 cars at BMW](https://figure.ai/news/production-at-bmw) | Figure, November 2025 | 1 |
+| [Into the Garryverse](https://sf.gazetteer.co/into-the-garryverse) | Gazetteer San Francisco | 1 |
+| [2026 Environmental Report](https://sustainability.google/google-2026-environmental-report/) | Google | 1 |
+| [Sundar Pichai’s I/O 2026 keynote](https://blog.google/intl/en-in/company-news/technology/sundar-pichai-io-2026/) | Google, May 2026 | 1 |
+| [AI Robotics Strategy at CES 2026](https://www.hyundai.com/worldwide/en/newsroom/detail/0000001109) | Hyundai Motor Group | 1 |
+| [Access to electricity stagnates, leaving 730 million in the dark](https://iea.org/commentaries/access-to-electricity-stagnates-leaving-globally-730-million-in-the-dark) | International Energy Agency | 1 |
+| [Key questions on energy and AI: executive summary](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary) | International Energy Agency, 2026 | 2 |
+| [Energy and AI: executive summary](https://www.iea.org/reports/energy-and-ai/executive-summary) | International Energy Agency, April 2025 | 3 |
+| [World Robotics 2026: executive summary](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf) | International Federation of Robotics | 1 |
+| [International advisory body for submarine cable resilience](https://www.itu.int/en/mediacentre/Pages/PR-2024-11-29-advisory-body-submarine-cable-resilience.aspx) | International Telecommunication Union, November 2024 | 1 |
+| [Global healthspan-lifespan gaps among 183 WHO member states](https://pubmed.ncbi.nlm.nih.gov/39661386/) | JAMA Network Open, December 2024 | 1 |
+| [Xavier Becerra wins California governor’s race](https://kqed.org/news/12107022/xavier-becerra-wins-california-governors-race) | KQED, November 2026 | 1 |
+| [ImageNet classification with deep convolutional neural networks](https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks) | Krizhevsky, Sutskever and Hinton, Communications of the ACM | 2 |
+| [Queued Up, 2026 edition](https://emp.lbl.gov/queued-2026-edition-characteristics-power-plants-seeking-transmission-interconnection-end-2025) | Lawrence Berkeley National Laboratory | 1 |
+| [2024 United States Data Center Energy Usage Report](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf) | Lawrence Berkeley National Laboratory, December 2024 | 2 |
+| [The Horse in Motion, 1878](https://www.loc.gov/item/97502309/) | Library of Congress | 1 |
+| [The power of weak ties in gaining new employment](https://news.mit.edu/2022/weak-ties-linkedin-employment-0915) | MIT News, September 2022 | 1 |
+| [An interview with Luma co-founder Victor Pontis](https://mercury.com/blog/luma-events-platform-founder-victor-pontis-interview) | Mercury | 1 |
+| [Next-generation datacenters consume zero water for cooling](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/) | Microsoft, December 2024 | 1 |
+| [Garry Tan, California politics and Garry’s List](https://missionlocal.org/2026/02/sf-garry-tan-california-politics-garrys-list/) | Mission Local, February 2026 | 1 |
+| [Financial results, fourth quarter and fiscal 2024](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024) | NVIDIA | 1 |
+| [Financial results, fourth quarter and fiscal 2025](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025) | NVIDIA | 1 |
+| [Financial results, fourth quarter and fiscal 2026](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026) | NVIDIA | 2 |
+| [Financial results, first quarter of fiscal 2027](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027) | NVIDIA | 1 |
+| [Corporate timeline](https://www.nvidia.com/en-us/about-nvidia/corporate-timeline-old/) | NVIDIA | 1 |
+| [CUDA at 20](https://blogs.nvidia.com/blog/20-years-cuda/) | NVIDIA | 1 |
+| [GTC 2026 news and press kit](https://nvidianews.nvidia.com/online-press-kit/gtc-2026-news) | NVIDIA | 1 |
+| [Omniverse at GTC 2026: announcements](https://forums.developer.nvidia.com/t/nvidia-omniverse-at-nvidia-gtc-2026-announcements/363757) | NVIDIA Developer Forums | 1 |
+| [Dell Technologies and NVIDIA on enterprise AI](https://blogs.nvidia.com/blog/dell-technologies-agent-enterprise-ai/) | NVIDIA, May 2026 | 1 |
+| [NVIDIA announces CEO transition](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) | NVIDIA, November 12, 2026 | 1 |
+| [PitchBook-NVCA Venture Monitor, Q4 2025](https://nvca.org/wp-content/uploads/2026/01/q4-2025-pitchbook-nvca-venture-monitor.pdf) | National Venture Capital Association | 1 |
+| [Governor Newsom signs SB 53](https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/) | Office of the Governor of California, September 29, 2025 | 1 |
+| [OpenAI raises $122 billion to accelerate the next phase of AI](https://openai.com/index/accelerating-the-next-phase-ai/) | OpenAI, March 31, 2026 | 1 |
+| [As Google’s water demands grow, The Dalles aims to pull more from Mount Hood forest](https://opb.org/article/2026/01/15/as-googles-water-demands-grow-the-dalles-aims-to-pull-more-from-mount-hood-forest) | Oregon Public Broadcasting, January 2026 | 1 |
+| [Review of AnnaLee Saxenian’s Regional Advantage](https://www.princeton.edu/~starr/saxerev.html) | Paul Starr, Princeton University | 1 |
+| [Annual review 2025: trade](https://analysesetdonnees.rte-france.com/en/annual-review-2025/trade) | RTE | 1 |
+| [A night of fighting and dancing robots in San Francisco](https://www.yahoo.com/entertainment/articles/f-tech-crowd-hits-happy-120000325.html) | San Francisco Chronicle via Yahoo | 1 |
+| [A causal test of the strength of weak ties](https://pubmed.ncbi.nlm.nih.gov/36107999/) | Science, September 2022 | 1 |
+| [SpaceX flew 165 orbital missions in 2025](https://www.space.com/space-exploration/private-spaceflight/spacex-shatters-its-rocket-launch-record-yet-again-167-orbital-flights-in-2025) | Space.com | 1 |
+| [Frontier: system record](https://www.top500.org/system/180047/) | TOP500 | 1 |
+| [Worldcoin fails to get an injunction against Spain’s privacy suspension](https://techcrunch.com/2024/03/11/worldcoin-fails-to-get-injunction-against-spains-privacy-suspension) | TechCrunch, March 2024 | 1 |
+| [Sam Altman steps down as board chair of Helion](https://techcrunch.com/2026/03/23/sam-altman-openai-fusion-energy-board-helion/) | TechCrunch, March 23, 2026 | 1 |
+| [Waymo’s skyrocketing ridership in one chart](https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/) | TechCrunch, March 27, 2026 | 1 |
+| [Creativity at the knowledge frontier: specialization in fast- and slow-paced domains](https://lbsresearch.london.edu/id/eprint/996) | Teodoridis, Bikard and Vakili, Administrative Science Quarterly, 2019 | 1 |
+| [Google datacenters use a quarter of all water in one US city](https://www.theregister.com/on-prem/2022/12/19/google-datacenters-use-quarter-of-all-water-in-oregon-city/533825) | The Register, December 2022 | 1 |
+| [Garry Tan launches a policy nonprofit](https://sfstandard.com/2026/02/11/garry-tan-isn-t-leaving-california-s-launching-policy-nonprofit-instead/) | The San Francisco Standard, February 11, 2026 | 1 |
+| [Robot dance wars](https://sfstandard.com/2026/05/15/robot-dance-wars/) | The San Francisco Standard, May 15, 2026 | 1 |
+| [12th annual TreeHacks](https://stanforddaily.com/2026/02/15/12th-annual-treehacks/) | The Stanford Daily, February 2026 | 1 |
+| [Comparison of Waymo rider-only crash rates over 56.7 million miles](https://pubmed.ncbi.nlm.nih.gov/40378124/) | Traffic Injury Prevention, 2025 | 1 |
+| [Architecture and engineering occupations](https://www.bls.gov/ooh/architecture-and-engineering/) | US Bureau of Labor Statistics | 1 |
+| [The modern world can’t exist without these four ingredients](https://time.com/6175734/reliance-on-fossil-fuels/) | Vaclav Smil, Time, 2022 | 1 |
+| [Progress on household drinking water, sanitation and hygiene, 2025](https://data.unicef.org/resources/jmp-report-2025/) | WHO and UNICEF | 1 |
+| [Swiss Re study at 220 million miles](https://waymo.com/blog/2026/12/swissre220milestudy/) | Waymo, December 10, 2026 | 1 |
+| [Power transformers and distribution transformers will face supply deficits in 2025](https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/) | Wood Mackenzie | 1 |
+| [COVID-19 eliminated a decade of progress in global life expectancy](https://www.who.int/news/item/24-05-2024-covid-19-eliminated-a-decade-of-progress-in-global-level-of-life-expectancy) | World Health Organization, May 2024 | 1 |
+| [World Labs announces new funding](https://www.worldlabs.ai/blog/funding-2026) | World Labs, February 2026 | 1 |
+| [The Y Combinator deal](https://www.ycombinator.com/deal) | Y Combinator | 1 |
+| [What happens at YC](https://www.ycombinator.com/about) | Y Combinator | 1 |

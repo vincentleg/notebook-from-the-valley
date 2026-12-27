@@ -1,0 +1,88 @@
+---
+title: "AI, energy and water: most of the bill arrives at the power station"
+originalTitle: "AI, energy and water: the sustainability challenge nobody talks about"
+slug: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+description: "The cooling tower is what people photograph. The larger water footprint of a data center is usually somewhere else, at the plant that powers it."
+author: vincent-leguide
+datePublished: 2026-01-14T10:56:00Z
+dateModified: 2026-12-27T12:00:00Z
+topic: infrastructure-energy
+secondaryTopics:
+  - civilization-progress
+format: analysis
+tags:
+  - energy
+  - water
+  - cooling
+  - sustainable data centers
+status: published
+legacyWordPressId: 323
+legacyUrl: https://notebookfromthevalley.com/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/
+revised: 2026-12-27
+pullQuote: "The honest unit is the place, because water is local in a way that carbon is not."
+sources:
+  - title: "2024 United States Data Center Energy Usage Report"
+    publisher: "Lawrence Berkeley National Laboratory, December 2024"
+    url: https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
+  - title: "Google datacenters use a quarter of all water in one US city"
+    publisher: "The Register, December 2022"
+    url: https://www.theregister.com/on-prem/2022/12/19/google-datacenters-use-quarter-of-all-water-in-oregon-city/533825
+  - title: "Next-generation datacenters consume zero water for cooling"
+    publisher: "Microsoft, December 2024"
+    url: https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/
+  - title: "Energy and AI: executive summary"
+    publisher: "International Energy Agency, April 2025"
+    url: https://www.iea.org/reports/energy-and-ai/executive-summary
+  - title: "2026 Environmental Report"
+    publisher: "Google"
+    url: https://sustainability.google/google-2026-environmental-report/
+  - title: "As Google’s water demands grow, The Dalles aims to pull more from Mount Hood forest"
+    publisher: "Oregon Public Broadcasting, January 2026"
+    url: https://opb.org/article/2026/01/15/as-googles-water-demands-grow-the-dalles-aims-to-pull-more-from-mount-hood-forest
+  - title: "Key questions on energy and AI: executive summary"
+    publisher: "International Energy Agency, 2026"
+    url: https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
+photo: cooling-doors
+---
+
+The argument about AI and water usually starts with a bottle. So many prompts, someone says, and you have drunk half a liter. I spent several years around data center cooling and I still cannot confirm or deny that bottle. The figure depends on the chip, the building, the weather and the power station, and the last of those matters most.
+
+## Two water meters
+
+A data center uses water twice. The first use is visible: many sites cool themselves by evaporating water, and the plume above the tower makes a good photograph. The second use happens elsewhere, at the plants that generate the electricity, many of which boil water and cool themselves with more of it.
+
+Berkeley Lab measured both for the United States in 2023. Data centers used [66 billion liters directly](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf). The electricity they bought carried an indirect footprint of nearly 800 billion.
+
+<Chart id="water" />
+
+The ratio is about twelve to one, and it changes the advice. If you care about water, the first thing to ask an operator is where the power comes from. A site on wind and solar with a modest cooling tower can use less water overall than a “waterless” building fed by an old thermal plant. The report’s authors add a caution that deserves repeating: they worked from regional grid averages and did not credit private power contracts.
+
+## A town in Oregon
+
+National totals also hide the thing residents actually experience. The Dalles, a small city on the Columbia River, has hosted Google data centers for years. The city went to court to keep the company’s water use out of the newspapers, then dropped the case. The records showed [274.5 million gallons in 2021](https://www.theregister.com/on-prem/2022/12/19/google-datacenters-use-quarter-of-all-water-in-oregon-city/533825), more than a quarter of everything the city used.
+
+<Photo id="the-dalles" />
+
+For Google that is a rounding error. For The Dalles it is a planning problem. The honest unit is the place, because water is local in a way that carbon is not. A ton of carbon dioxide does the same damage wherever it is emitted. A liter evaporated in a wet valley and a liter evaporated over a stressed aquifer have almost nothing in common.
+
+## The trade that engineers make
+
+Cooling is a choice between water and electricity, and there is no free option. Evaporation is cheap in energy and expensive in water. Closed loops and dry coolers save the water and ask the fans and compressors to work harder, particularly in summer.
+
+Microsoft has published an unusually clear example. Its newer design recirculates liquid and, the company says, [avoids more than 125 million liters a year per data center](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/), at the cost of what it calls a nominal increase in energy use. That is a company describing its own design, and I would like to see the summer numbers. The direction is right all the same.
+
+The option I know best is immersion, where servers sit in a dielectric fluid and the heat leaves as warm liquid. It uses very little water and produces something useful, because warm liquid can heat a building. After years around it, I would say the physics is seldom what holds these systems back. Maintenance habits, warranties and the price of water do that work, and in many places the price of water is close to nothing.
+
+## Neither a catastrophe nor a detail
+
+Data centers took [about 1.5% of the world’s electricity in 2024](https://www.iea.org/reports/energy-and-ai/executive-summary). Heating, transport and industry are all far larger. Anyone who presents AI as the main cause of the climate problem is wrong by an order of magnitude or more. Growth is the reason to pay attention: the same IEA analysis has data centers more than doubling by 2030, in clusters, on grids that were not planned for them.
+
+The industry’s favorite reply is that AI will save more energy than it uses, by tuning factories, forecasting wind and finding better materials. Some of that is already happening. I would accept the argument more readily if the savings were audited with the same care as the revenue.
+
+So I would ask for something modest. Publish water and electricity use site by site, every year, with the source of the power. Report the peak as well as the average, because a town’s pipes are sized for August. Most operators already have these numbers, since they pay the invoices. Once they are public, the arguments about bottles can stop and the ones about particular valleys can start.
+
+<Update>
+
+**More water, and one more argument in Oregon.** Google reported using [10.9 billion gallons of water in 2025](https://sustainability.google/google-2026-environmental-report/), up 34%, and says it replenished 7.7 billion through conservation projects. In The Dalles, Oregon Public Broadcasting reported that Google’s share had reached [about a third of the city’s water by 2024](https://opb.org/article/2026/01/15/as-googles-water-demands-grow-the-dalles-aims-to-pull-more-from-mount-hood-forest); the city disputes that its request for more water is made on Google’s behalf. The IEA’s newer estimate puts data centers at [485 terawatt-hours in 2025](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary).
+
+</Update>

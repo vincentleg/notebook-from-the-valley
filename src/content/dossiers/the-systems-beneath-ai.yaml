@@ -11,27 +11,27 @@ articles:
 strata:
   - name: Intelligence
     link: requires compute
-    quote: A prompt enters a chatbot and a response appears seconds later. The infrastructure behind that interaction remains invisible.
-    article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+    quote: At the conferences I attended over the past year, conversations that began with models had a way of ending with electricity.
+    article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
   - name: Compute
     link: requires a place to run
-    quote: Training advanced models requires thousands, sometimes tens of thousands, of GPUs operating simultaneously.
+    quote: You can rent a GPU in an afternoon. You cannot rent a substation.
     article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
   - name: Location
     link: requires energy
-    quote: The closer intelligence moves toward the physical world, the more important local computing becomes.
+    quote: Light in a glass fiber covers about 200 kilometers per millisecond, and no contract improves on that.
     article: the-future-will-not-run-entirely-in-the-cloud
   - name: Energy
     link: generates heat
-    quote: For the first time in many years, energy has become a technology topic.
+    quote: Electricity is not consumed on average, though. It is consumed at the end of a particular line, in a particular county, and data centers cluster.
     article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
   - name: Cooling
     link: often requires water
-    quote: The ability to remove heat efficiently will increasingly influence how much compute can be deployed, where infrastructure can be built and how sustainable future systems can become.
+    quote: Cooling is a choice between water and electricity, and there is no free option.
     article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
   - name: Water
     link: is managed by people
-    quote: What appears to be a purely digital revolution is rapidly becoming a question of physical infrastructure.
+    quote: The honest unit is the place, because water is local in a way that carbon is not.
     article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
   - name: People
     link: ""

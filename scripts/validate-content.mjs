@@ -4,6 +4,8 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { subjects } from './plates/subjects.mjs';
 const dir = 'src/content/articles', errors = [], warnings = [], arts = {};
+const photos = JSON.parse(await fs.readFile('src/data/photos.json', 'utf8'));
+for (const [id, p] of Object.entries(photos)) { for (const k of ['alt', 'caption', 'credit', 'licence', 'source']) if (!p[k]) errors.push(`photos.json: ${id} has no ${k}`); await fs.access(`src/assets/photos/${p.file}`).catch(() => errors.push(`photos.json: ${p.file} is missing`)); }
 const RESERVED = new Set(['about', 'manifesto', 'contact', 'archive', 'topics', 'dossiers', 'search', 'feed', 'editorial-policy', 'getting-started-in-silicon-valley', 'og', '404', 'brand', 'pagefind']);
 for (const f of await fs.readdir(dir)) {
   if (!/\.mdx?$/.test(f)) continue;
@@ -16,13 +18,15 @@ for (const f of await fs.readdir(dir)) {
   if (/^# /m.test(body)) e('level 1 heading in the body: the title is already the H1');
   if (/!\[\]\(/.test(body)) e('image without alternative text');
   if (/utm_|fbclid|gclid/.test(body)) e('tracking parameter in a link');
-  if (/wp-content/.test(body)) e('depends on the WordPress host');
+  if (/notebookfromthevalley\.com\/wp-content/.test(body)) e('depends on the WordPress host');
   if (/[\w.+-]+@(gmail|outlook|hotmail|icloud)\.\w+/i.test(m[0])) e('personal e-mail address');
   if (d.status === 'draft') e('draft in the public folder: keep drafts in drafts/');
   if (d.pullQuote && !body.replace(/\*\*/g, '').includes(d.pullQuote)) e('pullQuote is not a verbatim sentence of the article');
   if (d.legacyUrl && new URL(d.legacyUrl).pathname !== `/${d.slug}/`) e('historical URL would change');
   if (new Date(d.datePublished) > new Date()) e('datePublished is in the future');
-  if (!subjects[d.slug] && !d.cover) warnings.push(`${f}: no plate or photograph yet, using open ground`);
+  if (d.photo && !photos[d.photo]) e(`photograph "${d.photo}" is not in src/data/photos.json`);
+  for (const [, id] of body.matchAll(/<Photo id="([^"]+)"/g)) if (!photos[id]) e(`photograph "${id}" is not in src/data/photos.json`);
+  if (!subjects[d.slug] && !d.cover && !d.photo) warnings.push(`${f}: no plate or photograph yet, using open ground`);
 }
 const home = JSON.parse(await fs.readFile('src/data/home.json', 'utf8'));
 for (const s of [home.lead, ...home.focus, ...home.infrastructure, ...home.field, ...home.profiles, ...home.progress]) if (!arts[s]) errors.push(`home.json: unknown article ${s}`);

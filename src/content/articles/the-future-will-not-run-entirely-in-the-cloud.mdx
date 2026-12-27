@@ -1,0 +1,61 @@
+---
+title: The future will not run entirely in the cloud
+slug: the-future-will-not-run-entirely-in-the-cloud
+description: "I work in edge computing, so I have an interest in this argument. Here is the version of it I would defend in front of someone who runs a cloud."
+author: vincent-leguide
+datePublished: 2026-01-03T09:27:00Z
+dateModified: 2026-12-27T12:00:00Z
+topic: infrastructure-energy
+secondaryTopics:
+  - artificial-intelligence
+format: essay
+tags:
+  - edge computing
+  - cloud
+  - distributed ai
+status: published
+legacyWordPressId: 51
+legacyUrl: https://notebookfromthevalley.com/the-future-will-not-run-entirely-in-the-cloud/
+revised: 2026-12-27
+pullQuote: "Nobody leaves the cloud out of ideology. They leave with a spreadsheet."
+sources:
+  - title: "Summary of the Amazon DynamoDB service disruption in Northern Virginia"
+    publisher: "Amazon Web Services, October 2025"
+    url: https://aws.amazon.com/message/101925/
+  - title: "37signals and its cloud repatriation savings"
+    publisher: "DataCenterDynamics"
+    url: https://datacenterdynamics.com/en/news/37signals-claims-it-saved-almost-2m-last-year-from-cloud-repatriation
+photo: ibm-360
+---
+
+At 11:48 on the night of October 19, 2025, a small timing error inside Amazon’s largest cloud region left a database with an empty address. The company’s own [account of the incident](https://aws.amazon.com/message/101925/) describes a latent race condition in the system that manages those addresses. It took until the following afternoon to restore everything. In between, a remarkable number of things that nobody thinks of as “cloud”, among them payment apps, doorbells and airline websites, turned out to be cloud.
+
+I am not neutral about this. My work for a French edge computing company depends on the idea that some computing belongs close to where it is used. A bad day in Virginia is good for my argument, which is a reason to handle it carefully. A hospital that runs its own servers has outages too, and does not publish a careful report afterward.
+
+## What the cloud got right
+
+The case for centralization was strong and mostly still is. A hyperscale operator buys power, hardware and talent at a scale no manufacturer or clinic can match. It took away the capital cost of starting a company. By the early 2020s many people I respect had concluded that the cloud was simply where computing would end up.
+
+The history argues for a longer view. Mainframes concentrated computing in one room. Personal computers scattered it across desks. The web pulled it back into data centers, phones pushed some of it into pockets, and the cloud gathered it again. Each swing was announced as the last. They follow the price of whatever is scarce at the time: processors, then bandwidth, then people who can run the machines.
+
+## Three things that do not travel well
+
+Distance is the first. Light in a glass fiber covers about 200 kilometers per millisecond, and no contract improves on that. For a spreadsheet it is irrelevant. For a machine arm working next to a person, it is a design constraint.
+
+Dependence is the second. A factory, a clinic or a power plant has to ask a plain question before any discussion of performance: what happens when the line goes down? If the answer is that production stops, the system stays in the building.
+
+Law and trust are the third. A European hospital may be told where patient data can go. A manufacturer may simply prefer that images of its process never leave the site. Both are reasonable, and neither is solved by a faster network.
+
+## The spreadsheet
+
+Then there is cost, which is where the enthusiasm of my own industry deserves some cold water. The software company 37signals left Amazon’s cloud and published its accounts: an annual bill cut [from about $3.2 million to $1.3 million](https://datacenterdynamics.com/en/news/37signals-claims-it-saved-almost-2m-last-year-from-cloud-repatriation). It is the most quoted case in the field, and the footnotes matter. The figure leaves out later hardware refreshes and some running costs, the workload was steady and predictable, and the company had engineers who knew how to run servers. Remove any one of those and the result can reverse.
+
+<Pull>Nobody leaves the cloud out of ideology. They leave with a spreadsheet.</Pull>
+
+A rough rule has served me well. If a machine will be busy most of the day, for years, owning it is worth pricing. If the demand is uncertain or arrives in bursts, rent. AI has moved many workloads from the second group to the first, because a camera inspecting parts on a production line never stops looking.
+
+## Both, and who decides
+
+So the future I expect is mixed. Large models will be trained in very large buildings. A growing share of the work of using them will happen in factories, vehicles, hospitals and ordinary offices, with the cloud coordinating, storing and updating. I am confident about the direction and much less so about the proportions, and I would be suspicious of anyone, including a supplier like the one I work for, who offers a percentage.
+
+The harder part is organizational. For fifteen years, companies let go of the people who knew how to run hardware, for good reasons. Bringing computing closer means bringing back some of that knowledge, or buying it from someone. Whoever makes it as easy to own a machine as it is to rent one will take a large piece of the next decade, and I do not think anybody has managed it yet.

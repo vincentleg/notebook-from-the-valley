@@ -1,0 +1,61 @@
+---
+title: Cloud, edge and the new geography of intelligence
+slug: cloud-edge-and-the-new-geography-of-intelligence
+description: "Where should an AI model run? Four questions settle most cases: how far, how much, how private and how bad if it stops."
+author: vincent-leguide
+datePublished: 2026-01-19T00:10:00Z
+dateModified: 2026-12-27T12:00:00Z
+topic: infrastructure-energy
+secondaryTopics:
+  - artificial-intelligence
+format: analysis
+tags:
+  - edge computing
+  - cloud
+  - on-premise ai
+status: published
+legacyWordPressId: 32
+legacyUrl: https://notebookfromthevalley.com/cloud-edge-and-the-new-geography-of-intelligence/
+revised: 2026-12-27
+pullQuote: "Latency is the argument people make first and need least often."
+sources:
+  - title: "Summary of the Amazon DynamoDB service disruption in Northern Virginia"
+    publisher: "Amazon Web Services, October 2025"
+    url: https://aws.amazon.com/message/101925/
+---
+
+Suppose you run a factory in the Loire valley and want a camera to catch defective parts. The model is good enough. Where do you put it? In a cloud region in Frankfurt or Virginia, in a regional data center, in a cabinet next to the production line, or inside the camera?
+
+I spend much of my working life on versions of that question, for a French company that sells edge infrastructure, so the reader should weigh my enthusiasm accordingly. After a year of asking it in California as well, I have come to distrust the general debate about cloud against edge. The specific question nearly always has an answer, and four measurements usually find it.
+
+## How far
+
+Physics sets a floor. A signal in optical fiber covers roughly 200 kilometers in a millisecond, and it has to come back. Real networks take a longer route and add equipment along the way, so the true figure is always worse than this one.
+
+<Latency />
+
+Latency is the argument people make first and need least often. A defect camera can usually wait a fifth of a second. A chatbot can wait longer, because the model itself is slower than the network. The cases that truly cannot wait are the ones where something is moving: a vehicle, a robot arm, a drone, a saw. For those, the decision has to be taken on the machine, and nobody serious proposes otherwise.
+
+## How much
+
+Volume decides more cases than speed. A single high-resolution industrial camera can produce more data in a shift than an office generates in a month, and almost all of it shows parts that are perfectly fine. Sending it away means paying to transport and store images nobody will look at. Running the model beside the camera and sending only the doubtful ones is ordinary good housekeeping.
+
+This is also where the invoice appears. One change I have noticed over the past year is how much more often companies talk about it. Starting in the cloud is sensible for a pilot. When the pilot becomes a permanent service, the usage charge becomes permanent with it, and the decision gets a second look.
+
+## How private
+
+Some data is not supposed to move. Health records, defense work and industrial processes come with rules, contracts or simple reluctance. In Europe, the concern extends to which country’s courts can reach the operator. A local machine does not settle every legal question. It does make the conversation with the lawyers much shorter.
+
+## How bad if it stops
+
+The last question is the one I would ask first. When a cloud region failed in October 2025, [for the better part of a day](https://aws.amazon.com/message/101925/), some businesses lost a dashboard and others lost their business. The test is easy to run: pull the cable, on purpose, on a quiet afternoon, and write down what stops.
+
+## Putting the answers together
+
+<Placement />
+
+Most real systems end up in layers. The camera or the vehicle makes the immediate decision. A small server on site handles what needs context or must survive a cut line. The cloud trains the next version of the model, compares sites with one another and keeps the archive. Very large models stay in very large buildings, since that is where the hardware is.
+
+There is a fair objection to all of this. Ten sites with a cabinet each are ten places to patch, secure and repair, and a badly maintained server in a cupboard is a gift to an attacker. The cloud’s best argument was never price. It was that somebody competent is awake at night. Edge computing deserves to win only where that can be matched, and my industry should say so more often.
+
+I find the geography the most interesting part. For fifteen years “where” was a question the technology industry was proud of having abolished. It is back, and it brings with it a set of old-fashioned considerations: the quality of the local grid, the distance to the nearest technician, the law of the land, the temperature in August.

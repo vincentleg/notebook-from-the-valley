@@ -1,0 +1,92 @@
+---
+title: Why infrastructure is becoming the most important technology sector of the AI era
+slug: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
+description: "AI is usually sold as software. Follow one request down to the substation and it looks more like heavy industry, with heavy industry’s delivery times."
+author: vincent-leguide
+datePublished: 2026-04-20T21:01:00Z
+dateModified: 2026-12-27T12:00:00Z
+topic: infrastructure-energy
+secondaryTopics:
+  - artificial-intelligence
+format: analysis
+tags:
+  - ai infrastructure
+  - data centers
+  - energy
+  - cooling
+status: published
+legacyWordPressId: 143
+legacyUrl: https://notebookfromthevalley.com/why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era/
+revised: 2026-12-27
+pullQuote: "You can rent a GPU in an afternoon. You cannot rent a substation."
+sources:
+  - title: "Energy and AI: executive summary"
+    publisher: "International Energy Agency, April 2025"
+    url: https://www.iea.org/reports/energy-and-ai/executive-summary
+  - title: "2024 United States Data Center Energy Usage Report"
+    publisher: "Lawrence Berkeley National Laboratory, December 2024"
+    url: https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
+  - title: "Power transformers and distribution transformers will face supply deficits in 2025"
+    publisher: "Wood Mackenzie"
+    url: https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/
+  - title: "Financial results, fourth quarter and fiscal 2026"
+    publisher: "NVIDIA"
+    url: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026
+  - title: "Key questions on energy and AI: executive summary"
+    publisher: "International Energy Agency, 2026"
+    url: https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
+  - title: "Queued Up, 2026 edition"
+    publisher: "Lawrence Berkeley National Laboratory"
+    url: https://emp.lbl.gov/queued-2026-edition-characteristics-power-plants-seeking-transmission-interconnection-end-2025
+photo: the-dalles
+---
+
+At the conferences I attended over the past year, conversations that began with models had a way of ending with electricity. Founders worry about access to GPUs. The infrastructure companies worry about access to power, and theirs is the more serious worry, because it takes longer to fix.
+
+For twenty years the technology industry was mostly a software industry, and it was rewarded for it. Software scaled quickly, needed little capital and earned extraordinary margins. The cloud completed the illusion: a developer could deploy to three continents without knowing where any of the machines stood. I came to California from the other side of that arrangement. I had spent nearly five years in France working on immersion cooling and sustainable data centers, a trade that most software people had no reason to know existed. At the time it was treated as a specialized engineering concern. It has since become a strategic one.
+
+## Following one request downward
+
+The chain is short enough to walk. A request reaches a model. The model runs on accelerators, which are packed tightly because they exchange data constantly. Packing them raises the heat in each rack beyond what moving air can comfortably remove, so liquid is brought to the chip. The liquid gives up its heat outdoors, sometimes by evaporating water. All of it runs on electricity, which has to be generated, carried and stepped down through transformers that somebody ordered years earlier.
+
+<System />
+
+Each step has its own suppliers, its own margins and, above all, its own clock. A new model can be trained in months. A data center shell takes a couple of years. Grid connections are slower still.
+
+<Pull>You can rent a GPU in an afternoon. You cannot rent a substation.</Pull>
+
+## The scale, in numbers that have been checked
+
+The International Energy Agency puts data centers at [415 terawatt-hours in 2024](https://www.iea.org/reports/energy-and-ai/executive-summary), about 1.5% of the world’s electricity, and expects about 945 by 2030 in its base case. That is a projection, and the agency publishes several. In the United States, where nearly half of that consumption sits, Lawrence Berkeley National Laboratory counted [176 terawatt-hours in 2023](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf), or 4.4% of national demand. Its range for 2028 runs from 325 to 580. The width of that range is worth remembering whenever someone quotes a single number for the AI boom.
+
+<Chart id="us-power" />
+
+A few percent of national demand sounds manageable, and on a national average it is. Electricity is not consumed on average, though. It is consumed at the end of a particular line, in a particular county, and data centers cluster. That is why a utility can be overwhelmed while the country is not.
+
+Then there is the equipment. Wood Mackenzie estimated that the United States would be [30% short of power transformers in 2025](https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/), with lead times averaging 128 weeks. A transformer is a nineteenth-century idea made of copper, steel and oil, and it now sits on the critical path of the most advanced industry in the world.
+
+## What cooling people already knew
+
+Immersion cooling was long sold on efficiency: put the servers in a bath of dielectric fluid, drop the fans, recover the heat. It was a reasonable argument with little urgency behind it. Density changed that. Once a rack draws more than a hundred kilowatts, liquid stops being an environmental preference and becomes the only way to run the machine at all.
+
+Given my background, it would be convenient to report that immersion won. So far it has not. Most of the large AI systems now being announced use cold plates, which bring liquid to the hottest chips and leave the rest of the server recognizable to the people who must repair it. That is a good lesson in how infrastructure gets chosen. The elegant answer loses to the one a technician can service at three in the morning.
+
+<Gallery id="data-center" />
+
+## Who makes the money, and who carries the risk
+
+NVIDIA reported [$215.9 billion in revenue for fiscal 2026](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026), up 65%, most of it from data centers. Its suppliers, the builders and the utilities are all living off the same wave of orders. This is the point at which an infrastructure enthusiast should slow down.
+
+Railways, electrification and fiber were all transformative. Railways and fiber also ruined a good many of the people who financed them. The networks laid in the late 1990s were eventually filled, by companies that bought them cheaply after the bankruptcies. If demand for AI grows more slowly than the concrete, the data centers will still be useful, and their first owners may not enjoy it. A power line lasts forty years. A GPU is obsolete in a handful. Financing both as if they were the same asset is how an infrastructure boom goes wrong.
+
+I still think the thesis holds. Some of the most serious founders I have met here are working on energy, cooling, robotics and industrial systems, in fields where the product has to survive contact with weather. They need more money and more patience than a software company, and they will be harder to copy.
+
+What has changed for me is the question. When a new model is announced, I read past the benchmark table and look for where it will run, who is supplying the megawatts, and what those people were promised.
+
+<Update>
+
+**Consumption grew, and the queue did not shorten.** The IEA now puts data center consumption at [485 terawatt-hours for 2025](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary), up 17% in a year, with AI-focused sites up about 50%. Berkeley Lab’s 2026 count found that power projects completed in 2025 had [waited a median of 61 months](https://emp.lbl.gov/queued-2026-edition-characteristics-power-plants-seeking-transmission-interconnection-end-2025) from request to operation, against 36 months for those finished in 2015 and 22 in 2008.
+
+<Chart id="queue" />
+
+</Update>

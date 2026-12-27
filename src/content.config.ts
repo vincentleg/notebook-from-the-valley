@@ -9,18 +9,23 @@ const articles = defineCollection({
   loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV ? ['drafts/*.{md,mdx}'] : []), ...(process.env.TEST_CONTENT_DIR ? [`${process.env.TEST_CONTENT_DIR}/*.md`] : [])], generateId: ({ data }) => String(data.slug) }),
   schema: ({ image }) => z.object({
     title: z.string().min(5).max(140),
+    // The headline of the first publication, when it has been changed since.
+    originalTitle: z.string().optional(),
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     description: z.string().min(50).max(180),
     author: reference('authors'),
     datePublished: z.coerce.date(),
     dateModified: z.coerce.date().optional(),
+    // Date of a substantial rewrite. Shown to readers; the original date never moves.
+    revised: z.coerce.date().optional(),
     topic: reference('topics'),
     secondaryTopics: z.array(reference('topics')).default([]),
     format: z.enum(FORMATS),
     tags: z.array(z.string()).default([]),
     pullQuote: z.string().optional(),
     status: z.enum(['draft', 'published']),
-    // Optional photograph. Without it, the article's plate is used.
+    // A photograph from src/data/photos.json (preferred), or one described here. Without either, the article's plate is used.
+    photo: z.string().optional(),
     cover: z.object({ src: image(), alt: z.string().min(10), caption: z.string().optional(), credit: z.string().min(2), licence: z.string().min(2), aiGenerated: z.boolean().default(false) }).optional(),
     sources: z.array(z.object({ title: z.string(), url: z.url(), publisher: z.string().optional() })).default([]),
     editorNote: z.string().optional(),
