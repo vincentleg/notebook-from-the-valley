@@ -17,6 +17,14 @@ for (const path of [...all, '/search/']) test(`page ${path}`, async ({ page, bas
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`)).toEqual([]); expect(problems).toEqual([]);
 });
 
+test('accessible on a phone, menu open and closed', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const p of ['/', '/the-rise-of-physical-ai/', '/archive/', '/search/?q=energy', '/dossiers/the-systems-beneath-ai/']) {
+    await page.goto(p); const run = async () => (await new AxeBuilder({ page }).analyze()).violations.map((v) => `${p} ${v.id}`); expect(await run()).toEqual([]);
+    await page.getByRole('button', { name: 'Menu' }).click(); expect(await run()).toEqual([]);
+  }
+});
+
 test('titles, descriptions and social images are unique', async ({ request }) => {
   const seen = new Set<string>();
   for (const p of all) { const h = await (await request.get(p)).text(), t = h.match(/<title>(.*?)<\/title>/)![1], d = h.match(/name="description" content="(.*?)"/)![1]; for (const k of [t, d]) { expect(seen.has(k), k).toBe(false); seen.add(k); }
