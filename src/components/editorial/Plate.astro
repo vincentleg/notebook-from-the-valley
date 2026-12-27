@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { plateFor, type Article } from '@/lib/content';
+interface Props { article: Article; eager?: boolean; decorative?: boolean; ratio?: string; class?: string }
+const { article, eager = false, decorative = false, ratio, class: c } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/plates/*.svg', { eager: true });
+const p = plateFor(article), cover = article.data.cover;
+const src = files[`/src/assets/plates/${p.slug}.svg`].default.src;
+---
+<span class:list={['plate', c]} data-plate={article.data.slug} style={ratio && `aspect-ratio:${ratio}`}>
+  {cover
+    ? <Image src={cover.src} alt={decorative ? '' : cover.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 60rem) 60vw, 100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+    : <img src={src} alt={decorative ? '' : p.alt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
+</span>

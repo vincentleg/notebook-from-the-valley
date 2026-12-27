@@ -1,0 +1,6 @@
+---
+// Contour lines crossing a valley bend into a V. Three nested contours make the mark; it also reads as an open notebook.
+interface Props { size?: number; class?: string }
+const { size = 40, class: c } = Astro.props;
+---
+<svg class={c} width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path stroke-width="7.500" d="M4.500 8 32 57 59.500 8" /><path stroke-width="5" d="M18.500 8 32 33 45.500 8" /><path stroke-width="3" d="M28 8l4 7.500L36 8" /></svg>
