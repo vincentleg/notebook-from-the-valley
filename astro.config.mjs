@@ -1,7 +1,11 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
 import { satteri } from '@astrojs/markdown-satteri';
+
+// lastmod is the real date of the last change, read from each article.
+const changed = Object.fromEntries(fs.readdirSync('src/content/articles').map((f) => { const s = fs.readFileSync(`src/content/articles/${f}`, 'utf8'); return [`/${f.replace(/\.mdx?$/, '')}/`, (s.match(/^dateModified: (.+)$/m) ?? s.match(/^datePublished: (.+)$/m))?.[1]]; }));
 
 export default defineConfig({
   site: 'https://notebookfromthevalley.com',
@@ -9,6 +13,6 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   // Typography is the author's: never rewrite quotes or dashes.
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
-  integrations: [mdx(), sitemap({ filter: (p) => !/\/(search|404)\/$/.test(p) })],
+  integrations: [mdx(), sitemap({ filter: (p) => !/\/(search|404)\/$/.test(p), serialize: (i) => { const d = changed[new URL(i.url).pathname]; return d ? { ...i, lastmod: new Date(d).toISOString() } : i; } })],
   devToolbar: { enabled: false },
 });

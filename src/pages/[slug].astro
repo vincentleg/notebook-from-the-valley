@@ -4,7 +4,7 @@ import Base from '@/layouts/Base.astro';
 import Plate from '@/components/editorial/Plate.astro';
 import Card from '@/components/editorial/Card.astro';
 import Share from '@/components/article/Share.astro';
-import { published, related, url, minutes, longDate, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
+import { published, related, url, minutes, longDate, storyDate, storyLong, isoDay, ONLINE_SINCE, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
 import { coverOf } from '@/lib/photos';
 import { presentBody } from '@/lib/html';
 import Rise from '@/components/story/Rise.astro';
@@ -54,13 +54,14 @@ const topic = (await getEntry(d.topic))!, author = (await getEntry(d.author))!, 
 const { Content, headings } = await render(a), html = a.rendered && a.filePath?.endsWith('.md') ? presentBody(a.rendered.html, (a.body ?? '').length > 4200 ? d.pullQuote : undefined) : null;
 const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.png`;
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
-const person = { '@type': 'Person', '@id': new URL('/about/#vincent-leguide', Astro.site).href, name: author.data.name, url: author.data.url, sameAs: author.data.sameAs };
+const late = !!d.eventDate, sameDay = late && !d.period && longDate(storyDate(a)) === longDate(d.datePublished), byAuthor = d.datePublished < ONLINE_SINCE;
+const day = (x: Date) => x.toISOString().slice(0, 10), person = { '@type': 'Person', '@id': new URL('/about/#vincent-leguide', Astro.site).href, name: author.data.name, url: author.data.url, sameAs: author.data.sameAs };
 // Where this article falls in a chronology: the nearest earlier and later entries that have a report of their own.
-const chron = (await getCollection('dossiers')).find((x) => x.data.entries.some((e) => e.article?.id === a.id)), step = chron?.data.entries.find((e) => e.article?.id === a.id);
-const told = chron?.data.entries.filter((e, i, l) => e.article && all.some((x) => x.id === e.article!.id) && l.findIndex((o) => o.article?.id === e.article!.id) === i) ?? [], at = told.findIndex((e) => e.article!.id === a.id);
+const chron = (await getCollection('dossiers')).find((x) => x.data.entries.some((e) => e.article?.id === a.id)), step = chron?.data.entries.findLast((e) => e.article?.id === a.id);
+const told = chron?.data.entries.filter((e, i, l) => e.article && all.some((x) => x.id === e.article!.id) && l.findLastIndex((o) => o.article?.id === e.article!.id) === i) ?? [], at = told.findIndex((e) => e.article!.id === a.id);
 const near = [['Before', told[at - 1]], ['After', told[at + 1]]] as const;
 const jsonLd = [
-  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: d.eventDate.toISOString().slice(0, 10) }), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
+  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: day(d.eventDate), temporalCoverage: d.eventStart ? `${day(d.eventStart)}/${day(d.eventDate)}` : day(d.eventDate) }), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: topic.data.title, item: new URL(`/topics/${topic.id}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: d.title, item: canonical }] },
 ];
 ---
@@ -73,7 +74,7 @@ const jsonLd = [
         <h1><Rise text={nb(d.title)} /></h1>
         <p class="standfirst">{d.description}</p>
         {d.eventLabel && <p class="event"><span>When and where:</span> {d.eventLabel}</p>}
-        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time> <span>{minutes(a)} min read</span>{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
+        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <time datetime={isoDay(a)} data-pagefind-meta="date">{storyLong(a)}</time> <span>{minutes(a)} min read</span>{late && !sameDay && <span class="pub">Published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time></span>}{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
       </div>
       <figure class="story-plate">
         <Plate article={a} eager sizes={d.format === 'essay' ? '(min-width: 62rem) 60rem, 100vw' : d.format === 'field-note' ? '(min-width: 62rem) 34vw, 100vw' : '(min-width: 62rem) 55vw, 100vw'} />
@@ -86,8 +87,8 @@ const jsonLd = [
       {d.sources.length > 0 && <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.publisher && `, ${s.publisher}`}</li>)}</ol></section>}
       {d.editorNote && <p class="ednote">{d.editorNote}</p>}
       <footer class="story-foot" data-pagefind-ignore>
-        {d.revised && <p class="updated" id="version">First published {longDate(d.datePublished)}{d.originalTitle && <>, as “{d.originalTitle.replace(/\.$/, '')}”</>}. Rewritten on {longDate(d.revised)} with further reporting and sources. Later developments are marked as updates, and the first version is kept.</p>}
-        {updated && !d.revised && <p class="updated">First published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time>. Last updated <time datetime={updated.toISOString()}>{longDate(updated)}</time>.</p>}
+        {d.revised && <p class="updated" id="version">{byAuthor ? <>Dated {longDate(d.datePublished)} by the author, on a first site that went online at the end of May 2026</> : <>First published {longDate(d.datePublished)}</>}{d.originalTitle && <>, as “{d.originalTitle.replace(/\.$/, '')}”</>}. Rewritten on {longDate(d.revised)} with further reporting and sources. Later developments are marked as updates, and the first version is kept.</p>}
+        {updated && !d.revised && <p class="updated">First published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time>. Last updated <time datetime={updated.toISOString()}>{longDate(updated)}</time>.{late && !sameDay && ' The date at the top is that of the story. The main text stops there, and anything later is in a box marked as an update.'}</p>}
         <Share title={d.title} url={canonical} />
         <div class="author"><p><strong>{author.data.name}</strong> {author.body?.replace(author.data.name, '')}</p><p><a href="/about/">About the author</a></p></div>
         {secondary.length > 0 && <p class="also">Also in {secondary.map((t, i) => <>{i > 0 && ', '}<a href={`/topics/${t!.id}/`}>{t!.data.title}</a></>)}</p>}

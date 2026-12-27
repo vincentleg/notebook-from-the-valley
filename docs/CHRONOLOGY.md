@@ -1,0 +1,83 @@
+# Chronology
+
+On December 27, 2026, the site was reordered by the date of each story. Until then, 26 articles published together that day all showed December 27.
+
+## Four dates, never merged
+
+| Date | Field | Where it appears |
+|---|---|---|
+| Story date | `eventDate`, with `eventStart` for a span and `period` when no exact day is known | First on every page, cards, archive, order of the site, `contentReferenceTime`, `temporalCoverage`, `dcterms:temporal` |
+| Writing | Not recorded for any article, so not shown | Nowhere |
+| Publication | `datePublished` | Beside the story date, JSON-LD, Open Graph, RSS `pubDate` |
+| Last change | `dateModified` | Foot of the page, JSON-LD, Open Graph, sitemap `lastmod` |
+
+The main text stops at the story date, apart from press accounts of the event itself in the following days. Later facts are inside `<Update>`. `npm run validate:content` refuses a later 2026 day outside those boxes; days already on the calendar are listed in `later`.
+
+## Dates changed
+
+| Article | Shown before | Story date now | Published | Reason |
+|---|---|---|---|---|
+| `the-o-1-visa-earning-the-right-to-return` | Dec 27, 2026 | Dec 27, 2026 | Dec 27, 2026 | Written after the return; cites figures read in December |
+| `core-virtual-earth` | Dec 27, 2026 | August to December 2026 (placed at Dec 27, 2026) | Dec 27, 2026 | Look back from the first conversations (August) to the prototype read on December 27 |
+| `the-french-ecosystem-inside-silicon-valley` | Dec 27, 2026 | August 2025 to December 2026 (placed at Dec 15, 2026) | Dec 27, 2026 | Look back on the whole stay |
+| `sixteen-months-in-silicon-valley` | Dec 27, 2026 | August 2025 to December 2026 (placed at Dec 15, 2026) | Dec 27, 2026 | Look back on the whole stay |
+| `between-two-countries-the-french-community-in-california` | Dec 27, 2026 | August 2025 to December 2026 (placed at Dec 15, 2026) | Dec 27, 2026 | Look back on the whole stay |
+| `back-in-france-with-unfinished-business-in-america` | Dec 27, 2026 | Dec 15, 2026 | Dec 27, 2026 | Day of the return |
+| `from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work` | Dec 27, 2026 | Dec 11, 2026 | Dec 27, 2026 | Release of GPT-6.3, last of the versions discussed |
+| `an-american-thanksgiving-with-french-friends` | Dec 27, 2026 | Nov 26, 2026 | Dec 27, 2026 | Thanksgiving Day |
+| `las-vegas-where-formula-1-meets-technology` | Dec 27, 2026 | Nov 21, 2026 | Dec 27, 2026 | Race day, end of the Grand Prix |
+| `beyond-waymo-my-encounter-with-zoox` | Dec 27, 2026 | November 2026 (placed at Nov 20, 2026) | Dec 27, 2026 | Grand Prix week; exact day not recorded |
+| `starship-flight-15-from-south-texas` | Dec 27, 2026 | Nov 14, 2026 | Dec 27, 2026 | Launch on the 13th, ship caught on the 14th |
+| `prometheus-in-the-shadow-of-starship` | Dec 27, 2026 | November 2026 (placed at Nov 14, 2026) | Dec 27, 2026 | Stay in Starbase; exact day not recorded |
+| `brownsville-the-other-side-of-the-space-revolution` | Dec 27, 2026 | November 2026 (placed at Nov 12, 2026) | Dec 27, 2026 | Stay in South Texas; exact days not recorded |
+| `from-ces-exhibitor-to-innovation-judge` | Dec 27, 2026 | Nov 9, 2026 | Dec 27, 2026 | Announcement of the honorees by the CTA |
+| `what-thirty-hackathons-taught-me-about-silicon-valley` | Dec 27, 2026 | Autumn 2026 (placed at Oct 17, 2026) | Dec 27, 2026 | Look back on a series of hackathons; dated ones run from September 26 to October 17 |
+| `vercel-ship-2026-building-for-the-agentic-web` | Dec 27, 2026 | Oct 15, 2026 | Dec 27, 2026 | Day of the event |
+| `inside-techcrunch-disrupt-2026` | Dec 27, 2026 | Oct 14, 2026 | Dec 27, 2026 | Day attended, second of three |
+| `stanford-defcon-technology-and-national-security` | Dec 27, 2026 | Oct 7, 2026 | Dec 27, 2026 | Main day of the conference |
+| `judging-innovation-beyond-the-pitch` | Dec 27, 2026 | Sep 29, 2026 | Dec 27, 2026 | Publication of the Globee results |
+| `a-night-with-the-san-jose-sharks` | Dec 27, 2026 | Sep 22, 2026 | Dec 27, 2026 | Day of the game |
+| `an-evening-with-openai-in-san-francisco` | Dec 27, 2026 | Sep 17, 2026 | Dec 27, 2026 | Date confirmed by the author |
+| `an-endless-summer-at-googles-headquarters` | Dec 27, 2026 | Sep 12, 2026 | Dec 27, 2026 | Day of the festival |
+| `cerebras-supernova-the-race-to-make-ai-think-faster` | Dec 27, 2026 | Aug 18, 2026 | Dec 27, 2026 | Day of the event |
+| `hawaii-below-the-surface-beyond-the-mainland` | Dec 27, 2026 | Aug 16, 2026 | Dec 27, 2026 | Last day of the stay (August 12 to 16) |
+| `monster-jam-oakland-the-engineers-behind-the-spectacle` | Dec 27, 2026 | Aug 9, 2026 | Dec 27, 2026 | Last day of the weekend; attended on August 8 |
+| `gilroy-rodeo-the-other-california` | Dec 27, 2026 | Aug 9, 2026 | Dec 27, 2026 | Last day of the rodeo (August 7 to 9) |
+| `what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing` | Apr 3, 2026 | May 21, 2026 | Jun 1, 2026 | April 3 was impossible: Google I/O took place on May 19 and 20 and Dell Technologies World from May 18 to 21 |
+
+## Older articles, dates kept
+
+The author's dates are kept. The domain was registered on May 29, 2026, and the first site went online in the days that followed, so a date before June is not the day a page appeared; the page says so. Lines that knew more than their date allowed were moved to an update or reworded in: networking, Luma, cloud and edge, longevity, one year, invisible university, Y Combinator, Apple Park, why infrastructure.
+
+| Article | Date |
+|---|---|
+| `these-are-my-notes-from-the-valley` | Jun 5, 2026 |
+| `inside-garrys-list-discussing-californias-future-with-governor-newsom` | Jun 1, 2026 |
+| `nvidia-the-company-powering-the-ai-revolution` | May 30, 2026 |
+| `america-at-250-reflecting-on-independence-innovation-and-the-future` | May 25, 2026 |
+| `andreessen-horowitz-the-name-you-hear-everywhere-in-silicon-valley` | May 24, 2026 |
+| `fei-fei-li-the-godmother-of-ai` | May 14, 2026 |
+| `the-people-who-build-civilization-rarely-become-famous` | May 7, 2026 |
+| `why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era` | Apr 20, 2026 |
+| `we-are-living-through-the-second-age-of-engineering` | Apr 16, 2026 |
+| `visiting-apple-park-where-vision-becomes-reality` | Apr 15, 2026 |
+| `one-year-in-silicon-valley` | Apr 7, 2026 |
+| `sam-altman-the-face-of-the-ai-era` | Apr 6, 2026 |
+| `the-invisible-university-of-silicon-valley` | Mar 18, 2026 |
+| `y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval` | Mar 10, 2026 |
+| `luma-the-app-that-taught-me-how-silicon-valley-really-works` | Mar 2, 2026 |
+| `what-silicon-valley-taught-me-about-ambition` | Feb 22, 2026 |
+| `why-the-most-valuable-people-in-silicon-valley-are-not-specialists` | Feb 19, 2026 |
+| `building-ai-infrastructure-between-europe-and-silicon-valley` | Feb 13, 2026 |
+| `longevity-and-the-rise-of-the-human-operating-system` | Feb 2, 2026 |
+| `the-rise-of-physical-ai` | Jan 27, 2026 |
+| `cloud-edge-and-the-new-geography-of-intelligence` | Jan 19, 2026 |
+| `in-silicon-valley-networking-is-the-new-nightlife` | Jan 15, 2026 |
+| `ai-energy-and-water-the-sustainability-challenge-nobody-talks-about` | Jan 14, 2026 |
+| `waymo-the-first-time-i-felt-like-i-was-living-in-the-future` | Jan 8, 2026 |
+| `the-future-will-not-run-entirely-in-the-cloud` | Jan 3, 2026 |
+
+## Open points
+
+- `datePublished` for the articles dated January to May 2026 still holds the date recorded by the first site. Changing it needs the author's decision.
+- The Apple Park and Y Combinator pages named CORE by early June, while the CORE article places its first conversations in August.

@@ -32,7 +32,7 @@ test('titles, descriptions and social images are unique', async ({ request }) =>
 });
 test('structured data describes each article', async ({ request }) => {
   for (const p of articles) { const h = await (await request.get(p)).text(), l = [...h.matchAll(/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])), a = l.find((x) => /Article|BlogPosting/.test(x['@type']));
-    expect(a.author.name).toBe('Vincent Leguide'); expect(a.mainEntityOfPage).toBe(`https://notebookfromthevalley.com${p}`); expect(Date.parse(a.dateModified)).toBeGreaterThanOrEqual(Date.parse(a.datePublished)); expect(l.some((x) => x['@type'] === 'BreadcrumbList')).toBe(true); }
+    expect(a.author.name).toBe('Vincent Leguide'); expect(a.mainEntityOfPage).toBe(`https://notebookfromthevalley.com${p}`); expect(Date.parse(a.dateModified)).toBeGreaterThanOrEqual(Date.parse(a.datePublished)); expect(l.some((x) => x['@type'] === 'BreadcrumbList')).toBe(true); if (a.contentReferenceTime) expect(Date.parse(a.contentReferenceTime)).toBeLessThanOrEqual(Date.parse(a.datePublished)); }
 });
 test('every internal link resolves', async ({ request }) => {
   const links = new Set<string>(); for (const p of all) for (const m of (await (await request.get(p)).text()).matchAll(/href="(\/[^"#?]*)/g)) links.add(m[1]);
@@ -40,7 +40,7 @@ test('every internal link resolves', async ({ request }) => {
 });
 test('feed is valid, complete and private', async ({ request }) => {
   const r = await request.get('/feed/', { maxRedirects: 0 }), x = await r.text(); expect(r.headers()['content-type']).toContain('application/rss+xml');
-  expect(x.match(/<item>/g)).toHaveLength(articles.length); expect(x).toContain('<language>en</language>'); expect(x).toContain('<dc:creator>Vincent Leguide</dc:creator>'); expect(x).not.toMatch(/@gmail|gmail/i);
+  expect(x.match(/<item>/g)).toHaveLength(articles.length); expect(x).toContain('<language>en</language>'); expect(x).toContain('<dc:creator>Vincent Leguide</dc:creator>'); expect(x).not.toMatch(/@gmail|gmail/i); expect(x.match(/<dcterms:temporal>/g)).toHaveLength(articles.length); expect(x).toContain('October 7, 2026. ');
 });
 test('sitemap lists every public page and nothing else', async ({ request }) => {
   const x = await (await request.get('/sitemap-0.xml')).text(), u = [...x.matchAll(/<loc>https:\/\/notebookfromthevalley\.com(.*?)<\/loc>/g)].map((m) => m[1]); expect(u.sort()).toEqual([...all].sort());

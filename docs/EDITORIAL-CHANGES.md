@@ -60,7 +60,7 @@ Also new: 26 summaries, topics, formats, tags; **About**; **Editorial policy**, 
 
 | Where | Change |
 |---|---|
-| 20 new articles | Published with their real publication date. The date of the event is shown apart. See the list in `CONTENT-SOURCES.md` for what they cite |
+| 20 new articles | Published with their real publication date. The date of the story is shown first (see `CHRONOLOGY.md`). See the list in `CONTENT-SOURCES.md` for what they cite |
 | Topics | Ten instead of four. Fourteen earlier articles changed main topic; no article address changed |
 | Dossier | "Sixteen months, one by one": a chronology that links the reports |
 | Invisible university, One year, Y Combinator, Andreessen Horowitz, Four conferences | A dated update at the end |

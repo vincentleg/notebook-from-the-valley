@@ -16,8 +16,13 @@ const articles = defineCollection({
     author: reference('authors'),
     datePublished: z.coerce.date(),
     dateModified: z.coerce.date().optional(),
-    // When and where the thing described took place, for reports published later. Shown apart from the publication date, never instead of it.
+    // The story date: the day of the event, or the last day it covers. It orders the site and is shown first; datePublished stays the real one and is shown beside it.
     eventDate: z.coerce.date().optional(),
+    eventStart: z.coerce.date().optional(),
+    // Shown instead of a day when only a month, a season or a span is known, or when the piece looks back on one.
+    // Days after the story date that the main text may name, because they were already on the calendar.
+    later: z.array(z.string()).default([]),
+    period: z.string().max(40).optional(),
     eventLabel: z.string().max(80).optional(),
     // Date of a substantial rewrite. Shown to readers; the original date never moves.
     revised: z.coerce.date().optional(),

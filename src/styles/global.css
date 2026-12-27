@@ -203,3 +203,4 @@ body:has(.site-head:not(.is-away)) .j-rail { top: 4.5rem; }
 .event { font: 500 1rem/1.4 var(--sans); } .event span { font-weight: 700; }
 .country { padding-block: var(--s6) 0; } .country-in { display: grid; gap: var(--s4) clamp(1.5rem, 3vw, 3rem); } @media (min-width: 62rem) { .country-in { grid-template-columns: 1.7fr 1fr; } .country-in > :first-child { grid-row: span 2; } }
 .j-places { margin-top: var(--s5); } .j-places h2 { font-size: var(--h-l); margin-bottom: var(--s3); }
+.byline .pub { color: var(--ink-2); } .archive .page-head .dates-note { flex-basis: 100%; font: 500 1rem/1.5 var(--sans); max-width: 44rem; margin-top: 0; }

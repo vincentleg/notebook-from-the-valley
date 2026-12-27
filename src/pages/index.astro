@@ -10,7 +10,7 @@ import Rise from '@/components/story/Rise.astro';
 import Strata from '@/components/charts/Strata.astro';
 import Places from '@/components/charts/Places.astro';
 import home from '@/data/home.json';
-import { published, url, SITE_NAME, TAGLINE, FORMATS, shortDate, nb, minutes, type Article } from '@/lib/content';
+import { published, url, SITE_NAME, TAGLINE, FORMATS, storyShort, isoDay, nb, minutes, type Article } from '@/lib/content';
 
 // The front page is edited in src/data/home.json. A story appears once; anything not placed falls through to Latest or the archive.
 const all = await published(), used = new Set<string>();
@@ -33,7 +33,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <section class="focus wrap" data-tint="paper" aria-labelledby="h-focus">
     <h2 id="h-focus" class="vh">In focus</h2>
     {focus[0] && <Card article={focus[0]} size="l" plate="16/10" class="f-a" />}
-    {focus[1] && <article class="f-b quote-card" data-topic={focus[1].data.topic.id}><h3><a href={url(focus[1])}>{nb(focus[1].data.title)}</a></h3><p class="dek">{focus[1].data.description}</p><p class="meta"><span class="ink">{FORMATS[focus[1].data.format]}</span> <time datetime={focus[1].data.datePublished.toISOString()}>{shortDate(focus[1].data.datePublished)}</time> <span>{minutes(focus[1])} min</span></p></article>}
+    {focus[1] && <article class="f-b quote-card" data-topic={focus[1].data.topic.id}><h3><a href={url(focus[1])}>{nb(focus[1].data.title)}</a></h3><p class="dek">{focus[1].data.description}</p><p class="meta"><span class="ink">{FORMATS[focus[1].data.format]}</span> <time datetime={isoDay(focus[1])}>{storyShort(focus[1])}</time> <span>{minutes(focus[1])} min</span></p></article>}
     {focus[2] && <Card article={focus[2]} size="s" plate="4/3" class="f-c" />}
   </section>
 
@@ -45,7 +45,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <Edge seed={3.7} class="e-paper on-night" />
   <section class="wrap latest" data-tint="paper" aria-labelledby="h-latest">
     <h2 id="h-latest" class="sec">Latest</h2>
-    <ol class="rows">{latest.map((a) => <li data-topic={a.data.topic.id}><time datetime={a.data.datePublished.toISOString()}>{shortDate(a.data.datePublished)}</time><div><h3><a href={url(a)}>{a.data.title}</a></h3><p class="dek">{a.data.description}</p></div><Plate article={a} decorative ratio="3/2" /></li>)}</ol>
+    <ol class="rows">{latest.map((a) => <li data-topic={a.data.topic.id}><time datetime={isoDay(a)}>{storyShort(a)}</time><div><h3><a href={url(a)}>{a.data.title}</a></h3><p class="dek">{a.data.description}</p></div><Plate article={a} decorative ratio="3/2" /></li>)}</ol>
   </section>
 
   <Edge seed={5.2} class="e-night on-paper" />
@@ -96,7 +96,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <Edge seed={0.6} class="e-paper on-blue" />
   <section class="wrap more" data-tint="paper" aria-labelledby="h-more">
     <h2 id="h-more" class="sec">From the archive</h2>
-    <ul class="index">{rest.slice(0, 8).map((a) => <li><a href={url(a)}>{a.data.title}</a> <time datetime={a.data.datePublished.toISOString()}>{shortDate(a.data.datePublished)}</time></li>)}</ul>
+    <ul class="index">{rest.slice(0, 8).map((a) => <li><a href={url(a)}>{a.data.title}</a> <time datetime={isoDay(a)}>{storyShort(a)}</time></li>)}</ul>
     <p><a class="go" href="/archive/">All {all.length} articles</a></p>
   </section>
 

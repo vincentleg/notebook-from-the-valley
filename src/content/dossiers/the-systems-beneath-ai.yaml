@@ -11,7 +11,7 @@ articles:
 strata:
   - name: Intelligence
     link: requires compute
-    quote: At the conferences I attended over the past year, conversations that began with models had a way of ending with electricity.
+    quote: At the conferences I have attended since last summer, conversations that began with models had a way of ending with electricity.
     article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
   - name: Compute
     link: requires a place to run

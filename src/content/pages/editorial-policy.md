@@ -25,7 +25,15 @@ I use AI tools for research, organization, drafting, editing and technical produ
 
 ## Sources
 
-Many articles are first-hand accounts: what I saw, heard and concluded. Where an article relies on a figure or an announcement, it links to the source. Articles describe the situation at the date they were published. Figures supplied by a company are attributed to it, and projections are called projections.
+Many articles are first-hand accounts: what I saw, heard and concluded. Where an article relies on a figure or an announcement, it links to the source. Articles describe the situation at the date they carry. Figures supplied by a company are attributed to it, and projections are called projections.
+
+## Dates
+
+Pages are arranged by the date of the story. For a report, that is the day of the event or its last day. For a piece that looks back, it is the period it covers. When only a month or a season is known, the page gives the month or the season.
+
+The date of the story is not the date of publication. Twenty-six articles about 2025 and 2026 were published together on December 27, 2026, and each of them says so. The main text stops at the date of the story, apart from press accounts of the event itself in the days that followed. Anything later is in a dated update.
+
+The older articles carry the date given by the author. The first site went online at the end of May 2026, so the earlier dates among them are not the days on which the pages appeared.
 
 ## Images
 
@@ -33,11 +41,9 @@ Photographs and paintings are used only when their author and rights are known, 
 
 ## Corrections
 
-When an article contains a factual error, I correct it and add a dated note saying what changed. Spelling and formatting may be fixed without a note. Original publication dates are never altered.
+When an article contains a factual error, I correct it and add a dated note saying what changed. Spelling and formatting may be fixed without a note. When a date is corrected, the page says so.
 
-Some reports are published after the event they describe. The page then shows both dates: when the event took place and when the article appeared.
-
-In December 2026 the publication added twenty articles and a chronology, and marked later developments in earlier pieces as updates.
+In December 2026 the publication added twenty-six articles and a chronology, and marked later developments in earlier pieces as updates.
 
 When an article is substantially rewritten, the page says so, gives the date of the revision and keeps the original date and title on record. Facts learned later appear in a box marked as an update.
 

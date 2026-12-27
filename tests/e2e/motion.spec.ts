@@ -66,7 +66,7 @@ test('maps: lines are drawn when seen, stay drawn, and a place opens its reports
 });
 test('DEFCON figures answer the keyboard', async ({ page }) => {
   await page.goto(DEFCON); const e = page.locator('.eco'), t = page.locator('.triad'), r = page.locator('.runs');
-  await e.scrollIntoViewIfNeeded(); await e.locator('[data-way="radiant"]').focus(); await expect(e.locator('.pl-panel > .on')).toContainText('150 hours'); await expect(e.locator('.pl-panel > .on')).toHaveCount(1);
+  await e.scrollIntoViewIfNeeded(); await e.locator('[data-way="radiant"]').focus(); await expect(e.locator('.pl-panel > .on')).toContainText('had not started'); await expect(e.locator('.pl-panel > .on')).toHaveCount(1);
   await t.scrollIntoViewIfNeeded(); await t.locator('[data-way="cyber-power"]').focus(); await expect(t.locator('.pl-panel > .on')).toContainText('225,000');
   await r.scrollIntoViewIfNeeded(); await r.locator('.runs-cut').click(); await expect(r.locator('.runs-say')).toContainText('No answer'); await r.getByRole('radio', { name: 'Edge' }).check(); await expect(r.locator('.runs-say')).toContainText('Nothing changes for the device');
 });

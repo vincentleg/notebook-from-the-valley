@@ -18,6 +18,7 @@ articles:
   - the-invisible-university-of-silicon-valley
   - one-year-in-silicon-valley
   - visiting-apple-park-where-vision-becomes-reality
+  - these-are-my-notes-from-the-valley
   - inside-garrys-list-discussing-californias-future-with-governor-newsom
   - an-endless-summer-at-googles-headquarters
   - an-evening-with-openai-in-san-francisco
@@ -45,16 +46,17 @@ entries:
   - { date: "2025-08", label: August, title: Arrival, text: "I leave France for the San Francisco Bay Area to represent a French computing company. I had visited for a week in January and seen a hockey game.", place: San Francisco Bay Area, kind: life, article: building-ai-infrastructure-between-europe-and-silicon-valley }
   - { date: "2025-08", label: The months that follow, title: Other people with the same question, text: "French newcomers, those who came decades ago, and the Californians who opened a door.", place: San Francisco Bay Area, kind: life, article: between-two-countries-the-french-community-in-california }
   - { date: "2026-01-06", label: Early January, title: CES, text: "Las Vegas, on the exhibitors’ side of the table.", place: Las Vegas, kind: road, article: from-ces-exhibitor-to-innovation-judge }
-  - { date: "2026-01-08", label: January 8, title: A car with nobody in it, text: "The notebook publishes an account of a first ride in a Waymo. The ride itself was earlier.", place: San Francisco, kind: life, article: waymo-the-first-time-i-felt-like-i-was-living-in-the-future }
-  - { date: "2026-01-15", label: January 15, title: Evenings with name tags, text: "Published: a guide to a region where going out means going to an event.", place: San Francisco Bay Area, kind: life, article: in-silicon-valley-networking-is-the-new-nightlife }
-  - { date: "2026-03-16", label: March 16, title: NVIDIA GTC opens, text: "San Jose. A processor is presented as a complete rack, plumbing included.", place: San Jose, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
-  - { date: "2026-03-18", label: March 18, title: The invisible university, text: "Published: an attempt to describe an education with no campus and no diploma.", place: San Francisco Bay Area, kind: learn, article: the-invisible-university-of-silicon-valley }
-  - { date: "2026-04-07", label: April 7, title: A first reckoning, text: "Published: what I had understood, before the end of the first year.", place: San Francisco Bay Area, kind: life, article: one-year-in-silicon-valley }
-  - { date: "2026-04-15", label: April 15, title: Outside Apple Park, text: "Published: a visit to a building that most visitors see from across the road.", place: Cupertino, kind: life, article: visiting-apple-park-where-vision-becomes-reality }
+  - { date: "2026-01-08", label: January 8, title: A car with nobody in it, text: "An account of a first ride in a Waymo. The ride itself was earlier.", place: San Francisco, kind: life, article: waymo-the-first-time-i-felt-like-i-was-living-in-the-future }
+  - { date: "2026-01-15", label: January 15, title: Evenings with name tags, text: "A guide to a region where going out means going to an event.", place: San Francisco Bay Area, kind: life, article: in-silicon-valley-networking-is-the-new-nightlife }
+  - { date: "2026-03-16", label: March 16, title: NVIDIA GTC opens, text: "San Jose. A processor is presented as a complete rack, plumbing included.", place: San Jose, kind: learn }
+  - { date: "2026-03-18", label: March 18, title: The invisible university, text: "An attempt to describe an education with no campus and no diploma.", place: San Francisco Bay Area, kind: learn, article: the-invisible-university-of-silicon-valley }
+  - { date: "2026-04-07", label: April 7, title: A first reckoning, text: "What I had understood, before the end of the first year.", place: San Francisco Bay Area, kind: life, article: one-year-in-silicon-valley }
+  - { date: "2026-04-15", label: April 15, title: Outside Apple Park, text: "A visit to a building that most visitors see from across the road.", place: Cupertino, kind: life, article: visiting-apple-park-where-vision-becomes-reality }
   - { date: "2026-05-18", label: May 18, title: Dell Technologies World, text: "Las Vegas again. Liquid cooling has moved from the back of the hall to the front.", place: Las Vegas, kind: road }
   - { date: "2026-05-18", label: May 18, title: The founders of Cerebras at Stanford, text: "A late afternoon session, a few days after their company went public.", place: Stanford, kind: learn, article: cerebras-supernova-the-race-to-make-ai-think-faster }
-  - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents.", place: Mountain View, kind: learn }
+  - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents. With CES, GTC and Dell, the fourth stage of one report.", place: Mountain View, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
   - { date: "2026-06", label: June, title: The governor comes to talk, text: "An evening about California’s future, organized by Garry’s List.", place: San Francisco, kind: life, article: inside-garrys-list-discussing-californias-future-with-governor-newsom }
+  - { date: "2026-06-05", label: June 5, title: The notebook opens, text: "The first site had gone online a few days earlier. This page says why.", place: San Francisco Bay Area, kind: build, article: these-are-my-notes-from-the-valley }
   - { date: "2026-08", label: August, title: First conversations about CORE, text: "The idea is a tool to optimize data centers. There is no planet in it yet.", place: San Francisco Bay Area, kind: build, article: core-virtual-earth }
   - { date: "2026-08-07", label: August 7 to 9, title: The Gilroy Rodeo, text: "The same county as Palo Alto, and a tradition that came back after sixty-two years.", place: Gilroy, kind: life, article: gilroy-rodeo-the-other-california }
   - { date: "2026-08-08", label: August 8, title: Five tons in the air, text: "Stanford during the day, Monster Jam in the evening.", place: Oakland, kind: life, article: monster-jam-oakland-the-engineers-behind-the-spectacle }

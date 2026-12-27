@@ -2,7 +2,7 @@
 // One report given the full width of the front page: a documentary photograph that emerges from the night, with its headline standing in the dark part of the picture.
 import { Picture } from 'astro:assets';
 import { photo } from '@/lib/photos';
-import { url, FORMATS, shortDate, minutes, nb, type Article } from '@/lib/content';
+import { url, FORMATS, storyShort, isoDay, minutes, nb, type Article } from '@/lib/content';
 interface Props { article: Article; photoId: string; line: string }
 const { article: a, photoId, line } = Astro.props, p = photo(photoId);
 ---
@@ -11,7 +11,7 @@ const { article: a, photoId, line } = Astro.props, p = photo(photoId);
   <div class="wrap ft-in" data-r>
     <h2 id="h-feature"><a href={url(a)}>{nb(a.data.title)}</a></h2>
     <p class="ft-dek">{line}</p>
-    <p class="meta"><span>{FORMATS[a.data.format]}</span> <time datetime={a.data.datePublished.toISOString()}>{shortDate(a.data.datePublished)}</time> <span>{minutes(a)} min</span></p>
+    <p class="meta"><span>{FORMATS[a.data.format]}</span> <time datetime={isoDay(a)}>{storyShort(a)}</time> <span>{minutes(a)} min</span></p>
   </div>
   <p class="wrap ft-credit">Uranium enrichment plant, Piketon, Ohio, 1984. Photograph: {p.credit}</p>
 </section>

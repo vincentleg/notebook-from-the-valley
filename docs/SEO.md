@@ -12,3 +12,5 @@
 AI infrastructure, edge and on-premise AI, cooling and sustainable data centers: that is where the author's experience is rare. The most useful next pieces are first-hand and specific, with sources: an immersion-cooling explainer, what a rack of GPUs needs, heat recovery in practice, Europe and the US compared. Several existing profiles (NVIDIA, Altman, YC) compete with thousands of similar pages and will not rank on their own.
 
 No pages exist only for keywords.
+
+Dates: `datePublished` and `pubDate` are always real. The story date is declared separately; see `CHRONOLOGY.md`.

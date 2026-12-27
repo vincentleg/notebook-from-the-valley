@@ -18,7 +18,7 @@ The topics are the files in `src/content/topics/`. A new one also needs its colo
 ## Fields
 
 Required: `title`, `slug`, `description`, `author`, `datePublished`, `topic`, `format`, `status`.
-Optional: `eventDate` and `eventLabel` (when a report appears after the event: the page shows both, and `datePublished` stays the real one), `dateModified`, `secondaryTopics`, `tags`, `pullQuote`, `cover`, `sources`, `editorNote`, `seo`. `legacyWordPressId` and `legacyUrl` are for migrated articles only.
+Optional: `eventDate` and `eventLabel` (the story date, shown first and used for ordering; `datePublished` stays the real one, see `CHRONOLOGY.md`), `eventStart`, `period`, `later`, `dateModified`, `secondaryTopics`, `tags`, `pullQuote`, `cover`, `sources`, `editorNote`, `seo`. `legacyWordPressId` and `legacyUrl` are for migrated articles only.
 
 ## Front page
 
@@ -40,4 +40,4 @@ A push is public at once: the repository can be read by anyone.
 
 - **Photograph:** put the file in `src/assets/photos/`, describe it in `src/data/photos.json` (credit, licence and source are required) and set `photo: its-id` in the article.
 - **Figures inside an article:** use `.mdx` and the components listed in `DESIGN-SYSTEM.md`.
-- **Substantial rewrite:** set `revised` and, if the title changes, `originalTitle`. Never change `datePublished` or `slug`. Put later facts inside `<Update>` and correct the month in `src/components/story/Update.astro`.
+- **Substantial rewrite:** set `revised` and, if the title changes, `originalTitle`. Never change `datePublished` or `slug`. Put later facts inside `<Update>` and correct the date in `src/components/story/Update.astro`.

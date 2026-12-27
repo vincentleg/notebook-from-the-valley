@@ -6,7 +6,7 @@ import photo from '@/assets/hero/golden-gate.jpg';
 import tower from '@/assets/hero/tower.webp';
 import relief from '@/assets/hero/relief.json';
 import credits from '@/data/photos.json';
-import { url, FORMATS, longDate, minutes, type Article } from '@/lib/content';
+import { url, FORMATS, storyLong, isoDay, minutes, type Article } from '@/lib/content';
 interface Props { lead: Article; tagline: string }
 const { lead, tagline } = Astro.props, c = credits['golden-gate-fog'], sizes = '(min-width: 62rem) 104vw, 156svh', widths = [900, 1300, 1700, 2222];
 ---
@@ -22,7 +22,7 @@ const { lead, tagline } = Astro.props, c = credits['golden-gate-fog'], sizes = '
   <div class="hero-story">
     <h2><a href={url(lead)}>{lead.data.title}</a></h2>
     <p class="dek">{lead.data.description}</p>
-    <p class="meta"><span class="ink">{FORMATS[lead.data.format]}</span> <time datetime={lead.data.datePublished.toISOString()}>{longDate(lead.data.datePublished)}</time> <span>{minutes(lead)} min</span></p>
+    <p class="meta"><span class="ink">{FORMATS[lead.data.format]}</span> <time datetime={isoDay(lead)}>{storyLong(lead)}</time> <span>{minutes(lead)} min</span></p>
   </div>
   </div>
   <p class="hero-credit">Photograph: <a href={c.source}>{c.credit}</a>, <a href={c.licenceUrl}>{c.licence}</a>. In the fog, the real relief of the strait, with the bridge in red (<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>).</p>
