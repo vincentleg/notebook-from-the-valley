@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+.output/
+
+# Private material: raw WordPress archive, drafts, unlicensed media.
+# This repository is public. Nothing in private/ may ever be committed.
+private/
+drafts/
+*.wxr
+*.sql
+*.sql.gz
+*.zip
+*.tar.gz
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests and reports
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+lighthouse-reports/
+
+# Editors and system
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tsbuildinfo

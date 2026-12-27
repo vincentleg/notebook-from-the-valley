@@ -1,0 +1,49 @@
+{
+  "name": "notebook-from-the-valley",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent publication exploring technology, infrastructure, innovation and human progress.",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "node scripts/serve.mjs",
+    "check": "astro check && npm run validate:content && npm run plates:check",
+    "plates": "node scripts/plates/build.mjs",
+    "plates:check": "node scripts/plates/build.mjs --check",
+    "audit:wp": "node scripts/wp/audit.mjs",
+    "import:wp": "node scripts/wp/import.mjs",
+    "verify:wp": "node scripts/wp/verify.mjs",
+    "new:article": "node scripts/new-article.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/literata": "^6.0.1",
+    "@fontsource-variable/overpass": "^6.0.1",
+    "@fontsource/literata": "^6.0.1",
+    "@fontsource/overpass": "^6.0.1",
+    "astro": "^7.5.3",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "d3-contour": "^4.0.3",
+    "node-html-parser": "^9.0.23",
+    "pagefind": "^1.6.0",
+    "turndown": "^7.2.5",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}
