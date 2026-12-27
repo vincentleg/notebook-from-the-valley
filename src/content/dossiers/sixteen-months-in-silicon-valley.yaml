@@ -1,0 +1,67 @@
+title: Sixteen months, one by one
+description: From August 2025 to December 2026, a chronology that links every report from California, Nevada and Texas to the moment it comes from.
+intro: I moved to California in August 2025 and returned to France on December 15, 2026. This is the order in which things happened, with a link to the article wherever I wrote one. Dates I am not certain of are given as a month or a season.
+kinds:
+  life: Living there
+  learn: Learning
+  build: Building
+  judge: Judging
+  road: On the road
+articles:
+  - sixteen-months-in-silicon-valley
+  - a-night-with-the-san-jose-sharks
+  - waymo-the-first-time-i-felt-like-i-was-living-in-the-future
+  - building-ai-infrastructure-between-europe-and-silicon-valley
+  - in-silicon-valley-networking-is-the-new-nightlife
+  - from-ces-exhibitor-to-innovation-judge
+  - what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing
+  - the-invisible-university-of-silicon-valley
+  - one-year-in-silicon-valley
+  - visiting-apple-park-where-vision-becomes-reality
+  - inside-garrys-list-discussing-californias-future-with-governor-newsom
+  - an-endless-summer-at-googles-headquarters
+  - an-evening-with-openai-in-san-francisco
+  - what-thirty-hackathons-taught-me-about-silicon-valley
+  - judging-innovation-beyond-the-pitch
+  - stanford-defcon-technology-and-national-security
+  - inside-techcrunch-disrupt-2026
+  - vercel-ship-2026-building-for-the-agentic-web
+  - brownsville-the-other-side-of-the-space-revolution
+  - starship-flight-15-from-south-texas
+  - prometheus-in-the-shadow-of-starship
+  - las-vegas-where-formula-1-meets-technology
+  - beyond-waymo-my-encounter-with-zoox
+  - an-american-thanksgiving-with-french-friends
+  - the-french-ecosystem-inside-silicon-valley
+  - back-in-france-with-unfinished-business-in-america
+  - the-o-1-visa-earning-the-right-to-return
+entries:
+  - { date: "2025-08", label: August, title: Arrival, text: "I leave France for the San Francisco Bay Area to represent a French computing company. I had visited for a week in January and seen a hockey game.", place: San Francisco Bay Area, kind: life, article: building-ai-infrastructure-between-europe-and-silicon-valley }
+  - { date: "2026-01-06", label: Early January, title: CES, text: "Las Vegas, on the exhibitors’ side of the table.", place: Las Vegas, kind: road, article: from-ces-exhibitor-to-innovation-judge }
+  - { date: "2026-01-08", label: January 8, title: A car with nobody in it, text: "The notebook publishes an account of a first ride in a Waymo. The ride itself was earlier.", place: San Francisco, kind: life, article: waymo-the-first-time-i-felt-like-i-was-living-in-the-future }
+  - { date: "2026-01-15", label: January 15, title: Evenings with name tags, text: "Published: a guide to a region where going out means going to an event.", place: San Francisco Bay Area, kind: life, article: in-silicon-valley-networking-is-the-new-nightlife }
+  - { date: "2026-03-16", label: March 16, title: NVIDIA GTC opens, text: "San Jose. A processor is presented as a complete rack, plumbing included.", place: San Jose, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
+  - { date: "2026-03-18", label: March 18, title: The invisible university, text: "Published: an attempt to describe an education with no campus and no diploma.", place: San Francisco Bay Area, kind: learn, article: the-invisible-university-of-silicon-valley }
+  - { date: "2026-04-07", label: April 7, title: A first reckoning, text: "Published: what I had understood, before the end of the first year.", place: San Francisco Bay Area, kind: life, article: one-year-in-silicon-valley }
+  - { date: "2026-04-15", label: April 15, title: Outside Apple Park, text: "Published: a visit to a building that most visitors see from across the road.", place: Cupertino, kind: life, article: visiting-apple-park-where-vision-becomes-reality }
+  - { date: "2026-05-18", label: May 18, title: Dell Technologies World, text: "Las Vegas again. Liquid cooling has moved from the back of the hall to the front.", place: Las Vegas, kind: road }
+  - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents.", place: Mountain View, kind: learn }
+  - { date: "2026-06", label: June, title: The governor comes to talk, text: "An evening about California’s future, organized by Garry’s List.", place: San Francisco, kind: life, article: inside-garrys-list-discussing-californias-future-with-governor-newsom }
+  - { date: "2026-09-09", label: September 9, title: Two applications to Stanford, text: "To the Graduate School of Business and to Knight-Hennessy Scholars. I was not admitted to the business school, which ended the plan for this cycle.", place: Stanford, kind: build, article: sixteen-months-in-silicon-valley }
+  - { date: "2026-09-12", label: September 12, title: A fair on Google’s lawn, text: "The Endless Summer Festival, with chalk artists and a slime truck.", place: Mountain View, kind: life, article: an-endless-summer-at-googles-headquarters }
+  - { date: "2026-09-16", label: Mid-September, title: An evening with OpenAI, text: "A private event, a brief meeting with Sam Altman and a sleeping bag.", place: San Francisco, kind: learn, article: an-evening-with-openai-in-san-francisco }
+  - { date: "2026-09-22", label: September 22, title: Sharks against Golden Knights, text: "Preseason. San Jose loses in a shootout.", place: San Jose, kind: life, article: a-night-with-the-san-jose-sharks }
+  - { date: "2026-09-29", label: September 29, title: The Globee results, text: "The awards for which I had reviewed about fifty submissions name their winners.", place: Online, kind: judge, article: judging-innovation-beyond-the-pitch }
+  - { date: "2026-10", label: Autumn, title: The season of hackathons, text: "After a first Bitrig event at Y Combinator, about thirty in all. In October alone: Intent Firewall, Steward, HANDSHAKE and CORE Genesis.", place: San Francisco Bay Area, kind: build, article: what-thirty-hackathons-taught-me-about-silicon-valley }
+  - { date: "2026-10-07", label: October 7, title: Stanford DEFCON, text: "A student conference about chips, factories and national security.", place: Stanford, kind: learn, article: stanford-defcon-technology-and-national-security }
+  - { date: "2026-10-14", label: October 14, title: TechCrunch Disrupt, text: "One day among three hundred startups.", place: San Francisco, kind: learn, article: inside-techcrunch-disrupt-2026 }
+  - { date: "2026-10-15", label: October 15, title: Vercel Ship, text: "The day after, on software that has to keep running.", place: San Francisco, kind: learn, article: vercel-ship-2026-building-for-the-agentic-web }
+  - { date: "2026-11-09", label: November 9, title: The CES honorees, text: "The first results of the awards for which I had evaluated about thirty entries are made public.", place: Online, kind: judge, article: from-ces-exhibitor-to-innovation-judge }
+  - { date: "2026-11-10", label: The following days, title: Brownsville, text: "About a week after the elections, conversations in the city next to the launch site.", place: "Brownsville, Texas", kind: road, article: brownsville-the-other-side-of-the-space-revolution }
+  - { date: "2026-11-13", label: November 13 and 14, title: Starship Flight 15, text: "The ship is caught by the tower. The booster is lost at sea.", place: "Starbase, Texas", kind: road, article: starship-flight-15-from-south-texas }
+  - { date: "2026-11-14", label: The same trip, title: A bronze Titan, text: "Atelier Missor’s Prometheus, beside the road to the rocket.", place: "Starbase, Texas", kind: road, article: prometheus-in-the-shadow-of-starship }
+  - { date: "2026-11-19", label: November 19 to 21, title: Formula 1 week, text: "A pit stop challenge, a simulator and a race with 352 overtakes, by the official count.", place: Las Vegas, kind: road, article: las-vegas-where-formula-1-meets-technology }
+  - { date: "2026-11-20", label: The same week, title: A car with no front, text: "A first look at Zoox.", place: Las Vegas, kind: road, article: beyond-waymo-my-encounter-with-zoox }
+  - { date: "2026-11-26", label: November 26, title: Thanksgiving, text: "Turkey, with French company.", place: United States, kind: life, article: an-american-thanksgiving-with-french-friends }
+  - { date: "2026-12-15", label: December 15, title: Return, text: "Back to France, with the intention of coming back.", place: France, kind: life, article: back-in-france-with-unfinished-business-in-america }
+  - { date: "2026-12-27", label: December 27, title: What next, text: "An honest look at the visa that might make it possible.", place: France, kind: life, article: the-o-1-visa-earning-the-right-to-return }

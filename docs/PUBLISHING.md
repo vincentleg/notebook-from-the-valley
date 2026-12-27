@@ -13,10 +13,12 @@
 
 The archive, topic pages, related articles, feed, sitemap, search and social image follow by themselves.
 
+The topics are the files in `src/content/topics/`. A new one also needs its colours in `src/styles/tokens.css` and `scripts/plates/subjects.mjs`.
+
 ## Fields
 
 Required: `title`, `slug`, `description`, `author`, `datePublished`, `topic`, `format`, `status`.
-Optional: `dateModified`, `secondaryTopics`, `tags`, `pullQuote`, `cover`, `sources`, `editorNote`, `seo`. `legacyWordPressId` and `legacyUrl` are for migrated articles only.
+Optional: `eventDate` and `eventLabel` (when a report appears after the event: the page shows both, and `datePublished` stays the real one), `dateModified`, `secondaryTopics`, `tags`, `pullQuote`, `cover`, `sources`, `editorNote`, `seo`. `legacyWordPressId` and `legacyUrl` are for migrated articles only.
 
 ## Front page
 
@@ -25,6 +27,8 @@ Edit `src/data/home.json`. Each article appears once. Anything not placed goes t
 ## Dossier
 
 Copy the YAML file in `src/content/dossiers/`. Each quote must be verbatim; `npm run validate:content` checks it. Add its link to the header and footer.
+
+A chronology uses `kinds` and `entries` instead of `strata`: see `sixteen-months-in-silicon-valley.yaml`. An entry may point to an article, which must then be listed under `articles`.
 
 ## Correcting an article
 

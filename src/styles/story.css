@@ -6,7 +6,7 @@
 .prose :is(.photo, .gallery, .system, .wide) { width: min(100vw - 2 * var(--gutter), 60rem); margin-left: 50%; translate: -50%; clear: both; }
 .pull p { margin: 0; } .pull { padding-block: .3em; }
 
-.update { background: var(--t-tint); padding: 1.3rem clamp(1.1rem, 3vw, 1.8rem) 1.5rem; font-size: .92em; clear: both; } .update p + p, .update p + figure { margin-top: .9em !important; } .update-h { font: 700 1.0625rem/1.3 var(--sans); color: var(--t-ink); } [data-topic='infrastructure-energy'] .update-h { color: #96190F; } [data-topic='silicon-valley'] .update-h { color: #74390F; } [data-topic='civilization-progress'] .update-h { color: #12506F; } .update .chart { margin: 1.4em 0 0; } .update :is(figcaption, .c-note, caption span) { color: #3A4540; }
+.update { background: var(--t-tint); padding: 1.3rem clamp(1.1rem, 3vw, 1.8rem) 1.5rem; font-size: .92em; clear: both; } .update p + p, .update p + figure { margin-top: .9em !important; } .update-h { font: 700 1.0625rem/1.3 var(--sans); color: var(--t-ink); } [data-topic='infrastructure-energy'] .update-h { color: #96190F; } [data-topic='entrepreneurship'] .update-h { color: #74390F; } [data-topic='civilization-progress'] .update-h { color: #12506F; } .update .chart { margin: 1.4em 0 0; } .update :is(figcaption, .c-note, caption span) { color: #3A4540; }
 
 /* Bars */
 .prose .chart table, .prose .placement table { display: block; overflow: visible; width: 100%; } .prose .chart :is(th, td), .prose .placement :is(th, td) { border: 0; padding: 0; } .chart caption, .chart tbody { display: block; }
@@ -65,4 +65,22 @@
   .is-live .sys-map path.on { animation: flow 1.2s linear infinite; } @keyframes flow { to { stroke-dashoffset: -12; } } .sys-map details { transition: background-color .35s, color .35s; }
   .js .bay-road { stroke-dasharray: 1; stroke-dashoffset: 1; } .bay.in .bay-road { stroke-dashoffset: 0; transition: stroke-dashoffset 2s .3s cubic-bezier(.4, 0, .2, 1); } .js .bay:not(.in) .bay-town circle { scale: 0; } .bay-town circle { transform-box: fill-box; transform-origin: 50% 50%; transition: scale .5s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(.2s + var(--i) * 260ms); }
   .g-open img { transition: scale .8s cubic-bezier(.2, .7, .1, 1); } .g-open:hover img { scale: 1.025; } .g-view[open] { animation: view .35s cubic-bezier(.2, .7, .1, 1); } @keyframes view { from { opacity: 0; translate: 0 20px; } }
+}
+
+:is([data-topic='space-exploration'], [data-topic='emerging-technology'], [data-topic='mobility-engineering'], [data-topic='national-security'], [data-topic='american-culture'], [data-topic='personal-field-notes']) .update-h { color: var(--t-text); }
+
+/* Winter 2026: flight diagram, regional maps, two small calculators, the O-1 list */
+.map-line { fill: none; stroke: var(--ink); stroke-opacity: .38; stroke-width: 2.5; stroke-dasharray: 9 7; } .is-quiet text { fill: #3A4540; font-weight: 500; }
+.flight svg { width: 100%; height: auto; } .fl-sky { fill: #D8DCEE; } .fl-ground { fill: #EADBBB; } .fl-sea { fill: #8FB9C7; } .fl-tower path { fill: none; stroke: var(--ink); stroke-width: 4; }
+.fl-ship, .fl-boost { fill: none; stroke-width: 5; stroke-linecap: round; } .fl-ship { stroke: #2F3C80; } .fl-boost { stroke: var(--red); } .fl-stage { fill: #fff; stroke: #2F3C80; stroke-width: 4; } .fl-end path { stroke: var(--red); stroke-width: 7; stroke-linecap: round; } .fl-ok { fill: #2F3C80; stroke: #fff; stroke-width: 4; }
+.fl-num text { font: 700 34px var(--sans); fill: var(--ink); } .fl-key { padding: 0 0 0 1.5em !important; margin-top: 1rem !important; font-size: 1.0625rem; line-height: 1.45; } .fl-key li::marker { font-weight: 700; color: var(--ink); }
+.rework label { display: block; margin-top: 1rem; font-size: 1.0625rem; } .rework input { width: 100%; height: 2.75rem; accent-color: var(--t-ink); margin: .2rem 0; cursor: pointer; } .rw-rows > div { padding-block: .7rem; border-top: 1px solid color-mix(in oklab, var(--t-ink) 30%, transparent); } .rw-rows p { font-size: 1.0625rem; line-height: 1.4; margin: 0; } .rw-rows p span { color: #3A4540; } .rw-rows i { display: block; height: 16px; width: var(--w, 40%); min-width: 4px; margin-block: .35rem; border-radius: 0 4px 4px 0; background: color-mix(in oklab, var(--t-ink) 48%, var(--t-tint)); } .is-best i { background: var(--t-ink); } .is-best .rw-v::after { content: ' Cheaper'; font-weight: 700; }
+.bl-bars { margin-top: 1.2rem; display: grid; gap: 4px; } .bl-bars i { height: 20px; border-radius: 0 4px 4px 0; } .bl-ref { width: var(--ref, 100%); background: color-mix(in oklab, var(--t-ink) 48%, var(--t-tint)); } .bl-new { width: 60%; background: var(--t-ink); } .bl-out { font-size: 1.35rem; margin-top: .8rem !important; } .bl-out b { font-size: 1.5em; }
+.criteria ol { list-style: none !important; padding: 0 !important; counter-reset: c; margin-top: .8rem !important; } .criteria li { counter-increment: c; display: grid; grid-template-columns: 2rem 1fr; padding-block: .65rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.4; margin: 0 !important; } .criteria li::before { content: counter(c); grid-row: span 2; font: 700 1.0625rem/1.4 var(--sans); color: var(--t-ink); } .criteria span { color: var(--ink-2); }
+.criteria figcaption, .flight figcaption, .map-x figcaption { margin-top: .8rem; }
+@media (min-width: 40rem) { .criteria li { grid-template-columns: 2rem 11rem 1fr; } .criteria li::before { grid-row: auto; } }
+@media (max-width: 39.99rem) { .fl-num text { font-size: 52px; } .fl-ship, .fl-boost { stroke-width: 8; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .flight .trace { stroke-dasharray: 1; stroke-dashoffset: 1; } .flight.in .fl-ship { stroke-dashoffset: 0; transition: stroke-dashoffset 3.2s .2s cubic-bezier(.4, 0, .2, 1); } .flight.in .fl-boost { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s .9s cubic-bezier(.4, 0, .2, 1); }
+  .js .flight:not(.in) :is(.fl-end, .fl-ok) { opacity: 0; } .fl-end { transition: opacity .3s 2.4s; } .fl-ok { transition: opacity .3s 3.3s; } .rw-rows i, .bl-ref { transition: width .35s cubic-bezier(.2, .7, .1, 1); }
 }

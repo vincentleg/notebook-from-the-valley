@@ -19,7 +19,7 @@ for (const path of [...all, '/search/']) test(`page ${path}`, async ({ page, bas
 
 test('accessible on a phone, menu open and closed', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  for (const p of ['/', '/the-rise-of-physical-ai/', '/archive/', '/search/?q=energy', '/dossiers/the-systems-beneath-ai/']) {
+  for (const p of ['/', '/the-rise-of-physical-ai/', '/archive/', '/search/?q=energy', '/dossiers/the-systems-beneath-ai/', '/dossiers/sixteen-months-in-silicon-valley/', '/from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work/']) {
     await page.goto(p); const run = async () => (await new AxeBuilder({ page }).analyze()).violations.map((v) => `${p} ${v.id}`); expect(await run()).toEqual([]);
     await page.getByRole('button', { name: 'Menu' }).click(); expect(await run()).toEqual([]);
   }

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 test('drafts never reach a build', { timeout: 120000 }, () => {
   const dir = 'test-results-content', out = '.astro/draft-test';
-  const write = (slug, status) => fs.writeFileSync(`${dir}/${slug}.md`, `---\ntitle: Zebra confidential ${status}\nslug: ${slug}\ndescription: ${'x'.repeat(60)}\nauthor: vincent-leguide\ndatePublished: 2026-01-01\ntopic: silicon-valley\nformat: essay\nstatus: ${status}\n---\n\nZebra confidential.\n`);
+  const write = (slug, status) => fs.writeFileSync(`${dir}/${slug}.md`, `---\ntitle: Zebra confidential ${status}\nslug: ${slug}\ndescription: ${'x'.repeat(60)}\nauthor: vincent-leguide\ndatePublished: 2026-01-01\ntopic: entrepreneurship\nformat: essay\nstatus: ${status}\n---\n\nZebra confidential.\n`);
   try {
     fs.mkdirSync(dir, { recursive: true }); write('zz-secret-draft', 'draft'); write('zz-public-control', 'published');
     execSync(`npx astro build --outDir ${out}`, { stdio: 'pipe', env: { ...process.env, TEST_CONTENT_DIR: dir } });

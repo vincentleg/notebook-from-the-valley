@@ -1,0 +1,25 @@
+---
+// The chronology of a dossier. Without JavaScript it is a complete, ordered list; the filters and the month rail are added on top.
+import maps from '@/data/regions.json';
+interface E { date: string; label: string; title: string; text: string; place: string; kind: string; article?: { id: string } }
+interface Props { entries: E[]; kinds: Record<string, string>; titles: Record<string, string>; topics: Record<string, string> }
+const { entries, kinds, titles, topics } = Astro.props, m = maps.usa;
+const months: string[] = []; for (let y = 2025, k = 8; y < 2027; k === 12 ? (y++, (k = 1)) : k++) months.push(`${y}-${String(k).padStart(2, '0')}`);
+const name = (s: string) => new Date(`${s}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const of = (s: string) => entries.filter((e) => e.date.startsWith(s)), max = Math.max(...months.map((s) => of(s).length));
+---
+<div class="journey">
+  <form class="filters j-filters" hidden><fieldset><legend>Show</legend><label><input type="radio" name="kind" value="" checked /><span>Everything</span></label>{Object.entries(kinds).map(([k, l]) => <label><input type="radio" name="kind" value={k} /><span>{l}</span></label>)}</fieldset></form>
+  <nav class="j-rail" aria-label="Jump to a month"><ol style={`--n:${months.length}`}>{months.map((s) => { const n = of(s).length; return <li>{n ? <a href={`#m-${s}`}><i style={`--h:${n / max}`}></i><span aria-hidden="true">{name(s).slice(0, 3)}</span><span class="vh">{name(s)}, {n} {n === 1 ? 'entry' : 'entries'}</span></a> : <span class="j-none"><i></i><span>{name(s).slice(0, 3)}</span></span>}{(s.endsWith('-01') || s === '2025-08') && <b>{s.slice(0, 4)}</b>}</li>; })}</ol></nav>
+  <p class="j-note">Taller marks mean more entries below, and nothing else.</p>
+  <p class="vh" role="status" id="j-count"></p>
+  {[...new Set(entries.map((e) => e.date.slice(0, 7)))].map((s) => <section class="j-month" id={`m-${s}`}><h2>{name(s)}</h2><ol>{of(s).map((e) => <li data-kind={e.kind} data-topic={e.article && topics[e.article.id]}><p class="j-when"><b>{e.label}</b> <span>{e.place}</span></p><div><h3>{e.title}</h3><p>{e.text}</p>{e.article && titles[e.article.id] && <p class="j-read"><a href={`/${e.article.id}/`}>{titles[e.article.id]}</a></p>}</div></li>)}</ol></section>)}
+  <figure class="j-map" data-r><svg viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label="Map of the United States with the San Francisco Bay Area, Las Vegas and the Brownsville area marked."><path class="bay-land" d={m.land} /><path class="map-line" d={m.lines} />{m.places.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="11" /><text x={p.at[0] + 22} y={p.at[1] + (i === 2 ? -14 : 10)}>{p.name}</text></g>)}</svg><figcaption><strong>Where it took place.</strong> {m.places.map((p) => `${p.name}: ${p.what}`).join('. ')}. Map: Natural Earth.</figcaption></figure>
+</div>
+<script>
+  const j = document.querySelector<HTMLElement>('.journey');
+  if (j) { const f = j.querySelector<HTMLFormElement>('.j-filters')!, items = [...j.querySelectorAll<HTMLElement>('.j-month li')], count = j.querySelector('#j-count')!; f.hidden = false; f.addEventListener('submit', (e) => e.preventDefault());
+    f.addEventListener('change', () => { const k = new FormData(f).get('kind'); let n = 0; for (const li of items) { li.hidden = !!k && li.dataset.kind !== k; n += +!li.hidden; }
+      for (const s of j.querySelectorAll<HTMLElement>('.j-month')) { s.hidden = !s.querySelector('li:not([hidden])'); const a = j.querySelector(`.j-rail a[href="#${s.id}"]`); a?.classList.toggle('is-off', s.hidden); if (s.hidden) a?.setAttribute('tabindex', '-1'); else a?.removeAttribute('tabindex'); } count.textContent = `${n} ${n === 1 ? 'entry' : 'entries'} shown`; });
+    const seen = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { j.querySelector('.j-rail [aria-current]')?.removeAttribute('aria-current'); j.querySelector(`.j-rail a[href="#${e.target.id}"]`)?.setAttribute('aria-current', 'true'); } }, { rootMargin: '-25% 0px -65%' }); j.querySelectorAll('.j-month').forEach((s) => seen.observe(s)); }
+</script>

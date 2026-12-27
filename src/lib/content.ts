@@ -15,6 +15,8 @@ export async function published(): Promise<Article[]> {
 }
 export const url = (a: Article) => `/${a.data.slug}/`;
 export const minutes = (a: Article) => Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 230));
+/** Keeps “Formula 1” and “GPT-6” on one line in headlines. */
+export const nb = (s: string) => s.replace(/(Formula|Flight) (\d)/g, '$1\u00a0$2').replace(/(\w)-(\d)/g, '$1\u2011$2');
 export const longDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 export const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 export const monthOf = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });

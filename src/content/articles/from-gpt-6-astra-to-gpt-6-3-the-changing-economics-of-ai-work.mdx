@@ -1,0 +1,71 @@
+---
+title: "From GPT-6 Astra to GPT-6.3: the changing economics of AI work"
+slug: from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work
+description: "Three OpenAI releases in a hundred days, and a more useful way to read them. What matters to a buyer is the price of a result that is actually correct."
+author: vincent-leguide
+datePublished: 2026-12-27T09:40:00Z
+eventDate: 2026-12-11
+eventLabel: "September to December 2026"
+topic: artificial-intelligence
+secondaryTopics:
+  - infrastructure-energy
+format: analysis
+tags:
+  - openai
+  - ai agents
+  - ai infrastructure
+  - inference
+status: published
+pullQuote: "The price of a token is what the supplier charges. The price of a correct result is what the customer pays."
+sources:
+  - title: "Introducing GPT-6.2 Astra and Sol"
+    publisher: "OpenAI, November 17, 2026"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - title: "Introducing GPT-6.3 Astra"
+    publisher: "OpenAI, December 11, 2026"
+    url: https://openai.com/index/introducing-gpt-6-3-astra/
+---
+
+Between September 3 and December 11, OpenAI released three versions of its most capable model. The first, GPT-6 Astra, was presented as a leap. The next two were presented, more quietly, as a bargain.
+
+I find the second story more interesting. When a supplier of anything starts talking about efficiency, it usually means that its customers have started reading the invoice.
+
+<Timeline id="gpt6" />
+
+## What the company says
+
+The claims in this section are OpenAI’s. In November it [cut the price of a token](https://openai.com/index/introducing-gpt-6-2-astra-sol/): GPT-6.2 Astra costs $8 per million tokens going in and $40 per million coming out, 20% less than its predecessor. It also said the new model needed fewer tokens to do the same work. On one test of multi-step professional tasks, it reported a better score than September’s model at less than a third of the cost.
+
+In December, GPT-6.3 Astra [came with a table](https://openai.com/index/introducing-gpt-6-3-astra/) that put two numbers side by side for each test: the share of tasks solved and the average cost of a task. I would like to see that second column become a habit in this industry. It allows an outsider to do a little arithmetic.
+
+## Dividing one column by the other
+
+Suppose a task costs $4.40 to attempt and the model succeeds two times out of three. The successes have to pay for the failures. Divide the cost of an attempt by the rate of success and you get something closer to what a buyer cares about, which is the cost of one task done properly.
+
+<Chart id="correct" />
+
+The ranking is instructive. In the legal test, by OpenAI’s own figures, the newest model scores 17.5%. It leads its field, and it still misses on more than four tasks out of five. At $13.22 an attempt, a success works out at about $76.
+
+That is still cheap next to a lawyer. But the calculation is missing its most important term. Somebody has to find out which attempt was the good one.
+
+<Rework />
+
+<Pull>The price of a token is what the supplier charges. The price of a correct result is what the customer pays.</Pull>
+
+Move the slider to the right and the model’s price almost disappears. Once a person must review each result, the model that is right most often tends to be the cheaper one, even if its tokens cost more. This is why a price cut and an improvement in reliability are different kinds of news, and why the second is worth more.
+
+## What it does to the building
+
+Efficiency gains have a way of increasing consumption. If a correct result becomes three times cheaper, companies will find more than three times as many things to ask for. That has been the history of computing so far, and I see no sign that agents will break the habit.
+
+The shape of the demand changes too. A person reading an answer tolerates a pause of a few seconds. A chain of forty calls does not, because the pauses add up. Agents hold their context for minutes or hours, so memory and the reuse of earlier work start to matter as much as raw speed. It is no accident that the steepest discount in November was on cached input, the text a model has already seen: $0.40 per million tokens, a twentieth of the normal price.
+
+For an operator, this looks less like a website and more like an industrial process, with long jobs, steady load, and a high cost of interruption. Those are conditions my side of the industry understands.
+
+## Reasons not to be carried away
+
+All of these results were published by the company that sells the model. Several come from outside benchmarks and others from internal ones. A benchmark is a set of tasks somebody was able to write down and grade, which already excludes a good part of any job.
+
+The success rates also describe the test and not your work. I have no measurements of my own to offer here, and I am wary of anyone who quotes a productivity gain without describing the task, the baseline and who checked.
+
+In 2027 I will look for one number in particular: the share of real assignments completed correctly without help, measured by the customer. When companies begin to publish that, we will know what this technology is worth. Until then we know what it costs.

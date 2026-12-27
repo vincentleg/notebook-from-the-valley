@@ -1,0 +1,16 @@
+---
+// Coastline and border: Natural Earth, public domain.
+import maps from '@/data/regions.json';
+const m = maps.texas, side: Record<string, [number, number, string]> = { Brownsville: [-22, 9, 'end'], Starbase: [-20, -12, 'end'], 'Boca Chica Beach': [26, 36, 'middle'], 'South Padre Island': [-22, 9, 'end'], Matamoros: [-22, 9, 'end'] };
+---
+<figure class="bay map-x wide" data-r>
+  <svg viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label="Map of the southern tip of Texas: Brownsville inland on the Mexican border, Starbase and Boca Chica Beach on the Gulf coast to the east, and South Padre Island just north of them.">
+    <rect width={m.w} height={m.h} class="bay-sea" />
+    {[34, 22, 11].map((w, i) => <path class="bay-depth" style={`--i:${i}`} stroke-width={w} d={m.land} />)}
+    <path class="bay-land" d={m.land} /><path class="map-line" d={m.lines} />
+    <path class="bay-road trace" pathLength="1" d={`M${m.places[0].at.join(' ')}L560 415L${m.places[1].at.join(' ')}`} />
+    {m.places.map((t, i) => { const [dx, dy, anchor] = side[t.name]; return <g class:list={['bay-town', t.name === 'Matamoros' && 'is-quiet']} style={`--i:${i}`}><circle cx={t.at[0]} cy={t.at[1]} r="9" /><text x={t.at[0] + dx} y={t.at[1] + dy} text-anchor={anchor}>{t.name}</text></g>; })}
+  </svg>
+  <div class="bay-key"><p class="c-title"><strong>The last corner of Texas</strong> <span>About 35 km from the city to the launch site</span></p><dl>{m.places.filter((t) => t.what).map((t) => <div><dt>{t.name}</dt><dd>{t.what}</dd></div>)}</dl></div>
+  <figcaption>The red line links the city and the site and is not an exact road. Coastline and border: Natural Earth, simplified.</figcaption>
+</figure>

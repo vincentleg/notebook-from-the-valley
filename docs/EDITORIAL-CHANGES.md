@@ -55,3 +55,18 @@ Also new: 26 summaries, topics, formats, tags; **About**; **Editorial policy**, 
 1. **Dates.** Nine articles appear to have been entered in June 2026 with earlier dates; see `WORDPRESS-AUDIT.md`. Two others contradict their own date. Suggested: use the real date, or add a note.
 2. **"Longevity…"** stopped mid-argument on WordPress. The revision gives it an ending: is it the one intended?
 3. **AI in writing.** Links tagged by ChatGPT show it was used for research, and this revision was drafted by an AI assistant. The policy says nothing about either. It should, before the official launch.
+
+## Winter 2026: twenty articles and a chronology
+
+| Where | Change |
+|---|---|
+| 20 new articles | Published with their real publication date. The date of the event is shown apart. See the list in `CONTENT-SOURCES.md` for what they cite |
+| Topics | Ten instead of four. Fourteen earlier articles changed main topic; no article address changed |
+| Dossier | "Sixteen months, one by one": a chronology that links the reports |
+| Invisible university, One year, Y Combinator, Andreessen Horowitz, Four conferences | A dated update at the end |
+| Waymo, Sam Altman, Building AI infrastructure | A paragraph added to the existing update |
+| Physical AI | Unchanged: the event and date of the robot fight attended by the author are not documented |
+| About, author note | Now written from France; later events added |
+| Editorial policy | A section on the use of AI tools, a rule on late reports, conflicts of interest extended to services used and applications made |
+
+Submissions, scores and deliberations of the CES and Globee awards appear nowhere. Conversations in Brownsville are summarized without identifying anyone.

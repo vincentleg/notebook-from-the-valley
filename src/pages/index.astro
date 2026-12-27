@@ -6,20 +6,22 @@ import Plate from '@/components/editorial/Plate.astro';
 import Edge from '@/components/story/Edge.astro';
 import Rise from '@/components/story/Rise.astro';
 import Strata from '@/components/charts/Strata.astro';
+import maps from '@/data/regions.json';
 import home from '@/data/home.json';
-import { published, url, SITE_NAME, TAGLINE, FORMATS, longDate, shortDate, minutes, type Article } from '@/lib/content';
+import { published, url, SITE_NAME, TAGLINE, FORMATS, longDate, shortDate, nb, minutes, type Article } from '@/lib/content';
 
 // The front page is edited in src/data/home.json. A story appears once; anything not placed falls through to Latest or the archive.
 const all = await published(), used = new Set<string>();
 const claim = (a: Article) => (used.add(a.data.slug), a);
 const pick = (slugs: string[]) => slugs.map((s) => all.find((a) => a.data.slug === s)).filter((a): a is Article => !!a && !used.has(a.data.slug)).map(claim);
 const [lead] = pick([home.lead]);
-const placed = [home.focus, home.infrastructure, home.field, home.profiles, home.progress].map(pick);
-const [focus, infra, field, profiles, progress] = placed;
+const placed = [home.focus, home.infrastructure, home.country, home.field, home.profiles, home.progress].map(pick);
+const [focus, infra, country, field, profiles, progress] = placed;
 const latest = all.filter((a) => !used.has(a.data.slug)).slice(0, home.latestCount).map(claim);
 const rest = all.filter((a) => !used.has(a.data.slug));
-const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai');
-if (!dossier || !lead) throw new Error('src/data/home.json names a lead or dossier that does not exist');
+const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai'), systems = await getEntry('dossiers', home.systems as 'the-systems-beneath-ai');
+if (!dossier || !systems || !lead) throw new Error('src/data/home.json names a lead or dossier that does not exist');
+const usa = maps.usa, stops = usa.places.map((p, i) => ({ ...p, dy: i === 2 ? -14 : 10 }));
 const site = Astro.site!.href;
 const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: SITE_NAME, description: TAGLINE, inLanguage: 'en', publisher: { '@type': 'Person', name: 'Vincent Leguide', url: 'https://vincentleguide.com' } }];
 ---
@@ -37,7 +39,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <section class="focus wrap" data-tint="paper" aria-labelledby="h-focus">
     <h2 id="h-focus" class="vh">In focus</h2>
     {focus[0] && <Card article={focus[0]} size="l" plate="16/10" class="f-a" />}
-    {focus[1] && <article class="f-b quote-card" data-topic={focus[1].data.topic.id}><h3><a href={url(focus[1])}>{focus[1].data.title}</a></h3><p class="dek">{focus[1].data.description}</p><p class="meta"><span class="ink">{FORMATS[focus[1].data.format]}</span> <time datetime={focus[1].data.datePublished.toISOString()}>{shortDate(focus[1].data.datePublished)}</time> <span>{minutes(focus[1])} min</span></p></article>}
+    {focus[1] && <article class="f-b quote-card" data-topic={focus[1].data.topic.id}><h3><a href={url(focus[1])}>{nb(focus[1].data.title)}</a></h3><p class="dek">{focus[1].data.description}</p><p class="meta"><span class="ink">{FORMATS[focus[1].data.format]}</span> <time datetime={focus[1].data.datePublished.toISOString()}>{shortDate(focus[1].data.datePublished)}</time> <span>{minutes(focus[1])} min</span></p></article>}
     {focus[2] && <Card article={focus[2]} size="s" plate="4/3" class="f-c" />}
   </section>
 
@@ -45,7 +47,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <section class="band" data-tint="night" aria-labelledby="h-dossier">
     <div class="wrap band-in">
       <div class="band-text"><h2 id="h-dossier"><a href={`/dossiers/${dossier.id}/`}>{dossier.data.title}</a></h2><p>{dossier.data.description}</p><p><a class="go" href={`/dossiers/${dossier.id}/`}>Read the dossier</a></p></div>
-      <Strata strata={dossier.data.strata} href={`/dossiers/${dossier.id}/`} />
+      <figure class="j-map j-teaser" data-r><svg viewBox={`0 0 ${usa.w} ${usa.h}`} role="img" aria-label="Map of the United States with the San Francisco Bay Area, Las Vegas and the Brownsville area marked."><path class="bay-land" d={usa.land} /><path class="map-line" d={usa.lines} /><path class="j-way trace" pathLength="1" d={`M${stops.map((p) => p.at.join(' ')).join('L')}`} />{stops.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="11" /><text x={p.at[0] + 22} y={p.at[1] + p.dy}>{p.name}</text></g>)}</svg></figure>
     </div>
   </section>
 
@@ -64,7 +66,20 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
     </div>
   </section>
 
-  <Edge seed={2.2} class="e-paper on-red" />
+  <Edge seed={2.9} class="e-night on-red" />
+  <section class="band" data-tint="night" aria-labelledby="h-systems">
+    <div class="wrap band-in">
+      <div class="band-text"><h2 id="h-systems"><a href={`/dossiers/${systems.id}/`}>{systems.data.title}</a></h2><p>{systems.data.description}</p><p><a class="go" href={`/dossiers/${systems.id}/`}>Read the dossier</a></p></div>
+      <Strata strata={systems.data.strata} href={`/dossiers/${systems.id}/`} />
+    </div>
+  </section>
+
+  <Edge seed={2.2} class="e-paper on-night" />
+  <section class="wrap country" data-tint="paper" aria-labelledby="h-country">
+    <h2 id="h-country" class="sec">Texas and Nevada, November 2026</h2>
+    <div class="country-in">{country.map((a, i) => <Card article={a} size={i ? 'm' : 'l'} plate={i ? '3/2' : '16/10'} />)}</div>
+  </section>
+
   <section class="wrap field" data-tint="paper" aria-labelledby="h-field">
     <h2 id="h-field" class="sec">Notes from the field</h2>
     <div class="field-in">{field.map((a, i) => <Card article={a} size="m" plate={['4/5', '1/1', '3/2'][i % 3]} />)}</div>

@@ -1,0 +1,15 @@
+---
+// The same machine against three reference points. Every number here is invented to show the mechanism.
+const B = [{ id: 'old', n: 'An old plant in a hot climate', v: 100 }, { id: 'new', n: 'A good plant in a cold climate', v: 66 }, { id: 'half', n: 'The same good plant at half load', v: 62 }], N = 60;
+const cut = (v: number) => Math.round((1 - N / v) * 100);
+---
+<figure class="tool baseline" data-r>
+  <p class="c-title"><strong>One machine, three claims</strong> <span>Choose what it is compared with</span></p>
+  <fieldset class="chips"><legend class="vh">Compared with</legend>{B.map((b, i) => <label><input type="radio" name="base" value={b.v} checked={i === 0} /><span>{b.n}</span></label>)}</fieldset>
+  <div class="bl-bars" aria-hidden="true"><i class="bl-ref"></i><i class="bl-new"></i></div>
+  <p class="bl-out" role="status">Uses <b>{cut(100)}%</b> less energy</p>
+  <figcaption>Invented figures. The new machine uses 60 units in every case. The comparisons use 100, 66 and 62.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.baseline')) { const run = () => { const v = Number(t.querySelector<HTMLInputElement>(':checked')!.value); t.style.setProperty('--ref', `${v}%`); t.querySelector('.bl-out b')!.textContent = `${Math.round((1 - 60 / v) * 100)}%`; }; t.addEventListener('change', run); run(); }
+</script>

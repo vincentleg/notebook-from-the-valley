@@ -15,6 +15,12 @@ I also judge innovation awards. Submissions, scores and deliberations are confid
 
 When I attend an event at the invitation of its organizer, the article says so.
 
+When I write about a company whose services this publication uses, or one that has accepted or refused an application of mine, the article says that too. A mention is never an endorsement by the institution mentioned.
+
+## Use of AI tools
+
+I use AI tools for research, organization, drafting, editing and technical production. First-person accounts are based on my own experience. I review the text and check important facts before publication, and I am responsible for what is published here.
+
 ## Sources
 
 Many articles are first-hand accounts: what I saw, heard and concluded. Where an article relies on a figure or an announcement, it links to the source. Articles describe the situation at the date they were published. Figures supplied by a company are attributed to it, and projections are called projections.
@@ -26,6 +32,10 @@ Photographs and paintings are used only when their author and rights are known, 
 ## Corrections
 
 When an article contains a factual error, I correct it and add a dated note saying what changed. Spelling and formatting may be fixed without a note. Original publication dates are never altered.
+
+Some reports are published after the event they describe. The page then shows both dates: when the event took place and when the article appeared.
+
+In December 2026 the publication added twenty articles and a chronology, and marked later developments in earlier pieces as updates.
 
 When an article is substantially rewritten, the page says so, gives the date of the revision and keeps the original date and title on record. Facts learned later appear in a box marked as an update.
 

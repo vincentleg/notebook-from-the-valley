@@ -23,14 +23,18 @@ for (const f of await fs.readdir(dir)) {
   if (d.status === 'draft') e('draft in the public folder: keep drafts in drafts/');
   if (d.pullQuote && !body.replace(/\*\*/g, '').includes(d.pullQuote)) e('pullQuote is not a verbatim sentence of the article');
   if (d.legacyUrl && new URL(d.legacyUrl).pathname !== `/${d.slug}/`) e('historical URL would change');
+  if (d.eventDate && new Date(d.eventDate) > new Date(d.datePublished)) e('eventDate is after datePublished: it cannot have been reported');
+  if (/[—–]/.test(body) && !d.legacyWordPressId) e('long dash in the text');
   if (new Date(d.datePublished) > new Date()) e('datePublished is in the future');
   if (d.photo && !photos[d.photo]) e(`photograph "${d.photo}" is not in src/data/photos.json`);
   for (const [, id] of body.matchAll(/<Photo id="([^"]+)"/g)) if (!photos[id]) e(`photograph "${id}" is not in src/data/photos.json`);
   if (!subjects[d.slug] && !d.cover && !d.photo) warnings.push(`${f}: no plate or photograph yet, using open ground`);
 }
 const home = JSON.parse(await fs.readFile('src/data/home.json', 'utf8'));
-for (const s of [home.lead, ...home.focus, ...home.infrastructure, ...home.field, ...home.profiles, ...home.progress]) if (!arts[s]) errors.push(`home.json: unknown article ${s}`);
+for (const s of [home.lead, ...home.focus, ...home.country, ...home.infrastructure, ...home.field, ...home.profiles, ...home.progress]) if (!arts[s]) errors.push(`home.json: unknown article ${s}`);
 for (const f of await fs.readdir('src/content/dossiers')) { const d = YAML.parse(await fs.readFile(`src/content/dossiers/${f}`, 'utf8'));
-  for (const s of d.strata) { const b = arts[s.article]?.body.toLowerCase(); if (!b?.includes(s.quote.toLowerCase())) errors.push(`${f}: "${s.name}" quote is not in ${s.article}`); } }
+  const kinds = Object.keys(d.kinds ?? {}); let prev = '';
+  for (const x of d.entries ?? []) { if (!kinds.includes(x.kind)) errors.push(`${f}: unknown kind "${x.kind}" in "${x.title}"`); if (x.article && !arts[x.article]) errors.push(`${f}: unknown article ${x.article}`); if (x.article && !d.articles.includes(x.article)) errors.push(`${f}: ${x.article} is missing from articles`); if (x.date.slice(0, 7) < prev) errors.push(`${f}: "${x.title}" is out of order`); prev = x.date.slice(0, 7); }
+  for (const s of d.strata ?? []) { const b = arts[s.article]?.body.toLowerCase(); if (!b?.includes(s.quote.toLowerCase())) errors.push(`${f}: "${s.name}" quote is not in ${s.article}`); } }
 warnings.forEach((w) => console.warn('warning:', w)); errors.forEach((x) => console.error('error:', x));
 console.log(`${Object.keys(arts).length} articles checked, ${errors.length} errors, ${warnings.length} warnings`); process.exit(errors.length ? 1 : 0);

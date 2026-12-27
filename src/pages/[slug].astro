@@ -4,7 +4,7 @@ import Base from '@/layouts/Base.astro';
 import Plate from '@/components/editorial/Plate.astro';
 import Card from '@/components/editorial/Card.astro';
 import Share from '@/components/article/Share.astro';
-import { published, related, url, minutes, longDate, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
+import { published, related, url, minutes, longDate, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
 import { coverOf } from '@/lib/photos';
 import { presentBody } from '@/lib/html';
 import Rise from '@/components/story/Rise.astro';
@@ -21,7 +21,12 @@ import Healthspan from '@/components/story/Healthspan.astro';
 import BayMap from '@/components/story/BayMap.astro';
 import Chart from '@/components/charts/Chart.astro';
 import '@/styles/story.css';
-const parts = { Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
+import TexasMap from '@/components/story/TexasMap.astro';
+import Flight from '@/components/story/Flight.astro';
+import Rework from '@/components/story/Rework.astro';
+import Baseline from '@/components/story/Baseline.astro';
+import Criteria from '@/components/story/Criteria.astro';
+const parts = { TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
 
 export async function getStaticPaths() {
   const all = await published();
@@ -35,7 +40,7 @@ const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = 
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
 const person = { '@type': 'Person', '@id': new URL('/about/#vincent-leguide', Astro.site).href, name: author.data.name, url: author.data.url, sameAs: author.data.sameAs };
 const jsonLd = [
-  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
+  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: d.eventDate.toISOString().slice(0, 10) }), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: topic.data.title, item: new URL(`/topics/${topic.id}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: d.title, item: canonical }] },
 ];
 ---
@@ -45,8 +50,9 @@ const jsonLd = [
     <header class:list={['story-head', !cover && plate.dark && 'plate-dark']}>
       <div class="story-title">
         <p class="kicker"><a href={`/topics/${topic.id}/`} data-pagefind-filter="topic">{topic.data.title}</a><span class="vh" data-pagefind-filter="format">{FORMATS[d.format]}</span></p>
-        <h1><Rise text={d.title} /></h1>
+        <h1><Rise text={nb(d.title)} /></h1>
         <p class="standfirst">{d.description}</p>
+        {d.eventLabel && <p class="event"><span>When and where:</span> {d.eventLabel}</p>}
         <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time> <span>{minutes(a)} min read</span>{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
       </div>
       <figure class="story-plate">

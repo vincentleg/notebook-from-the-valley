@@ -7,7 +7,11 @@ interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 const path = Astro.url.pathname;
-const links = [...topics.map((t) => ({ id: t.id, href: `/topics/${t.id}/`, label: t.data.short, full: t.data.title })), { id: undefined, href: '/archive/', label: 'Archive', full: 'Archive' }, { id: undefined, href: '/about/', label: 'About', full: 'About' }];
+const all = topics.map((t) => ({ id: t.id as string | undefined, href: `/topics/${t.id}/`, label: t.data.short, full: t.data.title }));
+// The bar has room for a few topics; the menu and /topics/ carry them all.
+const BAR = ['artificial-intelligence', 'infrastructure-energy', 'space-exploration', 'entrepreneurship'];
+const tail = [{ id: undefined as string | undefined, href: '/archive/', label: 'Archive', full: 'Archive' }, { id: undefined as string | undefined, href: '/about/', label: 'About', full: 'About' }];
+const links = [...all.filter((l) => BAR.includes(l.id!)), { id: undefined as string | undefined, href: '/topics/', label: 'All topics', full: 'All topics' }, ...tail], menu = [...all, ...tail];
 const cur = (h: string) => (path === h ? 'page' : undefined);
 ---
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +29,8 @@ const cur = (h: string) => (path === h ? 'page' : undefined);
 <nav id="menu" class="menu" popover aria-label="Full menu">
   <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
   <ul>
-    {links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.full}</a></li>)}
+    {menu.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.full}</a></li>)}
+    <li><a href="/dossiers/sixteen-months-in-silicon-valley/">Dossier: Sixteen months, one by one</a></li>
     <li><a href="/dossiers/the-systems-beneath-ai/">Dossier: The systems beneath AI</a></li>
     <li><a href="/manifesto/">Manifesto</a></li><li><a href="/search/">Search</a></li><li><a href="/contact/">Contact</a></li>
   </ul>

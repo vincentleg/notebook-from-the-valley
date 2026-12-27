@@ -9,6 +9,7 @@
 | `/category/article/feed/` | `/feed/` | 308 |
 | `/page/2/` and so on | `/archive/` | 308 |
 | `/author/…/` | `/about/` | 308 |
+| `/topics/silicon-valley/` (preview only, never on WordPress) | `/topics/entrepreneurship/` | 308 |
 | `/wp-sitemap.xml`, `/sitemap.xml` | `/sitemap-index.xml` | 308 |
 | `/home-2/` to `/home-7/`, `/header-2/`, `/header-3/`, `/full-width/`, `/full-width-post/` | None | 404 |
 | `/type/audio/`, `/type/gallery/` | None | 404 |

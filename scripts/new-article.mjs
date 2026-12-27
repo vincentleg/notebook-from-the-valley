@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import YAML from 'yaml';
 const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { topic: { type: 'string', default: 'infrastructure-energy' }, format: { type: 'string', default: 'essay' }, mdx: { type: 'boolean' } } });
 const title = positionals.join(' ').trim();
-if (!title) { console.error('Usage: npm run new:article -- "Title" [--topic infrastructure-energy|artificial-intelligence|silicon-valley|civilization-progress] [--format essay|analysis|field-note|profile|report|reading-list] [--mdx]'); process.exit(1); }
+if (!title) { console.error('Usage: npm run new:article -- "Title" [--topic artificial-intelligence|infrastructure-energy|space-exploration|emerging-technology|mobility-engineering|national-security|entrepreneurship|american-culture|civilization-progress|personal-field-notes] [--format essay|analysis|field-note|profile|report|reading-list] [--mdx]'); process.exit(1); }
 const slug = title.normalize('NFD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ext = v.mdx ? 'mdx' : 'md', file = `drafts/${slug}.${ext}`;
 for (const f of [`src/content/articles/${slug}.md`, `src/content/articles/${slug}.mdx`]) if (await fs.stat(f).catch(() => null)) { console.error(`${f} already exists`); process.exit(1); }

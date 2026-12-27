@@ -11,9 +11,15 @@
   --h-xl: clamp(2.15rem, 1.35rem + 3.1vw, 4.1rem); --h-l: clamp(1.7rem, 1.35rem + 1.45vw, 2.7rem); --h-m: clamp(1.3rem, 1.18rem + .55vw, 1.65rem); --h-s: 1.18rem;
   --body: clamp(1.125rem, 1.07rem + .24vw, 1.25rem);
 }
-[data-topic='silicon-valley'] { --t-ink: var(--brown); --t-tint: #EADBBB; --t-deep: #4A2710; }
+[data-topic='entrepreneurship'] { --t-ink: var(--brown); --t-tint: #EADBBB; --t-deep: #4A2710; }
 [data-topic='infrastructure-energy'] { --t-ink: var(--red); --t-tint: #F0D3C4; --t-deep: #5E130F; }
 [data-topic='artificial-intelligence'] { --t-ink: var(--purple); --t-tint: #E0D4E4; --t-deep: #371C45; }
 [data-topic='civilization-progress'] { --t-ink: var(--blue); --t-tint: #CFE0E4; --t-deep: #0C3347; }
+[data-topic='space-exploration'] { --t-ink: #3B4A94; --t-tint: #D8DCEE; --t-deep: #1A2350; --t-text: #2F3C80; }
+[data-topic='emerging-technology'] { --t-ink: #0F6B62; --t-tint: #CDE3DE; --t-deep: #083A36; --t-text: #0B574F; }
+[data-topic='mobility-engineering'] { --t-ink: #A03E0A; --t-tint: #F3DAC2; --t-deep: #521F05; --t-text: #8A3408; }
+[data-topic='national-security'] { --t-ink: #4A5A2C; --t-tint: #DDE2C8; --t-deep: #27310F; --t-text: #3F4D25; }
+[data-topic='american-culture'] { --t-ink: #A02A52; --t-tint: #F1D3DB; --t-deep: #561128; --t-text: #8A2045; }
+[data-topic='personal-field-notes'] { --t-ink: #6F5410; --t-tint: #EDE2BE; --t-deep: #3C2D06; --t-text: #5E460C; }
 @font-face { font-family: 'Literata Fallback'; src: local('Georgia'); size-adjust: 99%; ascent-override: 116%; descent-override: 31%; line-gap-override: 0%; }
 @font-face { font-family: 'Overpass Fallback'; src: local('Arial'); size-adjust: 97%; ascent-override: 91%; descent-override: 39%; line-gap-override: 0%; }

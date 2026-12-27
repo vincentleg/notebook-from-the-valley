@@ -1,0 +1,16 @@
+---
+// Expected cost of one correct result: (price of an attempt + price of checking it) / share of attempts that succeed. Two invented models.
+const M = [{ n: 'Model A', c: 1, p: 0.5, d: '$1 an attempt, right 50% of the time' }, { n: 'Model B', c: 4, p: 0.8, d: '$4 an attempt, right 80% of the time' }];
+---
+<figure class="tool rework" data-r>
+  <p class="c-title"><strong>Which model is cheaper?</strong> <span>Change what it costs to check one result</span></p>
+  <label for="rw-v">A person’s time to check each attempt: <b id="rw-o">$10</b></label>
+  <input id="rw-v" type="range" min="0" max="40" step="1" value="10" />
+  <div class="rw-rows" role="status">{M.map((m) => <div data-c={m.c} data-p={m.p}><p><b>{m.n}</b> <span>{m.d}</span></p><i aria-hidden="true"></i><p class="rw-v"><b>${((m.c + 10) / m.p).toFixed(2)}</b> <span>per correct result</span></p></div>)}</div>
+  <figcaption>An illustration with two invented models. It assumes that every attempt is checked and that failures are simply tried again. The two are equal when checking costs $4.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.rework')) { const i = t.querySelector('input')!, rows = [...t.querySelectorAll<HTMLElement>('.rw-rows > div')];
+    const run = () => { const v = Number(i.value); i.setAttribute('aria-valuetext', `$${v}`); t.querySelector('#rw-o')!.textContent = `$${v}`; const w = rows.map((r) => (Number(r.dataset.c) + v) / Number(r.dataset.p)), best = Math.min(...w);
+      rows.forEach((r, k) => { r.querySelector('.rw-v b')!.textContent = `$${w[k].toFixed(2)}`; r.style.setProperty('--w', `${(w[k] / 82) * 100}%`); r.classList.toggle('is-best', w[k] === best); }); }; i.addEventListener('input', run); run(); }
+</script>

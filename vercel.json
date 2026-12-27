@@ -11,6 +11,7 @@
     { "source": "/category/article/page/:n/", "destination": "/archive/", "permanent": true },
     { "source": "/page/:n/", "destination": "/archive/", "permanent": true },
     { "source": "/author/:slug/", "destination": "/about/", "permanent": true },
+    { "source": "/topics/silicon-valley/", "destination": "/topics/entrepreneurship/", "permanent": true },
     { "source": "/wp-sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
   ],

@@ -1,18 +1,383 @@
 {
-  "us-power": { "title": "Electricity used by US data centers", "unit": "terawatt-hours a year", "max": 600, "source": "Lawrence Berkeley National Laboratory, 2024. The 2028 figures are a projected range.", "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
-    "rows": [ { "label": "2018", "value": 76, "note": "1.9% of national consumption" }, { "label": "2023", "value": 176, "note": "4.4% of national consumption" }, { "label": "2028, projected", "value": 325, "high": 580, "show": "325 to 580", "note": "6.7% to 12% of national consumption" } ] },
-  "queue": { "title": "How long finished US power projects had waited", "unit": "median months from request to operation, by year completed", "max": 65, "source": "Lawrence Berkeley National Laboratory, Queued Up, 2026 edition.", "url": "https://emp.lbl.gov/queued-2026-edition-characteristics-power-plants-seeking-transmission-interconnection-end-2025",
-    "rows": [ { "label": "2008", "value": 22, "note": "Under two years" }, { "label": "2015", "value": 36, "note": "Three years" }, { "label": "2025", "value": 61, "note": "Just over five years" } ] },
-  "water": { "title": "Water behind US data centers, 2023", "unit": "billion liters", "max": 830, "source": "Lawrence Berkeley National Laboratory, 2024. Indirect use is estimated from regional grid averages.", "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
-    "rows": [ { "label": "Used on site, mostly for cooling", "value": 66, "note": "Up from 21.2 billion liters in 2014" }, { "label": "Used to generate their electricity", "value": 800, "show": "nearly 800", "note": "About 4.5 liters for every kilowatt-hour" } ] },
-  "regions": { "title": "Where data centers use electricity, 2024", "unit": "share of the world total of 415 terawatt-hours", "max": 50, "suffix": "%", "source": "International Energy Agency, April 2025.", "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
-    "rows": [ { "label": "United States", "value": 45, "note": "About 187 terawatt-hours" }, { "label": "China", "value": 25, "note": "About 104 terawatt-hours" }, { "label": "Europe", "value": 15, "note": "About 62 terawatt-hours" }, { "label": "Everywhere else", "value": 15, "note": "The remainder" } ] },
-  "nvidia": { "title": "NVIDIA’s annual revenue", "unit": "billion dollars, fiscal years ending in January", "max": 225, "prefix": "$", "source": "NVIDIA annual results. Fiscal 2023 is derived from the growth rate the company reported for 2024.", "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
-    "rows": [ { "label": "2023", "value": 27, "note": "ChatGPT was released near the end of this fiscal year" }, { "label": "2024", "value": 60.9, "note": "Up 126%" }, { "label": "2025", "value": 130.5, "note": "Up 114%" }, { "label": "2026", "value": 215.9, "note": "Up 65%" } ] },
-  "a16z": { "title": "How Andreessen Horowitz divided its new money", "unit": "billion dollars, January 2026", "max": 7, "prefix": "$", "source": "Andreessen Horowitz.", "url": "https://a16z.com/why-did-we-raise-15b/",
-    "rows": [ { "label": "Growth", "value": 6.75, "note": "Later-stage companies" }, { "label": "Other strategies", "value": 3, "note": "Not itemized in the announcement" }, { "label": "Applications", "value": 1.7, "note": "Software built on AI models" }, { "label": "Infrastructure", "value": 1.7, "note": "Developer tools, models, computing" }, { "label": "American Dynamism", "value": 1.18, "note": "Defense, aerospace, manufacturing" }, { "label": "Bio and health", "value": 0.7, "note": "Life sciences and care" } ] },
-  "robots": { "title": "Industrial robots installed in 2025", "unit": "units", "max": 370000, "source": "International Federation of Robotics, World Robotics 2026.", "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",
-    "rows": [ { "label": "China", "value": 354000, "show": "354,000", "note": "59% of the world total of 603,307" }, { "label": "European Union", "value": 60500, "show": "60,500", "note": "Down 11% in a year" }, { "label": "Japan", "value": 36219, "show": "36,219", "note": "Down 19% in a year" }, { "label": "Full-size humanoids, worldwide", "value": 7000, "show": "about 7,000", "note": "Sold in 2025, and counted separately from industrial robots" } ] },
-  "waymo": { "title": "Waymo’s paid rides", "unit": "per week", "max": 520000, "source": "Company figures reported by TechCrunch, March 2026.", "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/",
-    "rows": [ { "label": "May 2024", "value": 50000, "show": "50,000", "note": "Mostly San Francisco, Phoenix and Los Angeles" }, { "label": "April 2025", "value": 250000, "show": "250,000", "note": "Five times as many in under a year" }, { "label": "March 2026", "value": 500000, "show": "500,000", "note": "Across ten cities" } ] }
+  "us-power": {
+    "title": "Electricity used by US data centers",
+    "unit": "terawatt-hours a year",
+    "max": 600,
+    "source": "Lawrence Berkeley National Laboratory, 2024. The 2028 figures are a projected range.",
+    "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+    "rows": [
+      {
+        "label": "2018",
+        "value": 76,
+        "note": "1.9% of national consumption"
+      },
+      {
+        "label": "2023",
+        "value": 176,
+        "note": "4.4% of national consumption"
+      },
+      {
+        "label": "2028, projected",
+        "value": 325,
+        "high": 580,
+        "show": "325 to 580",
+        "note": "6.7% to 12% of national consumption"
+      }
+    ]
+  },
+  "queue": {
+    "title": "How long finished US power projects had waited",
+    "unit": "median months from request to operation, by year completed",
+    "max": 65,
+    "source": "Lawrence Berkeley National Laboratory, Queued Up, 2026 edition.",
+    "url": "https://emp.lbl.gov/queued-2026-edition-characteristics-power-plants-seeking-transmission-interconnection-end-2025",
+    "rows": [
+      {
+        "label": "2008",
+        "value": 22,
+        "note": "Under two years"
+      },
+      {
+        "label": "2015",
+        "value": 36,
+        "note": "Three years"
+      },
+      {
+        "label": "2025",
+        "value": 61,
+        "note": "Just over five years"
+      }
+    ]
+  },
+  "water": {
+    "title": "Water behind US data centers, 2023",
+    "unit": "billion liters",
+    "max": 830,
+    "source": "Lawrence Berkeley National Laboratory, 2024. Indirect use is estimated from regional grid averages.",
+    "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+    "rows": [
+      {
+        "label": "Used on site, mostly for cooling",
+        "value": 66,
+        "note": "Up from 21.2 billion liters in 2014"
+      },
+      {
+        "label": "Used to generate their electricity",
+        "value": 800,
+        "show": "nearly 800",
+        "note": "About 4.5 liters for every kilowatt-hour"
+      }
+    ]
+  },
+  "regions": {
+    "title": "Where data centers use electricity, 2024",
+    "unit": "share of the world total of 415 terawatt-hours",
+    "max": 50,
+    "suffix": "%",
+    "source": "International Energy Agency, April 2025.",
+    "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+    "rows": [
+      {
+        "label": "United States",
+        "value": 45,
+        "note": "About 187 terawatt-hours"
+      },
+      {
+        "label": "China",
+        "value": 25,
+        "note": "About 104 terawatt-hours"
+      },
+      {
+        "label": "Europe",
+        "value": 15,
+        "note": "About 62 terawatt-hours"
+      },
+      {
+        "label": "Everywhere else",
+        "value": 15,
+        "note": "The remainder"
+      }
+    ]
+  },
+  "nvidia": {
+    "title": "NVIDIA’s annual revenue",
+    "unit": "billion dollars, fiscal years ending in January",
+    "max": 225,
+    "prefix": "$",
+    "source": "NVIDIA annual results. Fiscal 2023 is derived from the growth rate the company reported for 2024.",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "rows": [
+      {
+        "label": "2023",
+        "value": 27,
+        "note": "ChatGPT was released near the end of this fiscal year"
+      },
+      {
+        "label": "2024",
+        "value": 60.9,
+        "note": "Up 126%"
+      },
+      {
+        "label": "2025",
+        "value": 130.5,
+        "note": "Up 114%"
+      },
+      {
+        "label": "2026",
+        "value": 215.9,
+        "note": "Up 65%"
+      }
+    ]
+  },
+  "a16z": {
+    "title": "How Andreessen Horowitz divided its new money",
+    "unit": "billion dollars, January 2026",
+    "max": 7,
+    "prefix": "$",
+    "source": "Andreessen Horowitz.",
+    "url": "https://a16z.com/why-did-we-raise-15b/",
+    "rows": [
+      {
+        "label": "Growth",
+        "value": 6.75,
+        "note": "Later-stage companies"
+      },
+      {
+        "label": "Other strategies",
+        "value": 3,
+        "note": "Not itemized in the announcement"
+      },
+      {
+        "label": "Applications",
+        "value": 1.7,
+        "note": "Software built on AI models"
+      },
+      {
+        "label": "Infrastructure",
+        "value": 1.7,
+        "note": "Developer tools, models, computing"
+      },
+      {
+        "label": "American Dynamism",
+        "value": 1.18,
+        "note": "Defense, aerospace, manufacturing"
+      },
+      {
+        "label": "Bio and health",
+        "value": 0.7,
+        "note": "Life sciences and care"
+      }
+    ]
+  },
+  "robots": {
+    "title": "Industrial robots installed in 2025",
+    "unit": "units",
+    "max": 370000,
+    "source": "International Federation of Robotics, World Robotics 2026.",
+    "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",
+    "rows": [
+      {
+        "label": "China",
+        "value": 354000,
+        "show": "354,000",
+        "note": "59% of the world total of 603,307"
+      },
+      {
+        "label": "European Union",
+        "value": 60500,
+        "show": "60,500",
+        "note": "Down 11% in a year"
+      },
+      {
+        "label": "Japan",
+        "value": 36219,
+        "show": "36,219",
+        "note": "Down 19% in a year"
+      },
+      {
+        "label": "Full-size humanoids, worldwide",
+        "value": 7000,
+        "show": "about 7,000",
+        "note": "Sold in 2025, and counted separately from industrial robots"
+      }
+    ]
+  },
+  "waymo": {
+    "title": "Waymo’s paid rides",
+    "unit": "per week",
+    "max": 520000,
+    "source": "Company figures reported by TechCrunch, March 2026.",
+    "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/",
+    "rows": [
+      {
+        "label": "May 2024",
+        "value": 50000,
+        "show": "50,000",
+        "note": "Mostly San Francisco, Phoenix and Los Angeles"
+      },
+      {
+        "label": "April 2025",
+        "value": 250000,
+        "show": "250,000",
+        "note": "Five times as many in under a year"
+      },
+      {
+        "label": "March 2026",
+        "value": 500000,
+        "show": "500,000",
+        "note": "Across ten cities"
+      }
+    ]
+  },
+  "correct": {
+    "title": "What one success costs",
+    "unit": "Dollars, cost per task divided by the share of tasks solved, GPT-6.3 Astra",
+    "max": 80,
+    "prefix": "$",
+    "source": "calculated from the table published by OpenAI, December 11, 2026",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "rows": [
+      {
+        "label": "Terminal-Bench 4.1",
+        "value": 6.54,
+        "note": "Coding tasks. $4.40 each, 67.3% solved"
+      },
+      {
+        "label": "FrontierCode-AA 2.0",
+        "value": 16.07,
+        "note": "Harder coding tasks. $7.78 each, 48.4%"
+      },
+      {
+        "label": "Harvey Legal Agent Benchmark",
+        "value": 75.54,
+        "note": "Legal work in several steps. $13.22 each, 17.5%"
+      }
+    ]
+  },
+  "taiwan": {
+    "title": "Two shares that depend on each other",
+    "unit": "Percent, as described by Tsai Ing-wen",
+    "max": 100,
+    "suffix": "%",
+    "source": "Taipei Times, October 9, 2026",
+    "url": "https://www.taipeitimes.com/News/front/archives/2026/10/09/2003865653",
+    "rows": [
+      {
+        "label": "AI computing in the United States",
+        "value": 75,
+        "show": "about 75",
+        "note": "Share of the world’s capacity"
+      },
+      {
+        "label": "AI servers made by Taiwanese companies",
+        "value": 90,
+        "show": "about 90",
+        "note": "Share of the servers used in those systems. They also make nearly all of the advanced chips"
+      }
+    ]
+  },
+  "brownsville": {
+    "title": "Wages went up. So did the front door.",
+    "unit": "Percent increase",
+    "max": 80,
+    "suffix": "%",
+    "source": "Texas Tribune, July 2026 (wages); CBS News, citing Zillow (house prices)",
+    "url": "https://www.texastribune.org/text/236591/",
+    "rows": [
+      {
+        "label": "Average weekly wage, Texas",
+        "value": 45,
+        "show": "+45",
+        "note": "The whole state, for comparison"
+      },
+      {
+        "label": "Average weekly wage, Brownsville area",
+        "value": 53,
+        "show": "+53",
+        "note": "The metropolitan area, over the years SpaceX has been there"
+      },
+      {
+        "label": "Average home price, Brownsville",
+        "value": 75,
+        "show": "+75",
+        "note": "From $112,705 in 2018 to $196,920 in 2026. The period differs from the wage figures"
+      }
+    ]
+  },
+  "overtakes": {
+    "title": "How many overtakes?",
+    "unit": "Number counted in one race",
+    "max": 352,
+    "source": "Reuters via TimesLIVE; estimate reported by Yahoo Sports",
+    "url": "https://www.timeslive.co.za/motoring/2026-11-24-f1-hails-las-vegas-success-after-record-overtakes-and-sold-out-crowd/",
+    "rows": [
+      {
+        "label": "Las Vegas 2026, official",
+        "value": 352,
+        "note": "Formula 1’s own count"
+      },
+      {
+        "label": "Las Vegas 2026, stricter count",
+        "value": 260,
+        "show": "about 260",
+        "note": "An outside estimate"
+      },
+      {
+        "label": "Zandvoort 2023",
+        "value": 186,
+        "note": "The previous record"
+      }
+    ]
+  },
+  "fares": {
+    "title": "The same trip, three ways",
+    "unit": "Dollars, Aria to Fontainebleau, one sample in August 2026",
+    "max": 22,
+    "prefix": "$",
+    "source": "Casinos.com, August 2026",
+    "url": "https://www.casinos.com/us/news/zoox-robotaxis-begin-paid-ride-service-across-las-vegas-strip",
+    "rows": [
+      {
+        "label": "Lyft",
+        "value": 15.95,
+        "note": "With a driver"
+      },
+      {
+        "label": "UberX",
+        "value": 18.74,
+        "note": "With a driver"
+      },
+      {
+        "label": "Zoox",
+        "value": 21.07,
+        "note": "Without"
+      }
+    ]
+  },
+  "o1": {
+    "title": "When the government asks for more",
+    "unit": "Percent of O petitions approved, October 2025 to June 2026",
+    "max": 100,
+    "suffix": "%",
+    "source": "Ashoori Law, from USCIS data",
+    "url": "https://www.ashoorilaw.com/blog/o1-visa-approval-rate/",
+    "rows": [
+      {
+        "label": "Decided without a request",
+        "value": 98.8,
+        "note": "The file was accepted or refused as submitted"
+      },
+      {
+        "label": "All petitions",
+        "value": 91.0,
+        "show": "91.0",
+        "note": "21,321 approved, 2,096 denied"
+      },
+      {
+        "label": "After a request for evidence",
+        "value": 66.8,
+        "note": "About one decision in four"
+      }
+    ]
+  }
 }

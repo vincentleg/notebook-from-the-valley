@@ -1,0 +1,9 @@
+---
+// 8 CFR 214.2(o)(3)(iii)(B), in plain words.
+const C = [['Awards', 'Nationally or internationally recognized prizes for excellence in the field.'], ['Membership', 'Associations that demand outstanding achievement, as judged by recognized experts.'], ['Press', 'Articles about the person and their work, in professional or major publications.'], ['Judging', 'Service as a judge of the work of others, on a panel or individually.'], ['Original contributions', 'Scientific, scholarly or business contributions of major significance.'], ['Scholarly articles', 'Written by the person, in professional journals or other major media.'], ['Critical role', 'Essential work for organizations with a distinguished reputation.'], ['High pay', 'A high salary or other remuneration, shown by contracts or other evidence.']];
+---
+<figure class="criteria" data-r>
+  <p class="c-title"><strong>The eight criteria</strong> <span>Three are the minimum. All of them are then weighed together.</span></p>
+  <ol>{C.map(([n, d], i) => <li style={`--i:${i}`}><b>{n}</b><span>{d}</span></li>)}</ol>
+  <figcaption>Summarized from <a href="https://www.law.cornell.edu/cfr/text/8/214.2">8 CFR 214.2(o)</a>. The wording of the regulation prevails. Comparable evidence may be accepted when a criterion does not fit the occupation.</figcaption>
+</figure>

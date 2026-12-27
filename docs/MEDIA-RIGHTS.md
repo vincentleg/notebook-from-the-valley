@@ -2,9 +2,9 @@
 
 | Material | Author | Status |
 |---|---|---|
-| 25 plates (8 of them article covers) and 4 open grounds | Drawn by code for this publication | Used |
-| 25 photographs and paintings | See the register below | Used under a free licence or in the public domain |
-| Coastline of the Bay map | Natural Earth, public domain | Used |
+| 32 plates (15 of them article covers) and 10 open grounds | Drawn by code for this publication | Used |
+| 40 photographs and paintings | See the register below | Used under a free licence or in the public domain |
+| Coastlines and borders of the maps | Natural Earth, public domain | Used |
 | Mark, favicon, social images | Made for this publication | Used |
 | Literata, Overpass | SIL Open Font License | Used |
 | Photograph at Google I/O (`I_O-scaled.png`) | Apparently Vincent Leguide | **Withheld until he confirms** he took it and is happy for his badge and the audience to be shown |
@@ -47,3 +47,18 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [yorktown](https://commons.wikimedia.org/wiki/File:Surrender_of_Lord_Cornwallis.jpg) | John Trumbull | Public domain | Cover: america-at-250-reflecting-on-independence-innovation-and-the-future |
 | [hp-garage](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_garage_and_house_exterior_in_Palo_Alto,_Silicon_Valley,_California_%28_HP_garage_%29.jpg) | Arild Finne Nybø | CC BY-SA 2.0 | Inside an article |
 | [golden-gate-1933](https://commons.wikimedia.org/wiki/File:View_of_early_Golden_Gate_Bridge_construction_around_Fort_Point,_1933.jpg) | National Park Service | Public domain | Inside an article |
+| [golden-gate-fog](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg) | Brocken Inaglory | CC BY-SA 3.0 | Cover: sixteen-months-in-silicon-valley |
+| [hoover-tower](https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_November_2012_003.jpg) | King of Hearts | CC BY-SA 3.0 | Cover: stanford-defcon-technology-and-national-security |
+| [googleplex](https://commons.wikimedia.org/wiki/File:Googleplex_-_June_2019_%285865%29.jpg) | Gregory Varnum | CC BY-SA 4.0 | Cover: an-endless-summer-at-googles-headquarters |
+| [moscone-west](https://commons.wikimedia.org/wiki/File:Moscone_Center,_San_Francisco_%282597721410%29.jpg) | Rob Young | CC BY 2.0 | Cover: inside-techcrunch-disrupt-2026 |
+| [palace-of-fine-arts](https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_-_San_Francisco,_CA_-_DSC02408.jpg) | Daderot | CC0 | Cover: vercel-ship-2026-building-for-the-agentic-web |
+| [starship](https://commons.wikimedia.org/wiki/File:Starship_SN9_Evening_Rays.jpg) | Jared Krahn | CC BY-SA 4.0 | Cover: starship-flight-15-from-south-texas |
+| [starbase-night](https://commons.wikimedia.org/wiki/File:SpaceX_Starship_before_IFT-5.jpg) | Steve Jurvetson | CC BY 2.0 | Inside an article |
+| [zoox](https://commons.wikimedia.org/wiki/File:Zoox_Autonomous_Robotaxi_-_San_Francisco_May_2025_%283%29.jpg) | 9yz | CC BY 4.0 | Cover: beyond-waymo-my-encounter-with-zoox |
+| [las-vegas-gp](https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_%2854942339969%29.jpg) | DHSgov | Public domain | Cover: las-vegas-where-formula-1-meets-technology |
+| [sharks](https://commons.wikimedia.org/wiki/File:Ice_hockey_at_SAP_Center_at_San_Jose_2025-04-16_1.jpg) | Yelderberry | CC BY-SA 4.0 | Cover: a-night-with-the-san-jose-sharks |
+| [thanksgiving](https://commons.wikimedia.org/wiki/File:Thanksgiving_Turkey,_with_cranberry_stuffing_2022.jpg) | Mark Miller | CC BY-SA 4.0 | Cover: an-american-thanksgiving-with-french-friends |
+| [ces](https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg) | Xuthoria | CC BY-SA 4.0 | Cover: from-ces-exhibitor-to-innovation-judge |
+| [trawlers](https://commons.wikimedia.org/wiki/File:Shrimping_trawlers_moored_in_an_Atlantic_Ocean_inlet_in_Brownsville,_Texas_LCCN2014630516.tif) | Carol M. Highsmith, Library of Congress | Public domain | Cover: brownsville-the-other-side-of-the-space-revolution |
+| [south-padre](https://commons.wikimedia.org/wiki/File:An_aerial_view_of_South_Padre_Island_with_people_parked_and_driving_on_the_beach_at_sunset.jpg) | Matthew T Rader | CC BY-SA 4.0 | Inside an article |
+| [ferry-building](https://commons.wikimedia.org/wiki/File:Ferry_Building_San_Francisco_from_Hyatt_Regency_with_R-Evolution_and_Bay_Bridge_2026_dllu.jpg) | Daniel Lu (dllu) | CC BY-SA 4.0 | Cover: what-thirty-hackathons-taught-me-about-silicon-valley |

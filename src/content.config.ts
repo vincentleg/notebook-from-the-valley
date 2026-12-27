@@ -16,6 +16,9 @@ const articles = defineCollection({
     author: reference('authors'),
     datePublished: z.coerce.date(),
     dateModified: z.coerce.date().optional(),
+    // When and where the thing described took place, for reports published later. Shown apart from the publication date, never instead of it.
+    eventDate: z.coerce.date().optional(),
+    eventLabel: z.string().max(80).optional(),
     // Date of a substantial rewrite. Shown to readers; the original date never moves.
     revised: z.coerce.date().optional(),
     topic: reference('topics'),
@@ -39,6 +42,9 @@ const authors = defineCollection({ loader: glob({ base: 'src/content/authors', p
 const pages = defineCollection({ loader: glob({ base: 'src/content/pages', pattern: '*.md' }), schema: z.object({ title: z.string(), description: z.string(), dateNote: z.string().optional() }) });
 const dossiers = defineCollection({
   loader: glob({ base: 'src/content/dossiers', pattern: '*.yaml' }),
-  schema: z.object({ title: z.string(), description: z.string(), intro: z.string(), articles: z.array(reference('articles')), strata: z.array(z.object({ name: z.string(), link: z.string(), quote: z.string(), article: reference('articles') })) }),
+  schema: z.object({ title: z.string(), description: z.string(), intro: z.string(), articles: z.array(reference('articles')), strata: z.array(z.object({ name: z.string(), link: z.string(), quote: z.string(), article: reference('articles') })).default([]),
+    // A dossier is either a cross-section (strata) or a chronology (entries, each of one of the declared kinds).
+    kinds: z.record(z.string(), z.string()).default({}),
+    entries: z.array(z.object({ date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/), label: z.string(), title: z.string(), text: z.string(), place: z.string(), kind: z.string(), article: reference('articles').optional() })).default([]) }),
 });
 export const collections = { articles, topics, authors, pages, dossiers };

@@ -23,7 +23,7 @@ Inks follow the colour code of US topographic maps, so colour carries meaning.
 | `--blue` | #1B6286 | Water | Civilization & Progress |
 | `--ink` / `--paper` | #16201C / #F6F7F2 | | Text and page |
 
-The initial proposal (Paper, Ink, Forest, Copper, Stone) informed the ink and the green; the cream was replaced by a cooler sheet so that four topic colours could work on it.
+The initial proposal (Paper, Ink, Forest, Copper, Stone) informed the ink and the green; the cream was replaced by a cooler sheet so that the topic colours could work on it. Since December 2026 there are ten: six inks were added in the same range of depth, each with a darker step (`--t-text`) for small text on its own tint.
 
 ## Type
 
@@ -79,3 +79,16 @@ One idea: **a line is traced, then the land rises to meet it.**
 ## Story components
 
 Available in any `.mdx` article without an import: `<Pull>`, `<Update>`, `<Photo id>`, `<Gallery id>`, `<Chart id>`, `<Timeline id>`, `<System />`, `<Latency />`, `<Placement />`, `<YcDeal />`, `<Healthspan />`, `<BayMap />`. Their data is in `src/data/`. Charts use one hue, start at zero and print every value and its source.
+
+## Added in December 2026
+
+| Component | What it does |
+|---|---|
+| `Journey` | Chronology of a dossier: month rail, filters by kind, map. A plain ordered list without JavaScript |
+| `TexasMap` | Cameron County, from Natural Earth (`scripts/maps/regions.mjs`) |
+| `Flight` | The two paths of Starship Flight 15, not to scale |
+| `Rework` | Cost of one correct result, with two invented models |
+| `Baseline` | One machine against three references, with invented figures |
+| `Criteria` | The eight O-1A criteria, summarized from the regulation |
+
+Invented figures are always announced as such in the caption.

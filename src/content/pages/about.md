@@ -7,15 +7,15 @@ Notebook from the Valley is an independent publication about the systems that sh
 
 It began in California. In August 2025 I moved from France to Silicon Valley expecting to find the center of artificial intelligence. What I found, in conference centers, lecture halls and conversations after panels, was a region talking about electricity, cooling, chips and land. That gap between what is visible and what holds it up became the subject of this publication.
 
-I left the Valley in December 2026. The name stays, because it is where the questions started. The field is now wider: Europe, the United States, and wherever the systems lead.
+I left the Valley in December 2026 and now write from France. The name stays, because it is where the questions started. The field is now wider: Europe, the United States, and wherever the systems lead.
 
 ## Vincent Leguide
 
 I am a French technology professional, entrepreneur and independent writer. My work has centered on the physical side of computing: sustainable data centers, immersion cooling, heat recovery, GPU servers, edge computing and on-premise AI, and on developing that business internationally.
 
-During my time in California I took part in CES, NVIDIA GTC, Google I/O and Dell Technologies World, along with hackathons, university conferences and several hundred smaller gatherings around San Francisco and Stanford.
+During my time in California I took part in CES, NVIDIA GTC, Google I/O and Dell Technologies World, then TechCrunch Disrupt, Vercel Ship and Stanford DEFCON, along with about thirty hackathons and several hundred smaller gatherings around San Francisco and Stanford. The [chronology of those sixteen months](/dossiers/sixteen-months-in-silicon-valley/) links each of them to what I wrote.
 
-I serve as an innovation judge for the CES Innovation Awards 2027 and served as one for the Globee Awards 2026. I am part of the Climatebase Fellowship. I am also the founder of CORE, a project exploring collective intelligence between people and AI agents.
+I served as a judge for the CES Innovation Awards 2027 and the Globee Awards 2026. I am part of the Climatebase Fellowship. I am also the founder of CORE, a project exploring collective intelligence between people and AI agents.
 
 ## How to read what I write
 

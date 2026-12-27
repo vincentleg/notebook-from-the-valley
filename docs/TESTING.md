@@ -11,26 +11,25 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
-## Results, 27 December 2026 (second version)
+## Results, 27 December 2026 (winter edition, 46 articles)
 
-- Unit: 9 passed. Browser: 151 passed, 1 skipped by design (Safari does not tab to links by default).
+- Unit: 12 passed. Browser: 191 passed, 1 skipped by design (Safari does not tab to links by default).
 
-Lighthouse, default settings, headless Chrome, local build served by `npm run preview`, one run each. Performance, accessibility and best practices scored 100 on all eight.
+Lighthouse, default settings, headless Chrome, local build, one run each. Accessibility and best practices scored 100 on all nine; performance scored 100 on eight and 99 on the analysis.
 
-| Page | Device | LCP | CLS | TBT | Transfer |
-|---|---|---|---|---|---|
-| Home | Mobile | 1.58 s | 0 | 38 ms | 385 KB |
-| Home | Desktop | 0.36 s | 0 | 0 ms | 484 KB |
-| Physical AI | Mobile | 1.58 s | <0.001 | 9 ms | 247 KB |
-| Physical AI | Desktop | 0.37 s | <0.001 | 0 ms | 247 KB |
-| Why infrastructure | Mobile | 1.28 s | <0.001 | 0 ms | 224 KB |
-| Why infrastructure | Desktop | 0.32 s | <0.001 | 0 ms | 224 KB |
-| Second age of engineering | Mobile | 1.28 s | <0.001 | 0 ms | 763 KB |
-| Second age of engineering | Desktop | 0.36 s | <0.001 | 0 ms | 648 KB |
+| Page | Device | LCP | TBT | Transfer |
+|---|---|---|---|---|
+| Home | Mobile | 1.2 s | 50 ms | 382 KB |
+| Home | Desktop | 0.3 s | 0 ms | 508 KB |
+| Dossier, sixteen months | Mobile | 0.8 s | 0 ms | 202 KB |
+| Dossier, sixteen months | Desktop | 0.2 s | 0 ms | 202 KB |
+| Starship report | Mobile | 1.1 s | 0 ms | 260 KB |
+| Starship report | Desktop | 0.3 s | 0 ms | 321 KB |
+| Archive | Mobile | 0.8 s | 0 ms | 182 KB |
+| Archive | Desktop | 0.2 s | 0 ms | 182 KB |
+| GPT-6 analysis | Mobile | 1.1 s | not recorded | not recorded |
 
-SEO scores 69 on previews because they ask not to be indexed. The same pages built with `PUBLIC_SITE_ENV=production` score 100 (home and Physical AI measured).
-
-Photographs and motion have a cost: the first version of the home page loaded in 0.98 s on mobile, with 225 KB.
+Layout shift was 0 on the eight pages where it was recorded. SEO scores 66 to 69 on previews, only because they ask not to be indexed.
 
 These are laboratory figures from one computer, not field data. INP needs real visitors.
 

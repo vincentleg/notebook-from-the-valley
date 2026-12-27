@@ -1,10 +1,12 @@
 {
-  "lead": "why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era",
-  "focus": ["the-rise-of-physical-ai", "we-are-living-through-the-second-age-of-engineering", "waymo-the-first-time-i-felt-like-i-was-living-in-the-future"],
-  "dossier": "the-systems-beneath-ai",
+  "lead": "sixteen-months-in-silicon-valley",
+  "focus": ["starship-flight-15-from-south-texas", "from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work", "beyond-waymo-my-encounter-with-zoox"],
+  "dossier": "sixteen-months-in-silicon-valley",
+  "systems": "the-systems-beneath-ai",
   "latestCount": 5,
-  "infrastructure": ["cloud-edge-and-the-new-geography-of-intelligence", "ai-energy-and-water-the-sustainability-challenge-nobody-talks-about", "the-future-will-not-run-entirely-in-the-cloud", "building-ai-infrastructure-between-europe-and-silicon-valley"],
-  "field": ["visiting-apple-park-where-vision-becomes-reality", "luma-the-app-that-taught-me-how-silicon-valley-really-works", "in-silicon-valley-networking-is-the-new-nightlife"],
+  "infrastructure": ["why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era", "ai-energy-and-water-the-sustainability-challenge-nobody-talks-about", "cloud-edge-and-the-new-geography-of-intelligence", "building-ai-infrastructure-between-europe-and-silicon-valley"],
+  "country": ["brownsville-the-other-side-of-the-space-revolution", "prometheus-in-the-shadow-of-starship", "las-vegas-where-formula-1-meets-technology"],
+  "field": ["a-night-with-the-san-jose-sharks", "an-endless-summer-at-googles-headquarters", "an-american-thanksgiving-with-french-friends"],
   "profiles": ["fei-fei-li-the-godmother-of-ai", "sam-altman-the-face-of-the-ai-era", "y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval"],
-  "progress": ["the-people-who-build-civilization-rarely-become-famous", "longevity-and-the-rise-of-the-human-operating-system"]
+  "progress": ["the-people-who-build-civilization-rarely-become-famous", "we-are-living-through-the-second-age-of-engineering"]
 }
