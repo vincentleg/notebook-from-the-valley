@@ -22,8 +22,10 @@ import { SITE_NAME } from '@/lib/content';
     if (!q) { list.replaceChildren(); status.textContent = ''; return; }
     try {
       const r = await (await load()).debouncedSearch(q, {}, wait); if (!r || q !== input.value.trim()) return;
-      const hits = await Promise.all(r.results.slice(0, 20).map((x) => x.data())); if (q !== input.value.trim()) return;
-      status.textContent = hits.length ? `${r.results.length} ${r.results.length === 1 ? 'result' : 'results'} for “${q}”` : `Nothing found for “${q}”. Try a broader word, such as energy or robotics.`;
+      // Pagefind shortens an unknown word until something matches, down to one letter. A match must keep at least the first three.
+      const stems = q.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.map((w) => w.slice(0, 3)) ?? [], near = (h: Hit) => { const m = [...`${h.excerpt} <mark>${h.meta.title}</mark>`.matchAll(/<mark>(.*?)<\/mark>/g)].map((x) => x[1].toLowerCase()).join(' '); return stems.some((t) => m.includes(t)); };
+      const all = await Promise.all(r.results.map((x) => x.data())), hits = all.filter(near).slice(0, 20), total = all.filter(near).length; if (q !== input.value.trim()) return;
+      status.textContent = hits.length ? `${total} ${total === 1 ? 'result' : 'results'} for “${q}”` : `Nothing found for “${q}”. Try a broader word, such as energy or robotics.`;
       list.replaceChildren(...hits.map((h) => { const li = document.createElement('li'), t = document.createElement('h2'), a = document.createElement('a'), p = document.createElement('p'), m = document.createElement('p');
         a.href = h.url; a.textContent = h.meta.title; t.append(a); p.className = 'excerpt'; p.innerHTML = h.excerpt; m.className = 'meta'; m.textContent = [h.filters.format?.[0], h.filters.topic?.[0]].filter(Boolean).join(', '); li.append(t, p, m); return li; }));
     } catch { status.textContent = 'Search could not load. The archive lists every article.'; }

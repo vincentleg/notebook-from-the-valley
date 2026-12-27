@@ -1,0 +1,6 @@
+---
+import data from '@/data/timelines.json';
+interface Props { id: keyof typeof data }
+const t = data[Astro.props.id];
+---
+<figure class="timeline" data-r><figcaption>{t.label}</figcaption><ol>{t.items.map(([d, x], i) => <li style={`--i:${i}`}><b>{d}</b><span>{x}</span></li>)}</ol></figure>

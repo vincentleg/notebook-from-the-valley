@@ -5,7 +5,23 @@ import Plate from '@/components/editorial/Plate.astro';
 import Card from '@/components/editorial/Card.astro';
 import Share from '@/components/article/Share.astro';
 import { published, related, url, minutes, longDate, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
+import { coverOf } from '@/lib/photos';
 import { presentBody } from '@/lib/html';
+import Rise from '@/components/story/Rise.astro';
+import Pull from '@/components/story/Pull.astro';
+import Update from '@/components/story/Update.astro';
+import Photo from '@/components/story/Photo.astro';
+import Gallery from '@/components/story/Gallery.astro';
+import Timeline from '@/components/story/Timeline.astro';
+import System from '@/components/story/System.astro';
+import Latency from '@/components/story/Latency.astro';
+import Placement from '@/components/story/Placement.astro';
+import YcDeal from '@/components/story/YcDeal.astro';
+import Healthspan from '@/components/story/Healthspan.astro';
+import BayMap from '@/components/story/BayMap.astro';
+import Chart from '@/components/charts/Chart.astro';
+import '@/styles/story.css';
+const parts = { Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
 
 export async function getStaticPaths() {
   const all = await published();
@@ -15,7 +31,7 @@ interface Props { article: Article; all: Article[]; newer?: Article; older?: Art
 const { article: a, all, newer, older } = Astro.props, d = a.data;
 const topic = (await getEntry(d.topic))!, author = (await getEntry(d.author))!, secondary = await Promise.all(d.secondaryTopics.map((t) => getEntry(t)));
 const { Content, headings } = await render(a), html = a.rendered && a.filePath?.endsWith('.md') ? presentBody(a.rendered.html, (a.body ?? '').length > 4200 ? d.pullQuote : undefined) : null;
-const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.png`;
+const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.png`;
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
 const person = { '@type': 'Person', '@id': new URL('/about/#vincent-leguide', Astro.site).href, name: author.data.name, url: author.data.url, sameAs: author.data.sameAs };
 const jsonLd = [
@@ -23,28 +39,29 @@ const jsonLd = [
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: topic.data.title, item: new URL(`/topics/${topic.id}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: d.title, item: canonical }] },
 ];
 ---
-<Base title={`${d.seo?.title ?? d.title} | ${SITE_NAME}`} description={d.seo?.description ?? d.description} image={og} imageAlt={d.cover?.alt ?? (plate.alt || d.title)} type="article" published={d.datePublished} modified={updated} section={topic.data.title} tags={d.tags} jsonLd={jsonLd} topic={d.topic.id} bodyClass={`is-article fmt-${d.format}`} noindex={d.status === 'draft'}>
+<Base title={`${d.seo?.title ?? d.title} | ${SITE_NAME}`} description={d.seo?.description ?? d.description} image={og} imageAlt={cover?.alt ?? (plate.alt || d.title)} type="article" published={d.datePublished} modified={updated} section={topic.data.title} tags={d.tags} jsonLd={jsonLd} topic={d.topic.id} bodyClass={`is-article fmt-${d.format}`} noindex={d.status === 'draft'}>
   <div class="progress-line" aria-hidden="true"></div>
   <article class="story" data-pagefind-body>
-    <header class:list={['story-head', plate.dark && 'plate-dark']}>
+    <header class:list={['story-head', !cover && plate.dark && 'plate-dark']}>
       <div class="story-title">
         <p class="kicker"><a href={`/topics/${topic.id}/`} data-pagefind-filter="topic">{topic.data.title}</a><span class="vh" data-pagefind-filter="format">{FORMATS[d.format]}</span></p>
-        <h1>{d.title}</h1>
+        <h1><Rise text={d.title} /></h1>
         <p class="standfirst">{d.description}</p>
-        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time> <span>{minutes(a)} min read</span></p>
+        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time> <span>{minutes(a)} min read</span>{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
       </div>
       <figure class="story-plate">
-        <Plate article={a} eager />
-        {d.cover && <figcaption>{d.cover.caption} <span>{d.cover.aiGenerated ? 'AI-generated illustration' : 'Photograph'}: {d.cover.credit}</span></figcaption>}
+        <Plate article={a} eager sizes={d.format === 'essay' ? '(min-width: 62rem) 60rem, 100vw' : d.format === 'field-note' ? '(min-width: 62rem) 34vw, 100vw' : '(min-width: 62rem) 55vw, 100vw'} />
+        {cover && <figcaption>{cover.caption}{cover.survey && ' Survey lines added by the publication.'} <span class="credit">{cover.kind}: {cover.source ? <a href={cover.source}>{cover.credit}</a> : cover.credit}, {cover.licence}</span></figcaption>}
       </figure>
     </header>
     <div class="story-body">
       {toc.length >= 4 && <nav class="toc" aria-labelledby="toc-h" data-pagefind-ignore><h2 id="toc-h">In this article</h2><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
-      <div class="prose">{html ? <Fragment set:html={html} /> : <Content />}</div>
+      <div class="prose">{html ? <Fragment set:html={html} /> : <Content components={parts} />}</div>
       {d.sources.length > 0 && <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.publisher && `, ${s.publisher}`}</li>)}</ol></section>}
       {d.editorNote && <p class="ednote">{d.editorNote}</p>}
       <footer class="story-foot" data-pagefind-ignore>
-        {updated && <p class="updated">First published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time>. Last updated <time datetime={updated.toISOString()}>{longDate(updated)}</time>.</p>}
+        {d.revised && <p class="updated" id="version">First published {longDate(d.datePublished)}{d.originalTitle && <>, as “{d.originalTitle.replace(/\.$/, '')}”</>}. Rewritten on {longDate(d.revised)} with further reporting and sources. Later developments are marked as updates, and the first version is kept.</p>}
+        {updated && !d.revised && <p class="updated">First published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time>. Last updated <time datetime={updated.toISOString()}>{longDate(updated)}</time>.</p>}
         <Share title={d.title} url={canonical} />
         <div class="author"><p><strong>{author.data.name}</strong> {author.body?.replace(author.data.name, '')}</p><p><a href="/about/">About the author</a></p></div>
         {secondary.length > 0 && <p class="also">Also in {secondary.map((t, i) => <>{i > 0 && ', '}<a href={`/topics/${t!.id}/`}>{t!.data.title}</a></>)}</p>}

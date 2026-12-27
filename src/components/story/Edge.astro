@@ -1,0 +1,10 @@
+---
+// The boundary between two sections of the front page: a hillside in the colour of the section below, with its contours traced above it.
+import { profile } from '@/lib/survey';
+interface Props { seed?: number; lines?: number; class?: string }
+const { seed = 1, lines = 4, class: c } = Astro.props, h = 120;
+---
+<svg class:list={['edge', c]} data-r viewBox={`0 0 1000 ${h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="edge-land" d={`${profile(seed, h)}L1000 ${h + 2}L0 ${h + 2}Z`} />
+  {Array.from({ length: lines }, (_, k) => <path class="edge-line trace" style={`--i:${k}`} pathLength="1" d={profile(seed, h, k + 1)} />)}
+</svg>

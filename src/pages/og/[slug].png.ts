@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import satori from 'satori';
 import sharp from 'sharp';
 import type { APIContext } from 'astro';
+import { photos } from '@/lib/photos';
 import { published, plateFor, inkOf, SITE_NAME, TAGLINE, type Article } from '@/lib/content';
 
 const font = (p: string) => fs.readFile(`node_modules/@fontsource/${p}`);
@@ -10,6 +11,11 @@ export async function getStaticPaths() {
   return [{ params: { slug: 'default' }, props: {} }, ...(await published()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }))];
 }
 const el = (type: string, style: object, children?: unknown) => ({ type, props: { style, children } });
+/** Cover crop around the photograph's focal point. */
+async function cropped(file: string, fx: number, w = 580, h = 630) {
+  const m = await sharp(file).metadata(), k = Math.max(w / m.width, h / m.height), W = Math.ceil(m.width * k), H = Math.ceil(m.height * k);
+  return sharp(file).resize(W, H).extract({ left: Math.round((W - w) * fx), top: Math.round((H - h) * 0.4), width: w, height: h }).png().toBuffer();
+}
 export async function GET({ props }: APIContext) {
   const a = (props as { a?: Article }).a, title = a?.data.title ?? TAGLINE, ink = a ? inkOf(a.data.topic.id).ink : '#16201C';
   const slug = a ? plateFor(a).slug : 'these-are-my-notes-from-the-valley';
@@ -19,7 +25,8 @@ export async function GET({ props }: APIContext) {
     el('div', { display: 'flex', fontFamily: 'Literata', fontSize: title.length > 85 ? 38 : title.length > 55 ? 46 : 54, lineHeight: 1.14, letterSpacing: '-0.015em' }, title),
     el('div', { display: 'flex', fontFamily: 'Overpass', fontSize: 22, color: a ? ink : '#16201C' }, a ? 'Vincent Leguide' : 'notebookfromthevalley.com'),
   ]) as never, { width: 620, height: 630, fonts });
-  const plate = await sharp(`src/assets/plates/${slug}.svg`, { density: 110 }).resize(580, 630, { fit: 'cover' }).png().toBuffer();
-  const png = await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#F6F7F2' } }).composite([{ input: Buffer.from(svg), left: 0, top: 0 }, { input: plate, left: 620, top: 0 }]).png({ palette: true, colours: 128 }).toBuffer();
+  const id = a?.data.photo, focus = id ? photos[id].focus?.split(' ')[0] : undefined;
+  const plate = id ? await cropped(`src/assets/photos/${photos[id].file}`, parseFloat(focus ?? '50') / 100) : await sharp(`src/assets/plates/${slug}.svg`, { density: 110 }).resize(580, 630, { fit: 'cover' }).png().toBuffer();
+  const png = await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#F6F7F2' } }).composite([{ input: Buffer.from(svg), left: 0, top: 0 }, { input: plate, left: 620, top: 0 }]).png({ palette: true, colours: id ? 256 : 128, dither: id ? 0.8 : 0 }).toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'content-type': 'image/png' } });
 }

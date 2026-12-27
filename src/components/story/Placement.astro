@@ -1,0 +1,7 @@
+---
+// Four common jobs and where each one usually belongs. A summary of the article's argument, not a measurement.
+const rows = [['Stop a robot arm near a person', 0], ['Spot a faulty part on a line', 1], ['Read a patient’s scan', 1, 2], ['Answer a question in a chat window', 3], ['Train a very large model', 3]] as const, places = ['In the machine', 'On site', 'In the region', 'In the cloud'];
+---
+<figure class="placement" data-r><table><caption><strong>Where the work usually belongs</strong> <span>The author’s assessment, for typical cases</span></caption>
+  <thead><tr><th scope="col"><span class="vh">Job</span></th>{places.map((p) => <th scope="col">{p}</th>)}</tr></thead>
+  <tbody>{rows.map(([job, ...at], i) => <tr style={`--i:${i}`}><th scope="row">{job}</th>{places.map((p, k) => <td>{(at as readonly number[]).includes(k) && <span class="pl-dot"><span class="vh">{p}</span></span>}</td>)}</tr>)}</tbody></table></figure>

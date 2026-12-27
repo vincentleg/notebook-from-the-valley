@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import Edge from '../story/Edge.astro';
 import Mark from '../editorial/Mark.astro';
 const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 ---
+<Edge seed={7.9} class="e-wood on-paper foot-edge" />
 <footer class="site-foot">
   <div class="foot-id"><Mark size={56} /><p class="foot-name">Notebook from the Valley</p><p>To understand the future, we must understand the systems that make it possible.</p></div>
   <nav aria-label="Topics"><ul>{topics.map((t) => <li><a href={`/topics/${t.id}/`}>{t.data.title}</a></li>)}<li><a href="/dossiers/the-systems-beneath-ai/">Dossier: The systems beneath AI</a></li></ul></nav>

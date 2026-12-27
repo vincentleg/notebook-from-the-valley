@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '@/lib/photos';
+import galleries from '@/data/galleries.json';
+interface Props { id: keyof typeof galleries }
+const g = galleries[Astro.props.id], list = g.photos.map(photo), n = list.length;
+---
+<section class="gallery" aria-label={`Photographs: ${g.label}`}>
+  <div class="g-head"><p class="g-title">{g.label}</p><div class="g-nav"><button type="button" data-g="-1" aria-label="Previous photograph" hidden>←</button><button type="button" data-g="1" aria-label="Next photograph" hidden>→</button></div></div>
+  <ol class="g-strip" tabindex="0" aria-label="Scroll sideways to see all photographs">
+    {list.map((p, i) => <li style={`--ar:${p.width / p.height}`}><figure><button type="button" class="g-open" aria-label={`Enlarge: ${p.caption}`}><Image src={p.src} alt={p.alt} widths={[600, 1000, 1600]} sizes="(min-width: 60rem) 50rem, 88vw" loading="lazy" /></button><figcaption><span class="g-n">{i + 1} of {n}</span> {p.caption} <span class="credit">{p.kind}: <a href={p.source}>{p.credit}</a>, {p.licence}</span></figcaption></figure></li>)}
+  </ol>
+  <dialog class="g-view" aria-label={g.label}><button type="button" class="g-close" autofocus>Close</button><div class="g-stage"></div></dialog>
+</section>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const g of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const strip = g.querySelector<HTMLElement>('.g-strip')!, items = [...strip.children] as HTMLElement[], nav = [...g.querySelectorAll<HTMLButtonElement>('[data-g]')], view = g.querySelector<HTMLDialogElement>('dialog')!, stage = g.querySelector<HTMLElement>('.g-stage')!;
+    const at = () => { const x = strip.scrollLeft; return items.reduce((b, el, i) => (Math.abs(el.offsetLeft - items[0].offsetLeft - x) < Math.abs(items[b].offsetLeft - items[0].offsetLeft - x) ? i : b), 0); };
+    const sync = () => { nav[0].disabled = strip.scrollLeft < 8; nav[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; };
+    const go = (i: number) => strip.scrollTo({ left: items[Math.max(0, Math.min(items.length - 1, i))].offsetLeft - items[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+    nav.forEach((b) => { b.hidden = false; b.addEventListener('click', () => go(at() + Number(b.dataset.g))); });
+    strip.addEventListener('scroll', sync, { passive: true }); sync();
+    let now = 0; const show = (i: number) => { now = (i + items.length) % items.length; const f = items[now].querySelector('figure')!.cloneNode(true) as HTMLElement, img = f.querySelector('img')!; img.sizes = '100vw'; img.loading = 'eager'; f.querySelector('button')!.replaceWith(img); stage.replaceChildren(f); };
+    items.forEach((el, i) => el.querySelector('.g-open')!.addEventListener('click', () => { show(i); view.showModal(); }));
+    view.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(now + 1); if (e.key === 'ArrowLeft') show(now - 1); });
+    view.addEventListener('click', (e) => { if (e.target === view || (e.target as HTMLElement).closest('.g-close')) view.close(); });
+    view.addEventListener('close', () => { stage.replaceChildren(); go(now); });
+  }
+</script>

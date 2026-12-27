@@ -1,0 +1,6 @@
+---
+// Words that come up into place, one after another. The text stays a single, ordinary string for readers and assistive technology.
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+{words.map((w, i) => <Fragment><span class="w" style={`--i:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</Fragment>)}

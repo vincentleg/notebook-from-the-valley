@@ -1,0 +1,15 @@
+---
+// $125,000 for 7%, plus $375,000 that converts at the next round's price. Later dilution is left out, and the note says so.
+---
+<figure class="tool deal">
+  <p class="c-title"><strong>What the $500,000 costs</strong> <span>Move the price of the next round</span></p>
+  <label for="deal-v">Value of the company when the next investors arrive: <b id="deal-o">$15 million</b></label>
+  <input id="deal-v" type="range" min="3" max="60" step="1" value="15" />
+  <div class="deal-bar" aria-hidden="true"><i class="d-a"></i><i class="d-b"></i></div>
+  <p class="l-out" role="status"><span><b>7%</b> for the first $125,000</span> <span><b id="deal-b">2.5%</b> for the next $375,000</span> <span><b id="deal-t">9.5%</b> in all</span></p>
+  <figcaption>A simplified calculation from <a href="https://www.ycombinator.com/deal">YC’s published terms</a>: $375,000 divided by the valuation, added to 7%. It ignores the dilution caused by the new round itself.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.deal')) { const i = t.querySelector('input')!, set = (id: string, v: string) => (t.querySelector(`#${id}`)!.textContent = v);
+    const run = () => { const v = Number(i.value), b = 37.5 / v; i.setAttribute('aria-valuetext', `$${v} million`); set('deal-o', `$${v} million`); set('deal-b', `${b.toFixed(1)}%`); set('deal-t', `${(7 + b).toFixed(1)}%`); t.style.setProperty('--b', String(b)); }; i.addEventListener('input', run); run(); }
+</script>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import Rise from '@/components/story/Rise.astro';
 import Card from '@/components/editorial/Card.astro';
 import { published, SITE_NAME, type Article } from '@/lib/content';
 export async function getStaticPaths() {
@@ -11,7 +12,7 @@ interface Props { t: CollectionEntry<'topics'>; list: Article[]; also: Article[]
 const { t, list, also } = Astro.props;
 ---
 <Base title={`${t.data.title} | ${SITE_NAME}`} description={t.data.description} topic={t.id}>
-  <header class="topic-head"><div class="wrap"><h1>{t.data.title}</h1><p>{t.data.description}</p></div></header>
+  <header class="topic-head"><div class="wrap"><h1><Rise text={t.data.title} /></h1><p>{t.data.description}</p></div></header>
   <div class="wrap topic-list">
     {list[0] && <Card article={list[0]} as="h2" size="xl" plate="3/2" eager class="t-lead" />}
     <div class="t-rest">{list.slice(1).map((a) => <Card article={a} as="h2" size="m" plate="3/2" />)}</div>

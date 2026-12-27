@@ -1,0 +1,18 @@
+---
+// Coastline: Natural Earth, public domain. The line about each town is a simplification; Vincent should confirm it.
+import map from '@/data/bay.json';
+const side: Record<string, [number, string]> = { 'Palo Alto': [-14, 'end'], Stanford: [30, 'end'], 'Mountain View': [-4, 'start'], Sunnyvale: [40, 'end'], 'San Jose': [-26, 'middle'] };
+// The road keeps to the peninsula: San Mateo and Redwood City are passed, not named.
+const road = [map.towns[0].at, [351, 508], [459, 626], ...map.towns.slice(1).filter((t) => t.name !== 'Stanford').map((t) => t.at)];
+---
+<figure class="bay wide" data-r>
+  <svg viewBox={`0 60 ${map.w} ${map.h - 90}`} role="img" aria-label="Map of San Francisco Bay showing San Francisco in the north, then Palo Alto, Stanford, Mountain View, Sunnyvale and San Jose toward the south.">
+    <rect y="60" width={map.w} height={map.h} class="bay-sea" />
+    {[34, 22, 11].map((w, i) => <path class="bay-depth" style={`--i:${i}`} stroke-width={w} d={map.land} />)}
+    <path class="bay-land" d={map.land} />
+    <path class="bay-road trace" pathLength="1" d={`M${road.map((p) => p.join(' ')).join('L')}`} />
+    {map.towns.map((t, i) => { const [dy, anchor] = side[t.name] ?? [8, 'start']; return <g class="bay-town" style={`--i:${i}`}><circle cx={t.at[0]} cy={t.at[1]} r="9" /><text x={t.at[0] + (anchor === 'end' ? -20 : anchor === 'middle' ? 0 : 20)} y={t.at[1] + dy} text-anchor={anchor}>{t.name}</text></g>; })}
+  </svg>
+  <div class="bay-key"><p class="c-title"><strong>Eighty kilometers of evenings</strong> <span>What each place tends to host</span></p><dl>{map.towns.map((t) => <div><dt>{t.name}</dt><dd>{t.what}</dd></div>)}</dl></div>
+  <figcaption>A simplified guide to go with this article. Coastline: Natural Earth.</figcaption>
+</figure>

@@ -1,0 +1,27 @@
+---
+// What one request depends on, from the model down to the power station. Links are drawn from the data; choosing a part lights what it rests on.
+import nodes from '@/data/system.json';
+const pos = Object.fromEntries(nodes.map((n) => { const [r, c, s] = n.at; return [n.id, [s === 3 ? 50 : c === 1 ? 25 : 75, ((r - 0.5) / 6) * 100]]; }));
+const links = nodes.flatMap((n) => n.to.map((t) => ({ from: n.id, to: t, d: ((a, b) => `M${a[0]} ${a[1]}C${a[0]} ${(a[1] + b[1]) / 2} ${b[0]} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}`)(pos[n.id], pos[t]) })));
+---
+<figure class="system" data-r>
+  <p class="c-title"><strong>What one request rests on</strong> <span class="s-hint">Choose a part to see its role and its timetable</span></p>
+  <div class="sys-in">
+    <div class="sys-map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{links.map((l) => <path data-from={l.from} data-to={l.to} d={l.d} />)}</svg>
+      {nodes.map((n) => <details name="system" open={n.id === 'model'} data-id={n.id} data-to={n.to.join(' ')} style={`grid-row:${n.at[0]};grid-column:${n.at[1]}/span ${n.at[2] === 3 ? 2 : 1}`}><summary>{n.name}</summary><div class="sys-text"><p class="sys-time">{n.time}</p><p>{n.text}</p></div></details>)}
+    </div>
+    <div class="sys-panel" role="status"></div>
+  </div>
+</figure>
+<script>
+  // Without JavaScript the parts are ordinary disclosure elements. With it, the description moves to one panel beside the diagram.
+  for (const s of document.querySelectorAll<HTMLElement>('.system')) {
+    const parts = [...s.querySelectorAll('details')], panel = s.querySelector<HTMLElement>('.sys-panel')!, by = new Map(parts.map((p) => [p.dataset.id!, p])); s.classList.add('is-live');
+    const pick = (id: string) => { const on = new Set<string>(), walk = (k: string) => { if (on.has(k)) return; on.add(k); by.get(k)!.dataset.to!.split(' ').filter(Boolean).forEach(walk); }; walk(id);
+      for (const p of parts) { p.classList.toggle('on', on.has(p.dataset.id!)); p.classList.toggle('now', p.dataset.id === id); p.querySelector('summary')!.setAttribute('aria-current', String(p.dataset.id === id)); }
+      for (const l of s.querySelectorAll<SVGPathElement>('path')) l.classList.toggle('on', on.has(l.dataset.from!));
+      const h = document.createElement('p'); h.className = 'sys-name'; h.textContent = by.get(id)!.querySelector('summary')!.textContent; panel.replaceChildren(h, ...[...by.get(id)!.querySelector('.sys-text')!.cloneNode(true).childNodes]); };
+    for (const p of parts) p.querySelector('summary')!.addEventListener('click', (e) => { e.preventDefault(); pick(p.dataset.id!); }); pick('model');
+  }
+</script>

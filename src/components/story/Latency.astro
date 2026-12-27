@@ -1,0 +1,18 @@
+---
+// Light in fiber covers about 200 km per millisecond. The slider applies that floor to a distance and shows what a moving car does meanwhile.
+const places = [['Same building', 0.1], ['Same city', 30], ['Paris to Frankfurt', 480], ['Paris to Virginia', 6200], ['Paris to California', 8950]] as const;
+---
+<figure class="tool latency" data-km="6200">
+  <p class="c-title"><strong>The fastest answer physics allows</strong> <span>Choose where the model runs</span></p>
+  <fieldset class="chips"><legend class="vh">Distance to the server</legend>{places.map(([l, km], i) => <label><input type="radio" name="km" value={km} checked={i === 3} /><span>{l}</span></label>)}</fieldset>
+  <div class="l-line" aria-hidden="true"><i class="l-dot"></i><span>You</span><span>Server</span></div>
+  <p class="l-out" role="status"><span><b id="l-km">6,200 km</b> away</span> <span><b id="l-ms">62 ms</b> there and back</span> <span><b id="l-car">0.9 m</b> covered by a car at 50 km/h</span></p>
+  <figcaption>Calculated from the speed of light in glass fiber, about 200 kilometers per millisecond, in a straight line. Real networks are slower. Distances are approximate.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.latency')) {
+    const set = (id: string, v: string) => (t.querySelector(`#${id}`)!.textContent = v), num = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: v < 1 ? 3 : v < 10 ? 1 : 0 });
+    const run = () => { const km = Number(t.querySelector<HTMLInputElement>('input:checked')!.value), ms = km / 100, m = (ms / 1000) * (50 / 3.6); set('l-km', km < 1 ? `${km * 1000} m` : `${num(km)} km`); set('l-ms', `${num(ms)} ms`); set('l-car', m < 0.01 ? `${num(m * 1000)} mm` : m < 1 ? `${num(m * 100)} cm` : `${num(m)} m`); t.style.setProperty('--t', `${Math.max(0.35, Math.min(4, ms / 22))}s`); };
+    t.addEventListener('change', run); run();
+  }
+</script>
