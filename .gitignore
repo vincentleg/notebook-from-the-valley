@@ -35,3 +35,4 @@ lighthouse-reports/
 .vscode/
 *.log
 *.tsbuildinfo
+test-results-content/

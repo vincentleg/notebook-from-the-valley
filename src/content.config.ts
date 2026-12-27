@@ -6,7 +6,7 @@ const FORMATS = ['essay', 'analysis', 'field-note', 'profile', 'report', 'readin
 
 const articles = defineCollection({
   // drafts/ is ignored by Git and only read by `npm run dev`; it can never reach a build.
-  loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV ? ['drafts/*.{md,mdx}'] : [])], generateId: ({ data }) => String(data.slug) }),
+  loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV ? ['drafts/*.{md,mdx}'] : []), ...(process.env.TEST_CONTENT_DIR ? [`${process.env.TEST_CONTENT_DIR}/*.md`] : [])], generateId: ({ data }) => String(data.slug) }),
   schema: ({ image }) => z.object({
     title: z.string().min(5).max(140),
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
