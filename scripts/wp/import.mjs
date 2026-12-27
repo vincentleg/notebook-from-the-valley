@@ -32,7 +32,7 @@ td.addRule('br', { filter: 'br', replacement: () => '\\\n' });
 export const toMarkdown = (html) => td.turndown(html).replace(/\u00a0/g, ' ').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 
 if (import.meta.filename === process.argv[1]) {
-  const force = process.argv.includes('--force'), dir = path.join(ROOT, 'src/content/articles'), ledgerFile = path.join(ROOT, 'src/data/import-ledger.json');
+  const force = process.argv.includes('--force'), dir = path.join(ROOT, 'docs/originals') /* the first versions; the edited articles in src/content/articles are never touched */, ledgerFile = path.join(ROOT, 'src/data/import-ledger.json');
   await fs.mkdir(dir, { recursive: true });
   const ledger = await readJson(ledgerFile).catch(() => ({})), sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
   const log = []; let wrote = 0, kept = 0;
