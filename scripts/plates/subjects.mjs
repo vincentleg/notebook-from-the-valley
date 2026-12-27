@@ -1,6 +1,7 @@
 // One hand-composed subject per article. Each is an original drawing, stated as geometry.
 // `topic` decides the ink; `ground: 'ink'` inverts the plate.
 import { circle, ring, box, seg, line, poly, union, inter, cut, blend, polar, arc } from './sdf.mjs';
+import { accelerator, floors } from './drawings.mjs';
 
 // Inks follow the colour code of US topographic sheets. `ramp`: ground to summit.
 export const inks = {
@@ -19,15 +20,6 @@ const cloud = (cx, cy, s) => blend(14 * s,
   circle(cx + 95 * s, cy - 10 * s, 95 * s), circle(cx + 185 * s, cy + 45 * s, 65 * s),
   box(cx + 15 * s, cy + 70 * s, 390 * s, 80 * s, 38 * s));
 const pin = (x, y, s) => cut(blend(6 * s, circle(x, y - 62 * s, 44 * s), poly([[x - 38 * s, y - 42 * s], [x + 38 * s, y - 42 * s], [x, y + 26 * s]])), circle(x, y - 62 * s, 17 * s));
-const pylon = (x, base, s) => {
-  const P = (a, b) => [x + a * s, base - b * s];
-  return union(
-    line([P(-95, 0), P(-28, 300), P(-20, 560), P(0, 610), P(20, 560), P(28, 300), P(95, 0)], 13 * s),
-    line([P(-150, 455), P(0, 500), P(150, 455), P(-150, 455)], 11 * s),
-    line([P(-195, 340), P(0, 390), P(195, 340), P(-195, 340)], 11 * s),
-    line([P(-79, 70), P(47, 215), P(-28, 300), P(24, 430)], 8 * s),
-    line([P(79, 70), P(-47, 215), P(28, 300), P(-24, 430)], 8 * s));
-};
 
 const open = () => 1e6; // country with no subject: used until an article has its own plate
 export const subjects = {
@@ -41,9 +33,7 @@ export const subjects = {
   // A round table and the people around it.
   'inside-garrys-list-discussing-californias-future-with-governor-newsom': { topic: 'silicon-valley', ground: 'ink', alt: 'A round table seen from above, ringed by eleven seats, one place left open.',
     f: union(circle(600, 400, 150), ...polar(600, 400, 268, 12).slice(1).map(([x, y]) => circle(x, y, 45))) },
-  'nvidia-the-company-powering-the-ai-revolution': { topic: 'infrastructure-energy', ground: 'ink', alt: 'A processor seen from above: a square die divided into four blocks, with rows of contacts on each side.',
-    f: union(cut(box(600, 400, 400, 400, 18), box(600, 400, 316, 316, 6)), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => box(600 + a * 72, 400 + b * 72, 118, 118, 6)),
-      ...[-150, -90, -30, 30, 90, 150].flatMap((o) => [seg(600 + o, 130, 600 + o, 172, 26), seg(600 + o, 628, 600 + o, 670, 26), seg(330, 400 + o, 372, 400 + o, 26), seg(828, 400 + o, 870, 400 + o, 26)])) },
+  'nvidia-the-company-powering-the-ai-revolution': { topic: 'infrastructure-energy', ground: 'ink', kind: 'drawing', alt: 'Schematic of an AI accelerator seen from above: two processor dies, eight memory stacks and hundreds of traces fanning out.', svg: accelerator },
   'america-at-250-reflecting-on-independence-innovation-and-the-future': { topic: 'civilization-progress', ground: 'ink', alt: 'A five-pointed star rising from open country, with four smaller stars around it.',
     f: union(star(600, 420, 300, 122), star(240, 220, 70, 28), star(960, 220, 70, 28), star(170, 560, 48, 20), star(1030, 560, 48, 20)) },
   'andreessen-horowitz-the-name-you-hear-everywhere-in-silicon-valley': { topic: 'silicon-valley', alt: 'One large mass joined by thin ridges to a dozen smaller ones, like a hub and its network.',
@@ -56,9 +46,6 @@ export const subjects = {
     f: (() => { const cab = (x0, x1, y0, sag) => Array.from({ length: 25 }, (_, i) => { const t = i / 24; return [x0 + (x1 - x0) * t, y0 + sag * 4 * t * (1 - t)]; });
       const h = []; for (let x = 400; x <= 800; x += 50) { const t = (x - 350) / 500; h.push(seg(x, 170 + 280 * 4 * t * (1 - t), x, 520, 7)); }
       return union(box(600, 530, 1300, 34), box(350, 420, 46, 520, 4), box(850, 420, 46, 520, 4), line(cab(350, 850, 170, 280), 15), line([[350, 170], [60, 520]], 15), line([[850, 170], [1140, 520]], 15), ...h, ...[[150, 412], [220, 327], [285, 249]].flatMap(([x, y]) => [seg(x, y, x, 520, 7), seg(1200 - x, y, 1200 - x, 520, 7)])); })() },
-  'why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era': { topic: 'infrastructure-energy', alt: 'Three transmission towers receding across a plain, joined by sagging power lines.',
-    f: (() => { const w = (x0, y0, x1, y1, s) => line(Array.from({ length: 17 }, (_, i) => { const t = i / 16; return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + s * 4 * t * (1 - t)]; }), 6);
-      return union(pylon(360, 740, 1.05), pylon(780, 700, 0.72), pylon(1040, 670, 0.48), w(565, 383, 920, 455, 50), w(518, 262, 888, 372, 50), w(920, 455, 1134, 507, 24), w(888, 372, 1112, 452, 24), w(-40, 330, 155, 383, 40), w(-40, 220, 202, 262, 40)); })() },
   'we-are-living-through-the-second-age-of-engineering': { topic: 'civilization-progress', alt: 'Two interlocking gears, one large and one small.',
     f: (() => { const gear = (cx, cy, r, n, hole, off = 0) => cut(union(circle(cx, cy, r), ...polar(cx, cy, r + 14, n, off).map(([x, y], i) => box(x, y, 62, 50, 6, off + (i * 360) / n))), circle(cx, cy, hole));
       return union(gear(450, 420, 235, 14, 95), gear(868, 292, 124, 8, 48, 12)); })() },
@@ -89,8 +76,7 @@ export const subjects = {
       return union(line(a, 38), line(b, 38), ...a.map((q, i) => [q, b[i]]).filter((_, i) => i % 4 === 2).map(([q, r]) => seg(...q, ...r, 12))); })() },
   'the-rise-of-physical-ai': { topic: 'artificial-intelligence', alt: 'An articulated robotic arm on a pedestal, reaching out with an open gripper.',
     f: union(box(330, 700, 300, 60, 8), poly([[260, 672], [400, 672], [375, 560], [285, 560]]), cut(circle(330, 540, 74), circle(330, 540, 24)), seg(345, 490, 500, 235, 62), cut(circle(515, 215, 66), circle(515, 215, 21)), seg(570, 232, 800, 330, 48), cut(circle(830, 344, 50), circle(830, 344, 16)), seg(850, 385, 880, 450, 34), line([[800, 520], [835, 462], [930, 452], [975, 495]], 26), line([[800, 520], [822, 600]], 24), line([[975, 495], [965, 578]], 24)) },
-  'cloud-edge-and-the-new-geography-of-intelligence': { topic: 'infrastructure-energy', ground: 'ink', alt: 'A cloud above, with lines descending to a row of small local nodes on the ground.',
-    f: union(cloud(600, 270, 1.25), ...[[180, 640, 26], [330, 690, 34], [470, 620, 24], [610, 690, 40], [760, 625, 26], [890, 690, 34], [1030, 640, 26]].flatMap(([x, y, s]) => [box(x, y, s * 2, s * 2, 4), seg(x, y, 600 + (x - 600) * 0.45, 370, 6)])) },
+  'cloud-edge-and-the-new-geography-of-intelligence': { topic: 'infrastructure-energy', ground: 'ink', kind: 'drawing', alt: 'Four stacked floors joined by vertical lines: small devices at the bottom, one very large building at the top.', svg: floors },
   'in-silicon-valley-networking-is-the-new-nightlife': { topic: 'silicon-valley', ground: 'ink', alt: 'A crescent moon above a scatter of small lights gathered in groups.',
     f: union(cut(circle(570, 310, 215), circle(665, 255, 190)), ...[[180, 640, 24], [232, 668, 18], [196, 700, 16], [400, 660, 20], [446, 690, 26], [410, 720, 14], [640, 640, 18], [690, 668, 28], [738, 640, 16], [700, 722, 16], [900, 650, 26], [950, 690, 18], [1000, 655, 20], [1045, 700, 14], [230, 200, 10], [330, 120, 7], [900, 160, 10], [1010, 300, 7], [850, 400, 8], [170, 400, 8]].map((c) => circle(...c))) },
   'ai-energy-and-water-the-sustainability-challenge-nobody-talks-about': { topic: 'infrastructure-energy', alt: 'A drop of water with a bolt of electricity cut through its center.',

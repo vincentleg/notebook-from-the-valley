@@ -1,0 +1,20 @@
+{
+  "engineering": {
+    "label": "A century of heavy things",
+    "photos": [
+      "splicing",
+      "golden-gate-1933",
+      "mechanic",
+      "ibm-360",
+      "frontier"
+    ]
+  },
+  "data-center": {
+    "label": "Inside and outside the building",
+    "photos": [
+      "frontier",
+      "cooling-doors",
+      "dalles-substation"
+    ]
+  }
+}
