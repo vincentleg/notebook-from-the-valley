@@ -165,5 +165,80 @@
         "A company of eight software agents that tests changes to its own way of working. October 17."
       ]
     ]
+  },
+  "core": {
+    "label": "Five months of changing my mind",
+    "items": [
+      [
+        "August 2026",
+        "A tool to optimize computing, energy and cooling in data centers."
+      ],
+      [
+        "September",
+        "Development begins, on my own account. I join the Climatebase Fellowship."
+      ],
+      [
+        "October",
+        "The dashboard becomes a globe. CORE Genesis is tried at a hackathon."
+      ],
+      [
+        "November",
+        "A version that can be shown, with six cities and a first recorded investigation. About thirty early testers over the period."
+      ],
+      [
+        "December",
+        "Two accelerators have said no. The project moves back to France with me."
+      ]
+    ]
+  },
+  "hawaii": {
+    "label": "Five days, one of them borrowed by a storm",
+    "items": [
+      [
+        "August 12",
+        "San Francisco, Kailua-Kona, Honolulu. Too many people at Waikīkī."
+      ],
+      [
+        "During the stay",
+        "A dive near Diamond Head. A day and an evening in Lāʻie."
+      ],
+      [
+        "August 15",
+        "The Beast is canceled. A modified course at Dillingham Ranch, about four miles."
+      ],
+      [
+        "August 16",
+        "The storm passes the islands. The weekend, and the stay, come to an end."
+      ]
+    ]
+  },
+  "gilroy": {
+    "label": "A tradition with a hole in it",
+    "items": [
+      [
+        "1809",
+        "The land is granted to Ygnacio Ortega as a cattle ranch."
+      ],
+      [
+        "1870",
+        "The town is incorporated."
+      ],
+      [
+        "About 1930",
+        "The first rodeos, known as the Gymkhana."
+      ],
+      [
+        "1956",
+        "The last one."
+      ],
+      [
+        "2018",
+        "The Gilroy Rodeo begins again."
+      ],
+      [
+        "2026",
+        "August 7 to 9, at the Gilroy Rodeo Grounds."
+      ]
+    ]
   }
 }

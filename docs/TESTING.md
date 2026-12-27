@@ -11,21 +11,26 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
-## Results, 27 December 2026 (winter edition, 46 articles, after review)
+## Results, 27 December 2026 (winter extension, 52 articles)
 
-- Unit: 15 passed. Browser: 194 passed, 1 skipped by design (Safari does not tab to links by default).
+- Unit: 18 passed. Browser: 208 passed (Chromium 123, Firefox 43, WebKit 42), and one skipped by design in WebKit, where Safari does not tab to links by default. The preview indexing rule starts its own server and passed separately.
 
-Lighthouse, default settings, headless Chrome, local build, one run each. Performance, accessibility and best practices scored 100 on all seven. Layout shift was 0.
+Lighthouse, default settings, headless Chrome, local build, one run each. Accessibility and best practices scored 100 on all ten. Layout shift was 0.
 
-| Page | Device | LCP | TBT | Transfer |
-|---|---|---|---|---|
-| Home | Mobile | 1.2 s | 20 ms | 382 KB |
-| Home | Desktop | 0.3 s | 0 ms | 509 KB |
-| Sixteen months, article | Mobile | 1.1 s | 0 ms | 203 KB |
-| Sixteen months, article | Desktop | 0.3 s | 0 ms | 217 KB |
-| Starship report | Mobile | 1.5 s | 0 ms | 261 KB |
-| O-1 analysis | Mobile | 1.0 s | 10 ms | 194 KB |
-| Sixteen months, chronology | Mobile | 0.8 s | 10 ms | 203 KB |
+| Page | Device | Performance | LCP | TBT | Transfer |
+|---|---|---|---|---|---|
+| Home | Mobile | 100 | 1.2 s | 0 ms | 314 KB |
+| Home | Desktop | 100 | 0.3 s | 0 ms | 723 KB |
+| Sixteen months, chronology | Mobile | 100 | 0.9 s | 70 ms | 209 KB |
+| CORE | Mobile | 100 | 1.8 s | 0 ms | 403 KB |
+| CORE | Desktop | 100 | 0.5 s | 0 ms | 446 KB |
+| Cerebras | Mobile | 99 | 2.3 s | 0 ms | 346 KB |
+| Hawaiʻi | Mobile | 100 | 1.8 s | 0 ms | 398 KB |
+| Gilroy | Mobile | 100 | 1.9 s | 0 ms | 811 KB |
+| Monster Jam | Mobile | 100 | 1.9 s | 60 ms | 297 KB |
+| French community | Mobile | 100 | 1.1 s | 0 ms | 330 KB |
+
+To run the three browsers side by side: `npm run preview`, then one `BASE_URL=http://localhost:4321 npx playwright test --project=…` per browser.
 
 SEO scores 69 on previews, only because they ask not to be indexed.
 

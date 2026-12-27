@@ -92,3 +92,15 @@ Available in any `.mdx` article without an import: `<Pull>`, `<Update>`, `<Photo
 | `Criteria` | The eight O-1A criteria, summarized from the regulation |
 
 Invented figures are always announced as such in the caption.
+
+### Winter extension
+
+| Component | What it does |
+|---|---|
+| `Places` | United States, Hawaiʻi and Bay Area panels, each true to its own scale (`scripts/maps/regions.mjs`) |
+| `CoreEarth` | Orthographic globe engraved in lines: drag, buttons or a list of places. Data loads on first use (`scripts/maps/globe.mjs`) |
+| `CoreFlow`, `CoreAgents` | The method and its real status; four agents and one wrong document |
+| `Wafer`, `Specs`, `TwoPhases` | Cut or whole wafer to scale; CS-3 and CS-4 with a filter; prefill and decode |
+| `Islands`, `Dive` | The two islands; pressure by depth |
+| `Truck` | Side view to scale, six parts to choose |
+| `LongTable` | The people of the French community article, by situation and never by name |

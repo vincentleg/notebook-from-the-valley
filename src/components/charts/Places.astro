@@ -1,0 +1,18 @@
+---
+// Where the chronology took place: the continental United States, with Hawaiʻi and the Bay Area in frames of their own, each with its own scale.
+// The dots are not joined up: no order of travel is recorded. Built by scripts/maps/regions.mjs from Natural Earth.
+import maps from '@/data/regions.json';
+interface Props { bay?: boolean; teaser?: boolean }
+const { bay = false, teaser = false } = Astro.props, { usa, hawaii, valley } = maps;
+const us: Record<string, number> = { 'San Francisco Bay Area': -14, 'Los Angeles': 20, 'Las Vegas': 12 };
+const isle: Record<string, [number, number, string]> = { 'Kauaʻi': [70, 18, 'start'], 'Oʻahu': [0, -62, 'middle'], 'Molokaʻi': [10, -42, 'middle'], Maui: [66, -14, 'start'], 'Hawaiʻi Island': [30, -132, 'middle'] };
+const town: Record<string, [number, number, string]> = { Honolulu: [-14, 66, 'end'], 'Kailua-Kona': [-26, 14, 'end'], 'San Francisco': [-26, 14, 'end'], Oakland: [26, 12, 'start'], Stanford: [-24, 14, 'end'], 'Mountain View': [-20, 62, 'end'], 'San Jose': [28, -6, 'start'], Gilroy: [-24, 14, 'end'] };
+---
+<figure class:list={['j-map', 'places', teaser && 'j-teaser']} data-r>
+  <svg viewBox={`0 0 ${usa.w} ${usa.h}`} role="img" aria-label="Map of the United States with four places marked: the San Francisco Bay Area, Los Angeles, Las Vegas and the Brownsville area."><path class="bay-land" d={usa.land} /><path class="map-line" d={usa.lines} />{usa.places.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="11" /><text x={p.at[0] + 22} y={p.at[1] + (us[p.name] ?? 10)}>{p.name}</text></g>)}</svg>
+  <div class:list={['pl-insets', !bay && 'is-one']}>
+    <div class="pl-inset"><p>Hawaiʻi <span>at a larger scale</span></p><svg viewBox={`0 0 ${hawaii.w} ${hawaii.h}`} role="img" aria-label="Map of the main Hawaiian islands with Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island marked."><path class="bay-land" d={hawaii.land} />{hawaii.names.map((n) => { const [dx, dy, a] = isle[n.name]; return <text class="pl-isle" x={n.at[0] + dx} y={n.at[1] + dy} text-anchor={a}>{n.name}</text>; })}{hawaii.places.map((p, i) => { const [dx, dy, a] = town[p.name]; return <g class="bay-town" style={`--i:${i + 4}`}><circle cx={p.at[0]} cy={p.at[1]} r="15" /><text x={p.at[0] + dx} y={p.at[1] + dy} text-anchor={a}>{p.name}</text></g>; })}<g class="pl-scale"><path d={`M40 600v16h${hawaii.km100}v-16`} /><text x="40" y="582">100 km</text></g></svg></div>
+    {bay && <div class="pl-inset"><p>The Bay Area <span>at a larger scale</span></p><svg viewBox={`0 0 ${valley.w} ${valley.h}`} role="img" aria-label="Map of the San Francisco Bay Area with, from north to south, Oakland, San Francisco, Stanford, Mountain View, San Jose and Gilroy marked."><path class="bay-land" d={valley.land} />{valley.places.map((p, i) => { const [dx, dy, a] = town[p.name]; return <g class="bay-town" style={`--i:${i + 6}`}><circle cx={p.at[0]} cy={p.at[1]} r="15" /><text x={p.at[0] + dx} y={p.at[1] + dy} text-anchor={a}>{p.name}</text></g>; })}</svg></div>}
+  </div>
+  <figcaption><strong>Where it took place.</strong> {teaser ? 'The dots mark places and not a route.' : <>{usa.places.map((p) => `${p.name}: ${p.what}`).join('. ')}. Hawaiʻi: a landing at Kailua-Kona, then a stay on Oʻahu, August 2026. The dots mark places and not a route.</>} Map: Natural Earth.</figcaption>
+</figure>

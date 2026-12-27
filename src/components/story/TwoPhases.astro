@@ -1,0 +1,18 @@
+---
+// Prefill and decode. The squares are tokens: read together, written one after another.
+const n = [...Array(12).keys()];
+---
+<figure class="phases wide" data-r data-mode="one">
+  <p class="c-title"><strong>Reading, then writing</strong> <span>The two halves of every answer</span></p>
+  <fieldset class="chips" hidden><legend class="vh">Hardware</legend><label><input type="radio" name="ph" value="one" checked /><span>One kind of processor</span></label><label><input type="radio" name="ph" value="two" /><span>Two kinds</span></label></fieldset>
+  <div class="ph-in">
+    <section><h3>Prefill</h3><p class="ph-hw"><span data-for="one">Any accelerator</span><span data-for="two">GPUs</span></p><div class="ph-t is-all" aria-hidden="true">{n.map((i) => <i style={`--i:${i}`}></i>)}</div><p>The whole question is read at once. The limit is arithmetic, and GPUs have a great deal of it.</p></section>
+    <section class="ph-mid"><h3>Hand-over</h3><p class="ph-hw"><span data-for="one">Stays where it is</span><span data-for="two">Crosses a network</span></p><div class="ph-kv" aria-hidden="true"></div><p>The model’s notes on the question, called the KV cache, are needed for every word that follows.</p></section>
+    <section><h3>Decode</h3><p class="ph-hw"><span data-for="one">The same accelerator</span><span data-for="two">Wafer-scale engines</span></p><div class="ph-t is-seq" aria-hidden="true">{n.map((i) => <i style={`--i:${i}`}></i>)}</div><p>The answer is written one token at a time. The limit is how fast memory can be read, again and again.</p></section>
+  </div>
+  <p class="ph-say" role="status"><span data-for="one"><b>One kind:</b> simple to run. Part of the machine is always waiting for the other half of the job.</span><span data-for="two"><b>Two kinds:</b> each half suits its machine. In exchange, the notes have to travel, and two systems must be kept busy together.</span></p>
+  <figcaption>A diagram of the principle. In a real system many requests overlap.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.phases')) { t.classList.add('is-live'); t.querySelector<HTMLElement>('.chips')!.hidden = false; t.addEventListener('change', (e) => { t.dataset.mode = (e.target as HTMLInputElement).value; }); }
+</script>

@@ -1,0 +1,13 @@
+---
+// Two ways to use the same disc of silicon, to scale: 300 mm wafer, 814 mm² die (NVIDIA H100), 46,225 mm² engine (215 mm on a side).
+const s = Math.sqrt(814), dies: [number, number][] = [];
+for (let x = -5; x < 5; x++) for (let y = -5; y < 5; y++) { const a = [x * s, (x + 1) * s], b = [y * s, (y + 1) * s]; if (a.every((u) => b.every((v) => Math.hypot(u, v) < 147))) dies.push([a[0], b[0]]); }
+---
+<figure class="wafer wide" data-r>
+  <p class="c-title"><strong>Cut the disc, or keep it whole</strong> <span>Both drawn to the same scale</span></p>
+  <div class="wf-in">
+    <div><svg viewBox="-155 -155 310 310" role="img" aria-label={`A round wafer divided into ${dies.length} separate square chips, one of them highlighted.`}><circle class="wf-disc" r="150" />{dies.map(([x, y], i) => <rect class:list={['wf-die', i === 22 && 'is-one']} style={`--i:${i}`} x={x + 1.2} y={y + 1.2} width={s - 2.4} height={s - 2.4} />)}</svg><p><b>The usual way.</b> Many chips are cut out of one wafer, then joined again by packages, boards and cables. The highlighted square is one large GPU die, NVIDIA’s H100: 814 mm².</p></div>
+    <div><svg viewBox="-155 -155 310 310" role="img" aria-label="The same round wafer with a single large square covering most of it."><circle class="wf-disc" r="150" /><rect class="wf-one" x="-107.5" y="-107.5" width="215" height="215" /><path class="wf-mesh" d={Array.from({ length: 13 }, (_, i) => { const v = -107.5 + (215 / 14) * (i + 1); return `M${v} -107.5V107.5M-107.5 ${v}H107.5`; }).join('')} /></svg><p><b>The Cerebras way.</b> One processor of 46,225 mm², about 57 times larger. Data moves between its cores without leaving the silicon. The grid is a symbol: the real one has 900,000 cores.</p></div>
+  </div>
+  <figcaption>Areas: <a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">NVIDIA</a> and <a href="https://www.cerebras.ai/chip">Cerebras</a>. The number of dies is what fits in this drawing, not a production figure.</figcaption>
+</figure>

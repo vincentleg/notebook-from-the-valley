@@ -6,7 +6,7 @@ import Plate from '@/components/editorial/Plate.astro';
 import Edge from '@/components/story/Edge.astro';
 import Rise from '@/components/story/Rise.astro';
 import Strata from '@/components/charts/Strata.astro';
-import maps from '@/data/regions.json';
+import Places from '@/components/charts/Places.astro';
 import home from '@/data/home.json';
 import { published, url, SITE_NAME, TAGLINE, FORMATS, longDate, shortDate, nb, minutes, type Article } from '@/lib/content';
 
@@ -21,7 +21,6 @@ const latest = all.filter((a) => !used.has(a.data.slug)).slice(0, home.latestCou
 const rest = all.filter((a) => !used.has(a.data.slug));
 const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai'), systems = await getEntry('dossiers', home.systems as 'the-systems-beneath-ai');
 if (!dossier || !systems || !lead) throw new Error('src/data/home.json names a lead or dossier that does not exist');
-const usa = maps.usa, stops = usa.places.map((p, i) => ({ ...p, dy: i === 2 ? -14 : 10 }));
 const site = Astro.site!.href;
 const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: SITE_NAME, description: TAGLINE, inLanguage: 'en', publisher: { '@type': 'Person', name: 'Vincent Leguide', url: 'https://vincentleguide.com' } }];
 ---
@@ -47,7 +46,7 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
   <section class="band" data-tint="night" aria-labelledby="h-dossier">
     <div class="wrap band-in">
       <div class="band-text"><h2 id="h-dossier"><a href={`/dossiers/${dossier.id}/`}>{dossier.data.title}</a></h2><p>{dossier.data.description}</p><p><a class="go" href={`/dossiers/${dossier.id}/`}>Read the dossier</a></p></div>
-      <figure class="j-map j-teaser" data-r><svg viewBox={`0 0 ${usa.w} ${usa.h}`} role="img" aria-label="Map of the United States with the San Francisco Bay Area, Las Vegas and the Brownsville area marked."><path class="bay-land" d={usa.land} /><path class="map-line" d={usa.lines} /><path class="j-way trace" pathLength="1" d={`M${stops.map((p) => p.at.join(' ')).join('L')}`} />{stops.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="11" /><text x={p.at[0] + 22} y={p.at[1] + p.dy}>{p.name}</text></g>)}</svg></figure>
+      <Places teaser />
     </div>
   </section>
 

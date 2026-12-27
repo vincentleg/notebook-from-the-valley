@@ -1,0 +1,16 @@
+---
+// The six steps of an investigation, and how far each one really goes. Statuses follow the public pages of the prototype, read on December 27, 2026.
+const S = [
+  ['Observation', 'Someone describes a problem and where it is.', 'part', 'A contribution stays in your own browser'],
+  ['Evidence', 'Sources are collected and dated. What is missing is written down.', 'on', 'Works, and can be inspected'],
+  ['Agents', 'Each takes one task and hands it on.', 'on', 'Works, in recorded runs'],
+  ['Scenarios', 'Several answers are compared, including doing nothing.', 'part', 'Exploratory. The model is not calibrated'],
+  ['People', 'Experts, residents and the responsible institution criticize the result.', 'off', 'No outside review so far'],
+  ['Outcome', 'What happened in the street is written next to the question.', 'off', 'None measured'],
+] as const, K = { on: 'In the prototype', part: 'Partly there', off: 'Planned' };
+---
+<figure class="flow wide" data-r>
+  <p class="c-title"><strong>From a question to its consequence</strong> <span>The intended method, and what exists of it today</span></p>
+  <ol>{S.map(([n, t, k, s], i) => <li data-k={k} style={`--i:${i}`}><b>{n}</b><p>{t}</p><p class="fl-state"><i aria-hidden="true"></i><span><strong>{K[k]}.</strong> {s}.</span></p></li>)}</ol>
+  <figcaption>The last step returns to the first: an outcome is a new observation. Statuses as published on <a href="https://creationofrebornearth.com/how.html">CORE’s own site</a>, December 27, 2026.</figcaption>
+</figure>

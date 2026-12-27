@@ -21,12 +21,23 @@ import Healthspan from '@/components/story/Healthspan.astro';
 import BayMap from '@/components/story/BayMap.astro';
 import Chart from '@/components/charts/Chart.astro';
 import '@/styles/story.css';
+import '@/styles/figures.css';
 import TexasMap from '@/components/story/TexasMap.astro';
 import Flight from '@/components/story/Flight.astro';
 import Rework from '@/components/story/Rework.astro';
 import Baseline from '@/components/story/Baseline.astro';
 import Criteria from '@/components/story/Criteria.astro';
-const parts = { TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
+import CoreEarth from '@/components/story/CoreEarth.astro';
+import CoreFlow from '@/components/story/CoreFlow.astro';
+import CoreAgents from '@/components/story/CoreAgents.astro';
+import Wafer from '@/components/story/Wafer.astro';
+import Specs from '@/components/story/Specs.astro';
+import TwoPhases from '@/components/story/TwoPhases.astro';
+import Islands from '@/components/story/Islands.astro';
+import Dive from '@/components/story/Dive.astro';
+import Truck from '@/components/story/Truck.astro';
+import LongTable from '@/components/story/LongTable.astro';
+const parts = { CoreEarth, CoreFlow, CoreAgents, Wafer, Specs, TwoPhases, Islands, Dive, Truck, LongTable, TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
 
 export async function getStaticPaths() {
   const all = await published();

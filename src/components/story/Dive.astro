@@ -1,0 +1,15 @@
+---
+// Depth and pressure under a volcanic cone. Ten meters of sea water weigh about as much as the whole atmosphere.
+const D = [[0, 'Surface', '1 atmosphere'], [10, '10 m', '2 atmospheres'], [20, '20 m', '3 atmospheres'], [30, '30 m', '4 atmospheres']] as const, y = (d: number) => 190 + d * 10;
+---
+<figure class="dive wide" data-r>
+  <svg viewBox="0 0 1000 560" role="img" aria-label="Cross-section of a volcanic cone beside the sea, with depths of 10, 20 and 30 meters marked under the surface and a turtle swimming above a reef.">
+    <rect class="dv-sky" width="1000" height="190" />{[0, 1, 2, 3].map((i) => <rect class={`dv-w${i}`} y={190 + i * 100} width="1000" height="100" />)}
+    <path class="dv-land" d="M0 190V96C60 84 100 60 150 52C190 72 226 74 262 40C296 92 330 150 372 190C424 212 430 268 478 312C528 358 540 446 622 488C700 512 850 500 1000 512V560H0Z" />
+    <path class="dv-line" d="M0 130C70 116 120 92 158 84C196 100 230 104 258 74C286 118 310 160 336 190M0 166C90 150 150 128 232 134C264 140 288 164 304 190" />
+    <g class="dv-reef"><path d="M508 344c-6-26 8-34 4-54M530 380c4-22 20-24 22-46M572 452c-8-26 4-34-2-54M590 466c2-24 12-28 10-50" /></g>
+    {D.map(([d, a, b], i) => <g class={`dv-mark dv-m${i}`} style={`--i:${i}`}><path d={`M${[372, 470, 548, 640][i]} ${y(d)}H1000`} /><text x="985" y={y(d) - 12} text-anchor="end">{a}<tspan class="dv-atm" dx="14">{b}</tspan></text></g>)}
+    <g class="dv-turtle" transform="translate(522 244) scale(.92)"><path class="dv-shell" d="M-46 0C-40-24-8-34 22-24C42-17 52-6 56 2C40 16-22 20-46 0Z" /><path class="dv-scute" d="M-26-14L-18 6L4 10L18-6L8-26M-18 6L-36 4M18-6L46-6M4 10L20 12" /><path class="dv-limb" d="M56 0C66-10 84-10 88 0C86 10 68 12 56 2ZM30 10C26 34 6 56-10 58C-8 40 4 22 12 12ZM-40 6C-52 16-64 20-72 18C-66 8-54 2-46 0Z" /><circle cx="78" cy="-2" r="2.4" /></g>
+  </svg>
+  <figcaption>What thirty meters means. Pressure rises by about one atmosphere for every ten meters of sea water, so at that depth it is four times what it is on the beach. A drawing, with the slope and the turtle out of scale.</figcaption>
+</figure>

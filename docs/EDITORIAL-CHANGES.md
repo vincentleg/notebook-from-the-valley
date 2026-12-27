@@ -83,3 +83,16 @@ Submissions, scores and deliberations of the CES and Globee awards appear nowher
 | Sixteen months | The four refusals told openly, with public figures. Personal and professional activity separated, also in About and the editorial policy |
 | Fifteen articles | Historical or legal context added, with sources |
 | All articles | Each is now linked from the text of at least one other; reports in the chronology lead to the ones before and after |
+
+## Winter extension (six articles, awaiting validation)
+
+| Article | What the author should know |
+|---|---|
+| CORE | Written in the first person with the founder's interest stated first. Figures about CORE are the founder's. The diagrams say what exists, what is partial and what is planned |
+| Cerebras Supernova | Every performance figure is attributed to the manufacturer. News after August is in a dated update |
+| Hawaiʻi | Only confirmed activities are told. No species is named for the turtles seen, and no ascent of Diamond Head is claimed |
+| Gilroy Rodeo | The program is described as a program. The day of attendance is not stated |
+| Monster Jam, Oakland | Results come from the organizer. No particular run is described as seen |
+| Between two countries | No private person is named. Complements the articles on the French ecosystem and Thanksgiving, without repeating their figures |
+| Maps of the chronology | Los Angeles, Hawaiʻi, Oakland and Gilroy added. The line between places was removed: dots do not state an order of travel. Los Angeles is dated only by the return from Hawaiʻi, as stated in the author's text |
+| Ten existing articles | Links to the new ones added in the text |

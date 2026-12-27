@@ -1,0 +1,17 @@
+---
+// Why agreement is not proof. One mistake, two ways of organizing the same four agents. A principle, not a recording.
+const A = [['Collects', 'the documents'], ['Questions', 'their quality'], ['Looks for', 'another explanation'], ['Assembles', 'the findings']];
+---
+<figure class="tool agents" data-r data-mode="same">
+  <p class="c-title"><strong>Four agents and one wrong document</strong> <span>What a person sees at the end depends on how the work is divided</span></p>
+  <fieldset class="chips" hidden><legend class="vh">Where the agents read</legend><label><input type="radio" name="ag" value="same" checked /><span>All read the same document</span></label><label><input type="radio" name="ag" value="own" /><span>Each finds its own</span></label></fieldset>
+  <ul class="ag-row">{A.map(([a, b], i) => <li style={`--i:${i}`} class={i === 0 ? 'is-first' : ''}><span class="ag-doc" aria-hidden="true"></span><b>{a}</b> {b}</li>)}</ul>
+  <div class="ag-end" role="status">
+    <p data-for="same"><b>If all four read the same document:</b> they agree, and all four are wrong. The person receives a confident report with nothing to question.</p>
+    <p data-for="own"><b>If each finds its own:</b> one is wrong and three disagree with it. The person receives a dispute and the place where it started.</p>
+  </div>
+  <figcaption>An illustration of the principle, with four of the tasks described in the text. It is not a recording of CORE.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.agents')) { t.classList.add('is-live'); t.querySelector<HTMLElement>('.chips')!.hidden = false; t.addEventListener('change', (e) => { t.dataset.mode = (e.target as HTMLInputElement).value; }); }
+</script>

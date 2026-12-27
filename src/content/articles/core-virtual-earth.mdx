@@ -1,0 +1,244 @@
+---
+title: "CORE: building a virtual Earth to improve the real one"
+slug: core-virtual-earth
+description: "From the energy use of data centers to an experimental digital Earth: how CORE began, what the prototype does, and what it would take to make it useful."
+author: vincent-leguide
+datePublished: 2026-12-27T10:10:00Z
+eventDate: 2026-11-30
+eventLabel: "August to December 2026, San Francisco Bay Area and France"
+topic: entrepreneurship
+secondaryTopics:
+  - artificial-intelligence
+  - civilization-progress
+format: essay
+tags:
+  - core
+  - ai agents
+  - collective intelligence
+  - cities
+  - founder diary
+status: published
+pullQuote: "A beautiful globe proves nothing about the data attached to it."
+sources:
+  - title: "CORE, public prototype and statement of what does not exist yet"
+    publisher: "CORE (the author’s own project)"
+    url: https://creationofrebornearth.com
+  - title: "How CORE works"
+    publisher: "CORE (the author’s own project)"
+    url: https://creationofrebornearth.com/how.html
+  - title: "World Game"
+    publisher: "Buckminster Fuller Institute"
+    url: https://www.bfi.org/about-fuller/big-ideas/world-game/
+  - title: "Digital Earth"
+    publisher: "Wikipedia, on Al Gore’s speech of January 1998"
+    url: https://en.wikipedia.org/wiki/Digital_Earth
+  - title: "Urban Dynamics"
+    publisher: "Wikipedia, on Jay Forrester’s book of 1969"
+    url: https://en.wikipedia.org/wiki/Urban_Dynamics
+  - title: "Correlated Errors in Large Language Models"
+    publisher: "Kim, Garg, Peng and Garg, ICML 2025"
+    url: https://arxiv.org/abs/2506.07962
+  - title: "Why Do Multi-Agent LLM Systems Fail?"
+    publisher: "Cemri and others, 2025"
+    url: https://arxiv.org/abs/2503.13657
+  - title: "Simulation of Urban MObility (SUMO)"
+    publisher: "Eclipse Foundation"
+    url: https://eclipse.dev/sumo/
+  - title: "San Francisco traffic fatalities drop by nearly half in 2025"
+    publisher: "SFMTA, January 2026"
+    url: https://www.sfmta.com/press-releases/press-release-san-francisco-traffic-fatalities-drop-nearly-half-2025
+photo: earth-apollo-17
+---
+
+**The author is the founder of CORE.** This is a first-person account of a project in development, and not an independent review. Figures about CORE are my own unless a source is given. I have tried to keep three things apart throughout: what exists, what has been tried once, and what I hope for.
+
+## An old idea, with a serious objection
+
+Long before I wrote any code, I was taken with an idea from science fiction: a digital world running alongside ours, that one could enter. *TRON* was among my first encounters with it. The look of the film mattered less to me than its premise, which is that a digital space can be a place, somewhere you go and do things.
+
+For years I wondered what such a world would be good for outside entertainment. Suppose we could step into a representation of our own planet and use it to understand the streets we live on. Suppose the visitors were contributing to the solution of a real problem instead of playing.
+
+I was not the first. In the 1960s the architect Buckminster Fuller proposed a World Game, played on a map of the whole Earth, in which teams would try to [make the world work for all of humanity](https://www.bfi.org/about-fuller/big-ideas/world-game/). In January 1998 Al Gore, then vice president, described a [Digital Earth](https://en.wikipedia.org/wiki/Digital_Earth), a spinning globe on a screen through which any schoolchild could reach the world’s knowledge. A few years later we all had the globe. We use it mostly to look at our own roof.
+
+There is also a warning in this history. In 1969 Jay Forrester, an engineer at MIT, published a [computer model of a city](https://en.wikipedia.org/wiki/Urban_Dynamics). Among its conclusions was that building more low-income housing would make a struggling city worse. The model was elegant, and everything depended on what had been put into it. Any project that proposes to simulate a street ought to keep that book on the desk.
+
+I call mine CORE, for Creation of Reborn Earth. The name describes an ambition, and I know how it sounds. I have no wish to replace the physical world with a virtual one. I want a digital environment that helps people understand the world that is already there, and repair a small part of it. The globe is the easy half. The hard half is finding out whether anything that happens inside it is of use outside.
+
+## August: a much narrower problem
+
+The first serious version came out of my working life, and had no planet in it.
+
+I have spent several years around AI infrastructure, hardware and the energy use of data centers, including immersion cooling. I had moved to the San Francisco Bay Area in August 2025 to develop the American activity of a French technology company, and working [between the two continents](/building-ai-infrastructure-between-europe-and-silicon-valley/) gave me a close view of what sits under software: servers, electrical capacity, cooling, supply chains, and the practical trouble of getting all of it into a building.
+
+When I began to talk about CORE in August 2026, it was a tool for optimizing AI infrastructure. Software agents would help coordinate computing loads, the use of GPUs, energy and cooling, across data centers and smaller sites.
+
+A computing system is a sensible place to start, because it has edges. A machine has operating limits that somebody has measured. A job can be moved or put off until the night. Temperature, power and occupancy can be read from a sensor. Even so, improving one number tends to spoil another. Run the hall warmer and you save on cooling, until the fans inside the servers speed up and take the saving back. A recommendation that ignores [the trade-offs between energy and water](/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/) is worth nothing.
+
+The longer I worked on it, the more I became interested in the method underneath. I was trying to bring scattered information together, state a problem, compare possible answers and help a person choose. Nothing in that sentence mentions a server. Why keep it in the server room?
+
+Cities have the same kind of difficulty, at a scale that is much less forgiving. A decision about traffic affects safety, access, shops and the people who live upstairs. An improvement to a building changes its energy use, its maintenance and its comfort. Some of those effects can be calculated. Others you will only learn by asking the people concerned.
+
+The data center idea is still in the foundations of CORE. It is where I learned to distrust a solution that looks good on one dial.
+
+<Timeline id="core" />
+
+## September and October: the interface becomes a planet
+
+I started building in September, on my own account, alongside my professional responsibilities and separately from them. There was no team, no research department and no product.
+
+By October the thing had changed shape. I had begun with a dashboard, as everyone does, and it felt wrong. A dashboard assumes that you already know what you want to look at. I wanted people to arrive somewhere, so geography moved to the center and the Earth became the interface.
+
+You open a globe, choose a city, go down to a street or a building, and find questions attached to it. You can see what others have observed, open the evidence, and follow an investigation from beginning to end. In a later version you would add an observation of your own, or propose an answer that nobody had thought of.
+
+<CoreEarth />
+
+This changed what I wanted from artificial intelligence. A single assistant with an opinion about everything interested me less than a group of agents, each with one job. One collects the documents. Another asks whether they are any good. A third looks for a different explanation. A fourth puts the findings in order for a person to read.
+
+I am not trying to give each agent a personality. I want the work to be divided so that it can be inspected. If a conclusion rests on a bad assumption, I want to be able to put a finger on the place where the assumption came in.
+
+In those weeks I built the three-dimensional Earth, the first city views, the first investigations and an experimental simulation engine. I also tried out different layers for different people: a public world for exploring and taking part, a workspace for professionals, and a technical one for managing agents and experiments. Their borders and their names have moved several times as I worked out what the thing needed.
+
+When you make something that looks impressive, you are tempted to take the look as evidence that it works. I have had to argue with myself about this more than once.
+
+<Pull>A beautiful globe proves nothing about the data attached to it.</Pull>
+
+## A crossing you know better than anyone
+
+Here is the situation I had in mind.
+
+You live on a street with a crossing that you think is dangerous. You know things about it that no data set contains: the hour when it gets bad, the parked van that hides the pedestrians, the corner where people hesitate. Your neighbors know other things. An engineer could read the geometry in a minute. The transport department has the incident records, the plans and the maintenance schedule.
+
+This is not an abstract worry. In San Francisco, [25 people died in traffic in 2025](https://www.sfmta.com/press-releases/press-release-san-francisco-traffic-fatalities-drop-nearly-half-2025). It was a sharp improvement on the 43 of the year before, and it was still 25 people.
+
+Today those pieces of knowledge live in different places and seldom meet. The person who sees the problem writes about it online, or speaks at a meeting, or sends a form to the city, and rarely learns what happened next.
+
+The process I want CORE to support begins with the observation. It has six steps.
+
+1. **Describe the problem.** Someone places an observation on the map and explains it, with photographs or documents where that is appropriate, and with care for privacy and consent.
+2. **Investigate.** Agents look for evidence, record where each piece came from, and separate what was observed from what was inferred, and from what is missing.
+3. **Propose answers.** Several, including leaving things as they are, which is sometimes right and never popular.
+4. **Compare them.** Models can help to examine the consequences, provided that their assumptions are on show.
+5. **Hand it to people.** Residents, specialists and the institution responsible should be able to inspect the work, criticize it and correct it.
+6. **Follow what happens.** If something is built, the result should be written down next to the original question.
+
+The last one is the one I care about most. A discussion platform can produce a great deal of activity and nothing else. An investigation deserves the name when it stays attached to what happened in the street, including when the answer turns out to be that the improvement did not improve anything.
+
+<CoreFlow />
+
+That is the intention. It is not a civic service that you can rely on. The first steps can be tried in the prototype. The later ones, where other people come in, have not been built or have not been tested.
+
+## Why San Francisco
+
+I chose San Francisco because it was where I was living when the project took shape, and I could look at the problem with my own eyes.
+
+The contrast is hard to miss. In one region you find the engineers of the most advanced AI systems in the world, [cars that drive themselves](/waymo-the-first-time-i-felt-like-i-was-living-in-the-future/), robots, and also streets, housing and public services in plain difficulty. After a few months there, it becomes hard to discuss technological progress as though it happened in the abstract.
+
+Folsom Street became the setting of one of the demonstrations. A recorded run brings together seven agent roles around the timing of its traffic signals. It sets out a starting point, four possible interventions and a short brief for whoever has to decide. A second question on the site follows the city’s pipeline of affordable housing.
+
+I should say exactly what this is worth. It is no traffic study. The simulation uses [SUMO](https://eclipse.dev/sumo/), a well-established open-source traffic simulator, but it runs on synthetic demand and it has not been calibrated. No one has yet compared its results with cars counted on Folsom Street. A good engine with invented traffic gives an invented answer, very precisely. The city’s transport agency has no agreement with CORE, and nothing I have made replaces a measured count, an engineer’s assessment, a public consultation or the authority of the body in charge of the street.
+
+I do not treat this as fine print, because it is the research question itself. Before a simulation is allowed anywhere near a decision, I have to know where its inputs come from, what it leaves out, how far its result moves when an assumption moves, and how it does against reality.
+
+## Building the agents, and watching them fail
+
+Over the autumn I tried out many agents on narrow tasks. By November I was describing the system as having about sixty specialized roles. The public prototype counts differently: its registry lists 510 software identities, 501 of them for San Francisco, and says in the same breath that only 35 have any recorded work. I mention both figures to discourage admiration of either. They tell you how widely I experimented. They tell you nothing about quality.
+
+What matters is whether an investigation becomes more accurate, easier to repeat and more useful when several agents work on it. That is far from guaranteed. A study by researchers at Berkeley and elsewhere examined more than 1,600 recorded runs of such systems and found that [their gains over simpler methods are often minimal](https://arxiv.org/abs/2503.13657). Many of the failures came from the organization: agents misunderstanding one another, or nobody checking the result. It reads like a report on any office.
+
+There is a subtler trap. When four agents agree, it feels like confirmation. It may be the same mistake four times. A study of more than 350 language models found that on one benchmark, when two models were both wrong, they [gave the same wrong answer 60% of the time](https://arxiv.org/abs/2506.07962), and that the larger and better models had especially similar errors. They have read the same library.
+
+<CoreAgents />
+
+In October I explored a related question in a [hackathon](/what-thirty-hackathons-taught-me-about-silicon-valley/) project called CORE Genesis: can a system improve its own results over several rounds, given a clear benchmark and feedback? Another demonstration modeled a company as a set of departments, each an agent, that made recommendations to a person. Both were small, closed experiments. They do not show that an organization of machines can run itself, or that one can be left to improve without supervision.
+
+I also tried to steer the globe with movements of the hand. The hardware never became reliable. It was an enjoyable failure, and I do not list it as a feature.
+
+All these attempts pointed to the same missing part, which is independent evaluation. Before widening what the agents may do, I need a way to catch their mistakes, reproduce them, and tell when a human intervention truly made the result better. The next version should compare each arrangement of agents with something much simpler, including one agent working alone, and including no agent at all. Complexity has to earn its place.
+
+## The state of things in December
+
+By the end of November I had something that could be shown: an Earth you can turn, six cities you can enter, and an investigation you can follow from the first question to the final brief.
+
+About thirty people had tried it during development. They were explorers. They were not customers, and thirty curious visitors do not prove that a market exists. What they offer is a chance to watch how people read the interface, where they get lost and what they would come back for.
+
+So, plainly, here is what exists:
+
+- a three-dimensional geographical interface, with several cities to explore;
+- early investigations carried out by agents, one of them recorded from start to finish;
+- an experimental way to compare scenarios and present the results;
+- a small group of people who have tried it;
+- a plan for research and for the product, which needs technical validation, users and a real place to be tested.
+
+And here is what does not: public participation at any scale, a calibrated simulation of a city, a proven way to handle harmful or misleading contributions, an institution that uses it, and any measured effect on anyone’s street. The site says so itself. I would rather publish that list than have someone else discover it.
+
+A prototype has one great merit. I can now put it in front of people and ask narrower questions about each gap. For months I only had a description.
+
+## The people it would take
+
+In September I joined the Climatebase Fellowship, a program for people who want to work on climate, and CORE became my capstone project there. It brought me among professionals from very different fields who are occupied by the same problem, and who ask practical questions about it.
+
+I also spent a good part of the year [in hackathons](/what-thirty-hackathons-taught-me-about-silicon-valley/). They teach you to build a demonstration in a day. They do not teach the difference between a weekend prototype and a system that somebody can trust for ten years. That lesson comes later, and nobody gives you a prize for it.
+
+The people CORE needs most are therefore not only AI engineers. They are urban planners, energy and infrastructure specialists, researchers, public officials, community organizations and residents.
+
+Their roles cannot be interchangeable. Someone who lives next to a dangerous crossing knows it firsthand. A civil engineer knows things that the resident does not. An institution carries the legal responsibility. A system that gave everyone the same button would throw away most of the knowledge it set out to gather.
+
+I want anyone to be able to take part, without a degree or an impressive title. I also want it to be clear which claims a specialist has to check. Openness and rigor pull in different directions, and the design has to hold both.
+
+## Who pays, and who gets a say
+
+CORE is meant to be a company. Maintaining a map of the world, processing documents, running models and answering the telephone when an institution calls all cost money.
+
+The model I have been exploring has two sides. A public one, where people can explore the Earth, read investigations and take part where that is possible. And a professional one, where teams could bring in data they are entitled to use, compare scenarios and produce reports. Engineering firms, infrastructure operators, research groups and public bodies might pay for that, and their subscriptions would fund the public side. These are the customers I imagine. I do not have contracts with them.
+
+One rule I consider settled. Paying must never buy a louder voice in a public investigation. A subscription can buy computing time and better tools. It cannot buy the outcome, and it cannot decide whose observation counts.
+
+Everything else, from prices to governance, is a hypothesis. I am the only founder and there is no revenue. The first thing to prove is that one investigation can be useful enough for someone to come back.
+
+## Two rejections, and a Tuesday afternoon
+
+In the autumn I applied to [Y Combinator](/y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval/), for its Winter 2027 batch, and to speedrun, the accelerator of [Andreessen Horowitz](/andreessen-horowitz-the-name-you-hear-everywhere-in-silicon-valley/), for the cohort called SR008. Neither took me. I have [listed those answers elsewhere](/sixteen-months-in-silicon-valley/) with the others, and they belong in this diary too, because they came in the same weeks as the first public demonstrations.
+
+The hardest part of explaining CORE is choosing where to start. To say that people and AI should work together on the problems of civilization expresses what I feel. It does not tell anyone what they could do with it on a Tuesday afternoon.
+
+One street, one neighborhood or one factory is a better beginning. Can someone look into a real problem there in a way that is clearer, or more open, or simply more useful than what they do now? Will they come back to see how it turned out? Can an expert check the findings without having to redo all the work?
+
+These are uncomfortable questions for a person attracted to large ideas, which is why I have written them down. Describing a bigger future does not make the project any better.
+
+I will go on, and I will apply again when there is more to show. Getting into a program would be valuable. It would not answer any of the questions above on my behalf.
+
+## December: the planet moves to France
+
+In December 2026 I [went back to France](/back-in-france-with-unfinished-business-in-america/), after sixteen months in the Bay Area. CORE came with me. It weighs nothing.
+
+California had shown me how quickly an idea can be discussed, built and contradicted, sometimes within one evening. I would like to bring some of that into the next stage of the work here. My aim is to devote myself to CORE full time as soon as the conditions allow it, to attempt a first launch in 2027, and to return to the United States one day. Those are plans, and they depend on circumstances that I do not control.
+
+I can carry on from Paris. The story starts in San Francisco, and the thing itself should not need to live in either city.
+
+## What I have to prove next
+
+The next stage has little to do with adding cities to the globe. It is about carrying out one investigation properly.
+
+**The evidence.** Every important statement should lead back to an observation, a document, a measurement or an assumption that is named as such. Sources need a date, an origin and a permission. When two accounts conflict, both should stay visible.
+
+**The science.** A model made for one question cannot be borrowed for another. Some fields, such as health or critical infrastructure, call for strict limits, expert review and real security. I would rather refuse an investigation than pretend to know the answer.
+
+**The participants.** An attractive interface will not solve moderation, accessibility, privacy, or the question of who is absent from the discussion. A popular proposal can be a bad one. An unpopular remark can turn out to be the important one.
+
+**The agents.** They need benchmarks for accuracy, for the quality of sources, for how far an error travels and for whether the work can be repeated. They also need to be compared with a careful person who has a spreadsheet.
+
+**The partner.** An engineer, a research group or a local organization with one specific problem could teach me what a useful result looks like. Until something of the kind is agreed, it is a next step and I will not describe it as anything more.
+
+When some of that is done, it will be possible to talk about impact.
+
+## What I would like to find out
+
+I keep returning to one picture. Someone, somewhere, opens CORE, finds a question about a place they know, and adds something that helps.
+
+Humanity has accumulated an extraordinary amount of knowledge, and much of it is stuck behind languages, borders, professions and institutions. Artificial intelligence may help to connect some of it. It has no mandate to replace the people who hold that knowledge, or those who are responsible for the decisions.
+
+I do not dream of a world where everyone agrees. I would settle for one where people who disagree can look at the same evidence and see precisely where they part ways.
+
+There are other things I would like to try: avatars, investigations that span several countries, contests between rival solutions, new ways of moving through a map. They all come after the first one works.
+
+For now CORE is a prototype. It started with the electricity bill of a data center, turned into a planet, and is about to become an experiment. I cannot tell you that it will change how any city is run, or solve any of the problems I have described here. I would like to find out.

@@ -1,0 +1,12 @@
+---
+// The two islands of the trip. Dots, and no line between them. Built by scripts/maps/regions.mjs.
+import maps from '@/data/regions.json';
+const { hawaii: h, oahu: o } = maps;
+const isle: Record<string, [number, number]> = { 'Kauaʻi': [70, 18], 'Oʻahu': [-6, -60], 'Molokaʻi': [10, -40], Maui: [66, -14], 'Hawaiʻi Island': [6, -126] };
+const hp: Record<string, [number, number, string]> = { Honolulu: [-18, 62, 'end'], 'Kailua-Kona': [-26, 12, 'end'] }, op: Record<string, [number, number, string]> = { Honolulu: [-24, 4, 'end'], 'Lēʻahi (Diamond Head)': [0, 62, 'middle'], 'Lāʻie': [28, 10, 'start'], 'Dillingham Ranch, Waialua': [30, 14, 'start'] };
+---
+<figure class="isles wide" data-r>
+  <div><p class="c-title"><strong>The islands I traveled through</strong> <span>Hawaiʻi Island, for a connection, and Oʻahu</span></p><svg viewBox={`0 0 ${h.w} ${h.h}`} role="img" aria-label="Map of the main Hawaiian islands. Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island are marked."><rect class="bay-sea" width={h.w} height={h.h} />{[30, 18].map((w, i) => <path class="bay-depth" style={`--i:${i}`} stroke-width={w} d={h.land} />)}<path class="bay-land" d={h.land} />{h.names.map((n) => <text class="is-isle" x={n.at[0] + isle[n.name][0]} y={n.at[1] + isle[n.name][1]} text-anchor={n.name === 'Kauaʻi' || n.name === 'Maui' ? 'start' : 'middle'}>{n.name}</text>)}{h.places.map((p, i) => <g class="bay-town" style={`--i:${i}`}><circle cx={p.at[0]} cy={p.at[1]} r="12" /><text x={p.at[0] + hp[p.name][0]} y={p.at[1] + hp[p.name][1]} text-anchor={hp[p.name][2]}>{p.name}</text></g>)}<g class="is-scale"><path d={`M40 604v16h${h.km100}v-16`} /><text x="40" y="588">100 km</text></g></svg></div>
+  <div><p class="c-title"><strong>Oʻahu</strong> <span>Where the stay took place</span></p><svg viewBox={`0 0 ${o.w} ${o.h}`} role="img" aria-label="Map of Oʻahu with Lāʻie in the north, Dillingham Ranch in the northwest, and Honolulu and Diamond Head on the south shore."><rect class="bay-sea" width={o.w} height={o.h} />{[40, 24].map((w, i) => <path class="bay-depth" style={`--i:${i}`} stroke-width={w} d={o.land} />)}<path class="bay-land" d={o.land} />{o.places.map((p, i) => <g class="bay-town" style={`--i:${i + 2}`}><circle cx={p.at[0]} cy={p.at[1]} r="12" /><text x={p.at[0] + op[p.name][0]} y={p.at[1] + op[p.name][1]} text-anchor={op[p.name][2]}>{p.name}</text></g>)}</svg></div>
+  <figcaption>The dots mark places and not a route. Coastlines: Natural Earth.</figcaption>
+</figure>

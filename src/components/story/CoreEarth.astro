@@ -1,0 +1,51 @@
+---
+// An engraved globe that can be turned. Drawn for the article; it is not the interface of CORE. Without JavaScript it stays on San Francisco and every note is readable.
+import fs from 'node:fs';
+import { grid, coast, land, project, C, R } from '@/lib/globe';
+const g = JSON.parse(fs.readFileSync('src/data/globe.json', 'utf8')), at = [-105, 30] as const;
+const places = [
+  { id: 'sf', name: 'San Francisco', lon: -122.42, lat: 37.77, face: [-105, 30], text: 'The first experiment. Two questions are open on the public prototype: the timing of signals on Folsom Street, and the pipeline of affordable housing. The city has no agreement with CORE, and nothing has changed on the street.' },
+  { id: 'paris', name: 'Paris', lon: 2.35, lat: 48.86, face: [5, 38], text: 'The place from which I can continue the work, since December 2026. There is a desk here, and no investigation.' },
+  { id: 'pacific', name: 'The middle of the ocean', lon: -150, lat: -5, face: [-150, -5], text: 'Nothing is recorded here. An empty map can mean that a place has no problems. More often it means that nobody has asked.' },
+];
+const dots = places.slice(0, 2).map((p) => ({ ...p, xy: project(p.lon, p.lat, ...at) }));
+---
+<figure class="earth wide" data-r>
+  <div class="ea-globe">
+    <svg viewBox="0 0 640 640" role="img" aria-label="A globe drawn in fine lines, turned toward North America, with San Francisco marked.">
+      <circle class="ea-sea" cx={C} cy={C} r={R} /><path class="ea-grid" d={grid(...at)} /><path class="ea-land" d={land(g, ...at)} /><path class="ea-coast" d={coast(g, ...at)} /><circle class="ea-rim" cx={C} cy={C} r={R} />
+      {dots.map((p) => <g class="ea-dot" data-id={p.id} transform={`translate(${p.xy[0].toFixed(1)} ${p.xy[1].toFixed(1)})`} opacity={p.xy[2] ? 1 : 0}><circle class="ea-halo" r="20" /><circle r="8" /><text x="20" y="8">{p.name}</text></g>)}
+    </svg>
+    <div class="ea-turn" hidden>{[['west', '←', -15, 0], ['east', '→', 15, 0], ['north', '↑', 0, 15], ['south', '↓', 0, -15]].map(([n, a, x, y]) => <button type="button" data-x={x} data-y={y} aria-label={`Turn the globe to the ${n}`}>{a}</button>)}</div>
+  </div>
+  <div class="ea-side">
+    <p class="c-title"><strong>Begin with a place</strong> <span class="ea-hint" hidden>Choose one, or drag the globe</span></p>
+    <fieldset class="chips" hidden><legend class="vh">Place</legend>{places.map((p, i) => <label><input type="radio" name="ea" value={p.id} checked={i === 0} data-face={p.face.join()} /><span>{p.name}</span></label>)}</fieldset>
+    <dl class="ea-notes">{places.map((p, i) => <div data-note={p.id} class={i === 0 ? 'on' : ''}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl>
+    <p class="ea-out" role="status"></p>
+  </div>
+  <figcaption>Drawn for this article. It is not a picture of CORE. The two questions are those shown on <a href="https://creationofrebornearth.com/missions">the public prototype</a> on December 27, 2026. Coastlines: Natural Earth.</figcaption>
+</figure>
+<script>
+  import { grid, coast, land, project, type Globe } from '@/lib/globe';
+  const el = document.querySelector<HTMLElement>('.earth');
+  if (el) { const calm = matchMedia('(prefers-reduced-motion: reduce)'), q = <T extends Element>(s: string) => el.querySelector<T>(s)!, svg = q<SVGSVGElement>('svg'), out = q<HTMLElement>('.ea-out'), notes = [...el.querySelectorAll<HTMLElement>('[data-note]')], chips = [...el.querySelectorAll<HTMLInputElement>('.chips input')];
+    const where: Record<string, [number, number]> = { sf: [-122.42, 37.77], paris: [2.35, 48.86] }; let lon = -105, lat = 30, data: Globe | undefined, frame = 0, run = 0;
+    const load = async () => (data ??= (await import('@/data/globe.json')).default as unknown as Globe);
+    const draw = () => { frame = 0; if (!data) return; q('.ea-grid').setAttribute('d', grid(lon, lat)); q('.ea-land').setAttribute('d', land(data, lon, lat)); q('.ea-coast').setAttribute('d', coast(data, lon, lat));
+      for (const d of el.querySelectorAll<SVGGElement>('.ea-dot')) { const [x, y, v] = project(...where[d.dataset.id!], lon, lat); d.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); d.setAttribute('opacity', v ? '1' : '0'); } };
+    const ask = () => { frame ||= requestAnimationFrame(draw); };
+    const say = (id: string) => { notes.forEach((n) => n.classList.toggle('on', n.dataset.note === id)); chips.forEach((c) => (c.checked = c.value === id)); if (id) out.textContent = ''; };
+    const free = () => { const a = Math.round(Math.abs(lat)), b = Math.round(Math.abs(lon)); say(''); out.textContent = `You are facing ${a}° ${lat < 0 ? 'south' : 'north'}, ${b}° ${lon < 0 ? 'west' : 'east'}. No question has been written down here yet.`; };
+    const move = (x: number, y: number) => { lon = ((lon + x + 540) % 360) - 180; lat = Math.max(-75, Math.min(75, lat + y)); ask(); };
+    const turn = async (x: number, y: number) => { await load(); cancelAnimationFrame(run); const a = lon, b = lat; let dx = x - a; dx = ((dx + 540) % 360) - 180; if (calm.matches) { lon = a + dx; lat = y; draw(); return; }
+      const t0 = performance.now(), step = (t: number) => { const k = Math.min(1, (t - t0) / 900), e = 1 - (1 - k) ** 3; lon = ((a + dx * e + 540) % 360) - 180; lat = b + (y - b) * e; draw(); if (k < 1) run = requestAnimationFrame(step); }; run = requestAnimationFrame(step); };
+    for (const s of el.querySelectorAll<HTMLElement>('[hidden]')) s.hidden = false; el.classList.add('is-live');
+    chips.forEach((c) => c.addEventListener('change', () => { const [x, y] = c.dataset.face!.split(',').map(Number); say(c.value); void turn(x, y); }));
+    el.querySelectorAll<HTMLButtonElement>('.ea-turn button').forEach((b) => b.addEventListener('click', async () => { await load(); cancelAnimationFrame(run); move(Number(b.dataset.x), Number(b.dataset.y)); free(); }));
+    let from: [number, number] | null = null, moved = false;
+    svg.addEventListener('pointerdown', (e) => { void load(); cancelAnimationFrame(run); from = [e.clientX, e.clientY]; moved = false; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointermove', (e) => { if (!from) return; const k = 110 / svg.clientWidth; move(-(e.clientX - from[0]) * k, (e.clientY - from[1]) * k); if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 1) moved = true; from = [e.clientX, e.clientY]; });
+    const end = () => { if (from && moved) free(); from = null; }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { void load(); o.disconnect(); } }, { rootMargin: '200px' }).observe(el); }
+</script>

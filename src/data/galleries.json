@@ -16,5 +16,21 @@
       "cooling-doors",
       "dalles-substation"
     ]
+  },
+  "hawaii": {
+    "label": "Lāʻie, on the windward side",
+    "photos": [
+      "canoe-pageant",
+      "laie-point"
+    ]
+  },
+  "gilroy": {
+    "label": "The long history of a day’s work",
+    "photos": [
+      "vaqueros-1854",
+      "gilroy-1876",
+      "bucking-bronco-1891",
+      "salinas-rodeo"
+    ]
   }
 }

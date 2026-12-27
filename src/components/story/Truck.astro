@@ -1,0 +1,30 @@
+---
+// A monster truck in side view, drawn to the published dimensions, with the parts that matter. All notes are readable without JavaScript.
+const P = [
+  { n: 'Tires', at: [212, 420], t: 'About 66 inches tall and 43 wide, filled to some 23 pounds per square inch, less than a family car. The tire is the first shock absorber. With its wheel it weighs 645 pounds.' },
+  { n: 'Suspension', at: [330, 372], t: 'Four long bars locate each axle, and two shock absorbers stand at every wheel, eight in all. They are charged with nitrogen and give up to 30 inches of travel.' },
+  { n: 'Engine', at: [540, 262], t: 'About 1,500 horsepower, burning methanol. It sits behind the driver, near the middle of the truck, which helps when the whole thing is in the air.' },
+  { n: 'Chassis', at: [400, 300], t: 'A cage of welded steel tube, some 800 feet of it. The body outside is a light fiberglass shell. It carries the character and none of the load.' },
+  { n: 'Rear steering', at: [748, 440], t: 'The rear wheels steer as well as the front ones, on a separate control. It is how a machine this long turns inside an arena.' },
+  { n: 'Shutoff', at: [690, 190], t: 'Three switches can stop the engine: one in reach of the driver, one at the back, and one held by an official who can do it by radio from the floor.' },
+] as const;
+const wheel = (x: number) => ({ x, y: 420 });
+---
+<figure class="truck wide" data-r>
+  <p class="c-title"><strong>Built to land</strong> <span>What happens under the horns and the paint</span></p>
+  <div class="tk-in">
+    <svg viewBox="0 0 960 580" role="img" aria-label="Side view of a monster truck on its tires, with a person standing beside it for scale. The roof is almost twice the height of the person.">
+      <path class="tk-ground" d="M0 546H960" />
+      <g class="tk-body"><path class="tk-frame" d="M212 420L400 330L560 330L748 420M400 330L300 250M560 330L660 250M300 250H680M400 330V250M560 330V250M212 420L330 270M748 420L630 270" /><path class="tk-shock" d="M250 398L322 256M282 408L350 262M710 398L638 256M678 408L610 262" /><rect class="tk-motor" x="490" y="214" width="96" height="70" rx="6" /><path class="tk-shell" d="M108 262C110 220 140 206 214 200L322 192L388 104H560L584 190H842C860 192 866 204 866 224V268H706C690 240 650 236 626 268H340C316 236 270 238 250 268H112Z" /><path class="tk-glass" d="M346 188L400 122H466V188ZM482 122H546L562 188H482Z" /></g>
+      {[wheel(212), wheel(748)].map((w) => <g class="tk-wheel"><circle cx={w.x} cy={w.y} r="126" /><path d={Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return `M${(w.x + 104 * Math.cos(a)).toFixed(1)} ${(w.y + 104 * Math.sin(a)).toFixed(1)}L${(w.x + 126 * Math.cos(a + 0.12)).toFixed(1)} ${(w.y + 126 * Math.sin(a + 0.12)).toFixed(1)}`; }).join('')} /><circle class="tk-rim" cx={w.x} cy={w.y} r="50" /></g>)}
+      <g class="tk-man"><circle cx="914" cy="302" r="17" /><path d="M898 326H930L926 430H922L920 546H908L906 430H902Z" /><path class="tk-size" d="M950 283V546M942 283h16M942 546h16" /></g>
+      {P.map((p, i) => <g class:list={['tk-spot', i === 0 && 'on']} data-i={i}><circle cx={p.at[0]} cy={p.at[1]} r="24" /><text x={p.at[0]} y={p.at[1] + 10} text-anchor="middle">{i + 1}</text></g>)}
+    </svg>
+    <div class="tk-side"><fieldset class="chips" hidden><legend class="vh">Part of the truck</legend>{P.map((p, i) => <label><input type="radio" name="tk" value={i} checked={i === 0} /><span>{i + 1}. {p.n}</span></label>)}</fieldset><div aria-live="polite"><ol class="tk-notes">{P.map((p, i) => <li class={i === 0 ? 'on' : ''}><b>{p.n}</b> {p.t}</li>)}</ol></div></div>
+  </div>
+  <figcaption>A drawing to the typical dimensions given by <a href="https://www.monsterjam.com/en-us/monster-jam-101/">Monster Jam</a>: about 17 feet long and 10.5 feet tall, beside a person of 5 feet 9 inches. Individual trucks differ. Safety switches: <a href="https://en.wikipedia.org/wiki/Monster_truck">Wikipedia</a>.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.truck')) { const spots = [...t.querySelectorAll<SVGGElement>('.tk-spot')], notes = [...t.querySelectorAll('.tk-notes li')], chips = [...t.querySelectorAll<HTMLInputElement>('.chips input')], show = (i: number) => { [spots, notes].forEach((l) => l.forEach((e, k) => e.classList.toggle('on', k === i))); chips[i].checked = true; };
+    t.classList.add('is-live'); t.querySelector<HTMLElement>('.chips')!.hidden = false; t.addEventListener('change', (e) => show(Number((e.target as HTMLInputElement).value))); spots.forEach((s, i) => s.addEventListener('click', () => show(i))); }
+</script>

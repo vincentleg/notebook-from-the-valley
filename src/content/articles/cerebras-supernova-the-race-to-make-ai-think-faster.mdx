@@ -1,0 +1,164 @@
+---
+title: "Cerebras Supernova: the race to make AI think faster"
+slug: cerebras-supernova-the-race-to-make-ai-think-faster
+description: "I met the leaders of Cerebras at Stanford in May, then saw their new machine unveiled in August. Why the speed of an answer is now a contest over memory and power."
+author: vincent-leguide
+datePublished: 2026-12-27T10:20:00Z
+eventDate: 2026-08-18
+eventLabel: "Stanford, May 18, and San Francisco, August 18, 2026"
+topic: infrastructure-energy
+secondaryTopics:
+  - artificial-intelligence
+  - entrepreneurship
+format: report
+tags:
+  - cerebras
+  - inference
+  - semiconductors
+  - data centers
+  - ai infrastructure
+status: published
+pullQuote: "The processor did not get bigger. It got more electricity."
+sources:
+  - title: "Introducing Cerebras CS-4"
+    publisher: "Cerebras, August 2026"
+    url: https://www.cerebras.ai/blog/introducing-cerebras-cs-4
+  - title: "Supernova 2026, recorded keynote"
+    publisher: "Cerebras, on YouTube"
+    url: https://www.youtube.com/watch?v=POVOc_qPEEU
+  - title: "Cerebras intros faster WSE-3 Turbo processor and first rack-scale CS-4 system"
+    publisher: "ServeTheHome, August 2026"
+    url: https://www.servethehome.com/cerebras-intros-faster-wse-3-turbo-processor-and-first-rack-scale-cs-4-system/
+  - title: "Analysis of the CS-4"
+    publisher: "The Register, August 2026"
+    url: https://www.theregister.com/a/5289286
+  - title: "Cerebras CS-4 wafer-scale AI inference system"
+    publisher: "The Next Web, August 2026"
+    url: https://thenextweb.com/news/cerebras-cs-4-wafer-scale-ai-inference-system
+  - title: "Cerebras raises $5.5B, kicking off 2026’s IPO season with a bang"
+    publisher: "TechCrunch, May 2026"
+    url: https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang
+  - title: "Events"
+    publisher: "Stanford IEEE"
+    url: https://stanford-ieee-site.vercel.app/events
+  - title: "Wafer-scale integration"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Wafer-scale_integration
+  - title: "NVIDIA Hopper architecture in depth (die size of the H100)"
+    publisher: "NVIDIA"
+    url: https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+  - title: "AMD and Cerebras announce AI inference partnership"
+    publisher: "Cerebras and AMD, July 2026"
+    url: https://www.cerebras.ai/press-release/amd-and-cerebras-announce-industry-leading-ultra-low-latency-and-high-throughput-ai-inference
+  - title: "Ultrafast frontier inference: Cerebras deep dive at Hot Chips 2026"
+    publisher: "Cerebras, August 2026"
+    url: https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026
+  - title: "Cerebras launches disaggregated inference"
+    publisher: "Cerebras, November 2026"
+    url: https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference
+  - title: "Cerebras pairs wafer-scale engines with NVIDIA for agentic inference"
+    publisher: "Unite.AI, December 2026"
+    url: https://unite.ai/cerebras-pairs-wafer-scale-engines-with-nvidia-for-agentic-inference
+photo: silicon-wafer
+---
+
+On Thursday, May 14, 2026, a chip company from Sunnyvale sold its shares to the public for the first time. They were priced at $185, opened at $350 and [ended the day at a little over $311](https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang). It was one of the largest American technology listings of the year, and it concerned a product that most of the industry had long regarded as a curiosity: a processor the size of a dinner plate.
+
+The following Monday at five in the afternoon, two of its founders came to Stanford. The [archive of the university’s IEEE chapter](https://stanford-ieee-site.vercel.app/events) lists the session for May 18, with Andrew Feldman, the chief executive, and Sean Lie, the chief technology officer. I had been following the company because of my work around AI infrastructure, and I had the chance to meet its leadership there, a few days after their idea had acquired a price.
+
+Feldman had studied at Stanford himself. My notes from that day are about the history of the company, and how it came to take the shape it did. That history is the right place to begin, because it explains the machine I saw presented three months later.
+
+## The idea that had already failed
+
+Chips are made on round wafers of silicon, about thirty centimeters across. Dozens are printed on the same disc, which is then cut into pieces. The pieces are tested, the bad ones thrown away and the good ones packaged. Then, for AI, engineers spend a great deal of effort and money connecting thousands of those pieces back together, because the models are too large for any one of them.
+
+One may reasonably ask why they were cut in the first place. The answer is that every wafer has defects. A flaw in a small chip costs you one chip. A flaw in a chip as large as the wafer costs you everything.
+
+People had tried. Gene Amdahl, one of the great names of IBM’s mainframes, founded Trilogy Systems in 1980 to build computers from very large chips. He raised [around $230 million](https://en.wikipedia.org/wiki/Wafer-scale_integration), had his plant flooded, and never delivered. Texas Instruments and ITT worked on related ideas and released nothing. For decades afterwards, wafer-scale computing was mostly remembered as a warning.
+
+Cerebras was founded in 2015 by five people who had worked together at SeaMicro, a maker of low-power servers that AMD had bought. Their proposal was to stop fighting the defects and route around them, by filling the wafer with a very large number of small, identical cores and leaving spare ones among them.
+
+<Wafer />
+
+What does one gain? Distance. Moving a number across a chip is quick and cheap. Moving it to another chip, over a board or a cable, is slow and costs energy. In a modern AI system a large part of the time and the electricity goes into this kind of transport. If the processor is the whole wafer, much of the traffic never leaves the silicon.
+
+## Why the answer matters more than the lesson
+
+Training a large model attracts attention because the figures are spectacular. It happens once, or a few times. The work done each time somebody asks the finished model a question is called inference, and it happens all day.
+
+For a person reading a reply on a screen, there is a natural limit. Once the words arrive faster than you can read, more speed is wasted on you. An agent is a different reader. To finish one task, a [program that writes code or arranges a trip](/from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work/) may generate thousands of tokens, look at the result, call a tool, change its mind and begin again, dozens of times in a row. Each pause is added to the one before. A machine that is five times faster can turn a coffee break into a hesitation.
+
+There are several ways of being fast, and they are easily confused:
+
+- the time before the first word, which decides whether a system feels awake;
+- the speed of the words that follow, which decides how long you wait;
+- the total amount of work a machine does for everyone at once, which decides whether its owner makes money;
+- the energy and the hardware all this requires, which decides whether it should be done at all.
+
+A system may be superb at one and mediocre at another. I went to Supernova with that list in mind.
+
+## August 18, San Francisco
+
+Supernova is the company’s own event, and an occasion of that kind has one purpose. The room was there to see a product, and the product was the CS-4.
+
+It contains three processors of a new version, the WSE-3 Turbo, where the CS-3 had one. Cerebras says it generates words up to twice as fast as the CS-3, and up to thirty times faster than systems built with GPUs, with up to ten times more work per watt than its predecessor. The words “up to” are the company’s, and they carry a good deal of weight. According to [The Next Web](https://thenextweb.com/news/cerebras-cs-4-wafer-scale-ai-inference-system), the factor of thirty comes from a single open model, compared with GPU systems that Cerebras did not name.
+
+I did not test anything. These are a manufacturer’s figures, and the table should be read that way.
+
+<Specs />
+
+Select “What did not” in that table and you find the most interesting part of the announcement. The area, the transistors, the cores and the memory are all unchanged. The Turbo is [the same silicon as before](https://www.servethehome.com/cerebras-intros-faster-wse-3-turbo-processor-and-first-rack-scale-cs-4-system/), run at what independent analysts estimate to be about twice the clock speed.
+
+<Pull>The processor did not get bigger. It got more electricity.</Pull>
+
+That sounds like a criticism, and I mean it as admiration. To run a chip twice as fast you have to bring in far more current and take away far more heat, through a surface that has not grown. This is a problem of [power and cooling](/why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era/), my own trade, and most of the engineering of the CS-4 is there. In the new platform, called Nexus, the last converters sit about [half a millimeter from the wafer](https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026), where they used to be some fifty millimeters away. Electricity loses strength over every one of those millimeters. Each processor comes in a liquid-cooled block that slides into a rack.
+
+The Register, which is not given to enthusiasm, [estimates](https://www.theregister.com/a/5289286) that a full rack draws between 120 and 140 kilowatts. That is roughly half of the densest racks of its competitors, and more than most existing data centers can supply to a single cabinet. A chip like this is only as good as the building that receives it.
+
+## What people do with speed
+
+The [keynote is online](https://www.youtube.com/watch?v=POVOc_qPEEU), which allows anyone to check what was shown. OpenAI presented GPT-5.6 Sol in a very fast mode running on Cerebras machines. Figma showed design work and Cognition its programming agent, two activities in which waiting breaks the thread. CrowdStrike brought the most convincing case to my mind, computer security, where the minutes spent analyzing an attack belong to the attacker.
+
+Two other guests spoke about the parts of the system that no user sees. Jayshree Ullal, who runs Arista Networks, talked about the networks that tie these machines together. Mark Papermaster, the chief technology officer of AMD, explained why one answer might be shared between two kinds of processor.
+
+That last point deserves a section of its own. I should add first that demonstrations are chosen by the people who give them. They show what is possible on a good day with the right model. They do not show that everything will run at that pace.
+
+## Two machines for one answer
+
+Producing an answer has two halves. First the model reads your question, all of it at once. Then it writes the reply, one token after another, going back to its memory for each. The first half is limited by arithmetic, the second by how quickly memory can be read. No single machine is ideal for both.
+
+<TwoPhases />
+
+In July, Cerebras and AMD had [announced a partnership](https://www.cerebras.ai/press-release/amd-and-cerebras-announce-industry-leading-ultra-low-latency-and-high-throughput-ai-inference) to split the work, with AMD’s processors reading and the wafers writing. It is a sensible division, and it has a cost. The notes taken during the reading have to be sent from one machine to the other, and both have to be kept busy. What you save in silicon you may lose in coordination, which any manager will recognize.
+
+It also says something about the market. Cerebras built its reputation as the alternative to the GPU. Its most promising configuration now includes one.
+
+<Update>
+Three things have happened since the event I am describing.
+
+A week after Supernova, at the Hot Chips conference, the company [presented its roadmap](https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026): a CS-5 in 2027, then a CS-6 with memory stacked on the processor. These are plans.
+
+On November 17 it reported [a first system of the divided kind in production](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference), with AMD hardware for the reading and CS-3 machines for the writing. It claims five times more work per megawatt than with CS-3 machines alone, measured on one model.
+
+On December 1 it announced a multiyear collaboration with [NVIDIA](/nvidia-the-company-powering-the-ai-revolution/), [on the same principle](https://unite.ai/cerebras-pairs-wafer-scale-engines-with-nvidia-for-agentic-inference). The challenger and the champion will sell halves of the same machine, and go on competing for the rest.
+</Update>
+
+<Photo id="cerebras-sunnyvale" />
+
+## Who is paying
+
+A listing obliges a company to say who its customers are. In 2025, two related clients in the United Arab Emirates, the group G42 and the university MBZUAI, [accounted for about 86% of its revenue](https://thenextweb.com/news/cerebras-cs-4-wafer-scale-ai-inference-system). A contract signed with OpenAI in January 2026, worth more than ten billion dollars, was meant to change that, and customers such as Cognition, CrowdStrike and Figma were added in the spring. The guests on the stage in August were also names on the order book.
+
+I do not say this to diminish the engineering. NVIDIA too was once a small company with one risky idea and [a few customers who believed in it](/nvidia-the-company-powering-the-ai-revolution/). It is simply useful to know, when a firm says that the world needs faster answers, that a small part of the world did most of the early ordering.
+
+## Faster, and then what
+
+My interest in this subject predates the current boom. It comes from years around data centers and the electricity they use, and it makes me ask an old question. In the nineteenth century the economist William Stanley Jevons observed that more efficient steam engines had led Britain to burn [more coal, and not less](https://en.wikipedia.org/wiki/Jevons_paradox). A cheaper answer invites more questions.
+
+Ten times more work per watt is excellent news for any given task. Whether the [electricity and the water](/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/) used by the whole sector go down depends on how many new tasks become worth doing. Everything I heard in San Francisco suggests that there will be a great many.
+
+So I would like to see these systems measured on ordinary days with ordinary requests, and with the entire building included in the calculation: the cooling, the network, the hours when nobody is asking anything. That is where an operator sees the invoice.
+
+The two occasions made a pair. In May I heard how a discredited idea was brought back to life. In August I saw it become part of a complete system, with racks, partners and customers, and with the compromises that come with them. At [TechCrunch Disrupt](/inside-techcrunch-disrupt-2026/) in October, Feldman was on the program again, to discuss whether AI can keep scaling.
+
+I do not know whether it can. I came away sure of something smaller. If machines are going to answer us this quickly, somebody will have to check the answers at the same speed, and no wafer has been announced for that.

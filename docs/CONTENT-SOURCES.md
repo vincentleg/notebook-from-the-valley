@@ -159,3 +159,59 @@ Figures from OpenAI, Vercel, SpaceX, TechCrunch and Formula 1 are the companies�
 | [Did Las Vegas’s record overtaking figure tell the whole story?](https://sports.yahoo.com/articles/did-las-vegas-record-overtaking-163000268.html) | Yahoo Sports, November 2026 | 1 |
 | [Zoox x F1 Las Vegas Grand Prix: multi-year partnership](https://zoox.com/journal/zoox-f1-las-vegas-grand-prix-partnership) | Zoox | 1 |
 | [Frequently asked questions](https://speedrun.a16z.com/faq) | a16z speedrun | 1 |
+
+## Winter extension, six articles
+
+Checked on 27 December 2026. Pages of monsterjam.com and milled.com refuse automated visits: open them by hand. Figures about Monster Jam trucks and the Oakland results were read through a search index and not on the page itself.
+
+| Source | Publisher | Articles |
+|---|---|---|
+| [La Résidence de France: Valérie Brisset réunit les acteurs français de la Baie](https://lepetitjournal.com/san-francisco/actualites/la-residence-de-france-valerie-brisset-reunit-les-acteurs-francais-de-la-baie-439992) | Le Petit Journal San Francisco, 2026 | 1 |
+| [Le V.I.E, for companies](https://mon-vie-via.businessfrance.fr/home-entreprise-v.i.e) | Business France | 1 |
+| [E-2 treaty investors](https://www.uscis.gov/working-in-the-united-states/temporary-workers/e-2-treaty-investors) | US Citizenship and Immigration Services | 1 |
+| [Domaine Chandon California](https://en.wikipedia.org/wiki/Domaine_Chandon_California) | Wikipedia | 1 |
+| [Monster Jam 101](https://www.monsterjam.com/en-us/monster-jam-101/) | Monster Jam | 1 |
+| [Monster-sized facts](https://www.monsterjam.com/education/fun-facts/) | Monster Jam | 1 |
+| [Results, Oakland Arena, August 8 and 9, 2026](https://www.monsterjam.com/en-us/results/oakland-ca-oakland-arena-aug-8-9-2026/) | Monster Jam | 1 |
+| [Weekend recap: Summer Series resumes](https://www.monsterjam.com/en-us/news/weekend-recap-summer-series-resumes-freestyle-mania-returns/) | Monster Jam, August 2026 | 1 |
+| [Monster truck](https://en.wikipedia.org/wiki/Monster_truck) | Wikipedia | 1 |
+| [Bigfoot (truck)](https://en.wikipedia.org/wiki/Bigfoot_%28truck%29) | Wikipedia | 1 |
+| [Grave Digger (monster truck)](https://en.wikipedia.org/wiki/Grave_Digger_%28monster_truck%29) | Wikipedia | 1 |
+| [Oakland Arena](https://en.wikipedia.org/wiki/Oakland_Arena) | Wikipedia | 1 |
+| [History](https://www.gilroyrodeo.com/history) | Gilroy Rodeo, with the Gilroy Museum | 1 |
+| [2026 schedule](https://www.gilroyrodeo.com/rodeo-schedule) | Gilroy Rodeo | 1 |
+| [Our mission](https://www.gilroyrodeo.com/our-mission) | Gilroy Rodeo | 1 |
+| [Gilroy, California](https://en.wikipedia.org/wiki/Gilroy,_California) | Wikipedia | 1 |
+| [Vaquero](https://en.wikipedia.org/wiki/Vaquero) | Wikipedia | 1 |
+| [California Penal Code, section 596.7 (rodeos)](https://california.public.law/codes/ca_penal_code_section_596.7) | State of California, via California Public Law | 1 |
+| [CORE, public prototype and statement of what does not exist yet](https://creationofrebornearth.com) | CORE (the author’s own project) | 1 |
+| [How CORE works](https://creationofrebornearth.com/how.html) | CORE (the author’s own project) | 1 |
+| [World Game](https://www.bfi.org/about-fuller/big-ideas/world-game/) | Buckminster Fuller Institute | 1 |
+| [Digital Earth](https://en.wikipedia.org/wiki/Digital_Earth) | Wikipedia, on Al Gore’s speech of January 1998 | 1 |
+| [Urban Dynamics](https://en.wikipedia.org/wiki/Urban_Dynamics) | Wikipedia, on Jay Forrester’s book of 1969 | 1 |
+| [Correlated Errors in Large Language Models](https://arxiv.org/abs/2506.07962) | Kim, Garg, Peng and Garg, ICML 2025 | 1 |
+| [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) | Cemri and others, 2025 | 1 |
+| [Simulation of Urban MObility (SUMO)](https://eclipse.dev/sumo/) | Eclipse Foundation | 1 |
+| [San Francisco traffic fatalities drop by nearly half in 2025](https://www.sfmta.com/press-releases/press-release-san-francisco-traffic-fatalities-drop-nearly-half-2025) | SFMTA, January 2026 | 1 |
+| [Hawaiian hawksbill sea turtles: nesting, threats and social behaviors](https://www.fisheries.noaa.gov/feature-story/nesting-threats-and-social-behaviors-hawaiian-hawksbill-sea-turtles) | NOAA Fisheries | 1 |
+| [Diamond Head Summit Trail](https://dlnr.hawaii.gov/DSP/HIKING/OAHU/diamond-head-summit-trail/) | Hawaiʻi Division of State Parks | 1 |
+| [Diamond Head, Hawaii](https://en.wikipedia.org/wiki/Diamond_Head,_Hawaii) | Wikipedia | 1 |
+| [About us](https://www.polynesia.com/about-us) | Polynesian Cultural Center | 1 |
+| [HĀ: Breath of Life](https://www.polynesia.com/ha-show) | Polynesian Cultural Center | 1 |
+| [Fijians](https://en.wikipedia.org/wiki/Fijians) | Wikipedia | 1 |
+| [Hawaii Spartan Race 2026: our Hurricane Heat recap](https://wanderlustyle.com/hawaii-spartan-race/) | Wanderlustyle | 1 |
+| [Storms, milestones and a historic estate takeover (organizer’s newsletter)](https://milled.com/spartan-race/storms-milestones-and-a-historic-estate-takeover-ixiniou6fxsOSg0x) | Spartan Race, August 19, 2026 | 1 |
+| [Lala is again a tropical storm, sending drenching rain and winds across Hawaii](https://www.npr.org/2026/08/16/g-s1-138926/lala-tropical-storm-hawaii-hurricane) | NPR, August 16, 2026 | 1 |
+| [Introducing Cerebras CS-4](https://www.cerebras.ai/blog/introducing-cerebras-cs-4) | Cerebras, August 2026 | 1 |
+| [Supernova 2026, recorded keynote](https://www.youtube.com/watch?v=POVOc_qPEEU) | Cerebras, on YouTube | 1 |
+| [Cerebras intros faster WSE-3 Turbo processor and first rack-scale CS-4 system](https://www.servethehome.com/cerebras-intros-faster-wse-3-turbo-processor-and-first-rack-scale-cs-4-system/) | ServeTheHome, August 2026 | 1 |
+| [Analysis of the CS-4](https://www.theregister.com/a/5289286) | The Register, August 2026 | 1 |
+| [Cerebras CS-4 wafer-scale AI inference system](https://thenextweb.com/news/cerebras-cs-4-wafer-scale-ai-inference-system) | The Next Web, August 2026 | 1 |
+| [Cerebras raises $5.5B, kicking off 2026’s IPO season with a bang](https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang) | TechCrunch, May 2026 | 1 |
+| [Events](https://stanford-ieee-site.vercel.app/events) | Stanford IEEE | 1 |
+| [Wafer-scale integration](https://en.wikipedia.org/wiki/Wafer-scale_integration) | Wikipedia | 1 |
+| [NVIDIA Hopper architecture in depth (die size of the H100)](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) | NVIDIA | 1 |
+| [AMD and Cerebras announce AI inference partnership](https://www.cerebras.ai/press-release/amd-and-cerebras-announce-industry-leading-ultra-low-latency-and-high-throughput-ai-inference) | Cerebras and AMD, July 2026 | 1 |
+| [Ultrafast frontier inference: Cerebras deep dive at Hot Chips 2026](https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026) | Cerebras, August 2026 | 1 |
+| [Cerebras launches disaggregated inference](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference) | Cerebras, November 2026 | 1 |
+| [Cerebras pairs wafer-scale engines with NVIDIA for agentic inference](https://unite.ai/cerebras-pairs-wafer-scale-engines-with-nvidia-for-agentic-inference) | Unite.AI, December 2026 | 1 |

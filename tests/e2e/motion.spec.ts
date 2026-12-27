@@ -32,3 +32,18 @@ test('gallery: move, enlarge, browse with the keyboard, close', async ({ page })
   await g.locator('.g-open').first().click(); const v = g.locator('dialog'); await expect(v).toBeVisible(); await expect(v).toContainText('1 of 5'); await page.keyboard.press('ArrowRight'); await expect(v).toContainText('2 of 5'); await page.keyboard.press('Escape'); await expect(v).toBeHidden();
 });
 test('credits accompany every photograph', async ({ page }) => { await page.goto(ENG); for (const t of await page.locator('.photo figcaption, .g-strip figcaption, .story-plate figcaption').allInnerTexts()) expect(t).toMatch(/(CC0|CC BY|Public domain)/); });
+test('globe: choose a place, turn it, and read about it', async ({ page }) => {
+  await page.goto('/core-virtual-earth/'); const g = page.locator('.earth'), paris = g.locator('.ea-dot[data-id=paris]'), before = await paris.getAttribute('transform');
+  await g.locator('.chips label', { hasText: 'Paris' }).click(); await expect(g.locator('[data-note].on')).toContainText('Paris'); await expect.poll(() => paris.getAttribute('transform')).not.toBe(before);
+  await page.waitForTimeout(1500); const turned = await paris.getAttribute('transform'); await g.getByRole('button', { name: 'Turn the globe to the east' }).focus(); await page.keyboard.press('Enter'); await expect.poll(() => paris.getAttribute('transform')).not.toBe(turned);
+});
+test('agents, phases, processor table and truck answer the keyboard', async ({ page }) => {
+  await page.goto('/core-virtual-earth/'); await page.getByRole('radio', { name: 'Each finds its own' }).check(); await expect(page.locator('.agents')).toHaveAttribute('data-mode', 'own');
+  await page.goto('/cerebras-supernova-the-race-to-make-ai-think-faster/'); const rows = page.locator('.specs tbody tr:visible'), n = await rows.count(); await page.locator('.specs input').first().focus(); await page.keyboard.press('ArrowRight'); expect(await rows.count()).toBeLessThan(n);
+  await page.getByRole('radio', { name: 'Two kinds' }).check(); await expect(page.locator('.phases').getByText('Wafer-scale engines')).toBeVisible();
+  await page.goto('/monster-jam-oakland-the-engineers-behind-the-spectacle/'); await page.locator('.truck input').first().focus(); await page.keyboard.press('ArrowRight'); await expect(page.locator('.tk-notes li.on')).toContainText('Suspension');
+});
+test('the new figures are complete without JavaScript', async ({ browser, baseURL }) => {
+  const c = await browser.newContext({ javaScriptEnabled: false }), p = await c.newPage(); await p.goto(`${baseURL}/monster-jam-oakland-the-engineers-behind-the-spectacle/`); await expect(p.locator('.tk-notes li:visible')).toHaveCount(6);
+  await p.goto(`${baseURL}/core-virtual-earth/`); await expect(p.locator('.earth [data-note]').first()).toBeVisible(); await expect(p.locator('.earth .chips')).toBeHidden(); await c.close();
+});

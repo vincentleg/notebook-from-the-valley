@@ -115,4 +115,7 @@ export const subjects = {
     f: union(cut(box(790, 300, 260, 400, 6), box(790, 312, 196, 380, 3)), poly([[700, 130], [812, 168], [812, 512], [700, 494]]), ...Array.from({ length: 8 }, (_, i) => box(192 + i * 72, 700 - i * 25, 64, 26, 3))) },
   'prometheus-in-the-shadow-of-starship': { topic: 'civilization-progress', ground: 'ink', alt: 'A torch held upright, its flame drawn like the exhaust of a rocket.',
     f: union(poly([[540, 720], [660, 720], [640, 520], [560, 520]], 8), blend(16, box(600, 480, 130, 92, 24), circle(545, 452, 24)), poly([[566, 430], [634, 430], [668, 318], [532, 318]], 6), box(600, 304, 190, 26, 8), cut(blend(26, circle(600, 218, 76), poly([[548, 190], [612, 30], [660, 200]])), blend(10, circle(604, 238, 30), poly([[582, 230], [606, 158], [626, 230]])))) },
+  // A table long enough for two countries, seen from above.
+  'between-two-countries-the-french-community-in-california': { topic: 'personal-field-notes', alt: 'A long table seen from above, laid with ten plates and shared dishes, with a chair drawn up at each place.',
+    f: union(cut(box(600, 400, 900, 330, 26), box(600, 400, 852, 282, 14)), ...[0, 1, 2, 3, 4].flatMap((i) => [[250 + i * 175, 312], [250 + i * 175, 488]]).flatMap(([x, y]) => [ring(x, y, 42, 12), circle(x, y, 16)]), ...[0, 1, 2, 3, 4].flatMap((i) => [box(250 + i * 175, 172, 92, 50, 20), box(250 + i * 175, 628, 92, 50, 20)]), blend(16, circle(585, 400, 30), circle(620, 398, 26)), box(385, 400, 130, 22, 11), circle(790, 400, 26)) },
 };

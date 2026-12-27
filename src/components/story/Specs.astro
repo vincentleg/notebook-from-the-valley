@@ -1,0 +1,16 @@
+---
+// CS-3 and CS-4 side by side. Every figure is the manufacturer’s own.
+const S: [string, string, string, 0 | 1][] = [
+  ['Processors in the system', '1 (WSE-3)', '3 (WSE-3 Turbo)', 1], ['Area of one processor', '46,225 mm²', '46,225 mm²', 0], ['Transistors in one processor', '4 trillion', '4 trillion', 0], ['Cores in one processor', '900,000', '900,000', 0], ['Memory on one processor', '44 GB', '44 GB', 0],
+  ['Memory bandwidth, one processor', '21.6 PB/s', '43.2 PB/s', 1], ['Memory bandwidth, whole system', '21.6 PB/s', '129.6 PB/s', 1], ['Peak AI computing, one processor*', '125 petaflops', '250 petaflops', 1], ['Delay between two wafers', '5 microseconds', '2 microseconds', 1],
+];
+---
+<figure class="tool specs" data-r>
+  <fieldset class="chips" hidden><legend class="vh">Rows to show</legend>{[['', 'Everything'], ['1', 'What changed'], ['0', 'What did not']].map(([v, l], i) => <label><input type="radio" name="sp" value={v} checked={i === 0} /><span>{l}</span></label>)}</fieldset>
+  <table><caption><strong>One generation apart</strong> <span>As reported by Cerebras</span></caption><thead><tr><th scope="col">Measure</th><th scope="col">CS-3</th><th scope="col">CS-4</th></tr></thead><tbody>{S.map(([n, a, b, c]) => <tr data-c={c}><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+  <p class="vh" role="status"></p>
+  <figcaption>PB/s: petabytes per second, inside the processor. *Counted by the company for sparse, 16-bit arithmetic, the most favorable case. Sources: <a href="https://www.cerebras.ai/blog/introducing-cerebras-cs-4">Cerebras</a>, <a href="https://www.servethehome.com/cerebras-intros-faster-wse-3-turbo-processor-and-first-rack-scale-cs-4-system/">ServeTheHome</a>.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.specs')) { t.querySelector<HTMLElement>('.chips')!.hidden = false; const rows = [...t.querySelectorAll<HTMLElement>('tbody tr')]; t.addEventListener('change', (e) => { const v = (e.target as HTMLInputElement).value; rows.forEach((r) => (r.hidden = !!v && r.dataset.c !== v)); t.querySelector('[role=status]')!.textContent = `${rows.filter((r) => !r.hidden).length} rows shown`; }); }
+</script>

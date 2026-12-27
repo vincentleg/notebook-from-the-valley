@@ -1,0 +1,15 @@
+---
+// The people of the article around one table. Kinds of people, never names.
+const T = ['Others on a V.I.E., asking the same questions', 'Students from Stanford and Berkeley', 'Founders', 'The chamber of commerce that hosted me'], B = ['Engineers and researchers', 'The French Tech community', 'People who had come decades earlier', 'Californians who opened a door'];
+const seats = [58, 202].flatMap((y, r) => [0, 1, 2, 3].map((i) => ({ x: 125 + i * 250, y, i: i + r * 4 })));
+---
+<figure class="ltable wide" data-r>
+  <ul class="lt-top">{T.map((t) => <li>{t}</li>)}</ul>
+  <svg viewBox="0 0 1000 260" role="img" aria-label="A long table seen from above, laid for eight, with a turkey in the middle, a baguette, a cheese, a pie and a bottle.">
+    <rect class="lt-wood" x="10" y="14" width="980" height="232" rx="12" /><path class="lt-grain" d="M30 62H970M30 108H970M30 154H970M30 200H970" />
+    {seats.map((t) => <g class="lt-seat" style={`--i:${t.i}`}><circle cx={t.x} cy={t.y} r="34" /><circle class="lt-in" cx={t.x} cy={t.y} r="22" /></g>)}
+    <g class="lt-food"><ellipse class="lt-dish" cx="500" cy="130" rx="86" ry="46" /><path class="lt-bird" d="M440 132C444 100 486 94 516 104C548 98 566 116 562 134C556 158 512 166 480 160C458 158 442 150 440 132ZM452 150l-22 14M548 150l22 14" /><path class="lt-bread" d="M205 138C202 124 214 118 228 118L366 122C384 124 384 140 366 142L228 148C214 148 207 146 205 138Z" /><path class="lt-cut" d="M238 122l12 22M268 123l12 22M298 124l12 20M328 125l12 18" /><circle class="lt-pie" cx="700" cy="130" r="36" /><path class="lt-cut" d="M700 94V166M664 130H736M675 105L725 155M725 105L675 155" /><path class="lt-cheese" d="M812 152L872 116L884 152Z" /><circle class="lt-cap" cx="112" cy="130" r="17" /><circle class="lt-cap is-in" cx="112" cy="130" r="8" /></g>
+  </svg>
+  <ul class="lt-low">{B.map((t) => <li>{t}</li>)}</ul>
+  <figcaption>A drawing, and not a guest list. I met these people over sixteen months, and not around one table.</figcaption>
+</figure>

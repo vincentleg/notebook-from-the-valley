@@ -2,8 +2,8 @@
 
 | Material | Author | Status |
 |---|---|---|
-| 32 plates (15 of them article covers) and 10 open grounds | Drawn by code for this publication | Used |
-| 40 photographs and paintings | See the register below | Used under a free licence or in the public domain |
+| 33 plates (16 of them article covers) and 10 open grounds | Drawn by code for this publication | Used |
+| 56 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
 | Coastlines and borders of the maps | Natural Earth, public domain | Used |
 | Mark, favicon, social images | Made for this publication | Used |
 | Literata, Overpass | SIL Open Font License | Used |
@@ -62,3 +62,19 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [trawlers](https://commons.wikimedia.org/wiki/File:Shrimping_trawlers_moored_in_an_Atlantic_Ocean_inlet_in_Brownsville,_Texas_LCCN2014630516.tif) | Carol M. Highsmith, Library of Congress | Public domain | Cover: brownsville-the-other-side-of-the-space-revolution |
 | [south-padre](https://commons.wikimedia.org/wiki/File:An_aerial_view_of_South_Padre_Island_with_people_parked_and_driving_on_the_beach_at_sunset.jpg) | Matthew T Rader | CC BY-SA 4.0 | Inside an article |
 | [ferry-building](https://commons.wikimedia.org/wiki/File:Ferry_Building_San_Francisco_from_Hyatt_Regency_with_R-Evolution_and_Bay_Bridge_2026_dllu.jpg) | Daniel Lu (dllu) | CC BY-SA 4.0 | Cover: what-thirty-hackathons-taught-me-about-silicon-valley |
+| [earth-apollo-17](https://commons.wikimedia.org/wiki/File:Apollo_17_Image_Of_Earth_From_Space.jpeg) | NASA, Apollo 17 | Public domain | Cover: core-virtual-earth |
+| [silicon-wafer](https://commons.wikimedia.org/wiki/File:5C2A5960R_%E2%80%93_Silicon_Wafer_20200519.jpg) | Rob Bulmahn | CC BY 2.0 | Cover: cerebras-supernova-the-race-to-make-ai-think-faster |
+| [cerebras-sunnyvale](https://commons.wikimedia.org/wiki/File:1237_E._Arques_Avenue.jpg) | Coolcaesar | CC BY 4.0 | Inside an article |
+| [diamond-head](https://commons.wikimedia.org/wiki/File:Diamond_Head_Honolulu_Hawaii_%2837870196185%29.jpg) | Anthony Quintano | CC BY 2.0 | Cover: hawaii-below-the-surface-beyond-the-mainland |
+| [green-turtle-oahu](https://commons.wikimedia.org/wiki/File:HIHWNMS_Turtle_Cleaning_Station-_Oahu_Hale%CA%BBiwa_Ali%CA%BBi_Beach_%2849530937986%29.jpg) | National Marine Sanctuaries | CC BY 2.0 | Inside an article |
+| [canoe-pageant](https://commons.wikimedia.org/wiki/File:Polynesian_Cultural_Center_-_Canoe_Pageant_%2814060153675%29.jpg) | Daniel Ramirez | CC BY 2.0 | Inside an article |
+| [laie-point](https://commons.wikimedia.org/wiki/File:Laie_Point_State_Wayside_%28Unsplash%29.jpg) | Christoffer Engström | CC0 | Inside an article |
+| [vaquero-club-1901](https://commons.wikimedia.org/wiki/File:Plummer%27s_Vaquero_Club_during_Los_Angeles_Fiesta,_1901_%28CHS-1452%29_%28cropped%29.jpg) | California Historical Society, photographer unknown | Public domain | Cover: gilroy-rodeo-the-other-california |
+| [vaqueros-1854](https://commons.wikimedia.org/wiki/File:California_Vaqueros,_1854.jpg) | Harrison Eastman and Anthony & Baker | Public domain | Inside an article |
+| [gilroy-1876](https://commons.wikimedia.org/wiki/File:City_of_Gilroy._%28Thompson_%26_West,_San_Francisco,_Cala._1876%29_%28IA_dr_city-of-gilroy-thompson-west-san-francisco-cala-1876-00664050%29.jpg) | Thompson & West | Public domain | Inside an article |
+| [gilroy-field](https://commons.wikimedia.org/wiki/File:Field_near_Gilroy,_California_%284691025659%29.jpg) | Doug Brown | CC BY-SA 2.0 | Inside an article |
+| [bucking-bronco-1891](https://commons.wikimedia.org/wiki/File:Grabill_-_Bucking_Bronco.jpg) | John C. H. Grabill | Public domain | Inside an article |
+| [salinas-rodeo](https://commons.wikimedia.org/wiki/File:California_rodeo_Salinas_lasso_bull_p1050544.jpg) | David Monniaux | CC BY-SA 3.0 | Inside an article |
+| [el-toro-loco](https://commons.wikimedia.org/wiki/File:El_Toro_Loco_Oakland_2014.jpg) | Jesse Wagstaff | CC BY 2.0 | Cover: monster-jam-oakland-the-engineers-behind-the-spectacle |
+| [grave-digger](https://commons.wikimedia.org/wiki/File:Grave_Digger_Moonwalk.jpg) | TaurusEmerald | CC BY-SA 4.0 | Inside an article |
+| [chandon-door](https://commons.wikimedia.org/wiki/File:Domaine_Chandon_%284973565640%29.jpg) | Mack Male | CC BY-SA 2.0 | Inside an article |
