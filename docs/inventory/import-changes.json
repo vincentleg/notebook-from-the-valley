@@ -1,0 +1,35 @@
+{
+  "the-people-who-build-civilization-rarely-become-famous": {
+    "removed a theme demonstration gallery whose images no longer exist": 1
+  },
+  "we-are-living-through-the-second-age-of-engineering": {
+    "removed an empty heading": 1
+  },
+  "one-year-in-silicon-valley": {
+    "removed an empty heading": 1
+  },
+  "what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing": {
+    "removed the title repeated as a second H1": 1,
+    "removed the hard-coded \"4 min read\" (reading time is computed)": 1,
+    "closing sentence was marked up as a heading; now a paragraph": 1,
+    "removed a tracking parameter from an external link": 7
+  },
+  "the-invisible-university-of-silicon-valley": {
+    "removed an empty heading": 1
+  },
+  "luma-the-app-that-taught-me-how-silicon-valley-really-works": {
+    "removed a theme demonstration gallery whose images no longer exist": 1
+  },
+  "what-silicon-valley-taught-me-about-ambition": {
+    "removed an empty heading": 1
+  },
+  "why-the-most-valuable-people-in-silicon-valley-are-not-specialists": {
+    "removed an empty heading": 1
+  },
+  "longevity-and-the-rise-of-the-human-operating-system": {
+    "removed an empty heading": 1
+  },
+  "the-rise-of-physical-ai": {
+    "removed an empty heading": 1
+  }
+}

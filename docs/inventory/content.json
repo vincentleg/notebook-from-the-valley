@@ -1,0 +1,875 @@
+{
+  "source": "https://notebookfromthevalley.com",
+  "totals": {
+    "articles": 26,
+    "words": 19233,
+    "pages": 14,
+    "media": 45,
+    "categories": 1,
+    "tags": 44,
+    "tagsInUse": 0
+  },
+  "articles": [
+    {
+      "id": 1,
+      "title": "These are my notes from the Valley.",
+      "slug": "these-are-my-notes-from-the-valley",
+      "url": "https://notebookfromthevalley.com/these-are-my-notes-from-the-valley/",
+      "status": "publish",
+      "date": "2026-06-05T20:29:16",
+      "dateGmt": "2026-06-05T20:29:16",
+      "modified": "2026-09-25T15:32:45",
+      "modifiedGmt": "2026-09-25T15:32:45",
+      "author": "Vincent Leguide",
+      "words": 1328,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image15.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Reporting from the field"
+        },
+        {
+          "level": 2,
+          "text": "The systems behind the systems"
+        },
+        {
+          "level": 2,
+          "text": "What I cover"
+        },
+        {
+          "level": 2,
+          "text": "Beyond reporting"
+        },
+        {
+          "level": 2,
+          "text": "Progress is an ecosystem"
+        },
+        {
+          "level": 2,
+          "text": "Curiosity as a method"
+        },
+        {
+          "level": 2,
+          "text": "Documenting the future while it is being built"
+        }
+      ],
+      "sha256": "02279b2399fc24493425eb27757933834c341f13c7a1caac775fea6f7d58358f"
+    },
+    {
+      "id": 455,
+      "title": "Inside Garry’s List: Discussing California’s Future with Governor Newsom",
+      "slug": "inside-garrys-list-discussing-californias-future-with-governor-newsom",
+      "url": "https://notebookfromthevalley.com/inside-garrys-list-discussing-californias-future-with-governor-newsom/",
+      "status": "publish",
+      "date": "2026-06-01T20:27:19",
+      "dateGmt": "2026-06-01T20:27:19",
+      "modified": "2026-06-03T20:28:43",
+      "modifiedGmt": "2026-06-03T20:28:43",
+      "author": "Vincent Leguide",
+      "words": 265,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image33.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "b752327d4b366670091eb6258bd61a9e9b0806a3129b01494cff4185a4fa7b88"
+    },
+    {
+      "id": 519,
+      "title": "NVIDIA: The Company Powering the AI Revolution",
+      "slug": "nvidia-the-company-powering-the-ai-revolution",
+      "url": "https://notebookfromthevalley.com/nvidia-the-company-powering-the-ai-revolution/",
+      "status": "publish",
+      "date": "2026-05-30T20:03:00",
+      "dateGmt": "2026-05-30T20:03:00",
+      "modified": "2026-06-05T20:04:03",
+      "modifiedGmt": "2026-06-05T20:04:03",
+      "author": "Vincent Leguide",
+      "words": 736,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image47.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "22751ead27ab1a7bedebe21046399c205a723dd9ef9b7feb1db9988721f67279"
+    },
+    {
+      "id": 461,
+      "title": "America at 250: Reflecting on Independence, Innovation, and the Future",
+      "slug": "america-at-250-reflecting-on-independence-innovation-and-the-future",
+      "url": "https://notebookfromthevalley.com/america-at-250-reflecting-on-independence-innovation-and-the-future/",
+      "status": "publish",
+      "date": "2026-05-25T20:30:00",
+      "dateGmt": "2026-05-25T20:30:00",
+      "modified": "2026-06-03T20:32:01",
+      "modifiedGmt": "2026-06-03T20:32:01",
+      "author": "Vincent Leguide",
+      "words": 289,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image35.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "5d492784a8424e3847bfc07d4d84ef648075e23080d5dca39d3eb495c452ea8a"
+    },
+    {
+      "id": 507,
+      "title": "Andreessen Horowitz: The Name You Hear Everywhere in Silicon Valley",
+      "slug": "andreessen-horowitz-the-name-you-hear-everywhere-in-silicon-valley",
+      "url": "https://notebookfromthevalley.com/andreessen-horowitz-the-name-you-hear-everywhere-in-silicon-valley/",
+      "status": "publish",
+      "date": "2026-05-24T20:00:00",
+      "dateGmt": "2026-05-24T20:00:00",
+      "modified": "2026-06-05T20:01:31",
+      "modifiedGmt": "2026-06-05T20:01:31",
+      "author": "Vincent Leguide",
+      "words": 404,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image45.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "bb81ff9c1a5c1b6edbe7c856cdfcdbb7ae39593fe6c2a508b7c863da48eacba8"
+    },
+    {
+      "id": 541,
+      "title": "Fei-Fei Li: The Godmother of AI",
+      "slug": "fei-fei-li-the-godmother-of-ai",
+      "url": "https://notebookfromthevalley.com/fei-fei-li-the-godmother-of-ai/",
+      "status": "publish",
+      "date": "2026-05-14T20:09:00",
+      "dateGmt": "2026-05-14T20:09:00",
+      "modified": "2026-06-05T20:09:55",
+      "modifiedGmt": "2026-06-05T20:09:55",
+      "author": "Vincent Leguide",
+      "words": 365,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image51.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "bca17c4a977590f7b2d9c9f04b0332ebfb88da0055a6022e54f5bb7290a864b6"
+    },
+    {
+      "id": 29,
+      "title": "The people who build civilization rarely become famous",
+      "slug": "the-people-who-build-civilization-rarely-become-famous",
+      "url": "https://notebookfromthevalley.com/the-people-who-build-civilization-rarely-become-famous/",
+      "status": "publish",
+      "date": "2026-05-07T00:00:00",
+      "dateGmt": "2026-05-07T00:00:00",
+      "modified": "2026-06-03T20:19:34",
+      "modifiedGmt": "2026-06-03T20:19:34",
+      "author": "Vincent Leguide",
+      "words": 822,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image12.jpg",
+      "embeddedImages": [
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-7.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-8.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-5.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/full-screen-22.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-6.jpg"
+      ],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "27a8981539d3104e9c886d9fbf2e75f96bd24147386ed5eff669ca14b095dbad"
+    },
+    {
+      "id": 143,
+      "title": "Why infrastructure is becoming the most important technology sector of the AI era",
+      "slug": "why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era",
+      "url": "https://notebookfromthevalley.com/why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era/",
+      "status": "publish",
+      "date": "2026-04-20T21:01:00",
+      "dateGmt": "2026-04-20T21:01:00",
+      "modified": "2026-06-03T20:18:50",
+      "modifiedGmt": "2026-06-03T20:18:50",
+      "author": "Vincent Leguide",
+      "words": 925,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image11.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "10e470d20bbdd544dcfa3568dce710073e7f3ac126ef82e3181c9d07d5f327c9"
+    },
+    {
+      "id": 42,
+      "title": "We are living through the second age of engineering",
+      "slug": "we-are-living-through-the-second-age-of-engineering",
+      "url": "https://notebookfromthevalley.com/we-are-living-through-the-second-age-of-engineering/",
+      "status": "publish",
+      "date": "2026-04-16T01:07:00",
+      "dateGmt": "2026-04-16T01:07:00",
+      "modified": "2026-06-03T20:18:35",
+      "modifiedGmt": "2026-06-03T20:18:35",
+      "author": "Vincent Leguide",
+      "words": 699,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image14.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "1c27a05a781712ad74ce4a613ef5fd417bf88ce531e7863561c8297d19398e8b"
+    },
+    {
+      "id": 504,
+      "title": "Visiting Apple Park: Where Vision Becomes Reality",
+      "slug": "visiting-apple-park-where-vision-becomes-reality",
+      "url": "https://notebookfromthevalley.com/visiting-apple-park-where-vision-becomes-reality/",
+      "status": "publish",
+      "date": "2026-04-15T19:59:00",
+      "dateGmt": "2026-04-15T19:59:00",
+      "modified": "2026-06-05T20:00:13",
+      "modifiedGmt": "2026-06-05T20:00:13",
+      "author": "Vincent Leguide",
+      "words": 454,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image44.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "a04cd48cecdbd4fa0adfcfa76ec5474eadd8d8326991608fafd496683e4d7e1e"
+    },
+    {
+      "id": 124,
+      "title": "One year in Silicon Valley",
+      "slug": "one-year-in-silicon-valley",
+      "url": "https://notebookfromthevalley.com/one-year-in-silicon-valley/",
+      "status": "publish",
+      "date": "2026-04-07T00:00:00",
+      "dateGmt": "2026-04-07T00:00:00",
+      "modified": "2026-06-03T20:18:14",
+      "modifiedGmt": "2026-06-03T20:18:14",
+      "author": "Vincent Leguide",
+      "words": 1124,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/05/image10.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "8bb5af87eb7740c8b509060d99e9a714cf93e7afef4f4b2d56e18d5a492f0ccc"
+    },
+    {
+      "id": 547,
+      "title": "Sam Altman: The Face of the AI Era",
+      "slug": "sam-altman-the-face-of-the-ai-era",
+      "url": "https://notebookfromthevalley.com/sam-altman-the-face-of-the-ai-era/",
+      "status": "publish",
+      "date": "2026-04-06T20:10:00",
+      "dateGmt": "2026-04-06T20:10:00",
+      "modified": "2026-06-05T20:11:03",
+      "modifiedGmt": "2026-06-05T20:11:03",
+      "author": "Vincent Leguide",
+      "words": 461,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image52.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "47c1b0436d305522c9931530e538536f15fb880069cf295e6f5d57363355e8da"
+    },
+    {
+      "id": 146,
+      "title": "What Nvidia GTC, CES, Google I/O and Dell Technologies World reveal about the next decade of computing",
+      "slug": "what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing",
+      "url": "https://notebookfromthevalley.com/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/",
+      "status": "publish",
+      "date": "2026-04-03T21:04:00",
+      "dateGmt": "2026-04-03T21:04:00",
+      "modified": "2026-09-25T15:22:02",
+      "modifiedGmt": "2026-09-25T15:22:02",
+      "author": "Vincent Leguide",
+      "words": 1221,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image16.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [
+        "https://bittide.aicompass.dev/article/009484f7-2e7f-4bdb-aa71-7cd9ea0c7330?utm_source=chatgpt.com",
+        "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001109?utm_source=chatgpt.com",
+        "https://forums.developer.nvidia.com/t/nvidia-omniverse-at-nvidia-gtc-2026-announcements/363757?utm_source=chatgpt.com",
+        "https://www.investing.com/news/transcripts/earnings-call-transcript-nvidia-q1-2027-beats-expectations-stock-rises-93CH-4702696?utm_source=chatgpt.com",
+        "https://www.dell.com/en-us/blog/why-dell-leads-idc-s-q1-2026-ai-infrastructure-tracker/?utm_source=chatgpt.com",
+        "https://www.semiboard.com/ticker/DELL/2026-05-28.html?utm_source=chatgpt.com",
+        "https://www.dell.com/en-us/blog/why-dell-leads-idc-s-q1-2026-ai-infrastructure-tracker/?utm_source=chatgpt.com"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "What Nvidia GTC, CES, Google I/O and Dell Technologies World reveal about the next decade of computing"
+        },
+        {
+          "level": 2,
+          "text": "From generative AI to agentic AI"
+        },
+        {
+          "level": 2,
+          "text": "Physical AI is becoming real"
+        },
+        {
+          "level": 2,
+          "text": "Compute is becoming infrastructure"
+        },
+        {
+          "level": 2,
+          "text": "Enterprise AI is becoming local, hybrid and distributed"
+        },
+        {
+          "level": 2,
+          "text": "Efficiency is becoming as important as capability"
+        },
+        {
+          "level": 2,
+          "text": "The energy question is now unavoidable"
+        },
+        {
+          "level": 2,
+          "text": "The next computing era is becoming visible"
+        },
+        {
+          "level": 2,
+          "text": "And increasingly, those systems are becoming impossible to understand separately."
+        }
+      ],
+      "sha256": "fd5750b7f2228a3f5aeb74bf2611b18044de421d441c6aff1fab4439d4e0f6b7"
+    },
+    {
+      "id": 130,
+      "title": "The invisible university of Silicon Valley",
+      "slug": "the-invisible-university-of-silicon-valley",
+      "url": "https://notebookfromthevalley.com/the-invisible-university-of-silicon-valley/",
+      "status": "publish",
+      "date": "2026-03-18T00:42:00",
+      "dateGmt": "2026-03-18T00:42:00",
+      "modified": "2026-06-01T19:43:25",
+      "modifiedGmt": "2026-06-01T19:43:25",
+      "author": "Vincent Leguide",
+      "words": 980,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image17.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "0d1d903d7481cf440663842aa7bd67ed82b19cf7f653babca94f65df750937ac"
+    },
+    {
+      "id": 513,
+      "title": "Y Combinator: Silicon Valley’s Ultimate Startup Stamp of Approval",
+      "slug": "y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval",
+      "url": "https://notebookfromthevalley.com/y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval/",
+      "status": "publish",
+      "date": "2026-03-10T20:02:00",
+      "dateGmt": "2026-03-10T20:02:00",
+      "modified": "2026-06-05T20:02:50",
+      "modifiedGmt": "2026-06-05T20:02:50",
+      "author": "Vincent Leguide",
+      "words": 374,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image46.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "5402bfbaea427ef07c9f4ccce1e271b2aac2e7d7ea256460374d1750e8e190cf"
+    },
+    {
+      "id": 525,
+      "title": "Luma: The App That Taught Me How Silicon Valley Really Works",
+      "slug": "luma-the-app-that-taught-me-how-silicon-valley-really-works",
+      "url": "https://notebookfromthevalley.com/luma-the-app-that-taught-me-how-silicon-valley-really-works/",
+      "status": "publish",
+      "date": "2026-03-02T20:04:00",
+      "dateGmt": "2026-03-02T20:04:00",
+      "modified": "2026-06-05T20:05:25",
+      "modifiedGmt": "2026-06-05T20:05:25",
+      "author": "Vincent Leguide",
+      "words": 498,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image48.jpg",
+      "embeddedImages": [
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-7.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-8.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-5.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/full-screen-22.jpg",
+        "https://notebookfromthevalley.com/wp-content/uploads/2015/11/image-6.jpg"
+      ],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "91f2bc6f6989c91bd28737e6b9f88e6f7e24edb9c958088f1d42d3516e8bae9a"
+    },
+    {
+      "id": 156,
+      "title": "What Silicon Valley taught me about ambition",
+      "slug": "what-silicon-valley-taught-me-about-ambition",
+      "url": "https://notebookfromthevalley.com/what-silicon-valley-taught-me-about-ambition/",
+      "status": "publish",
+      "date": "2026-02-22T20:12:00",
+      "dateGmt": "2026-02-22T20:12:00",
+      "modified": "2026-06-05T03:19:45",
+      "modifiedGmt": "2026-06-05T03:19:45",
+      "author": "Vincent Leguide",
+      "words": 892,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image18.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "b6b3ad5f97ef313f628075a3d7f33223be8b4bbbc26715393326e46bd228bb35"
+    },
+    {
+      "id": 48,
+      "title": "Why the most valuable people in Silicon Valley are not specialists",
+      "slug": "why-the-most-valuable-people-in-silicon-valley-are-not-specialists",
+      "url": "https://notebookfromthevalley.com/why-the-most-valuable-people-in-silicon-valley-are-not-specialists/",
+      "status": "publish",
+      "date": "2026-02-19T00:21:00",
+      "dateGmt": "2026-02-19T00:21:00",
+      "modified": "2026-06-01T19:42:03",
+      "modifiedGmt": "2026-06-01T19:42:03",
+      "author": "Vincent Leguide",
+      "words": 717,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image19.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "c0be6f9dc3ebf14695525632fe41f70a08d5325ced6c4d530ff2d0d96670472c"
+    },
+    {
+      "id": 133,
+      "title": "Building AI infrastructure between Europe and Silicon Valley",
+      "slug": "building-ai-infrastructure-between-europe-and-silicon-valley",
+      "url": "https://notebookfromthevalley.com/building-ai-infrastructure-between-europe-and-silicon-valley/",
+      "status": "publish",
+      "date": "2026-02-13T00:43:00",
+      "dateGmt": "2026-02-13T00:43:00",
+      "modified": "2026-06-01T19:42:28",
+      "modifiedGmt": "2026-06-01T19:42:28",
+      "author": "Vincent Leguide",
+      "words": 742,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image22.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "dcc40eb933666f716d015cfdbff8253eea844381f99cdbb8ab45cdd4dbc069ee"
+    },
+    {
+      "id": 136,
+      "title": "Longevity and the rise of the human operating system",
+      "slug": "longevity-and-the-rise-of-the-human-operating-system",
+      "url": "https://notebookfromthevalley.com/longevity-and-the-rise-of-the-human-operating-system/",
+      "status": "publish",
+      "date": "2026-02-02T15:47:00",
+      "dateGmt": "2026-02-02T15:47:00",
+      "modified": "2026-06-01T19:43:04",
+      "modifiedGmt": "2026-06-01T19:43:04",
+      "author": "Vincent Leguide",
+      "words": 840,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image23.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "9577ef36013ce03c484e01d60975b60262a292f4ae6b3006371a40dd54b5c422"
+    },
+    {
+      "id": 127,
+      "title": "The rise of physical AI",
+      "slug": "the-rise-of-physical-ai",
+      "url": "https://notebookfromthevalley.com/the-rise-of-physical-ai/",
+      "status": "publish",
+      "date": "2026-01-27T00:36:00",
+      "dateGmt": "2026-01-27T00:36:00",
+      "modified": "2026-06-01T19:43:50",
+      "modifiedGmt": "2026-06-01T19:43:50",
+      "author": "Vincent Leguide",
+      "words": 1197,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image24.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": ""
+        }
+      ],
+      "sha256": "93a0b3d276f8e63fb52661f78e098274dbf1a7a0cc8da64e596c71cad18747a0"
+    },
+    {
+      "id": 32,
+      "title": "Cloud, edge and the new geography of intelligence",
+      "slug": "cloud-edge-and-the-new-geography-of-intelligence",
+      "url": "https://notebookfromthevalley.com/cloud-edge-and-the-new-geography-of-intelligence/",
+      "status": "publish",
+      "date": "2026-01-19T00:10:00",
+      "dateGmt": "2026-01-19T00:10:00",
+      "modified": "2026-06-01T19:44:58",
+      "modifiedGmt": "2026-06-01T19:44:58",
+      "author": "Vincent Leguide",
+      "words": 1171,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image26.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "21c0d8100df82ec6836d9f9c3062034122a019671c37e71c47f8cd09dbc1259f"
+    },
+    {
+      "id": 529,
+      "title": "In Silicon Valley, Networking Is the New Nightlife",
+      "slug": "in-silicon-valley-networking-is-the-new-nightlife",
+      "url": "https://notebookfromthevalley.com/in-silicon-valley-networking-is-the-new-nightlife/",
+      "status": "publish",
+      "date": "2026-01-15T20:06:00",
+      "dateGmt": "2026-01-15T20:06:00",
+      "modified": "2026-06-05T20:06:49",
+      "modifiedGmt": "2026-06-05T20:06:49",
+      "author": "Vincent Leguide",
+      "words": 492,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image49.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "42c04c1d6e90d09af20e1a6b7a8e1bb2dd0e3e0954dd1c4f737f4a389cf09f98"
+    },
+    {
+      "id": 323,
+      "title": "AI, energy and water: the sustainability challenge nobody talks about",
+      "slug": "ai-energy-and-water-the-sustainability-challenge-nobody-talks-about",
+      "url": "https://notebookfromthevalley.com/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/",
+      "status": "publish",
+      "date": "2026-01-14T10:56:00",
+      "dateGmt": "2026-01-14T10:56:00",
+      "modified": "2026-06-01T19:45:13",
+      "modifiedGmt": "2026-06-01T19:45:13",
+      "author": "Vincent Leguide",
+      "words": 827,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image25.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "bb14bcbfcb11f6c69b2c2933e28f746e789661af36e6c6a607bb032ef889cd2e"
+    },
+    {
+      "id": 553,
+      "title": "Waymo: The First Time I Felt Like I Was Living in the Future",
+      "slug": "waymo-the-first-time-i-felt-like-i-was-living-in-the-future",
+      "url": "https://notebookfromthevalley.com/waymo-the-first-time-i-felt-like-i-was-living-in-the-future/",
+      "status": "publish",
+      "date": "2026-01-08T20:11:00",
+      "dateGmt": "2026-01-08T20:11:00",
+      "modified": "2026-06-05T20:12:11",
+      "modifiedGmt": "2026-06-05T20:12:11",
+      "author": "Vincent Leguide",
+      "words": 615,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2026/06/image53.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "31065aff48566ab27559e8d5c6a6454fe2516cd6527a1d9601fa280d6c3507f0"
+    },
+    {
+      "id": 51,
+      "title": "The future will not run entirely in the cloud",
+      "slug": "the-future-will-not-run-entirely-in-the-cloud",
+      "url": "https://notebookfromthevalley.com/the-future-will-not-run-entirely-in-the-cloud/",
+      "status": "publish",
+      "date": "2026-01-03T09:27:00",
+      "dateGmt": "2026-01-03T09:27:00",
+      "modified": "2026-06-01T19:45:58",
+      "modifiedGmt": "2026-06-01T19:45:58",
+      "author": "Vincent Leguide",
+      "words": 795,
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "featuredMedia": "https://notebookfromthevalley.com/wp-content/uploads/2020/03/image30.jpg",
+      "embeddedImages": [],
+      "internalLinks": [],
+      "externalLinks": [],
+      "headings": [],
+      "sha256": "72d23f8898fb3fce7bb3cbd5a98ae7ddff992f4fc7970b0380c2a717f93d5453"
+    }
+  ],
+  "pages": [
+    {
+      "id": 435,
+      "title": "Connect",
+      "slug": "getting-started-in-silicon-valley",
+      "url": "https://notebookfromthevalley.com/getting-started-in-silicon-valley/",
+      "date": "2026-06-01T19:56:00",
+      "modified": "2026-06-01T19:58:04",
+      "words": 428,
+      "demo": false
+    },
+    {
+      "id": 373,
+      "title": "Manifesto",
+      "slug": "manifesto",
+      "url": "https://notebookfromthevalley.com/manifesto/",
+      "date": "2026-06-01T05:00:09",
+      "modified": "2026-09-25T15:19:29",
+      "words": 1143,
+      "demo": false
+    },
+    {
+      "id": 265,
+      "title": "Full Width Post",
+      "slug": "full-width-post",
+      "url": "https://notebookfromthevalley.com/full-width-post/",
+      "date": "2016-02-03T10:23:03",
+      "modified": "2016-02-03T10:23:03",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 263,
+      "title": "Header 3",
+      "slug": "header-3",
+      "url": "https://notebookfromthevalley.com/header-3/",
+      "date": "2016-02-03T10:16:33",
+      "modified": "2016-02-03T10:16:33",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 259,
+      "title": "Header 2",
+      "slug": "header-2",
+      "url": "https://notebookfromthevalley.com/header-2/",
+      "date": "2016-02-03T10:12:53",
+      "modified": "2016-02-03T10:12:53",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 256,
+      "title": "Home 7",
+      "slug": "home-7",
+      "url": "https://notebookfromthevalley.com/home-7/",
+      "date": "2016-02-03T10:05:38",
+      "modified": "2016-02-03T10:05:38",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 253,
+      "title": "Home 6",
+      "slug": "home-6",
+      "url": "https://notebookfromthevalley.com/home-6/",
+      "date": "2016-02-03T10:04:05",
+      "modified": "2016-02-03T10:04:05",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 251,
+      "title": "Home 4",
+      "slug": "home-4",
+      "url": "https://notebookfromthevalley.com/home-4/",
+      "date": "2016-02-03T10:01:34",
+      "modified": "2016-02-03T10:01:34",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 248,
+      "title": "Home 3",
+      "slug": "home-3",
+      "url": "https://notebookfromthevalley.com/home-3/",
+      "date": "2016-02-03T09:59:54",
+      "modified": "2016-02-03T09:59:54",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 244,
+      "title": "Home 5",
+      "slug": "home-5",
+      "url": "https://notebookfromthevalley.com/home-5/",
+      "date": "2016-02-03T09:55:23",
+      "modified": "2016-02-03T09:55:23",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 238,
+      "title": "Home 2",
+      "slug": "home-2",
+      "url": "https://notebookfromthevalley.com/home-2/",
+      "date": "2016-02-03T09:48:24",
+      "modified": "2016-02-03T09:48:24",
+      "words": 0,
+      "demo": true
+    },
+    {
+      "id": 115,
+      "title": "About",
+      "slug": "about-2",
+      "url": "https://notebookfromthevalley.com/about-2/",
+      "date": "2015-11-16T12:52:09",
+      "modified": "2026-09-25T15:31:02",
+      "words": 522,
+      "demo": false
+    },
+    {
+      "id": 13,
+      "title": "Full Width",
+      "slug": "full-width",
+      "url": "https://notebookfromthevalley.com/full-width/",
+      "date": "2015-10-24T09:08:07",
+      "modified": "2015-10-24T09:08:07",
+      "words": 788,
+      "demo": true
+    },
+    {
+      "id": 324,
+      "title": "Contact",
+      "slug": "contact",
+      "url": "https://notebookfromthevalley.com/contact/",
+      "date": "2015-10-22T10:56:45",
+      "modified": "2026-06-01T04:54:04",
+      "words": 31,
+      "demo": false
+    }
+  ]
+}
