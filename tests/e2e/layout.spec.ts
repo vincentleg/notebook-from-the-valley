@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-const PATHS = ['/', '/archive/', '/search/?q=energy', '/topics/silicon-valley/', '/dossiers/the-systems-beneath-ai/', '/about/', '/the-people-who-build-civilization-rarely-become-famous/', '/fei-fei-li-the-godmother-of-ai/', '/why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era/', '/waymo-the-first-time-i-felt-like-i-was-living-in-the-future/', '/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/'];
+const PATHS = ['/', '/archive/', '/search/?q=energy', '/topics/silicon-valley/', '/dossiers/the-systems-beneath-ai/', '/about/', '/the-people-who-build-civilization-rarely-become-famous/', '/fei-fei-li-the-godmother-of-ai/', '/cloud-edge-and-the-new-geography-of-intelligence/', '/the-invisible-university-of-silicon-valley/', '/y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval/', '/we-are-living-through-the-second-age-of-engineering/', '/the-rise-of-physical-ai/', '/why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era/', '/waymo-the-first-time-i-felt-like-i-was-living-in-the-future/', '/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/'];
 for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) test(`layout at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   for (const p of PATHS) {
     await page.goto(p); await page.evaluate(() => document.fonts.ready);
     const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth,
-      clipped: [...document.querySelectorAll('h1,h2,h3,p,li,a,summary')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.skip,.vh') && (b.right > innerWidth + 1 || b.left < -1); }).map((e) => e.textContent!.trim().slice(0, 40)),
+      clipped: [...document.querySelectorAll('h1,h2,h3,p,li,a,summary')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.skip,.vh,.g-strip,.brand-mini,.edge') && (b.right > innerWidth + 1 || b.left < -1); }).map((e) => e.textContent!.trim().slice(0, 40)),
       small: innerWidth < 700 ? [...document.querySelectorAll('button,summary,.nav a,.site-foot nav a,.filters label')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height < 40; }).map((e) => `${e.textContent!.trim()} ${Math.round(e.getBoundingClientRect().height)}`) : [] }));
     expect(r, p).toEqual({ over: 0, clipped: [], small: [] });
   }

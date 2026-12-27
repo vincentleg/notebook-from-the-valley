@@ -31,3 +31,9 @@ Copy the YAML file in `src/content/dossiers/`. Each quote must be verbatim; `npm
 Edit the file, set `dateModified`, and for a factual correction add `editorNote`. Never change `slug` or `datePublished`.
 
 A push is public at once: the repository can be read by anyone.
+
+## Pictures, charts and revisions
+
+- **Photograph:** put the file in `src/assets/photos/`, describe it in `src/data/photos.json` (credit, licence and source are required) and set `photo: its-id` in the article.
+- **Figures inside an article:** use `.mdx` and the components listed in `DESIGN-SYSTEM.md`.
+- **Substantial rewrite:** set `revised` and, if the title changes, `originalTitle`. Never change `datePublished` or `slug`. Put later facts inside `<Update>` and correct the month in `src/components/story/Update.astro`.

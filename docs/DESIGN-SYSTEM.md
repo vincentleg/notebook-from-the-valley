@@ -38,7 +38,7 @@ Contours crossing a valley bend into a V. Three nested contours make the mark, w
 
 ## Plates
 
-`scripts/plates/subjects.mjs` describes each subject as geometry. `build.mjs` turns it into an elevation field, surrounds it with rolling ground, and traces the contours. The output is deterministic: no AI, no stock. An article without a plate gets open ground in its topic colour. `ground: 'ink'` gives the dark version; use it for about one in four.
+`scripts/plates/subjects.mjs` describes each subject as geometry. `build.mjs` turns it into an elevation field, surrounds it with rolling ground, and traces the contours. The output is deterministic: no image model, no stock. An article without a plate gets open ground in its topic colour. `ground: 'ink'` gives the dark version; use it for about one in four.
 
 Social images (`/og/…png`) are made at build time from the plate and the title. For LinkedIn or a newsletter header, use the same file or the SVG plate.
 
@@ -48,6 +48,34 @@ Essay: centred title, plate laid across the edge of the colour field. Analysis: 
 
 In article bodies, series of short lines ("Engineers. Researchers. Founders.") are set close together. The pull quote is a verbatim sentence.
 
+## Covers
+
+Contour plates are the signature, not the rule. A cover is chosen for its subject:
+
+- a photograph or painting for a place, a person, a machine or a moment (18 articles);
+- two of those are hybrids, with survey lines drawn over the picture (`node scripts/plates/overlays.mjs`);
+- a technical drawing for a mechanism (`scripts/plates/drawings.mjs`: the accelerator, the four floors);
+- a contour plate when the subject is an idea (6 articles).
+
 ## Motion
 
-Three effects: the plate you click becomes the plate of the article (View Transitions), a reading line at the top of articles, and the layers of the dossier diagram settling as they enter. All CSS apart from a few lines, all off under `prefers-reduced-motion`, none needed to read.
+One idea: **a line is traced, then the land rises to meet it.**
+
+| Where | What happens |
+|---|---|
+| Titles, large quotations | Words rise one after another, once |
+| Plates | Levels build up, then contours are traced, inside the SVG itself |
+| Photographs | A sheet in the topic colour drops away and uncovers the picture |
+| Hover | A ridge line is traced across the picture; the headline draws its own rule |
+| Between sections | A hillside in the next section's colour, with its contours |
+| Masthead | Front page: the nameplate scrolls away, the navigation stays and takes the colour of the section. Article: it leaves on the way down, returns on the way up carrying the title |
+| Reading | A hairline with one tick per section |
+| Depth | Large pictures move slightly slower than the page, survey lines slower still |
+| Page to page | The plate you click becomes the plate of the article |
+| Charts, timelines, map | Drawn as they come into view |
+
+`src/lib/motion.ts` decides when, `src/styles/motion.css` and `story.css` do the moving. Scroll-linked effects are skipped by browsers that lack them. Under `prefers-reduced-motion` nothing moves; without JavaScript nothing is hidden. Never clip a lazy image itself: browsers then never load it.
+
+## Story components
+
+Available in any `.mdx` article without an import: `<Pull>`, `<Update>`, `<Photo id>`, `<Gallery id>`, `<Chart id>`, `<Timeline id>`, `<System />`, `<Latency />`, `<Placement />`, `<YcDeal />`, `<Healthspan />`, `<BayMap />`. Their data is in `src/data/`. Charts use one hue, start at zero and print every value and its source.

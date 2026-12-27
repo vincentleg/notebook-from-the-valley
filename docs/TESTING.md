@@ -6,27 +6,31 @@
 - phone accessibility with the menu open and closed;
 - links, feed, sitemap, redirects, structured data, preview indexing rules;
 - journeys in Chromium, Firefox and WebKit: search (six queries), filters, menu by keyboard, dossier, 404, no JavaScript, reduced motion;
+- motion and figures in the three engines: everything revealed on the way down, nothing hidden or moving under reduced motion, masthead behaviour, system diagram, both calculators, gallery by keyboard, a credit under every photograph;
 - layout at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px in the three engines: no overflow, nothing outside the screen, touch targets.
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
-## Results, 27 December 2026
+## Results, 27 December 2026 (second version)
 
-- Unit: 6 passed. Browser: 121 passed, 1 skipped by design (Safari does not tab to links by default).
-- Same suite on the Vercel preview, Chromium: 71 passed, 1 not applicable.
+- Unit: 9 passed. Browser: 151 passed, 1 skipped by design (Safari does not tab to links by default).
 
-Lighthouse 13.9.1, default settings, headless Chrome, local production build served by `npm run preview`, one run each:
+Lighthouse, default settings, headless Chrome, local build served by `npm run preview`, one run each. Performance, accessibility and best practices scored 100 on all eight.
 
-| Page | Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
-|---|---|---|---|---|---|---|---|---|---|
-| Home | Mobile | 100 | 100 | 100 | 100 | 0.98 s | 0 | 0 ms | 225 KB |
-| Home | Desktop | 100 | 100 | 100 | 100 | 0.25 s | 0 | 0 ms | 269 KB |
-| Article | Mobile | 100 | 100 | 100 | 100 | 0.90 s | 0 | 0 ms | 186 KB |
-| Article | Desktop | 100 | 100 | 100 | 100 | 0.22 s | 0 | 0 ms | 186 KB |
-| Archive | Mobile | 100 | 100 | 100 | 100 | 0.61 s | 0 | 0 ms | 174 KB |
-| Archive | Desktop | 100 | 100 | 100 | 100 | 0.17 s | 0 | 0 ms | 174 KB |
+| Page | Device | LCP | CLS | TBT | Transfer |
+|---|---|---|---|---|---|
+| Home | Mobile | 1.58 s | 0 | 38 ms | 385 KB |
+| Home | Desktop | 0.36 s | 0 | 0 ms | 484 KB |
+| Physical AI | Mobile | 1.58 s | <0.001 | 9 ms | 247 KB |
+| Physical AI | Desktop | 0.37 s | <0.001 | 0 ms | 247 KB |
+| Why infrastructure | Mobile | 1.28 s | <0.001 | 0 ms | 224 KB |
+| Why infrastructure | Desktop | 0.32 s | <0.001 | 0 ms | 224 KB |
+| Second age of engineering | Mobile | 1.28 s | <0.001 | 0 ms | 763 KB |
+| Second age of engineering | Desktop | 0.36 s | <0.001 | 0 ms | 648 KB |
 
-The preview scores lower on SEO on purpose: it asks not to be indexed.
+SEO scores 69 on previews because they ask not to be indexed. The same pages built with `PUBLIC_SITE_ENV=production` score 100 (home and Physical AI measured).
+
+Photographs and motion have a cost: the first version of the home page loaded in 0.98 s on mobile, with 225 KB.
 
 These are laboratory figures from one computer, not field data. INP needs real visitors.
 
