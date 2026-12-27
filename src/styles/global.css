@@ -207,6 +207,9 @@ main:focus { outline: none; }
 body:has(.site-head:not(.is-away)) .j-rail { top: 4.5rem; }
 @media (max-width: 47.99rem) { body:has(.site-head:not(.is-away)) .j-rail { top: 3.9rem; } }
 @media (prefers-reduced-motion: reduce) { .j-rail { transition: none; } }
+/* An article's place in the chronology */
+.step { display: grid; gap: 1rem 2.5rem; margin-block: 3.5rem 0; padding-block: 1.4rem; border-block: 1px solid var(--rule); } .step h2 { font: 500 1.35rem/1.25 var(--serif); } .step ol { display: grid; gap: 1rem 2.5rem; } .step li { display: grid; gap: .2rem; align-content: start; } .step li span { font: 500 .9375rem/1.4 var(--sans); color: var(--ink-2); } .step li a { font: 500 1.125rem/1.35 var(--serif); padding-block: .2rem; }
+@media (min-width: 48rem) { .step { grid-template-columns: 1fr 2fr; } .step ol { grid-template-columns: 1fr 1fr; } }
 /* Every topic, on one page */
 .t-index { display: grid; gap: 0 clamp(1.5rem, 4vw, 4rem); padding-bottom: var(--s6); } .t-index li { border-top: 3px solid var(--t-ink); padding-block: 1.3rem 2.2rem; } .t-index h2 { font-size: var(--h-m); } .t-index h2 a { text-decoration: none; } .t-index h2 a:hover { text-decoration: underline; } .t-index p { margin-top: .5rem; color: var(--ink-2); } .t-index .t-last a { display: inline-block; padding-block: .3rem; color: var(--ink); } .t-index small { font: 600 1rem/1 var(--sans); color: var(--ink-2); }
 @media (min-width: 48rem) { .t-index { grid-template-columns: 1fr 1fr; } } @media (min-width: 75rem) { .t-index { grid-template-columns: repeat(3, 1fr); } }

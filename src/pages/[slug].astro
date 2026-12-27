@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Plate from '@/components/editorial/Plate.astro';
 import Card from '@/components/editorial/Card.astro';
@@ -39,6 +39,10 @@ const { Content, headings } = await render(a), html = a.rendered && a.filePath?.
 const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.png`;
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
 const person = { '@type': 'Person', '@id': new URL('/about/#vincent-leguide', Astro.site).href, name: author.data.name, url: author.data.url, sameAs: author.data.sameAs };
+// Where this article falls in a chronology: the nearest earlier and later entries that have a report of their own.
+const chron = (await getCollection('dossiers')).find((x) => x.data.entries.some((e) => e.article?.id === a.id)), step = chron?.data.entries.find((e) => e.article?.id === a.id);
+const told = chron?.data.entries.filter((e, i, l) => e.article && all.some((x) => x.id === e.article!.id) && l.findIndex((o) => o.article?.id === e.article!.id) === i) ?? [], at = told.findIndex((e) => e.article!.id === a.id);
+const near = [['Before', told[at - 1]], ['After', told[at + 1]]] as const;
 const jsonLd = [
   { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: d.eventDate.toISOString().slice(0, 10) }), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: topic.data.title, item: new URL(`/topics/${topic.id}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: d.title, item: canonical }] },
@@ -74,6 +78,7 @@ const jsonLd = [
       </footer>
     </div>
   </article>
+  {chron && step && <nav class="wrap step" aria-labelledby="step-h" data-pagefind-ignore><h2 id="step-h"><a href={`/dossiers/${chron.id}/#m-${step.date.slice(0, 7)}`}>{chron.data.title}</a></h2><ol>{near.map(([w, e]) => e && <li><span>{w}: {new Date(`${e.date.slice(0, 7)}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</span><a href={`/${e.article!.id}/`}>{e.title}</a></li>)}</ol></nav>}
   <section class="wrap related" aria-labelledby="rel-h"><h2 id="rel-h" class="sec">Read next</h2><div class="rel-in">{related(a, all).map((r, i) => <Card article={r} size={i ? 's' : 'm'} plate="3/2" dek={i === 0} />)}</div></section>
   <nav class="wrap pager" aria-label="Previous and next articles">{older && <a rel="prev" href={url(older)}><span>Earlier</span>{older.data.title}</a>}{newer && <a rel="next" href={url(newer)}><span>Later</span>{newer.data.title}</a>}</nav>
 </Base>

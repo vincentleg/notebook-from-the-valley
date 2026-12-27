@@ -125,7 +125,7 @@
     ]
   },
   "starship": {
-    "label": "Three flights in three months",
+    "label": "Flight 15, before and after",
     "items": [
       [
         "September 28",
@@ -133,11 +133,11 @@
       ],
       [
         "November 14",
-        "Flight 15. The ship is caught after a day in space. The booster is lost."
+        "Flight 15, the subject of this article. The ship is caught after a day in space. The booster is lost."
       ],
       [
         "December 22",
-        "Flight 16. The ship is caught a day after its booster: both halves recovered."
+        "Flight 16, a different vehicle. Its ship is caught a day after its booster."
       ]
     ]
   },

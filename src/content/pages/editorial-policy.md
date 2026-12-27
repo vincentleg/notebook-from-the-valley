@@ -11,6 +11,8 @@ Notebook from the Valley is written and published by one person, Vincent Leguide
 
 I work professionally in AI infrastructure, edge computing and data centers, and I am the founder of CORE. When an article discusses a company I work for, have invested in or am otherwise tied to, the article will say so.
 
+My employment and this publication are kept apart. The opinions here are mine alone and do not represent any employer. What I learn about clients, partners or negotiations at work is not published.
+
 I also judge innovation awards. Submissions, scores and deliberations are confidential. Nothing learned in that role is published here.
 
 When I attend an event at the invitation of its organizer, the article says so.

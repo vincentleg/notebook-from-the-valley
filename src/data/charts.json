@@ -356,27 +356,26 @@
   },
   "o1": {
     "title": "When the government asks for more",
-    "unit": "Percent of O petitions approved, October 2025 to June 2026",
+    "unit": "Percent of O petitions approved, fiscal year 2026 (October 2025 to September 2026)",
     "max": 100,
     "suffix": "%",
-    "source": "Ashoori Law, from USCIS data",
-    "url": "https://www.ashoorilaw.com/blog/o1-visa-approval-rate/",
+    "source": "USCIS, Form I-129 report; rate without a request calculated from it",
+    "url": "https://www.uscis.gov/sites/default/files/document/data/i129_quarterly_request_for_evidence_fy2026_q4_v1.xlsx",
     "rows": [
       {
         "label": "Decided without a request",
-        "value": 98.8,
-        "note": "The file was accepted or refused as submitted"
+        "value": 98.6,
+        "note": "24,395 approved out of 24,741"
       },
       {
         "label": "All petitions",
-        "value": 91.0,
-        "show": "91.0",
-        "note": "21,321 approved, 2,096 denied"
+        "value": 90.8,
+        "note": "29,722 approved out of 32,751"
       },
       {
         "label": "After a request for evidence",
-        "value": 66.8,
-        "note": "About one decision in four"
+        "value": 66.5,
+        "note": "5,327 approved out of 8,010"
       }
     ]
   }

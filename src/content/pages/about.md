@@ -17,6 +17,10 @@ During my time in California I took part in CES, NVIDIA GTC, Google I/O and Dell
 
 I served as a judge for the CES Innovation Awards 2027 and the Globee Awards 2026. I am part of the Climatebase Fellowship. I am also the founder of CORE, a project exploring collective intelligence between people and AI agents.
 
+## Two activities, kept apart
+
+My professional work and this publication are separate. In California I represented a French computing company; its clients, projects and results are not discussed here, and nothing published here speaks for it. This publication, CORE, the hackathons and the applications I write about are personal undertakings, in my own name. Judging awards is a third thing again, and its files stay confidential.
+
 ## How to read what I write
 
 I work in some of the industries I write about. That is where the knowledge comes from, and it is also a reason for you to read critically. The [editorial policy](/editorial-policy/) explains how I handle conflicts of interest, sources and corrections.

@@ -70,3 +70,16 @@ Also new: 26 summaries, topics, formats, tags; **About**; **Editorial policy**, 
 | Editorial policy | A section on the use of AI tools, a rule on late reports, conflicts of interest extended to services used and applications made |
 
 Submissions, scores and deliberations of the CES and Globee awards appear nowhere. Conversations in Brownsville are summarized without identifying anyone.
+
+### After the author's first review
+
+| Where | Change |
+|---|---|
+| OpenAI | Dated September 17. Only the ChatGPT features the author confirms are mentioned |
+| Starship | Official Flight 15 page cited first. The later Flight 16 is confined to one labeled section |
+| Vercel Ship | Correction: the Palace of Fine Arts of 1915 was demolished and rebuilt in concrete in the 1960s |
+| O-1 | Official data for the full fiscal year replace a law firm's analysis |
+| Stanford DEFCON, Disrupt | Stated to be a reading of the published program |
+| Sixteen months | The four refusals told openly, with public figures. Personal and professional activity separated, also in About and the editorial policy |
+| Fourteen articles | Historical or legal context added, with sources |
+| All articles | Each is now linked from the text of at least one other; reports in the chronology lead to the ones before and after |

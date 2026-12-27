@@ -25,10 +25,15 @@ sources:
   - title: "Backends on Vercel: Python, containers and daemons"
     publisher: "Vercel, October 2026"
     url: https://vercel.com/blog/backends-on-vercel-python-containers-and-daemons
+  - title: "Palace of Fine Arts"
+    publisher: "Society of Architectural Historians, SAH Archipedia"
+    url: https://sah-archipedia.org/buildings/CA-01-075-0036
 photo: palace-of-fine-arts
 ---
 
-The Palace of Fine Arts was built in 1915 to look like a ruin, for a world’s fair that was meant to last a few months. It is still standing. On October 15 it hosted a conference about software that has to keep running, which seems about right.
+The Palace of Fine Arts was built for the world’s fair of 1915 out of plaster and fiber on a wooden frame, because it only had to last a few months. The city grew fond of it. It stayed up, decaying, for almost fifty years, until it was taken down and [rebuilt in concrete](https://sah-archipedia.org/buildings/CA-01-075-0036) in the 1960s.
+
+On October 15 it hosted a conference about what happens when a temporary structure is asked to become permanent. The structures in question were made of software, but the engineers of 1964 would have followed the argument.
 
 I was there as a user. I put this publication online with Vercel, along with several of my prototypes, so I have a customer’s interest in the company and no other relationship with it. I had come to know it, as many people do, as the place where websites go. Ship was my introduction to how much further it intends to go.
 
@@ -56,12 +61,12 @@ Vercel says [150,000 teams already run Python on its platform](https://vercel.co
 
 Nothing in that table would have surprised a system administrator in 1995. A process that never stops, a disk that remembers, a list of who may touch what, a log to read when it breaks. The daemon is one of the oldest words in computing.
 
-I mean this as a compliment. Every generation of software begins by abstracting the machine away, and then grows up and asks for it back. What I heard at Ship was a young industry meeting the requirements of any service that people rely on. It has to run somewhere. It has to keep its state. Someone has to know why it failed at two in the morning.
+I mean this as a compliment. Every generation of software begins by abstracting the machine away, and then grows up and asks for it back. What the announcements describe is a young industry meeting the requirements of any service that people rely on. It has to run somewhere. It has to keep its state. Someone has to know why it failed at two in the morning.
 
 The security questions are the ones I would press. An agent with a thousand connectors is a very capable employee whose judgment nobody has tested. Vercel announced tools to set budgets and control permissions, and it is right to do so. A permission system is only as good as the person who configures it, usually in a hurry, usually on a Friday.
 
 ## What it looks like from the machine room
 
-I came to software from the hardware side, and I recognized a good deal. Speakers discuss memory that persists, workers that wait, inference that must stay in one country. Those are statements about buildings. Somewhere there is a server holding that memory and a cooling loop keeping it alive.
+I came to software from the hardware side, and I recognized a good deal. The announcements speak of memory that persists and workers that wait. The industry around them speaks of [inference that must stay in one region](/cloud-edge-and-the-new-geography-of-intelligence/). Those are statements about buildings. Somewhere there is a server holding that memory and a cooling loop keeping it alive.
 
 Andrew Feldman of Cerebras, who had been on the Disrupt program that same week, also appeared here in a [discussion of fast AI](https://vercel.com/blog/vercel-ship-2026-recap). The people who make chips and the people who deploy websites now have the same subject.

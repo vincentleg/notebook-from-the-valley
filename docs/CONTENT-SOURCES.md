@@ -85,32 +85,39 @@ Three weak sources of the first versions (two aggregators and a transcript site)
 
 ## Winter 2026
 
-47 sources for the twenty new articles, opened on 27 December 2026. gvwire.com refuses automated visits and mercisf.com did not answer the last check: open both by hand. Two articles are personal and cite nothing.
+68 sources for the twenty new articles, checked on 27 December 2026. gvwire.com, funcheap.com, techcrunch.com and econlib.org refuse automated visits, so open those by hand; the Jevons quotation was compared with a second transcription.
 
-The figures of OpenAI, Vercel, SpaceX, TechCrunch and Formula 1 are the companies’ own, and the articles say so. The Wikipedia list of launches is used for one date; prefer a primary source when one can be read.
+Figures from OpenAI, Vercel, SpaceX, TechCrunch and Formula 1 are the companies’ own, and the articles say so. The O-1 figures are read directly from the USCIS spreadsheets. The rate without a request for evidence is a subtraction: (29,722 − 5,327) / (32,751 − 8,010). The OpenAI evening is dated by the author. Starship: every source in the body concerns Flight 15 (13 and 14 November); one source, identified as such, concerns the later Flight 16.
 
 | Source | Publisher | Articles |
 |---|---|---|
-| [O-1 visa approval rate 2026: denials rising](https://www.ashoorilaw.com/blog/o1-visa-approval-rate/) | Ashoori Law, 2026 | 1 |
 | [Starship Flight 15 ends with first ship tower catch](https://aviationweek.com/space/operations-safety/starship-flight-15-ends-first-ship-tower-catch) | Aviation Week, November 2026 | 1 |
 | [As SpaceX IPO launches, Texans near its Starbase HQ offer mixed opinions](https://www.cbsnews.com/news/spacex-ipo-starbase-brownsville-texas-elon-musk/) | CBS News, 2026 | 1 |
 | [Zoox robotaxis begin paid ride service across Vegas Strip](https://www.casinos.com/us/news/zoox-robotaxis-begin-paid-ride-service-across-las-vegas-strip) | Casinos.com, August 2026 | 1 |
 | [CES Innovation Awards](https://www.ces.tech/ces-innovation-awards/innovation-awards) | Consumer Technology Association | 1 |
 | [CES Innovation Awards: judges](https://www.ces.tech/ces-innovation-awards/innovation-awards/judges/) | Consumer Technology Association | 1 |
+| [50 year anniversary of first CES in New York](https://www.cta.tech/press-releases/50-year-anniversary-of-first-ces-in-new-york) | Consumer Technology Association, 2017 | 1 |
 | [The Frenchmen who built a 50-foot Prometheus to flirt with Elon Musk](https://www.corememory.com/p/atelier-missor-starbase-spacex-prometheus-for-elon) | Core Memory, August 2026 | 1 |
+| [The DARPA Grand Challenge: ten years later](https://www.darpa.mil/news-events/2014-03-13) | DARPA, March 2014 | 1 |
 | [Las Vegas Grand Prix race report](https://www.formula1.com/en/latest/article/2026-las-vegas-grand-prix-race-report-and-highlights-verstappen-wins-exhilarating-las-vegas-grand-prix-from-norris-and-piastri.2eeBWqekZdir9mdDVK9YVX) | Formula 1, November 2026 | 1 |
 | [About us](https://www.facccalifornia.com/our-chamber/about-us.html) | French-American Chamber of Commerce, California | 1 |
 | [Google’s Free “Endless Summer Festival”](https://sf.funcheap.com/googles-free-endless-summer-festival-djs-magic-giveaways-mountain-view/) | Funcheap San Francisco | 1 |
 | [Winners of the 18th annual Globee Awards for Innovation](https://globeeawards.com/winners-announced-in-the-18th-annual-2026-globee-awards-for-innovation-golden-bridge-awards/) | Globee Awards, September 2026 | 1 |
 | [You’re invited to the new Google Visitor Experience](https://blog.google/inside-google/company-announcements/youre-invited-to-the-new-google-visitor-experience/) | Google, September 2023 | 1 |
+| [Hiding in plain sight: the French of San Francisco](https://www.kalw.org/show/crosscurrents/2015-11-30/hiding-in-plain-sight-the-french-of-san-francisco) | KALW, November 2015 | 1 |
 | [Your applications](https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications) | Knight-Hennessy Scholars, Stanford University | 1 |
 | [La French Tech San Francisco](https://frenchtechsf.org/) | La French Tech San Francisco | 1 |
 | [La French Tech poursuit son expansion internationale aux États-Unis](https://lafrenchtech.gouv.fr/fr/la-french-tech-poursuit-son-expansion-internationale-aux-etats-unis/) | La French Tech, March 25, 2026 | 1 |
 | [8 CFR 214.2(o)](https://www.law.cornell.edu/cfr/text/8/214.2) | Legal Information Institute, Cornell Law School | 1 |
 | [Bitrig Hacks: iPhone Duo Edition](https://luma.com/yc-meetup-4378) | Luma | 1 |
+| [First National Day of Mourning held in Plymouth](https://www.massmoments.org/moment-details/first-national-day-of-mourning-held-in-plymouth.html) | Mass Humanities, Mass Moments | 1 |
+| [1982 Caesars Palace GP](https://www.mclaren.com/racing/heritage/1982-caesars-palace-gp/) | McLaren Racing, heritage | 1 |
 | [Las Vegas fan hub: everything you need to know](https://www.mercedesamgf1.com/promo/las-vegas-fan-hub-everything-you-need-to-know) | Mercedes-AMG Petronas F1 | 1 |
 | [A new chapter for France in San Francisco](https://mercisf.com/2026/04/15/a-new-chapter-for-france-in-san-francisco-valerie-brisset-steps-in-as-consul-general/) | Merci SF, April 15, 2026 | 1 |
+| [The Sharks origin story](https://www.nhl.com/sharks/news/topic/bechers-bytes/becher-s-bytes-the-sharks-origin-story-338416100) | NHL.com, San Jose Sharks | 1 |
 | [Vegas outlasts San Jose, 2-1, in preseason shootout](https://www.nhl.com/goldenknights/news/vegas-outlasts-san-jose-2-1-in-preseason-shootout) | NHL.com, September 22, 2026 | 1 |
+| [Joseph Pulitzer](https://www.nps.gov/stli/learn/historyculture/joseph-pulitzer.htm) | National Park Service | 1 |
+| [Lincoln and Thanksgiving](https://www.nps.gov/liho/learn/historyculture/lincoln-and-thanksgiving.htm) | National Park Service | 1 |
 | [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) | OpenAI | 1 |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI, December 11, 2026 | 1 |
 | [Introducing GPT-6.2 Astra and Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) | OpenAI, November 17, 2026 | 1 |
@@ -118,23 +125,37 @@ The figures of OpenAI, Vercel, SpaceX, TechCrunch and Formula 1 are the companie
 | [Life on the edge of Musk’s Starbase brings fortunes and fractures](https://gvwire.com/2026/06/11/life-on-the-edge-of-musks-starbase-brings-fortunes-and-fractures/) | Reuters via GV Wire, June 11, 2026 | 1 |
 | [F1 hails Las Vegas success after record overtakes and sold-out crowd](https://www.timeslive.co.za/motoring/2026-11-24-f1-hails-las-vegas-success-after-record-overtakes-and-sold-out-crowd/) | Reuters via TimesLIVE, November 24, 2026 | 1 |
 | [Zoox purpose-built robotaxis get first-ever nod from NHTSA for paid rides](https://www.smartcitiesdive.com/news/zoox-robotaxis-nhtsa-first-ever-paid-rides/826659/) | Smart Cities Dive, 2026 | 1 |
+| [Palace of Fine Arts](https://sah-archipedia.org/buildings/CA-01-075-0036) | Society of Architectural Historians, SAH Archipedia | 1 |
+| [SpaceX launches Starship on ambitious 22-hour Flight 15 test](https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-15-chopsticks-double-catch-super-heavy-ship) | Space.com, November 2026 | 1 |
+| [Starship demonstrates full reusability on Flight 16 (cited only for the later flight)](https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/) | SpacePolicyOnline, December 2026 | 1 |
 | [Starship Flight 15: SpaceX catches its ship, loses the booster](https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/) | SpaceQ, November 2026 | 1 |
+| [Starship Flight 15](https://www.spacex.com/launches/starship-flight-15) | SpaceX | 1 |
 | [Stanford DEFCON](https://www.stanforddefcon.org/about) | Stanford DEFCON | 1 |
 | [Sessions, 2026 conference](https://www.stanforddefcon.org/sessions) | Stanford DEFCON | 1 |
+| [MBA class profile, Class of 2028](https://www.gsb.stanford.edu/programs/mba/admission/evaluation-criteria/class-profile) | Stanford Graduate School of Business | 1 |
+| [The Gordian Knot Center for National Security Innovation at Stanford](https://steveblank.com/2021/11/30/the-gordian-knot-center-for-national-security-innovation-at-stanford/) | Steve Blank, November 2021 | 1 |
 | [Working with Taiwan key to regional stability, Tsai says](https://www.taipeitimes.com/News/front/archives/2026/10/09/2003865653) | Taipei Times, October 9, 2026 | 1 |
 | [The full Disrupt Stage lineup](https://techcrunch.com/2026/10/13/the-final-disrupt-stage-lineup-three-days-of-conversations-you-wont-hear-anywhere-outside-of-techcrunch-disrupt-2026/) | TechCrunch, October 13, 2026 | 1 |
 | [And the winner of Startup Battlefield at Disrupt 2026 is Intero Biosystems](https://techcrunch.com/2026/10/15/and-the-winner-of-startup-battlefield-at-disrupt-2026-is-intero-biosystems/) | TechCrunch, October 15, 2026 | 1 |
 | [Election results, November 3, 2026](https://electionresults.sos.state.tx.us/results.html) | Texas Secretary of State | 1 |
 | [Brownsville lands $3.2B AI drone tech company. Community members question the impact](https://www.texastribune.org/text/236591/) | Texas Tribune, July 2026 | 1 |
+| [Hackathons](https://www.openbsd.org/hackathons.html) | The OpenBSD project | 1 |
 | [What was really behind Las Vegas’s F1 overtaking chaos](https://www.the-race.com/formula-1/f1-las-vegas-gp-352-overtakes-chaos-explained/) | The Race, November 2026 | 1 |
-| [Starship Flight 16 results: Booster 23 and Ship 43 both caught](https://thespaceroad.com/launches/starship-flight-16/) | The Space Road, December 2026 | 1 |
+| [What the Space Shuttle cost to turn around](https://thespacereview.com/article/1881/1) | The Space Review | 1 |
+| [Texas Supreme Court rejects attempt to block beach closures for SpaceX launches](https://www.texastribune.org/2026/06/19/texas-spacex-elon-musk-boca-chica-beach-supreme-court/) | The Texas Tribune, June 19, 2026 | 1 |
+| [SpaceX workers in South Texas vote yes to create City of Starbase](https://www.texastribune.org/2025/05/03/spacex-starbase-texas-vote-elon-musk/) | The Texas Tribune, May 3, 2025 | 1 |
+| [Immigration Act of 1990, section 207](https://www.govinfo.gov/content/pkg/COMPS-1374/pdf/COMPS-1374.pdf) | U.S. Government Publishing Office | 1 |
 | [O-1 visa: individuals with extraordinary ability or achievement](https://www.uscis.gov/working-united-states/temporary-workers/o-1-visa-individuals-extraordinary-ability-or-achievement) | USCIS | 1 |
 | [Policy Manual, volume 2, part M, chapter 4](https://www.uscis.gov/policy-manual/volume-2-part-m-chapter-4) | USCIS | 1 |
+| [Form I-129 petitions by classification and request for evidence, fiscal year 2026](https://www.uscis.gov/sites/default/files/document/data/i129_quarterly_request_for_evidence_fy2026_q4_v1.xlsx) | USCIS | 1 |
+| [The same report for fiscal year 2025](https://www.uscis.gov/sites/default/files/document/data/i129_quarterly_request_for_evidence_fy2025_q4_v1.xlsx) | USCIS | 1 |
 | [Vercel Ship 2026 recap](https://vercel.com/blog/vercel-ship-2026-recap) | Vercel, October 2026 | 1 |
 | [Backends on Vercel: Python, containers and daemons](https://vercel.com/blog/backends-on-vercel-python-containers-and-daemons) | Vercel, October 2026 | 1 |
 | [Intent Firewall, source code](https://github.com/vincentleg/intent-firewall-hackathon) | Vincent Leguide, GitHub | 1 |
-| [List of Starship launches](https://en.wikipedia.org/wiki/List_of_Starship_launches) | Wikipedia | 1 |
+| [Googleplex](https://en.wikipedia.org/wiki/Googleplex) | Wikipedia | 1 |
+| [The Coal Question, chapter VII](https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ.html?chapter_num=9) | William Stanley Jevons, 1865, Library of Economics and Liberty | 1 |
 | [What to expect from our 2026 Las Vegas fan zone](https://www.williamsf1.com/articles/c1b388df-dc54-4fad-82c8-f8bed7293a1d/what-to-expect-from-our-2026-las-vegas-fan-zone) | Williams Racing | 2 |
 | [50-foot bronze Prometheus near Starbase is finally finished](https://www.yahoo.com/news/us/articles/50-foot-bronze-prometheus-near-171911256.html) | Yahoo News, October 2026 | 1 |
 | [Did Las Vegas’s record overtaking figure tell the whole story?](https://sports.yahoo.com/articles/did-las-vegas-record-overtaking-163000268.html) | Yahoo Sports, November 2026 | 1 |
 | [Zoox x F1 Las Vegas Grand Prix: multi-year partnership](https://zoox.com/journal/zoox-f1-las-vegas-grand-prix-partnership) | Zoox | 1 |
+| [Frequently asked questions](https://speedrun.a16z.com/faq) | a16z speedrun | 1 |

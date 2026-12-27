@@ -11,25 +11,23 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
-## Results, 27 December 2026 (winter edition, 46 articles)
+## Results, 27 December 2026 (winter edition, 46 articles, after review)
 
-- Unit: 12 passed. Browser: 191 passed, 1 skipped by design (Safari does not tab to links by default).
+- Unit: 15 passed. Browser: 194 passed, 1 skipped by design (Safari does not tab to links by default).
 
-Lighthouse, default settings, headless Chrome, local build, one run each. Accessibility and best practices scored 100 on all nine; performance scored 100 on eight and 99 on the analysis.
+Lighthouse, default settings, headless Chrome, local build, one run each. Performance, accessibility and best practices scored 100 on all seven. Layout shift was 0.
 
 | Page | Device | LCP | TBT | Transfer |
 |---|---|---|---|---|
-| Home | Mobile | 1.2 s | 50 ms | 382 KB |
-| Home | Desktop | 0.3 s | 0 ms | 508 KB |
-| Dossier, sixteen months | Mobile | 0.8 s | 0 ms | 202 KB |
-| Dossier, sixteen months | Desktop | 0.2 s | 0 ms | 202 KB |
-| Starship report | Mobile | 1.1 s | 0 ms | 260 KB |
-| Starship report | Desktop | 0.3 s | 0 ms | 321 KB |
-| Archive | Mobile | 0.8 s | 0 ms | 182 KB |
-| Archive | Desktop | 0.2 s | 0 ms | 182 KB |
-| GPT-6 analysis | Mobile | 1.1 s | not recorded | not recorded |
+| Home | Mobile | 1.2 s | 20 ms | 382 KB |
+| Home | Desktop | 0.3 s | 0 ms | 509 KB |
+| Sixteen months, article | Mobile | 1.1 s | 0 ms | 203 KB |
+| Sixteen months, article | Desktop | 0.3 s | 0 ms | 217 KB |
+| Starship report | Mobile | 1.5 s | 0 ms | 261 KB |
+| O-1 analysis | Mobile | 1.0 s | 10 ms | 194 KB |
+| Sixteen months, chronology | Mobile | 0.8 s | 10 ms | 203 KB |
 
-Layout shift was 0 on the eight pages where it was recorded. SEO scores 66 to 69 on previews, only because they ask not to be indexed.
+SEO scores 69 on previews, only because they ask not to be indexed.
 
 These are laboratory figures from one computer, not field data. INP needs real visitors.
 
