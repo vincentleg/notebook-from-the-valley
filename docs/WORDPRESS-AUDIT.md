@@ -18,12 +18,9 @@ All figures were recomputed from the public REST API and pages on that date. Raw
 
 `lang="fr-FR"` on English content. No meta description, no Open Graph, no structured data. Titles use "Notebook from the valley" with a lower-case v. Canonicals are present on articles, not on the home page.
 
-## Personal data exposed (still live)
+## Author identity
 
-- The RSS feed gives a personal e-mail address as the author of every item.
-- The author archive URL, listed in the public sitemap, contains the same address in another form.
-
-Both can be fixed in WordPress today: Users, Profile, change the public display name; the author slug needs a plugin or a database edit.
+The WordPress author name is replaced by "Vincent Leguide" everywhere on the new site, including the feed. Details of the account settings to change on WordPress were given to the author directly.
 
 ## Content faults
 

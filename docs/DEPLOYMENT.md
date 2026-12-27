@@ -4,7 +4,7 @@
 
 Vercel project `notebook-from-the-valley` (Hobby). Address: https://notebook-from-the-valley.vercel.app. Anyone with the address can open it; search engines are told not to index it. The official domain is **not** attached and DNS is untouched.
 
-Deploy with `vercel deploy`. Vercel labels a project's first deployment "Production"; that is its name for the default address, not our domain.
+`vercel deploy --prod` updates that address; `vercel deploy` makes a separate preview behind a Vercel login. "Production" is Vercel's name for the default address, not our domain. The GitHub repository is not relied on for deployments: a push alone may not update the site.
 
 ## Before the switch
 
