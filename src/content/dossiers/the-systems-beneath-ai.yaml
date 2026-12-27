@@ -1,0 +1,39 @@
+title: The systems beneath AI
+description: Six pieces that follow artificial intelligence down through compute, power, heat and water to the people who keep it all running.
+intro: A model looks weightless from above. Follow what it needs, one layer at a time, and you arrive at power stations, cooling loops and the people who maintain them. Every passage below is taken from an article in this publication.
+articles:
+  - why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
+  - ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+  - the-future-will-not-run-entirely-in-the-cloud
+  - cloud-edge-and-the-new-geography-of-intelligence
+  - building-ai-infrastructure-between-europe-and-silicon-valley
+  - the-people-who-build-civilization-rarely-become-famous
+strata:
+  - name: Intelligence
+    link: requires compute
+    quote: A prompt enters a chatbot and a response appears seconds later. The infrastructure behind that interaction remains invisible.
+    article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+  - name: Compute
+    link: requires a place to run
+    quote: Training advanced models requires thousands, sometimes tens of thousands, of GPUs operating simultaneously.
+    article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
+  - name: Location
+    link: requires energy
+    quote: The closer intelligence moves toward the physical world, the more important local computing becomes.
+    article: the-future-will-not-run-entirely-in-the-cloud
+  - name: Energy
+    link: generates heat
+    quote: For the first time in many years, energy has become a technology topic.
+    article: why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
+  - name: Cooling
+    link: often requires water
+    quote: The ability to remove heat efficiently will increasingly influence how much compute can be deployed, where infrastructure can be built and how sustainable future systems can become.
+    article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+  - name: Water
+    link: is managed by people
+    quote: What appears to be a purely digital revolution is rapidly becoming a question of physical infrastructure.
+    article: ai-energy-and-water-the-sustainability-challenge-nobody-talks-about
+  - name: People
+    link: ""
+    quote: The more reliable a system becomes, the less people think about it.
+    article: the-people-who-build-civilization-rarely-become-famous

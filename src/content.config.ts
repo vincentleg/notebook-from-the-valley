@@ -1,0 +1,39 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const FORMATS = ['essay', 'analysis', 'field-note', 'profile', 'report', 'reading-list'] as const;
+
+const articles = defineCollection({
+  // drafts/ is ignored by Git and only read by `npm run dev`; it can never reach a build.
+  loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV ? ['drafts/*.{md,mdx}'] : [])], generateId: ({ data }) => String(data.slug) }),
+  schema: ({ image }) => z.object({
+    title: z.string().min(5).max(140),
+    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    description: z.string().min(50).max(180),
+    author: reference('authors'),
+    datePublished: z.coerce.date(),
+    dateModified: z.coerce.date().optional(),
+    topic: reference('topics'),
+    secondaryTopics: z.array(reference('topics')).default([]),
+    format: z.enum(FORMATS),
+    tags: z.array(z.string()).default([]),
+    pullQuote: z.string().optional(),
+    status: z.enum(['draft', 'published']),
+    // Optional photograph. Without it, the article's plate is used.
+    cover: z.object({ src: image(), alt: z.string().min(10), caption: z.string().optional(), credit: z.string().min(2), licence: z.string().min(2), aiGenerated: z.boolean().default(false) }).optional(),
+    sources: z.array(z.object({ title: z.string(), url: z.url(), publisher: z.string().optional() })).default([]),
+    editorNote: z.string().optional(),
+    legacyWordPressId: z.number().optional(),
+    legacyUrl: z.url().optional(),
+    seo: z.object({ title: z.string().max(70).optional(), description: z.string().max(180).optional() }).optional(),
+  }),
+});
+const topics = defineCollection({ loader: glob({ base: 'src/content/topics', pattern: '*.md' }), schema: z.object({ title: z.string(), short: z.string(), description: z.string(), order: z.number() }) });
+const authors = defineCollection({ loader: glob({ base: 'src/content/authors', pattern: '*.md' }), schema: z.object({ name: z.string(), role: z.string(), url: z.url(), sameAs: z.array(z.url()) }) });
+const pages = defineCollection({ loader: glob({ base: 'src/content/pages', pattern: '*.md' }), schema: z.object({ title: z.string(), description: z.string(), dateNote: z.string().optional() }) });
+const dossiers = defineCollection({
+  loader: glob({ base: 'src/content/dossiers', pattern: '*.yaml' }),
+  schema: z.object({ title: z.string(), description: z.string(), intro: z.string(), articles: z.array(reference('articles')), strata: z.array(z.object({ name: z.string(), link: z.string(), quote: z.string(), article: reference('articles') })) }),
+});
+export const collections = { articles, topics, authors, pages, dossiers };
