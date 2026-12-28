@@ -5,15 +5,13 @@
 .survey path { stroke-width: 1.5; stroke-opacity: .8; } .survey .idx { stroke-width: 3; stroke-opacity: .95; }
 .tr { top: auto; bottom: 0; height: 42%; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; } .tr path { stroke-width: 3; }
 .w { display: inline-block; }
-
 /* Hillside between two sections */
 .edge { display: block; width: 100%; height: clamp(2.75rem, 7.5vw, 7rem); margin-bottom: -1px; position: relative; overflow: hidden; }
 .edge-land { fill: var(--land); } .edge-line { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-opacity: .75; }
 .e-paper { --land: var(--paper); } .e-night { --land: var(--night); --line: var(--night); } .e-red { --land: #F0D3C4; --line: var(--red); } .e-blue { --land: #CFE0E4; --line: var(--blue); } .e-wood { --land: var(--wood); --line: #5F7A4B; }
-.on-wood { background: var(--wood); --line: #5F7A4B; } .on-night { background: var(--night); --line: #9DB59A; } .on-red { background: #F0D3C4; --line: var(--red); } .on-blue { background: #CFE0E4; --line: var(--blue); }
-.focus { padding-top: var(--s4); } .band:not(.dossier) { padding-top: var(--s4); } .latest, .infra, .field, .progress { padding-top: var(--s4); } .more { padding-top: var(--s4); }
+.on-night { background: var(--night); --line: #9DB59A; } .on-red { background: #F0D3C4; --line: var(--red); } .on-blue { background: #CFE0E4; --line: var(--blue); }
+.band:not(.dossier) { padding-top: var(--s4); } .latest, .infra, .field { padding-top: var(--s4); } .more { padding-top: var(--s4); }
 .colophon { padding-bottom: var(--s4); } .foot-edge { margin-top: var(--s3); }
-
 /* Masthead */
 .site-head { transition: background-color .45s, color .45s, translate .35s cubic-bezier(.2, .7, .1, 1); }
 .js .site-head { position: sticky; top: 0; z-index: 6; } .is-home { position: absolute; inset: 0 0 auto; z-index: 6; } .js .is-home { inset: 0 auto auto; margin-bottom: calc(-1 * var(--bar)); }
@@ -32,13 +30,10 @@ html { scroll-padding-top: 5.5rem; }
 .site-head[data-on='night'] .nav li[data-topic] a::after { background: currentColor; }
 .toc { top: 5.5rem !important; } .month h2 { top: 4.5rem !important; }
 .toc a { border-left: 3px solid transparent; padding-left: .8rem !important; margin-left: -.8rem; transition: border-color .3s; } .toc [aria-current] { border-color: var(--t-ink); font-weight: 700; }
-
 /* Links on story headings draw their own rule */
-.card :is(h2, h3) a, .rows h3 a, .quote-card h3 a, .index a, .month h3 a { background: linear-gradient(currentColor, currentColor) 0 96% / 0 .06em no-repeat; }
-.card:hover :is(h2, h3) a, .rows li:hover h3 a, .quote-card:hover h3 a, .index a:hover, .month h3 a:hover { background-size: 100% .06em; text-decoration: none; }
-
+.card :is(h2, h3) a, .rows h3 a, .index a, .month h3 a { background: linear-gradient(currentColor, currentColor) 0 96% / 0 .06em no-repeat; }
+.card:hover :is(h2, h3) a, .rows li:hover h3 a, .index a:hover, .month h3 a:hover { background-size: 100% .06em; text-decoration: none; }
 @media (max-width: 61.99rem) { .brand-title { max-width: 46vw; font-size: 1rem; } }
-
 @media (prefers-reduced-motion: no-preference) {
   :root { --out: cubic-bezier(.2, .7, .1, 1); }
   /* Words */
@@ -50,13 +45,11 @@ html { scroll-padding-top: 5.5rem; }
   /* Pictures: the frame is the colour of the topic, and the image rises into it */
   /* The cover is a separate sheet: clipping the picture itself would stop browsers from ever loading it. */
   .js .r-img::after, .js .photo-in::after { content: ''; position: absolute; inset: 0; background: var(--t-tint); transform-origin: 50% 0; transition: transform .95s var(--out); } .js .in:is(.r-img, .photo-in)::after { transform: scaleY(0); }
-  .js .r-img > img { transition: scale .8s var(--out); }
-  .f-c .r-img::after, .field-in > :nth-child(2) .r-img::after, .prof-in > :nth-child(2) .r-img::after { transition-delay: .12s !important; } .field-in > :nth-child(3) .r-img::after, .prof-in > :nth-child(3) .r-img::after { transition-delay: .24s !important; }
-  .js .tr { transition: stroke-dashoffset .9s cubic-bezier(.4, 0, .2, 1); } :is(.card, .rows li, .prof-in article):is(:hover, :focus-within) .tr { stroke-dashoffset: 0; }
-  :is(.card, .rows li, .prof-in article):is(:hover, :focus-within) .r-img > img { scale: 1.035; }
-  .card :is(h2, h3) a, .rows h3 a, .quote-card h3 a, .index a, .month h3 a { transition: background-size .5s var(--out); }
+  .js .r-img img { transition: scale .8s var(--out); }
+  .js .tr { transition: stroke-dashoffset .9s cubic-bezier(.4, 0, .2, 1); } :is(.card, .rows li):is(:hover, :focus-within) .tr { stroke-dashoffset: 0; }
+  :is(.card, .rows li):is(:hover, :focus-within) .r-img img { scale: 1.035; }
+  .card :is(h2, h3) a, .rows h3 a, .index a, .month h3 a { transition: background-size .5s var(--out); }
   .nav li[data-topic] a::after { transition: scale .35s var(--out); }
-  .quote-card { transition: clip-path .5s var(--out); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } .quote-card:hover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.4rem), 0 100%); }
   .go { transition: translate .3s var(--out); } .go:hover { translate: .35rem 0; }
   /* Survey lines over a photograph */
   .survey path { stroke-dasharray: 1; animation: draw 1.9s cubic-bezier(.4, 0, .2, 1) backwards; animation-delay: calc(.25s + var(--i) * 70ms); }
@@ -70,11 +63,10 @@ html { scroll-padding-top: 5.5rem; }
   ::view-transition-old(root) { animation: sheet-out .22s ease-in both; } ::view-transition-new(root) { animation: sheet-in .42s var(--out) both; }
   @supports (animation-timeline: view()) {
     /* Depth: pictures move a little slower than the page, survey lines a little slower still, and each hillside rises into place */
-    .story-plate .plate > img { animation: drift linear both; animation-timeline: view(); }
-    :is(.i-lead, .prof-in, .f-a) .plate > img, .photo-in > img { height: 112%; margin-top: -6%; animation: drift linear both; animation-timeline: view(); }
+    .story-plate .plate img { animation: drift linear both; animation-timeline: view(); }
+    .i-lead .plate img, .photo-in img { height: 112%; margin-top: -6%; animation: drift linear both; animation-timeline: view(); }
     .survey { animation: drift-far linear both; animation-timeline: view(); }
     .edge-land { animation: land linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .quote-card h3 { animation: float linear both; animation-timeline: view(); }
   }
 }
 .photo-in { position: relative; overflow: hidden; background: var(--t-tint); }
@@ -82,5 +74,5 @@ html { scroll-padding-top: 5.5rem; }
 @keyframes word { from { translate: 0 .55em; rotate: 1.5deg; clip-path: inset(-.1em -.1em 105%); } to { clip-path: inset(-.2em -.2em -.35em); } }
 @keyframes draw { from { stroke-dashoffset: 1; } } @keyframes draw130 { from { stroke-dashoffset: 130; } }
 @keyframes drift { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } } @keyframes drift-far { from { translate: 0 -5%; } to { translate: 0 5%; } }
-@keyframes land { from { transform: translateY(70%); } } @keyframes float { from { translate: 0 1.2rem; } to { translate: 0 -1.2rem; } }
+@keyframes land { from { transform: translateY(70%); } }
 @keyframes sheet-out { to { opacity: 0; translate: 0 -14px; } } @keyframes sheet-in { from { opacity: 0; translate: 0 26px; } }

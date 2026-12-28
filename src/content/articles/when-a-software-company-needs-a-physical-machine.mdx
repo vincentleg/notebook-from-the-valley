@@ -4,6 +4,7 @@ slug: when-a-software-company-needs-a-physical-machine
 description: "Some programs end up being sold inside a box. Why that happens, what it takes, and what a team that has only shipped code tends to discover in the wrong order."
 author: vincent-leguide
 datePublished: 2026-12-28T14:02:00Z
+dateModified: 2026-12-28T21:00:00Z
 covers: "2002 to today"
 coverage: "2002/2026"
 topic: infrastructure-energy
@@ -39,13 +40,15 @@ sources:
   - title: "NEBS"
     publisher: "Wikipedia"
     url: https://en.wikipedia.org/wiki/Network_Equipment-Building_System
-photo: google-appliance
+photo: server-interior
 editorNote: "The author has worked for several years in IT infrastructure and edge computing, on the supplier’s side. This article describes the trade in general, from public sources. It contains no information about any employer, client, negotiation or product."
 ---
 
 In 2002 a company whose whole charm was that it lived nowhere began to sell a yellow box. You bought it, screwed it into a rack next to your other servers, and it indexed your company’s documents. It was Google. The machine underneath was made by Dell, the paint was not subtle, and the product [stayed on sale until the second half of the 2010s](https://en.wikipedia.org/wiki/Google_Search_Appliance).
 
 I am fond of that box because it settles an argument. If Google, with the best network of data centers in the world, needed at one point to put its software inside a piece of sheet metal and ship it on a pallet, then the need is real. It comes back in every generation, and it is back now. I spent sixteen months in the Bay Area working on the hardware side of this question. The situation has a standard form. Someone has a program that works. A customer wants it, and the customer has just said that it cannot go to the cloud.
+
+<Photo id="google-appliance" />
 
 ## Five reasons a program acquires a body
 
@@ -87,6 +90,8 @@ Europe uses one symbol, the CE mark, and puts more and more behind it. The manuf
 
 It concerns a Californian company as much as a German one, as soon as it sells in Europe, and it applies to the software as well as to the box. The question to ask is who, legally, is the manufacturer. If your name is on the front, the answer may well be you.
 
+<Pull>Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away.</Pull>
+
 There is a mirror image in the United States. Section 889 of the 2019 defense act [bars federal agencies](https://www.acquisition.gov/Section-889-Policies) from buying telecommunications and video equipment from certain Chinese companies, and from contracting with firms that use it. Someone selling cameras to a city that receives federal money needs to know where the chip inside the camera comes from. The origin of parts has become a feature.
 
 ### Security now includes the door
@@ -96,8 +101,6 @@ In a cloud, physical security is somebody else’s department. An appliance sits
 So the disk is encrypted, with keys held in a dedicated chip. The boot sequence accepts only signed software. Unused ports are closed. Remote access, which the support team wants and the customer’s security officer does not, has to be negotiated and recorded. And updates must survive the worst moment: power fails halfway through, in a place with no technician for two hundred miles. The usual answer is to keep two copies of the system and to start from the old one if the new one does not come up. It is simple to add to a design and miserable to add to a fleet.
 
 ### Somebody has to go there
-
-<Pull>Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away.</Pull>
 
 Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away. Each verb costs money and implies a person. What happens when a power supply dies in Denver on a Friday? Is the replacement already there, does it leave the next day, is there a second supply in the machine so that nobody has to hurry? Who owns the disk that is sent back, with the customer’s data on it? Three years of warranty on five hundred machines is a stock of parts, a contract with a repair company, and a line in the accounts called a provision, which software companies often meet for the first time in this way.
 

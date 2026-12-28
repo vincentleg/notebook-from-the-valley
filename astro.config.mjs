@@ -16,5 +16,7 @@ export default defineConfig({
   integrations: [mdx(), sitemap({ filter: (p) => !/\/(search|404)\/$/.test(p), serialize: (i) => { const d = changed[new URL(i.url).pathname]; return d ? { ...i, lastmod: new Date(d).toISOString() } : i; } })],
   // Without targets the CSS minifier folds animation-timeline into the animation shorthand, a form no browser accepts, and every scroll-driven effect is silently lost.
   vite: { build: { cssTarget: ['chrome111', 'safari16.4', 'firefox114'] } },
+  // AVIF at full effort made a clean build ten times longer for files 3% smaller.
+  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { avif: { effort: 2 } } } },
   devToolbar: { enabled: false },
 });

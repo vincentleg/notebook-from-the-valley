@@ -2,12 +2,13 @@
 // One story. `plate` sets the crop; without it the story is carried by its headline alone.
 import Plate from './Plate.astro';
 import When from './When.astro';
+import { coverOf, coordinates } from '@/lib/photos';
 import { url, minutes, nb, FORMATS, type Article } from '@/lib/content';
 interface Props { article: Article; size?: 's' | 'm' | 'l' | 'xl'; plate?: string | false; dek?: boolean; eager?: boolean; as?: 'h2' | 'h3'; class?: string }
-const { article: a, size = 'm', plate = false, dek = true, eager, as: H = 'h3', class: c } = Astro.props;
+const { article: a, size = 'm', plate = false, dek = true, eager, as: H = 'h3', class: c } = Astro.props, at = plate && size !== 's' ? coverOf(a)?.at : undefined;
 ---
 <article class:list={['card', `card-${size}`, plate && 'has-plate', c]} data-topic={a.data.topic.id}>
-  {plate && <Plate article={a} ratio={plate} eager={eager} decorative />}
+  {plate && <Plate article={a} ratio={plate} eager={eager} decorative>{at && <span class="card-at" aria-hidden="true">{coordinates(at)}</span>}</Plate>}
   <div class="card-text">
     <H><a href={url(a)}>{nb(a.data.title)}</a></H>
     {dek && <p class="dek">{a.data.description}</p>}

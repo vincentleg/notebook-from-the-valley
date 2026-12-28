@@ -6,7 +6,7 @@ import Card from '@/components/editorial/Card.astro';
 import When from '@/components/editorial/When.astro';
 import Share from '@/components/article/Share.astro';
 import { published, related, url, minutes, longDate, storyDate, coverage, ONLINE_SINCE, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
-import { coverOf } from '@/lib/photos';
+import { coverOf, coordinates } from '@/lib/photos';
 import { presentBody } from '@/lib/html';
 import Rise from '@/components/story/Rise.astro';
 import Pull from '@/components/story/Pull.astro';
@@ -68,7 +68,7 @@ interface Props { article: Article; all: Article[]; older: Article }
 const { article: a, all, older } = Astro.props, d = a.data;
 const topic = (await getEntry(d.topic))!, author = (await getEntry(d.author))!, secondary = await Promise.all(d.secondaryTopics.map((t) => getEntry(t)));
 const { Content, headings } = await render(a), html = a.rendered && a.filePath?.endsWith('.md') ? presentBody(a.rendered.html, (a.body ?? '').length > 4200 ? d.pullQuote : undefined) : null;
-const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.png`;
+const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.jpg`;
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
 const late = !!(d.eventDate || d.covers), sameDay = late && !d.period && longDate(storyDate(a)) === longDate(d.datePublished), byAuthor = d.datePublished < ONLINE_SINCE;
 const day = (x: Date) => x.toISOString().slice(0, 10), person = await author_(Astro.site!);
@@ -96,8 +96,8 @@ const jsonLd = [
         <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span>{late && !sameDay && <span class="pub">Published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time></span>}{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
       </div>
       <figure class="story-plate">
-        <Plate article={a} eager sizes={full ? '(min-width: 62rem) 100vw, 150vw' : d.format === 'essay' ? '(min-width: 62rem) 60rem, 100vw' : d.format === 'field-note' ? '(min-width: 62rem) 34vw, 100vw' : '(min-width: 62rem) 55vw, 100vw'} />
-        {cover && <figcaption>{cover.caption}{cover.survey && ' Survey lines added by the publication.'} <span class="credit">{cover.kind}: {cover.source ? <a href={cover.source}>{cover.credit}</a> : cover.credit}, {cover.licence}</span></figcaption>}
+        <Plate article={a} eager sizes={full ? '(min-width: 62rem) 100vw, 130vw' : d.format === 'essay' ? '(min-width: 62rem) 60rem, 100vw' : d.format === 'field-note' ? '(min-width: 62rem) 34vw, 100vw' : '(min-width: 62rem) 55vw, 100vw'} />
+        {cover && <figcaption>{cover.at && <span class="at">{coordinates(cover.at)}</span>}{cover.caption}{cover.survey && ' Survey lines added by the publication.'} <span class="credit">{cover.kind}: {cover.source ? <a href={cover.source}>{cover.credit}</a> : cover.credit}, {cover.licence}</span></figcaption>}
       </figure>
       {full && <Edge seed={a.id.length} class="e-paper" />}
     </header>

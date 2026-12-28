@@ -41,3 +41,7 @@ A push is public at once: the repository can be read by anyone.
 - **Photograph:** put the file in `src/assets/photos/`, describe it in `src/data/photos.json` (credit, licence and source are required) and set `photo: its-id` in the article.
 - **Figures inside an article:** use `.mdx` and the components listed in `DESIGN-SYSTEM.md`.
 - **Substantial rewrite:** set `revised` and, if the title changes, `originalTitle`. Never change `datePublished` or `slug`. Put later facts inside `<Update>` and correct the date in `src/components/story/Update.astro`.
+
+## Photograph framing
+
+In `src/data/photos.json`, `focus` ("60% 40%") is the point kept in view when the picture is cropped, and `focusTall` replaces it on phones. `at` ([latitude, longitude]) prints the coordinates with the caption and on cards; leave it out if the place is not certain. After any change, look at the cover at 390 and 1440 pixels wide, and at `/og/<slug>.jpg`.

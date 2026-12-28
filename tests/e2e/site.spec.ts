@@ -28,7 +28,7 @@ test('accessible on a phone, menu open and closed', async ({ page }) => {
 test('titles, descriptions and social images are unique', async ({ request }) => {
   const seen = new Set<string>();
   for (const p of all) { const h = await (await request.get(p)).text(), t = h.match(/<title>(.*?)<\/title>/)![1], d = h.match(/name="description" content="(.*?)"/)![1]; for (const k of [t, d]) { expect(seen.has(k), k).toBe(false); seen.add(k); }
-    const og = h.match(/property="og:image" content="(.*?)"/)![1]; const r = await request.get(new URL(og).pathname); expect(r.headers()['content-type']).toBe('image/png'); }
+    const og = h.match(/property="og:image" content="(.*?)"/)![1]; const r = await request.get(new URL(og).pathname); expect(r.headers()['content-type']).toBe('image/jpeg'); }
 });
 test('structured data describes each article', async ({ request }) => {
   for (const p of articles) { const h = await (await request.get(p)).text(), l = [...h.matchAll(/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])), a = l.find((x) => /Article|BlogPosting/.test(x['@type']));

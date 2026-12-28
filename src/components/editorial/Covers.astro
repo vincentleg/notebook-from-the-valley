@@ -12,7 +12,7 @@ const { items } = Astro.props;
   <h2 id="h-covers" class="vh">Cover stories</h2>
   {items.map(({ a, photo: id, line, focus }, i) => { const p = photo(id); return (
     <div class="cv" style={`--n:${i}`}><article class="cv-in" data-topic={a.data.topic.id}>
-      <div class="cv-pic"><Picture src={p.src} alt="" formats={['avif', 'webp']} widths={[640, 1000, 1600]} sizes="(min-width: 62rem) 100vw, 160vw" quality={58} loading="lazy" style={focus && `object-position:${focus}`} /></div>
+      <div class="cv-pic"><Picture src={p.src} alt="" formats={['avif', 'webp']} widths={[640, 960, 1280, 1700, 2400]} sizes="(min-width: 62rem) 100vw, 130vw" quality={50} loading="lazy" style={focus && `object-position:${focus}`} /></div>
       <div class="cv-text"><p class="cv-when"><When article={a} /></p><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="cv-line">{line}</p><p class="meta"><span>{FORMATS[a.data.format]}</span> <span>{minutes(a)} min</span></p></div>
       <p class="cv-credit">{p.caption} Photograph: {p.credit}, {p.licence}</p>
     </article></div>); })}

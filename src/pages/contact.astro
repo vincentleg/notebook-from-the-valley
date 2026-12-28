@@ -1,14 +1,111 @@
 ---
+import '@/styles/contact.css';
+import { Picture } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
+import Edge from '@/components/story/Edge.astro';
 import { SITE_NAME } from '@/lib/content';
+import { photo, coordinates } from '@/lib/photos';
+const sky = photo('bridge-blue-hour'), LINKEDIN = 'https://www.linkedin.com/in/vincent-leguide-640b29194/', FOLIO = 'https://vincentleguide.com';
+// The same eight reasons as in api/contact.mjs, each with a word about what helps.
+const REASONS: [string, string][] = [
+  ['Editorial collaboration', 'Tell me what you publish, the subject, and what you would expect from me.'],
+  ['Interview request', 'The subject, the format, the language and your deadline are the four things I will ask.'],
+  ['Press and media inquiry', 'Please name the publication and say when you need an answer.'],
+  ['Conference invitation', 'The date, the place, the audience and the role you have in mind are enough to begin.'],
+  ['Research and technology', 'A paper, a prototype or a site worth seeing. A link says more than an adjective.'],
+  ['Article suggestion', 'What is the story, and who knows it from the inside?'],
+  ['Correction request', 'Give me the title of the article, the sentence and, if you have one, a source.'],
+  ['General inquiry', 'Anything that does not fit the seven others.'],
+];
+const WAYS: [string, string, number][] = [
+  ['Reports and essays', 'A subject we write about together, or an article for your publication on AI infrastructure, energy, edge computing or life in Silicon Valley.', 0],
+  ['Interviews', 'In both directions. I can answer questions, in French or in English, and I look for engineers, researchers and builders to question.', 1],
+  ['Conferences', 'A talk, a panel or a visit in the audience with a notebook. Each article states the role I had.', 3],
+  ['Places and prototypes', 'A laboratory, a factory, a data center, a machine that works. I like to see what is behind the stage.', 4],
+];
 ---
-<Base title={`Contact | ${SITE_NAME}`} description="How to reach Vincent Leguide about an article, a correction, an event or an idea." bodyClass="is-page">
-  <div class="doc"><header class="page-head"><h1>Contact</h1></header>
-    <div class="prose">
-      <p>The simplest way to reach me is a message on <a href="https://www.linkedin.com/in/vincent-leguide-640b29194/" rel="noopener">LinkedIn</a>. I read them myself.</p>
-      <h2>Corrections</h2><p>If something in an article is wrong, please send its title, the sentence and, if you have one, a source. The <a href="/editorial-policy/">editorial policy</a> explains what happens next.</p>
-      <h2>Ideas and invitations</h2><p>I am glad to hear about research, infrastructure, sites worth visiting and people whose work deserves more attention. Awards submissions I may be judging cannot be discussed.</p>
-      <h2>Elsewhere</h2><p>My other work is at <a href="https://vincentleguide.com" rel="noopener">vincentleguide.com</a>. To follow new articles, add the <a href="/feed/">RSS feed</a> to any reader.</p>
-    </div>
-  </div>
+<Base title={`Contact | ${SITE_NAME}`} description="Write to Vincent Leguide about a collaboration, an interview, a conference, a correction or an idea for Notebook from the Valley." bodyClass="is-contact">
+  <section class="ct-open" data-tint="night">
+    <Picture src={sky.src} alt={sky.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1700, 2400]} sizes="(max-aspect-ratio: 1/1) 130vw, 100vw" quality={52} loading="eager" fetchpriority="high" style={`object-position:${sky.focus ?? '50% 50%'}`} />
+    <div class="wrap"><h1>Write to me</h1><p>About a collaboration, an interview, a conference, a mistake I made or a machine I should see. I read every message myself.</p></div>
+    <p class="ct-credit">{sky.at && `${coordinates(sky.at)}. `}Photograph: {sky.credit}, {sky.licence}</p>
+    <Edge seed={5.2} class="e-paper" />
+  </section>
+
+  <section class="wrap ct-desk" data-tint="paper" aria-labelledby="ct-1">
+    <h2 id="ct-1" class="vh">Contact form</h2>
+    <noscript><p class="ct-note">This form needs JavaScript. Without it, please write to me on <a href={LINKEDIN}>LinkedIn</a>.</p></noscript>
+    <form class="ct-form" id="contact-form" novalidate hidden>
+      <fieldset class="ct-why"><legend>What is it about?</legend>{REASONS.map(([r, hint], i) => <label><input type="radio" name="reason" value={r} data-hint={hint} required checked={i === 0} /><span>{r}</span></label>)}</fieldset>
+      <div class="ct-letter">
+        <p class="ct-hint" id="ct-hint" aria-live="polite">{REASONS[0][1]}</p>
+        <div class="ct-two">
+          <p class="ct-f"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="ct-name-e" /><span class="ct-e" id="ct-name-e"></span></p>
+          <p class="ct-f"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="ct-email-e" /><span class="ct-e" id="ct-email-e"></span></p>
+        </div>
+        <p class="ct-f"><label for="ct-organisation">Organisation <small>optional</small></label><input id="ct-organisation" name="organisation" autocomplete="organization" maxlength="150" aria-describedby="ct-organisation-e" /><span class="ct-e" id="ct-organisation-e"></span></p>
+        <p class="ct-f"><label for="ct-subject">Subject</label><input id="ct-subject" name="subject" maxlength="150" required aria-describedby="ct-subject-e" /><span class="ct-e" id="ct-subject-e"></span></p>
+        <p class="ct-f"><label for="ct-message">Message</label><textarea id="ct-message" name="message" rows="8" maxlength="5000" required aria-describedby="ct-message-e"></textarea><span class="ct-e" id="ct-message-e"></span></p>
+        <p class="ct-trap" aria-hidden="true"><label for="ct-website">Leave this empty</label><input id="ct-website" name="website" tabindex="-1" autocomplete="off" /></p>
+        <div class="ct-send"><button type="submit" disabled>Send the message</button><p class="ct-state" role="status">Checking that messages can be delivered.</p></div>
+        <p class="ct-small">Your message and your address are used to answer you and for nothing else. This site does not store them.</p>
+      </div>
+    </form>
+    <div class="ct-done" hidden tabindex="-1"><h2>Your message has been sent.</h2><p>I will answer at the address you gave. If it is urgent, <a href={LINKEDIN}>LinkedIn</a> is a good second door.</p></div>
+  </section>
+
+  <Edge seed={2.7} class="e-wood on-paper" />
+  <section class="ct-ways" data-tint="wood" aria-labelledby="ct-2"><div class="wrap">
+    <header><h2 id="ct-2">Working together</h2><p>Notebook from the Valley is independent and written by one person. These are the kinds of work that fit it best.</p></header>
+    <ul>{WAYS.map(([t, d, r]) => <li><h3>{t}</h3><p>{d}</p><a class="go" href="#contact-form" data-reason={REASONS[r][0]}>Write about this</a></li>)}</ul>
+    <p class="ct-limit">Two limits. I do not discuss awards submissions that I may be judging, and a collaboration never decides what an article says. The <a href="/editorial-policy/">editorial policy</a> explains both.</p>
+  </div></section>
+
+  <section class="ct-doors" data-tint="night" aria-label="Elsewhere">
+    <a href={LINKEDIN} rel="me noopener"><span>For a short message or an introduction</span><strong>LinkedIn</strong></a>
+    <a href={FOLIO} rel="me noopener"><span>Projects, case studies and background</span><strong>vincentleguide.com</strong></a>
+  </section>
 </Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.ct-form')!, button = form.querySelector<HTMLButtonElement>('button')!, state = form.querySelector<HTMLElement>('.ct-state')!, hint = form.querySelector('.ct-hint')!, done = document.querySelector<HTMLElement>('.ct-done')!;
+  const LINKEDIN = document.querySelector<HTMLAnchorElement>('.ct-doors a')!.href, field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  let mode: 'wait' | 'open' | 'closed' = 'wait', token = '';
+  const say = (text: string, link = false, bad = false) => { state.replaceChildren(text); state.classList.toggle('is-bad', bad); if (link) { const a = document.createElement('a'); a.href = LINKEDIN; a.textContent = 'Open LinkedIn'; state.append(' ', a); } };
+
+  // The page asks whether delivery is possible before it offers to send. If not, it says so and prepares the message for LinkedIn.
+  const ask = async () => { try { const r = await fetch('/api/contact/', { headers: { accept: 'application/json' } }), j = r.ok ? await r.json() : null; mode = j?.open ? 'open' : 'closed'; token = j?.token ?? ''; } catch { mode = 'closed'; } button.disabled = false; button.textContent = mode === 'open' ? 'Send the message' : 'Copy the message'; say(mode === 'open' ? '' : 'Direct sending is not open yet. Write here, copy the message, and paste it to me on LinkedIn.'); };
+  form.hidden = false; const asked = ask();
+
+  const RULES: Record<string, (v: string) => string> = {
+    name: (v) => (v.length < 2 ? 'Please give your name.' : ''), email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : 'Please give an address I can answer.'),
+    subject: (v) => (v.length < 3 ? 'Please give a subject.' : ''), message: (v) => (v.length < 20 ? 'Please write at least a sentence or two.' : ''),
+  };
+  const mark = (n: string, text: string) => { const f = field(n), e = document.getElementById(`ct-${n}-e`); if (!e) return; e.textContent = text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); };
+  const test = (n: string) => { const t = RULES[n](field(n).value.trim()); mark(n, t); return !t; };
+  for (const n of Object.keys(RULES)) { field(n).addEventListener('blur', () => { if (field(n).value) test(n); }); field(n).addEventListener('input', () => { if (field(n).hasAttribute('aria-invalid')) test(n); }); }
+  const why = () => { hint.textContent = form.querySelector<HTMLInputElement>('[name=reason]:checked')!.dataset.hint!; };
+  form.querySelectorAll('[name=reason]').forEach((r) => r.addEventListener('change', why)); why();
+  document.querySelectorAll<HTMLAnchorElement>('[data-reason]').forEach((a) => a.addEventListener('click', () => { if (form.hidden) return; form.querySelector<HTMLInputElement>(`[value="${a.dataset.reason}"]`)!.checked = true; why(); }));
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault(); if (button.disabled) return;
+    const wrong = Object.keys(RULES).filter((n) => !test(n)); if (wrong.length) { say(wrong.length === 1 ? 'One field needs attention.' : `${wrong.length} fields need attention.`, false, true); field(wrong[0]).focus(); return; }
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (mode === 'closed') {
+      const text = `${d.reason}: ${d.subject}\n\n${d.message}\n\n${d.name}${d.organisation ? `, ${d.organisation}` : ''}\n${d.email}`;
+      try { await navigator.clipboard.writeText(text); say('Copied. Nothing has been sent yet: paste it in a message to me.', true); } catch { field('message').select(); say('Your browser refused the copy. Your text is selected: copy it, then', true, true); }
+      return;
+    }
+    button.disabled = true; say('Sending.');
+    try {
+      const r = await fetch('/api/contact/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, token }) }), j = await r.json().catch(() => ({}));
+      if (r.ok && j.sent === true) { form.reset(); form.hidden = true; done.hidden = false; done.focus(); return; }
+      if (r.status === 422 && j.errors) { for (const [n, t] of Object.entries(j.errors as Record<string, string>)) mark(n, t); say('Not sent. Some fields need attention.', false, true); form.querySelector<HTMLElement>('[aria-invalid]')?.focus(); }
+      else if (r.status === 429) say('Not sent. Too many messages have come from here in a few minutes. Please wait a little, or', true, true);
+      else if (r.status === 400) { await ask(); say('Not sent. The page had been open for too long, or the message left too fast. Please try again in a few seconds.', false, true); }
+      else say('Not sent. The mail service did not accept the message. Your text is still here. You can try again, or', true, true);
+    } catch { say('Not sent. The connection failed. Your text is still here.', false, true); }
+    button.disabled = false;
+  });
+  void asked;
+</script>

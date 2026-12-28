@@ -5,6 +5,7 @@
 import { getEntry, getEntries } from 'astro:content';
 import Way from './Way.astro';
 import maps from '@/data/regions.json';
+import { compact } from '@/lib/survey';
 import { HERE, slug, type XY } from '@/lib/ways';
 interface Props { teaser?: boolean }
 const { teaser = false } = Astro.props, { usa, hawaii, valley, texas } = maps, DOSSIER = 'sixteen-months-in-silicon-valley';
@@ -33,15 +34,15 @@ const FROM = 'from San Francisco';
     <p class="pl-hint" hidden>Choose a place on the maps.</p>
   </div>
   <svg class="pl-usa" viewBox={`0 0 ${usa.w} ${usa.h}`} role="group" aria-label="Map of the United States. Lines from the San Francisco Bay Area reach Las Vegas, Los Angeles, the Brownsville area and, beyond the edge of the map, Hawaiʻi.">
-    <path class="pl-land" d={usa.land} /><path class="pl-border" d={usa.lines} />
+    <path class="pl-land" d={compact(usa.land)} /><path class="pl-border" d={compact(usa.lines)} />
     {US.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(usa, n)} from={sf} bow={bow} label={l} i={i} />)}
     <Way id="hawaii" name="Hawaiʻi" at={[24, 470]} from={sf} bow={0.2} label={[26, 10, 'start']} i={3} />
     <Way id="san-francisco-bay-area" name="San Francisco Bay Area" at={sf} label={[4, -34, 'start']} i={-1} r={13} />
   </svg>
   <div class="pl-insets">
-    <div class="pl-inset"><p>Hawaiʻi</p><svg viewBox={`0 0 ${hawaii.w} ${hawaii.h}`} role="group" aria-label="Map of the main Hawaiian islands with Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island."><path class="pl-land" d={hawaii.land} />{hawaii.names.map((n) => { const [dx, dy, a] = ISLE[n.name]; return <text class="pl-isle" x={n.at[0] + dx} y={n.at[1] + dy} text-anchor={a}>{n.name}</text>; })}<text class="pl-from" x="990" y="56" text-anchor="end">{FROM}</text><Way id="honolulu" name="Honolulu" at={at(hawaii, 'Honolulu')} from={[1000, 84]} bow={-0.1} label={[-16, 64, 'end']} i={4} r={15} /><Way id="kailua-kona" name="Kailua-Kona" at={at(hawaii, 'Kailua-Kona')} from={[1000, 84]} bow={0.24} label={[-28, 14, 'end']} i={5} r={15} /><g class="pl-scale"><path d={`M40 600v16h${hawaii.km100}v-16`} /><text x="40" y="582">100 km</text></g></svg></div>
-    <div class="pl-inset"><p>The Bay Area</p><svg viewBox={`0 0 ${valley.w} ${valley.h}`} role="group" aria-label="Map of the San Francisco Bay Area. Lines from San Francisco reach Oakland, Stanford, Mountain View, San Jose and Gilroy."><path class="pl-land" d={valley.land} />{BAY.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(valley, n)} from={town} bow={bow} label={l} i={i + 5} r={15} />)}<Way id="san-francisco" name="San Francisco" at={town} label={[-28, 8, 'end']} i={4} r={17} /></svg></div>
-    <div class="pl-inset"><p>South Texas</p><svg viewBox={`0 0 ${texas.w} ${texas.h}`} role="group" aria-label="Map of the mouth of the Rio Grande with Brownsville inland and Starbase on the coast."><path class="pl-land" d={texas.land} /><path class="pl-border" d={texas.lines} /><text class="pl-from" x="20" y="56">{FROM}</text>{TX.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(texas, n)} from={[0, 90]} bow={bow} label={l} i={i + 7} r={15} />)}</svg></div>
+    <div class="pl-inset"><p>Hawaiʻi</p><svg viewBox={`0 0 ${hawaii.w} ${hawaii.h}`} role="group" aria-label="Map of the main Hawaiian islands with Honolulu on Oʻahu and Kailua-Kona on Hawaiʻi Island."><path class="pl-land" d={compact(hawaii.land)} />{hawaii.names.map((n) => { const [dx, dy, a] = ISLE[n.name]; return <text class="pl-isle" x={n.at[0] + dx} y={n.at[1] + dy} text-anchor={a}>{n.name}</text>; })}<text class="pl-from" x="990" y="56" text-anchor="end">{FROM}</text><Way id="honolulu" name="Honolulu" at={at(hawaii, 'Honolulu')} from={[1000, 84]} bow={-0.1} label={[-16, 64, 'end']} i={4} r={15} /><Way id="kailua-kona" name="Kailua-Kona" at={at(hawaii, 'Kailua-Kona')} from={[1000, 84]} bow={0.24} label={[-28, 14, 'end']} i={5} r={15} /><g class="pl-scale"><path d={`M40 600v16h${hawaii.km100}v-16`} /><text x="40" y="582">100 km</text></g></svg></div>
+    <div class="pl-inset"><p>The Bay Area</p><svg viewBox={`0 0 ${valley.w} ${valley.h}`} role="group" aria-label="Map of the San Francisco Bay Area. Lines from San Francisco reach Oakland, Stanford, Mountain View, San Jose and Gilroy."><path class="pl-land" d={compact(valley.land)} />{BAY.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(valley, n)} from={town} bow={bow} label={l} i={i + 5} r={15} />)}<Way id="san-francisco" name="San Francisco" at={town} label={[-28, 8, 'end']} i={4} r={17} /></svg></div>
+    <div class="pl-inset"><p>South Texas</p><svg viewBox={`0 0 ${texas.w} ${texas.h}`} role="group" aria-label="Map of the mouth of the Rio Grande with Brownsville inland and Starbase on the coast."><path class="pl-land" d={compact(texas.land)} /><path class="pl-border" d={compact(texas.lines)} /><text class="pl-from" x="20" y="56">{FROM}</text>{TX.map(([n, bow, l], i) => <Way id={slug(n)} name={n} at={at(texas, n)} from={[0, 90]} bow={bow} label={l} i={i + 7} r={15} />)}</svg></div>
   </div>
   <figcaption>The lines are schematic. They join San Francisco to each place I went, and show neither the route nor the order of the trips. Each frame has its own scale. Map: Natural Earth.</figcaption>
 </figure>

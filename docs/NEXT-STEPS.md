@@ -1,11 +1,21 @@
 # Next steps
 
-State on December 28, 2026: 82 articles, new front page, new About page, story dates corrected, portfolio link in the footer. What the last session did not finish:
+State on December 28, 2026: 82 articles, 77 photographic covers and 5 contour plates. The photographic edition is ready on this computer and has not been published.
 
-1. **Editorial pass.** The final read-through of the 82 articles has not been done. Look for repeated openings and endings, forced conclusions, systematic oppositions, promotional words. Leave good articles alone. The manifesto (June 2026) is also more emphatic than the rest.
-2. **Visual review.** Scroll-driven effects work again since `cssTarget` was set in `astro.config.mjs` (the minifier used to break them all). They were therefore never reviewed everywhere: check covers, full-width photographs, section edges and dossiers on desktop, tablet and phone, Safari included.
-3. **Performance.** Run Lighthouse, mobile and desktop, on the front page, About, an article with a full opening and one with a map. Targets: performance 95 or more, LCP under 2.5 s, CLS under 0.1, INP under 200 ms.
-4. **Unused CSS.** Rules for the former front page (`.focus`, `.field-in`, `.prof-in`, `.quote-card`, `.feature`, `.pager`) can go from `global.css`, `motion.css` and `hero.css`.
-5. **Tests to add.** About page (timeline filter, fields, portfolio link), map zoom and note, front page strip, archive sections for the whole stay and for histories.
-6. **Documentation.** Bring DESIGN-SYSTEM, EDITORIAL-CHANGES, CHRONOLOGY, SEO, TESTING and MEDIA-RIGHTS (author portrait) up to date with this version.
-7. **External links.** Some sites refuse automated checks; open those by hand.
+## Waiting for Vincent
+
+1. **Validation of the covers**, from the before and after page, then the push. A push to `main` is public at once.
+2. **Indexing.** The whole site still says `noindex`. Search engines will list nothing until `PUBLIC_SITE_ENV=production` is set.
+3. **His own photographs.** Several covers show the right place on another day, and their captions say so (OpenAI evening, World Cup, Spartan races, Thanksgiving, Disney museum). A picture of his would be better than any archive.
+
+## Still open
+
+1. **Small masters.** A few archive photographs have no larger original. They are used inside articles, never across the full screen.
+2. **Real devices.** Safari was tested through WebKit on a computer, not on an iPhone.
+3. **External links.** About twenty sites refuse automated checks; open those by hand.
+4. **Front page weight.** The HTML holds five maps and weighs 77 KB compressed. Moving the lower maps out of the page would help slow phones.
+
+## After the corrections of December 28, evening
+
+- Open the contact form: two variables in Vercel, see `CONTACT.md`. After the deployment, check that `/api/contact/` answers.
+- Points for the author to confirm: end of `EDITORIAL-CHANGES.md`.

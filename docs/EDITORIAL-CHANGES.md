@@ -133,3 +133,23 @@ Submissions, scores and deliberations of the CES and Globee awards appear nowher
 | Three long articles | The Bay, the bridge and the AI factory extended, with two new drawings to explore, a sizing table that recalculates, five charts and a timeline |
 | Personal essays | Light edits in six, mostly cuts of general remarks |
 | Dates | Story dates added or corrected. The publication date is the real one for all thirty |
+
+## Photographic edition and read-through, December 28, 2026 (awaiting validation)
+
+All 82 articles were read from the first line to the last. Most were left as they were. What changed:
+
+- the impersonal "one" became "you", "I" or "they" where a person would say it;
+- pull quotes that stood next to the sentence they repeat were moved;
+- a few stiff turns, French quotation marks and one sentence without a subject were corrected;
+- `dateModified` was set on every article touched. No publication date, story date or address changed.
+
+Covers: see `DESIGN-SYSTEM.md` and `MEDIA-RIGHTS.md`. A photograph replaced as a cover was kept inside its article whenever it still informs.
+
+## December 28, 2026, evening: corrections by the author
+
+- **Origins.** The author was born in Paris. About no longer opens in Charente-Maritime. The vineyard article keeps the family history and says that it is family history.
+- **Title.** "Sixteen months in Silicon Valley" is now "A Year and a Half in Silicon Valley", at the same address and with the same dates. The dossier is "A year and a half, month by month".
+- **Dell Technologies World.** The author was not there. The four-conference article says so in its description, introduction, section and correction note; the retrospective, the dossier, the map and About no longer list it.
+- **TreeHacks.** The author did not take part. The article on hackathons says so; the map of the Bay no longer mentions it.
+- **About.** Twelve professional steps, former employers described and never named; thirty events with the confirmed role. Data and sources: `src/data/profile.ts`.
+- **To confirm by the author:** the portfolio says "Attendee" for CES where the published article says exhibitor; the edition of @Scale; the month of AI Talks in Palo Alto; the names of the Google, OpenAI and Anthropic hackathons.

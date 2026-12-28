@@ -4,6 +4,9 @@ slug: how-do-you-actually-build-an-ai-factory
 description: "Twelve steps from a customer’s vague request to a hall that computes. The chips are the famous part. The schedule is decided by a transformer, a permit and a pump."
 author: vincent-leguide
 datePublished: 2026-12-28T14:17:00Z
+dateModified: 2026-12-28T21:00:00Z
+photo: discover-aisle
+opening: full
 eventDate: 2026-09-17
 eventStart: 2026-09-15
 eventLabel: "AI Infra Summit, September 15 to 17, 2026, Santa Clara, California"
@@ -69,37 +72,37 @@ In September 2026 several thousand of those concerned met in Santa Clara at the 
 
 The first factory of this kind stood on Pearl Street in Manhattan. In September 1882 [Thomas Edison’s station](https://en.wikipedia.org/wiki/Pearl_Street_Station) began to burn coal and send out direct current, to fewer than a hundred customers and some hundreds of lamps. Everything that follows in this article was already in that building. The machines were too heavy for the floor, which had to be reinforced. The cables in the street cost more trouble than the generators. The warm residue was sold as steam. And the station had to be near its customers, because the current of the time could not travel.
 
+<Pull>You do not build a data center and then look for electricity. You find electricity and see what can be built beside it.</Pull>
+
 When it could, factories moved to the power. In the 1940s aluminum smelters were built along the Columbia River, for the current of the great dams. In 2006 Google opened a new era in the same landscape, [at The Dalles, in Oregon](https://en.wikipedia.org/wiki/The_Dalles,_Oregon), for the same reason and for some fiber that others had laid and not used. Aluminum used to be called frozen electricity. An answer from a model is the same thing in a lighter packaging.
 
 So the trade is old, and it has rules.
 
 ## 1. Ask what it is for
 
-The answer “for AI” is not enough. Training a large model requires tens of thousands of processors that behave as a single machine for months. If one stops, they all wait. But it can be done anywhere, since nobody is waiting for an answer on the telephone, so one may go where power is cheap. Answering the public’s questions requires many smaller groups that do not need to know each other, close enough to the users, and never all off at once. Renting to others means not knowing, and leaving options open.
+The answer “for AI” is not enough. Training a large model requires tens of thousands of processors that behave as a single machine for months. If one stops, they all wait. But it can be done anywhere, since nobody is waiting for an answer on the telephone, so you can go where power is cheap. Answering the public’s questions requires many smaller groups that do not need to know each other, close enough to the users, and never all off at once. Renting to others means not knowing, and leaving options open.
 
 These are three buildings. The confusion between them is the first expensive mistake, and it is made in the first week.
 
 ## 2. Count, in megawatts
 
-Nobody in the trade measures a site in square meters. One counts the power. A rack of ordinary servers draws five to ten kilowatts. A rack of the latest accelerators draws well over a hundred, and those announced for the coming years several hundred. Multiply by the number of racks, add what is needed for cooling and losses, and a middling project arrives at a hundred megawatts, which is the consumption of a town of about eighty thousand American homes.
+Nobody in the trade measures a site in square meters. They count the power. A rack of ordinary servers draws five to ten kilowatts. A rack of the latest accelerators draws well over a hundred, and those announced for the coming years several hundred. Multiply by the number of racks, add what is needed for cooling and losses, and a middling project arrives at a hundred megawatts, which is the consumption of a town of about eighty thousand American homes.
 
 <Sizer />
 
 One more figure enters the count, the ratio between what the site draws and what the computers receive. It is called PUE. At 1.0 nothing would be lost, and at 1.5 half as much again goes to fans, pumps, conversion and light. A good new site with liquid cooling is between 1.1 and 1.2. On a hundred megawatts the distance between 1.2 and 1.4 is twenty megawatts, a small town, all year round. It is decided on paper, in the second month, by people whose names will not be in the press release.
 
-The sizing must also decide what will change. The hall will live for twenty-five years or more. Its contents will be replaced perhaps five times, and at each generation the cabinet will be heavier and hotter. One therefore builds, on purpose, floors that are too strong and pipes that are too wide, and explains the reason to whoever is paying.
+The sizing must also decide what will change. The hall will live for twenty-five years or more. Its contents will be replaced perhaps five times, and at each generation the cabinet will be heavier and hotter. So you build floors that are too strong and pipes that are too wide, on purpose, and explain the reason to whoever is paying.
 
 ## 3. Find the electricity
 
 This is where schedules die. You do not build a data center and then look for electricity. You find electricity and see what can be built beside it.
 
-<Pull>You do not build a data center and then look for electricity. You find electricity and see what can be built beside it.</Pull>
-
 A request is sent to the utility, which studies whether the lines and power stations can take the load, and it is put in a queue behind the others. The queue contains a number of projects that will never exist, submitted in five places at once by developers who will keep the first to answer. Utilities have begun to ask for deposits, which has improved everybody’s sincerity.
 
 If the site needs new power stations as well, these stand in another queue. The Berkeley laboratory, which keeps the national statistics, found that the typical plant connected in 2025 had asked for its connection [61 months earlier](https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics). In 2008 it was 22. Of the capacity that had applied between 2000 and 2020, three quarters gave up.
 
-If a substation or a line must be built, one counts in years. The equipment itself is short. The wait for the largest transformers is put at [three to five years](https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment), and gas turbines are sold out well into the future. A transformer is a tank of oil with copper and steel inside, designed for one place, wound partly by hand. It embarrasses people who can order a hundred thousand processors that they must wait for this one.
+If a substation or a line has to be built, count in years. The equipment itself is scarce. The wait for the largest transformers is put at [three to five years](https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment), and gas turbines are sold out well into the future. A transformer is a tank of oil with copper and steel inside, designed for one place, wound partly by hand. It embarrasses people who can order a hundred thousand processors that they must wait for this one.
 
 <Photo id="transformer" />
 
@@ -111,7 +114,7 @@ Next comes the list of things that the land should not have: floods, earthquakes
 
 ## 5. Build the shell
 
-Concrete, steel, a roof: this is the part that is best mastered, and it takes nine to eighteen months. The pressure is such that companies have looked for ways round it. Some elements arrive finished on trucks, an entire electrical room in a steel box, tested at the factory. Meta has described [light fabric structures](https://www.datacenterfrontier.com/hyperscale) that can be put up in three to five months. It was said for a long time that a data center should look like a fortress. Some now look like a wedding.
+Concrete, steel, a roof: this is the part the industry does best, and it takes nine to eighteen months. The pressure is such that companies have looked for ways round it. Some elements arrive finished on trucks, an entire electrical room in a steel box, tested at the factory. Meta has described [light fabric structures](https://www.datacenterfrontier.com/hyperscale) that can be put up in three to five months. It was said for a long time that a data center should look like a fortress. Some now look like a wedding.
 
 ## 6. Bring the current down
 
@@ -121,13 +124,13 @@ Backup is part of the same staircase. Batteries take over within milliseconds an
 
 <Photo id="backup-batteries" />
 
-How many spares does one keep? The trade has a notation for it. N is what is needed. N+1 is one more than needed, so that a machine can break or be serviced. 2N is everything twice, by two separate paths, so that a whole side can be lost. Each step adds a great deal of money and some new ways to fail, since a system of transfer switches is a machine too.
+How many spares do you keep? The trade has a notation for it. N is what is needed. N+1 is one more than needed, so that a machine can break or be serviced. 2N is everything twice, by two separate paths, so that a whole side can be lost. Each step adds a great deal of money and some new ways to fail, since a system of transfer switches is a machine too.
 
 There are also two worries that did not exist ten years ago. The first is that tens of thousands of accelerators which start and stop together make the load of a site jump up and down in less than a second. Batteries, and some tricks in the software, smooth the curve. The second is the reverse. On a July evening in 2024, in northern Virginia, a fault on a power line made the voltage dip several times, briefly, as happens. The data centers of the area did what they had been designed to do and went over to their own supply. [Some 1,500 megawatts of demand](https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf) vanished from the grid within seconds, spread over sixty connection points. The voltage rose, and operators had to act quickly to bring it down. Every building had protected itself perfectly. Together they had nearly caused what they were protecting themselves from. Regulators now want to know, before connecting a large customer, how it will behave when it is frightened.
 
 ## 7. Take the heat away
 
-All the electricity comes out again as heat. At more than about fifty kilowatts per rack air gives up, and one brings a liquid to the chips, usually to a cold plate, sometimes [to a tank](/what-an-immersion-tank-taught-me-about-ai/). The warm water then goes to the roof. If it is warm enough, the outside air will cool it with simple fans for most of the year, or all of it. That is the reason for a quiet battle over a few degrees: with water at 45 degrees Celsius going in, one can do without refrigeration machines in most climates.
+All the electricity comes out again as heat. At more than about fifty kilowatts per rack air gives up, and a liquid has to be brought to the chips, usually to a cold plate, sometimes [to a tank](/what-an-immersion-tank-taught-me-about-ai/). The warm water then goes to the roof. If it is warm enough, the outside air will cool it with simple fans for most of the year, or all of it. That is the reason for a quiet battle over a few degrees: with water at 45 degrees Celsius going in, you can do without refrigeration machines in most climates.
 
 The other method is to let water evaporate. It is very effective, uses less electricity, and drinks. In a dry county that choice belongs [in the public debate](/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/) and not in an appendix.
 
@@ -137,7 +140,7 @@ The network is designed before the racks are placed, because the length of the c
 
 ## 9. Receive the machines
 
-Racks now arrive complete, wired and tested in the integrator’s factory, at a ton and a half or more each. The loading dock, the elevator, the slope of the ramp and the width of the last door become critical equipment. The floor must be flat to a few millimeters. One must also have the place to keep them, since the truck with the racks and the truck with the pumps have never been known to arrive in the right order.
+Racks now arrive complete, wired and tested in the integrator’s factory, at a ton and a half or more each. The loading dock, the elevator, the slope of the ramp and the width of the last door become critical equipment. The floor must be flat to a few millimeters. You also need somewhere to keep them, since the truck with the racks and the truck with the pumps have never been known to arrive in the right order.
 
 At this point the most expensive objects of the project are on site and are doing nothing. Every day that a rack waits for a pipe costs more than the plumber earns in a year. It is a good moment to be a plumber.
 
@@ -149,7 +152,7 @@ Integration is the connecting of power, liquid, fiber and software, and then the
 
 This is commissioning, the stage most often shortened, and the one that I would defend to the last. The profession [counts five levels](https://www.jll.com/en-ca/guides/do-you-know-the-seven-stages-of-data-center-commissioning), and the order matters. First the equipment is tested at the manufacturer’s, in front of the customer. Then it is inspected on arrival. Then each item is started by itself. Then each system is tested under load. At the fifth level everything is run together and made to fail.
 
-For several weeks the building is treated as an enemy. Its power is cut. A pump is stopped at full load. Doors are left open, with heaters in place of the computers to simulate the summer. One checks that the generator that started perfectly on Monday also starts on Sunday at four in the morning, when nobody has warmed it up.
+For several weeks the building is treated as an enemy. Its power is cut. A pump is stopped at full load. Doors are left open, with heaters in place of the computers to simulate the summer. Somebody checks that the generator that started perfectly on Monday also starts on Sunday at four in the morning, when nobody has warmed it up.
 
 A customer who is in a hurry asks to install machines in one half while the other is still under test. It is done. It is also the origin of a number of stories that are told with lowered voice.
 

@@ -1,4 +1,4 @@
-title: Sixteen months, one by one
+title: "A year and a half, month by month"
 description: From August 2025 to December 2026, a chronology that links every report from California, Hawaiʻi, Nevada and Texas to the moment it comes from.
 intro: I moved to California in August 2025 and returned to France on December 15, 2026. This is the order in which things happened, with a link to the article wherever I wrote one. Dates I am not certain of are given as a month or a season.
 kinds:
@@ -64,9 +64,8 @@ entries:
   - { date: "2026-04-06", label: April 6 to 9, title: HumanX, text: "Four days at Moscone with a full conference badge, among those who sell AI, buy it and finance it.", place: San Francisco, kind: learn, article: humanx-walking-through-the-ai-economy }
   - { date: "2026-04-07", label: April 7, title: A first reckoning, text: "What I had understood, before the end of the first year.", place: San Francisco Bay Area, kind: life, article: one-year-in-silicon-valley }
   - { date: "2026-04-15", label: April 15, title: Outside Apple Park, text: "A visit to a building that most visitors see from across the road.", place: Cupertino, kind: life, article: visiting-apple-park-where-vision-becomes-reality }
-  - { date: "2026-05-18", label: May 18, title: Dell Technologies World, text: "Las Vegas again. Liquid cooling has moved from the back of the hall to the front.", place: Las Vegas, kind: road }
   - { date: "2026-05-18", label: May 18, title: The founders of Cerebras at Stanford, text: "A late afternoon session, a few days after their company went public.", place: Stanford, kind: learn, article: cerebras-supernova-the-race-to-make-ai-think-faster }
-  - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents. With CES, GTC and Dell, the fourth stage of one report.", place: Mountain View, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
+  - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents. With CES and GTC, the third stage I saw for one report.", place: Mountain View, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
   - { date: "2026-05-30", label: May 30 and 31, title: Hills and sandbags, text: "A second Spartan race, at Toro Park.", place: "Salinas, California", kind: life, article: training-for-a-spartan-race-in-california }
   - { date: "2026-06", label: June, title: The governor comes to talk, text: "An evening about California’s future, organized by Garry’s List.", place: San Francisco, kind: life, article: inside-garrys-list-discussing-californias-future-with-governor-newsom }
   - { date: "2026-06-05", label: June 5, title: The notebook opens, text: "The first site had gone online a few days earlier. This page says why.", place: San Francisco Bay Area, kind: build, article: these-are-my-notes-from-the-valley }

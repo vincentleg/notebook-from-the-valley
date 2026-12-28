@@ -11,6 +11,25 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
+## Photographic edition, December 28, 2026 (local build, not published)
+
+- Unit: 23 passed. Browser: 289 passed (Chromium 172, Firefox 59, WebKit 58), none failed. Two skipped, as before.
+- New: `tests/e2e/magazine.spec.ts` covers the About page, the map zoom, the front page strip, the archive sections and the framing of covers on phones.
+- One Firefox test opens nine illustrated pages. It takes 6 s alone and went past 30 s with three browsers side by side, so its limit is now 75 s.
+- Content: 82 articles, 0 errors. Secrets: 0 problems. No employer or relative named.
+- External links: 443 checked, no dead address found. About twenty sites refuse automated visits.
+
+Lighthouse, one run each. Accessibility and best practices 100 everywhere, blocking time 0 to 30 ms, layout shift 0 to 0.003.
+
+| Page | Mobile | Mobile LCP | Desktop | Desktop LCP |
+|---|---|---|---|---|
+| Front page | 93 | 3.2 s | 100 | 0.6 s |
+| About | 99 | 2.1 s | 100 | 0.5 s |
+| Bridge (full opening) | 97 | 2.6 s | 100 | 0.6 s |
+| Presidio (map) | 96 | 2.7 s | 100 | 0.8 s |
+
+These mobile times are estimated by simulation. With the slow network really applied, the front page scored 100 with an LCP of 0.9 s. Three of the four simulated times are above the 2.5 s target.
+
 ## Corrections to the California edition, December 28, 2026
 
 - Unit: 22 passed, one of them new: no employer or relative of the author is named.
@@ -47,3 +66,10 @@ SEO scores 69 on previews, only because they ask not to be indexed.
 These are laboratory figures from one computer, not field data. INP needs real visitors.
 
 Not tested: real phones, screen readers with a person, Safari on iOS.
+
+Contact and profile: `node --test tests/unit/contact.test.mjs` needs no network. `profile.spec.ts` replaces the function's answers, so no test sends a message. Front page, Lighthouse mobile, December 28, 2026: see `NEXT-STEPS.md`.
+
+## Results, 28 December 2026, evening (corrections by the author)
+
+Unit 33 passed. Chromium 176, Firefox 63, WebKit 62 passed. Content 82 articles, 0 errors. Secrets 0 problems.
+Lighthouse mobile, performance and LCP: front page 98, 2.4 s (was 93, 3.2 s); About 100, 1.9 s; Contact 99, 2.0 s; the bridge 99, 2.1 s. Desktop: front page and About 100. Accessibility and best practices 100 everywhere. SEO 69 because the site still asks not to be indexed.

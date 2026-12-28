@@ -7,6 +7,7 @@
 .mist { position: absolute; inset: 42% -60% auto; height: 34%; pointer-events: none; background: radial-gradient(38% 60% at 22% 55%, #F6F1F0E0, #F6F1F000 70%), radial-gradient(34% 48% at 58% 62%, #EFE6E8C7, #EFE6E800 72%), radial-gradient(30% 42% at 86% 50%, #F6F1F0C7, #F6F1F000 70%); opacity: .72; } .mist-2 { inset: 56% -60% auto; height: 30%; opacity: .85; scale: -1 1; }
 
 /* Cover stories */
+.cv-pic { content-visibility: auto; }
 .covers { background: var(--night); color: #fff; position: relative; --focus: #fff; } .covers :focus-visible { outline-color: #fff; }
 .cv-in { position: relative; height: 100svh; min-height: 34rem; overflow: clip; background: var(--night); display: grid; align-items: end; isolation: isolate; }
 .cv-pic { position: absolute; inset: 0; z-index: -1; } .cv-pic img { width: 100%; height: 100%; object-fit: cover; } .cv-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(24 35 30 / .5), transparent 22%, transparent 34%, rgb(24 35 30 / .82) 68%, rgb(24 35 30 / .97)); }
@@ -60,8 +61,8 @@
     .cv { min-height: 0; } .cv-in { background: none; } .cv:first-child .cv-in { background: var(--night); }
     .cv-pic { animation: cv-open linear both; animation-timeline: --cv; animation-range: entry 0% entry 92%; } .cv-pic img { animation: cv-far linear both; animation-timeline: --cv; animation-range: entry 0% contain 100%; }
     .cv-text, .cv-credit { animation: cv-in linear both, cv-out linear both; animation-timeline: --cv, --cv; animation-range: entry 48% entry 100%, contain 25% contain 72%; } .cv:last-child :is(.cv-text, .cv-credit) { animation: cv-in linear both; animation-range: entry 48% entry 100%; animation-timeline: --cv; }
-    .fl-b { animation: slow linear both; animation-timeline: view(); } .fl-d { animation: slow linear both reverse; animation-timeline: view(); } .fl-a .plate > img { animation: drift linear both; animation-timeline: view(); height: 112%; margin-top: -6%; }
-    .strip .plate > img { width: 116%; max-width: none; margin-left: -8%; animation: pan linear both; animation-timeline: view(inline); }
+    .fl-b { animation: slow linear both; animation-timeline: view(); } .fl-d { animation: slow linear both reverse; animation-timeline: view(); } .fl-a .plate img { animation: drift linear both; animation-timeline: view(); height: 112%; margin-top: -6%; }
+    .strip .plate img { width: 116%; max-width: none; margin-left: -8%; animation: pan linear both; animation-timeline: view(inline); }
     .orbit .plate { animation: rise-globe linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
   }
 }

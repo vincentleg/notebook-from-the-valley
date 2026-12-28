@@ -26,8 +26,8 @@
     "original": "Frontier supercomputer (13).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1080
+    "width": 2400,
+    "height": 1350
   },
   "frontier": {
     "file": "frontier.jpg",
@@ -56,8 +56,8 @@
     "original": "IBM System 360 (4358133497).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1282
+    "width": 2400,
+    "height": 1602
   },
   "unitree-g1": {
     "file": "unitree-g1.jpg",
@@ -71,8 +71,8 @@
     "original": "Japan-Mobility-Show-2025-RuinDig 0542.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "27% 60%",
-    "width": 1190,
-    "height": 794
+    "width": 2381,
+    "height": 1594
   },
   "boosters": {
     "file": "boosters.jpg",
@@ -86,8 +86,8 @@
     "original": "Falcon Heavy Side Boosters landing on LZ1 and LZ2 - 2018 (25254688767).jpg",
     "changes": "resized and recompressed",
     "focus": "36% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600
   },
   "mechanic": {
     "file": "mechanic.jpg",
@@ -116,8 +116,8 @@
     "original": "HAI Roundtable on AI and the Economy.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "44% 40%",
-    "width": 1651,
-    "height": 1080
+    "width": 2400,
+    "height": 1570
   },
   "sam-altman": {
     "file": "sam-altman.jpg",
@@ -130,9 +130,9 @@
     "source": "https://commons.wikimedia.org/wiki/File:%E2%80%9CSam_Altman%E2%80%9D_by_Village_Global.jpg",
     "original": "“Sam Altman” by Village Global.jpg",
     "changes": "cropped, resized and recompressed",
-    "focus": "45% 25%",
-    "width": 1152,
-    "height": 1587
+    "focus": "50% 15%",
+    "width": 1996,
+    "height": 2745
   },
   "marc-andreessen": {
     "file": "marc-andreessen.jpg",
@@ -146,8 +146,8 @@
     "original": "TechCrunch Disrupt SF 2016 - Day 2.jpg",
     "changes": "resized and recompressed",
     "focus": "55% 40%",
-    "width": 1920,
-    "height": 1277
+    "width": 2400,
+    "height": 1596
   },
   "apple-park": {
     "file": "apple-park.jpg",
@@ -161,8 +161,12 @@
     "original": "Apple Park aerial view, June 2024.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      37.3349,
+      -122.009
+    ]
   },
   "waymo-car": {
     "file": "waymo-car.jpg",
@@ -176,8 +180,8 @@
     "original": "Waymo Jaguar I-Pace in San Francisco 2023 dllu.jpg",
     "changes": "resized and recompressed",
     "focus": "48% 70%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "waymo-inside": {
     "file": "waymo-inside.jpg",
@@ -191,8 +195,8 @@
     "original": "Waymo Jaguar I-Pace Interior In Motion.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1253
+    "width": 2400,
+    "height": 1566
   },
   "horse-in-motion": {
     "file": "horse-in-motion.jpg",
@@ -221,8 +225,8 @@
     "original": "The Atlantic Telegraph Cable Fleet Assembled at Berehaven (Southwest Coast of Ireland)- Ships, the Great Eastern, H.M.S. Terrible, the Alby, the Medway and the William Cory MET DP119840.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "62% 60%",
-    "width": 1874,
-    "height": 1119
+    "width": 2340,
+    "height": 1411
   },
   "dalles-substation": {
     "file": "dalles-substation.jpg",
@@ -236,8 +240,8 @@
     "original": "Google Data Center, The Dalles.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600
   },
   "splicing": {
     "file": "splicing.jpg",
@@ -266,8 +270,8 @@
     "original": "San Francisco at night - 2018.jpg",
     "changes": "resized and recompressed",
     "focus": "66% 60%",
-    "width": 1920,
-    "height": 1080
+    "width": 2400,
+    "height": 1350
   },
   "bay-bridge-night": {
     "file": "bay-bridge-night.jpg",
@@ -281,8 +285,12 @@
     "original": "San Francisco skyline on a foggy 4th of July night.jpg",
     "changes": "resized and recompressed",
     "focus": "30% 50%",
-    "width": 1920,
-    "height": 640
+    "width": 2400,
+    "height": 800,
+    "at": [
+      37.7983,
+      -122.3778
+    ]
   },
   "stanford-church": {
     "file": "stanford-church.jpg",
@@ -296,8 +304,12 @@
     "original": "Stanford University - Université Stanford - Memorial Church.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      37.427,
+      -122.1703
+    ]
   },
   "stanford-1975": {
     "file": "stanford-1975.jpg",
@@ -326,8 +338,8 @@
     "original": "Garry Tan, Web Summit 2018, November 6 SD5 6949 (45700698642)(tighter 4x3 crop).jpg",
     "changes": "resized and recompressed",
     "focus": "36% 30%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "yorktown": {
     "file": "yorktown.jpg",
@@ -341,8 +353,8 @@
     "original": "Surrender of Lord Cornwallis.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 70%",
-    "width": 1920,
-    "height": 1266
+    "width": 2400,
+    "height": 1582
   },
   "hp-garage": {
     "file": "hp-garage.jpg",
@@ -356,8 +368,8 @@
     "original": "Hewlett-Packard garage and house exterior in Palo Alto, Silicon Valley, California ( HP garage ).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "golden-gate-1933": {
     "file": "golden-gate-1933.jpg",
@@ -386,8 +398,8 @@
     "original": "Golden Gate Bridge at sunset 1.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2222,
+    "height": 1481
   },
   "hoover-tower": {
     "file": "hoover-tower.jpg",
@@ -401,8 +413,12 @@
     "original": "Hoover Tower Stanford November 2012 003.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "100% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      37.4277,
+      -122.1669
+    ]
   },
   "googleplex": {
     "file": "googleplex.jpg",
@@ -416,8 +432,8 @@
     "original": "Googleplex - June 2019 (5865).jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "moscone-west": {
     "file": "moscone-west.jpg",
@@ -431,8 +447,8 @@
     "original": "Moscone Center, San Francisco (2597721410).jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "palace-of-fine-arts": {
     "file": "palace-of-fine-arts.jpg",
@@ -446,8 +462,12 @@
     "original": "Palace of Fine Arts - San Francisco, CA - DSC02408.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      37.8029,
+      -122.4484
+    ]
   },
   "starship": {
     "file": "starship.jpg",
@@ -461,8 +481,12 @@
     "original": "Starship SN9 Evening Rays.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      25.9971,
+      -97.1557
+    ]
   },
   "starbase-night": {
     "file": "starbase-night.jpg",
@@ -476,8 +500,8 @@
     "original": "SpaceX Starship before IFT-5.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "zoox": {
     "file": "zoox.jpg",
@@ -491,8 +515,8 @@
     "original": "Zoox Autonomous Robotaxi - San Francisco May 2025 (3).jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "las-vegas-gp": {
     "file": "las-vegas-gp.jpg",
@@ -506,8 +530,8 @@
     "original": "Las Vegas Grand Prix (54942339969).jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "62% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "sharks": {
     "file": "sharks.jpg",
@@ -521,8 +545,8 @@
     "original": "Ice hockey at SAP Center at San Jose 2025-04-16 1.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "thanksgiving": {
     "file": "thanksgiving.jpg",
@@ -536,8 +560,8 @@
     "original": "Thanksgiving Turkey, with cranberry stuffing 2022.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "ces": {
     "file": "ces.jpg",
@@ -551,8 +575,8 @@
     "original": "CES 2025 - LVCC 01.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "trawlers": {
     "file": "trawlers.jpg",
@@ -566,8 +590,8 @@
     "original": "Shrimping trawlers moored in an Atlantic Ocean inlet in Brownsville, Texas LCCN2014630516.tif",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "south-padre": {
     "file": "south-padre.jpg",
@@ -581,8 +605,8 @@
     "original": "An aerial view of South Padre Island with people parked and driving on the beach at sunset.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600
   },
   "ferry-building": {
     "file": "ferry-building.jpg",
@@ -596,8 +620,12 @@
     "original": "Ferry Building San Francisco from Hyatt Regency with R-Evolution and Bay Bridge 2026 dllu.jpg",
     "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1590,
-    "height": 1060
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      37.7955,
+      -122.3937
+    ]
   },
   "earth-apollo-17": {
     "file": "earth-apollo-17.jpg",
@@ -611,8 +639,8 @@
     "original": "Apollo 17 Image Of Earth From Space.jpeg",
     "changes": "resized and recompressed",
     "focus": "50% 45%",
-    "width": 1600,
-    "height": 1298
+    "width": 2400,
+    "height": 1947
   },
   "silicon-wafer": {
     "file": "silicon-wafer.jpg",
@@ -626,8 +654,8 @@
     "original": "5C2A5960R – Silicon Wafer 20200519.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1600,
-    "height": 1067
+    "width": 2400,
+    "height": 1600
   },
   "cerebras-sunnyvale": {
     "file": "cerebras-sunnyvale.jpg",
@@ -641,8 +669,8 @@
     "original": "1237 E. Arques Avenue.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 60%",
-    "width": 1600,
-    "height": 828
+    "width": 2400,
+    "height": 1242
   },
   "diamond-head": {
     "file": "diamond-head.jpg",
@@ -656,8 +684,12 @@
     "original": "Diamond Head Honolulu Hawaii (37870196185).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 45%",
-    "width": 1600,
-    "height": 1200
+    "width": 2400,
+    "height": 1800,
+    "at": [
+      21.262,
+      -157.806
+    ]
   },
   "green-turtle-oahu": {
     "file": "green-turtle-oahu.jpg",
@@ -671,8 +703,8 @@
     "original": "HIHWNMS Turtle Cleaning Station- Oahu Haleʻiwa Aliʻi Beach (49530937986).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 45%",
-    "width": 1600,
-    "height": 961
+    "width": 2400,
+    "height": 1442
   },
   "canoe-pageant": {
     "file": "canoe-pageant.jpg",
@@ -686,8 +718,8 @@
     "original": "Polynesian Cultural Center - Canoe Pageant (14060153675).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 40%",
-    "width": 1600,
-    "height": 1067
+    "width": 2400,
+    "height": 1600
   },
   "laie-point": {
     "file": "laie-point.jpg",
@@ -701,8 +733,8 @@
     "original": "Laie Point State Wayside (Unsplash).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1600,
-    "height": 1067
+    "width": 2400,
+    "height": 1600
   },
   "vaquero-club-1901": {
     "file": "vaquero-club-1901.jpg",
@@ -716,8 +748,8 @@
     "original": "Plummer's Vaquero Club during Los Angeles Fiesta, 1901 (CHS-1452) (cropped).jpg",
     "changes": "converted to one warm tone, resized and recompressed",
     "focus": "40% 50%",
-    "width": 1600,
-    "height": 1203
+    "width": 2400,
+    "height": 1805
   },
   "vaqueros-1854": {
     "file": "vaqueros-1854.jpg",
@@ -746,8 +778,8 @@
     "original": "City of Gilroy. (Thompson & West, San Francisco, Cala. 1876) (IA dr city-of-gilroy-thompson-west-san-francisco-cala-1876-00664050).jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1600,
-    "height": 1398
+    "width": 2400,
+    "height": 2097
   },
   "gilroy-field": {
     "file": "gilroy-field.jpg",
@@ -776,8 +808,8 @@
     "original": "Grabill - Bucking Bronco.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1600,
-    "height": 1200
+    "width": 2400,
+    "height": 1800
   },
   "salinas-rodeo": {
     "file": "salinas-rodeo.jpg",
@@ -791,8 +823,8 @@
     "original": "California rodeo Salinas lasso bull p1050544.jpg",
     "changes": "resized and recompressed",
     "focus": "60% 55%",
-    "width": 1600,
-    "height": 999
+    "width": 2364,
+    "height": 1476
   },
   "el-toro-loco": {
     "file": "el-toro-loco.jpg",
@@ -806,8 +838,8 @@
     "original": "El Toro Loco Oakland 2014.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 60%",
-    "width": 1600,
-    "height": 1066
+    "width": 2400,
+    "height": 1599
   },
   "grave-digger": {
     "file": "grave-digger.jpg",
@@ -850,8 +882,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Encina_Hall.jpg",
     "original": "Encina Hall.jpg",
     "changes": "resized and recompressed",
-    "width": 1600,
-    "height": 1205
+    "width": 2400,
+    "height": 1807
   },
   "baltic-trust": {
     "file": "baltic-trust.jpg",
@@ -864,8 +896,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:NATO,_allies_and_industry_test_counter-drone_systems_at_Exercise_Baltic_Trust_2026_(9872118).jpg",
     "original": "NATO, allies and industry test counter-drone systems at Exercise Baltic Trust 2026 (9872118).jpg",
     "changes": "resized and recompressed",
-    "width": 1600,
-    "height": 1067
+    "width": 2400,
+    "height": 1600
   },
   "centrifuges": {
     "file": "centrifuges.jpg",
@@ -878,8 +910,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg",
     "original": "Gas centrifuge cascade.jpg",
     "changes": "resized and recompressed",
-    "width": 1600,
-    "height": 1280
+    "width": 2400,
+    "height": 1920
   },
   "paducah-1952": {
     "file": "paducah-1952.jpg",
@@ -893,7 +925,7 @@
     "original": "HD.5C.010 (11873516166).jpg",
     "changes": "resized and recompressed",
     "width": 1600,
-    "height": 1279
+    "height": 1278
   },
   "caltrain-palo-alto": {
     "file": "caltrain-palo-alto.jpg",
@@ -907,8 +939,8 @@
     "original": "Caltrain EMU at Palo Alto Station.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "caltrain-inside": {
     "file": "caltrain-inside.jpg",
@@ -922,8 +954,8 @@
     "original": "Caltrain EMU interior upper deck.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600
   },
   "bart-hill": {
     "file": "bart-hill.jpg",
@@ -937,8 +969,8 @@
     "original": "BART train from Farallones Street footbridge (1), July 2023.JPG",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "bart-bike": {
     "file": "bart-bike.jpg",
@@ -952,8 +984,8 @@
     "original": "Bike on BART.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1442
+    "width": 2400,
+    "height": 1802
   },
   "sausalito-bridgeway": {
     "file": "sausalito-bridgeway.jpg",
@@ -967,8 +999,8 @@
     "original": "Storefronts on Bridgeway, Sausalito-L1003865.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1080
+    "width": 2400,
+    "height": 1350
   },
   "sausalito-dusk": {
     "file": "sausalito-dusk.jpg",
@@ -982,8 +1014,8 @@
     "original": "Richardson Bay and Sausalito, 1 Nov 2025.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1200
+    "width": 2400,
+    "height": 1500
   },
   "sausalito-fog": {
     "file": "sausalito-fog.jpg",
@@ -1027,8 +1059,8 @@
     "original": "Sausalito Yacht Harbor panorama.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 981
+    "width": 2400,
+    "height": 1226
   },
   "sausalito-park": {
     "file": "sausalito-park.jpg",
@@ -1072,8 +1104,8 @@
     "original": "Berkeley University Sather Gate.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "haas": {
     "file": "haas.jpg",
@@ -1102,8 +1134,8 @@
     "original": "Boxed-up box office at San Francisco Bay Area Stadium.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "world-cup-gate": {
     "file": "world-cup-gate.jpg",
@@ -1117,8 +1149,8 @@
     "original": "Outside Gate A at San Francisco Bay Area Stadium.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "moscone-south": {
     "file": "moscone-south.jpg",
@@ -1132,8 +1164,12 @@
     "original": "Moscone South entrance and Howard St. footbridge - Dec. 2025.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1281
+    "width": 2400,
+    "height": 1601,
+    "at": [
+      37.7841,
+      -122.401
+    ]
   },
   "google-appliance": {
     "file": "google-appliance.jpg",
@@ -1147,8 +1183,8 @@
     "original": "Google Search Appliance.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 62%",
-    "width": 1068,
-    "height": 1700
+    "width": 2143,
+    "height": 3411
   },
   "cray-2": {
     "file": "cray-2.jpg",
@@ -1162,8 +1198,8 @@
     "original": "Cray 2 Supercomputer - GPN-2000-001633.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1155
+    "width": 2400,
+    "height": 1444
   },
   "altamont": {
     "file": "altamont.jpg",
@@ -1177,8 +1213,8 @@
     "original": "Aerial view of Altamont Pass Wind Farm, September 2018.JPG",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "moss-landing": {
     "file": "moss-landing.jpg",
@@ -1207,8 +1243,8 @@
     "original": "NVIDIA Headquarters.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1175
+    "width": 2400,
+    "height": 1469
   },
   "nvidia-atrium": {
     "file": "nvidia-atrium.jpg",
@@ -1222,8 +1258,8 @@
     "original": "Nvdia Endeavor Grand Opening atrium and cocoon Prostak Gensler.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1275,
-    "height": 1700
+    "width": 2400,
+    "height": 3200
   },
   "nvidia-wall": {
     "file": "nvidia-wall.jpg",
@@ -1237,8 +1273,8 @@
     "original": "Nvdia Endeavor Grand Opening lighting effect.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1440
+    "width": 2400,
+    "height": 1800
   },
   "network-rack": {
     "file": "network-rack.jpg",
@@ -1267,8 +1303,8 @@
     "original": "Open Compute Server Front.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 956,
-    "height": 1700
+    "width": 1440,
+    "height": 2560
   },
   "half-racks": {
     "file": "half-racks.jpg",
@@ -1327,8 +1363,8 @@
     "original": "Walt Disney Family Museum by Joy of Museums.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1280
+    "width": 2400,
+    "height": 1600
   },
   "multiplane": {
     "file": "multiplane.jpg",
@@ -1342,8 +1378,8 @@
     "original": "Disney 1937 multiplane camera.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1152,
-    "height": 1700
+    "width": 2400,
+    "height": 3541
   },
   "japan-plaza": {
     "file": "japan-plaza.jpg",
@@ -1385,10 +1421,10 @@
     "licenceUrl": "https://www.flickr.com/commons/usage/",
     "source": "https://commons.wikimedia.org/wiki/File:Prune_Orchard_near_Santa_Clara,_California_(3655751146).jpg",
     "original": "Prune Orchard near Santa Clara, California (3655751146).jpg",
-    "changes": "resized and recompressed",
+    "changes": "cropped, resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1559
+    "width": 2304,
+    "height": 1889
   },
   "shockley": {
     "file": "shockley.jpg",
@@ -1417,8 +1453,8 @@
     "original": "Shockley sidewalk circuit.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1003,
-    "height": 1700
+    "width": 1512,
+    "height": 2562
   },
   "ramac": {
     "file": "ramac.jpg",
@@ -1567,8 +1603,8 @@
     "original": "SLAC long view.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1278
+    "width": 2400,
+    "height": 1597
   },
   "wendy-welder": {
     "file": "wendy-welder.jpg",
@@ -1687,8 +1723,8 @@
     "original": "San Francisco Fire Sacramento Street 1906-04-18.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1920,
-    "height": 1142
+    "width": 2400,
+    "height": 1428
   },
   "marina-1989": {
     "file": "marina-1989.jpg",
@@ -1882,8 +1918,8 @@
     "original": "Golden Gate Bridge at Fort Point.jpg",
     "changes": "resized and recompressed",
     "focus": "50% 50%",
-    "width": 1275,
-    "height": 1700
+    "width": 1920,
+    "height": 2560
   },
   "bridge-cable": {
     "file": "bridge-cable.jpg",
@@ -2064,5 +2100,531 @@
     "focus": "50% 50%",
     "width": 940,
     "height": 1254
+  },
+  "golden-gate-dawn": {
+    "file": "golden-gate-dawn.jpg",
+    "kind": "Photograph",
+    "alt": "The top of one tower of the Golden Gate Bridge above a violet sea of fog at sunrise, with a dark hill in the foreground.",
+    "caption": "The Golden Gate Bridge at sunrise from the Marin Headlands, August 2013.",
+    "credit": "Frank Schulenburg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Bridge_(August_2013).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/01/The_Bridge_%28August_2013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "0% 45%",
+    "width": 2400,
+    "height": 1050,
+    "at": [
+      37.8274,
+      -122.4818
+    ],
+    "focusTall": "34% 45%"
+  },
+  "bridge-cable-1984": {
+    "file": "bridge-cable-1984.jpg",
+    "kind": "Photograph",
+    "alt": "Looking straight down a main cable of the Golden Gate Bridge from the top of a tower, with the roadway far below and the Marin hills ahead.",
+    "caption": "The main cable and the roadway from the top of the south tower, 1984.",
+    "credit": "Jet Lowe, Historic American Engineering Record",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_view_of_Marin_Headlands_from_South_Tower,_1984.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Golden_Gate_Bridge%2C_view_of_Marin_Headlands_from_South_Tower%2C_1984.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "width": 2400,
+    "height": 1905,
+    "at": [
+      37.8141,
+      -122.4776
+    ]
+  },
+  "sst-wind-tunnel": {
+    "file": "sst-wind-tunnel.jpg",
+    "kind": "Photograph",
+    "alt": "A man in a long coat stands at the tail of a white needle-nosed supersonic aircraft model in a vast dark wind tunnel.",
+    "caption": "A model of a proposed supersonic airliner in the forty-by-eighty-foot wind tunnel at Ames, May 1965.",
+    "credit": "NASA",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/A-34529",
+    "original": "https://images-assets.nasa.gov/image/A-34529/A-34529~orig.jpg",
+    "changes": "reduced",
+    "focus": "60% 60%",
+    "width": 2400,
+    "height": 1614,
+    "at": [
+      37.4152,
+      -122.0483
+    ],
+    "focusTall": "88% 60%"
+  },
+  "fiber-technician": {
+    "file": "fiber-technician.jpg",
+    "kind": "Photograph",
+    "alt": "A technician in a cap plugs a fiber into a rack crossed by yellow and green optical cables.",
+    "caption": "A technician installs a fiber optic jumper at a rural telephone cooperative’s data center in Lafayette, Tennessee, September 2018.",
+    "credit": "Lance Cheung, U.S. Department of Agriculture",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Telecommunications_technician.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/63/Telecommunications_technician.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "82% 40%",
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      36.5234,
+      -86.0264
+    ]
+  },
+  "oakland-gold": {
+    "file": "oakland-gold.jpg",
+    "kind": "Photograph",
+    "alt": "Cranes of the Port of Oakland in silhouette against a golden sky, with a bird overhead and sunlight on the water.",
+    "caption": "The cranes of Oakland from Alameda, September 2009.",
+    "credit": "John Robin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oakland_Cranes_from_Alameda_Naval_Station.tif",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/95/Oakland_Cranes_from_Alameda_Naval_Station.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "60% 45%",
+    "width": 2400,
+    "height": 1607,
+    "at": [
+      37.7955,
+      -122.2793
+    ]
+  },
+  "starbase-marsh": {
+    "file": "starbase-marsh.jpg",
+    "kind": "Photograph",
+    "alt": "A Starship prototype, very small on the horizon, beyond a wide green marsh under a bright cloudy sky.",
+    "caption": "A Starship prototype on its pad beyond the coastal marsh, January 2021.",
+    "credit": "Jared Krahn",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starship_SN9_Wide_Angle.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Starship_SN9_Wide_Angle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 55%",
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      25.9971,
+      -97.1557
+    ],
+    "focusTall": "50% 55%"
+  },
+  "starbase-sunset": {
+    "file": "starbase-sunset.jpg",
+    "kind": "Photograph",
+    "alt": "The black silhouette of a Starship prototype against a red sun setting behind the tanks of the launch site.",
+    "caption": "Sunset behind a Starship prototype in South Texas, January 2021.",
+    "credit": "Jared Krahn",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starship_SN9_Sunset.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/99/Starship_SN9_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "cropped, reduced",
+    "focus": "60% 55%",
+    "width": 2400,
+    "height": 1707,
+    "at": [
+      25.9971,
+      -97.1557
+    ],
+    "focusTall": "52% 50%"
+  },
+  "bridge-blue-hour": {
+    "file": "bridge-blue-hour.jpg",
+    "kind": "Photograph",
+    "alt": "The Golden Gate Bridge at dusk from the Marin side, its roadway lit and San Francisco’s shore fading into blue mist.",
+    "caption": "The bridge from the Marin Headlands at blue hour, April 2019.",
+    "credit": "Frank Schulenburg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_during_blue_hour_(16_x_10).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Golden_Gate_Bridge_during_blue_hour_%2816_x_10%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "40% 50%",
+    "width": 2400,
+    "height": 1500,
+    "at": [
+      37.8274,
+      -122.4818
+    ]
+  },
+  "presidio-aerial": {
+    "file": "presidio-aerial.jpg",
+    "kind": "Photograph",
+    "alt": "San Francisco from the air in low golden light, with the dark wooded Presidio between the street grid and the Golden Gate Bridge.",
+    "caption": "The Presidio, the dark wedge between the city’s grid and the bridge, December 2018.",
+    "credit": "Alfred Twu",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:17-san-francisco-presidio-golden-gate-park.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fd/17-san-francisco-presidio-golden-gate-park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "45% 30%",
+    "width": 2400,
+    "height": 1729,
+    "at": [
+      37.7989,
+      -122.4662
+    ]
+  },
+  "san-jose-night": {
+    "file": "san-jose-night.jpg",
+    "kind": "Photograph",
+    "alt": "Downtown San José lit blue under a violet night sky, beyond a field of yellow brush.",
+    "caption": "Downtown San José at night, December 2014.",
+    "credit": "Ben Loomis",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Jose_CA_skyline_at_night_2014.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a4/San_Jose_CA_skyline_at_night_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 60%",
+    "width": 2400,
+    "height": 1589,
+    "at": [
+      37.3337,
+      -121.8907
+    ]
+  },
+  "las-vegas-strip": {
+    "file": "las-vegas-strip.jpg",
+    "kind": "Photograph",
+    "alt": "Streaks of car lights along the Las Vegas Strip at night, with the signs of the New York-New York hotel on the left.",
+    "caption": "The Las Vegas Strip in a long exposure, September 2023.",
+    "credit": "YosemiteYamper",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_at_night_2023.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Las_Vegas_Strip_at_night_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "80% 55%",
+    "width": 2400,
+    "height": 1600,
+    "at": [
+      36.1023,
+      -115.1722
+    ],
+    "focusTall": "72% 55%"
+  },
+  "discover-aisle": {
+    "file": "discover-aisle.jpg",
+    "kind": "Photograph",
+    "alt": "A narrow aisle between supercomputer cabinets glowing blue and green behind perforated doors.",
+    "caption": "The Discover supercomputer at NASA’s Goddard Space Flight Center, Maryland, October 2015.",
+    "credit": "Bill Hrybyk, NASA Goddard Space Flight Center",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:NCCS_Discover_Supercomputer_(GSFC_20151001_2015-17981_264-268).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/NCCS_Discover_Supercomputer_%28GSFC_20151001_2015-17981_264-268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "focusTall": "45% 50%",
+    "width": 2400,
+    "height": 1929,
+    "at": [
+      38.9917,
+      -76.8483
+    ]
+  },
+  "nvidia-canopy": {
+    "file": "nvidia-canopy.jpg",
+    "kind": "Photograph",
+    "alt": "A white steel canopy made of triangles, carrying solar panels, in front of the dark roofs of NVIDIA’s two buildings.",
+    "caption": "The canopy between Endeavor and Voyager, NVIDIA’s two buildings in Santa Clara, July 2023.",
+    "credit": "Coolcaesar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2788-2888_San_Tomas_Expwy.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/2788-2888_San_Tomas_Expwy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "width": 2400,
+    "height": 1614,
+    "at": [
+      37.3707,
+      -121.9634
+    ],
+    "focusTall": "62% 45%"
+  },
+  "server-interior": {
+    "file": "server-interior.jpg",
+    "kind": "Photograph",
+    "alt": "The inside of a server seen from above: two processors under metal heat sinks with copper heat pipes, between rows of memory slots.",
+    "caption": "Inside a server of Datarmor, the supercomputer of the French ocean research institute Ifremer, July 2026.",
+    "credit": "Vincent Gouriou, European Commission",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ocean_Observation-_IFREMER,_France_(P-070177-00-47).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/68/Ocean_Observation-_IFREMER%2C_France_%28P-070177-00-47%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 50%",
+    "width": 2400,
+    "height": 1600
+  },
+  "midwest-night": {
+    "file": "midwest-night.jpg",
+    "kind": "Photograph",
+    "alt": "Hundreds of city lights scattered over the dark curve of the Earth, under a green line of aurora.",
+    "caption": "The Midwestern United States at night from the International Space Station, September 2011.",
+    "credit": "Mike Fossum, NASA",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/iss029e012564",
+    "original": "https://images-assets.nasa.gov/image/iss029e012564/iss029e012564~orig.jpg",
+    "changes": "reduced",
+    "focus": "50% 60%",
+    "width": 2400,
+    "height": 1597
+  },
+  "bay-lights": {
+    "file": "bay-lights.jpg",
+    "kind": "Photograph",
+    "alt": "The Bay Area at night from orbit: chains of orange and white light around a black bay.",
+    "caption": "The Bay Area at night from the International Space Station, September 2013.",
+    "credit": "NASA",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/iss037e002604",
+    "original": "https://images-assets.nasa.gov/image/iss037e002604/iss037e002604~orig.jpg",
+    "changes": "cropped, reduced",
+    "focus": "50% 30%",
+    "width": 2400,
+    "height": 2019
+  },
+  "mirror-inspection": {
+    "file": "mirror-inspection.jpg",
+    "kind": "Photograph",
+    "alt": "An engineer in white coveralls and blue gloves shines a flashlight over a gold mirror that reflects the face behind the mask.",
+    "caption": "An engineer examines a test segment of the Webb telescope’s mirror, NASA Goddard, 2011.",
+    "credit": "NASA Goddard Space Flight Center",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001904",
+    "original": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001904/GSFC_20171208_Archive_e001904~orig.jpg",
+    "changes": "reduced",
+    "focus": "30% 40%",
+    "width": 2400,
+    "height": 1597
+  },
+  "webb-mirror": {
+    "file": "webb-mirror.jpg",
+    "kind": "Photograph",
+    "alt": "The eighteen gold hexagons of a giant telescope mirror, seen from below in a blue-lit hall.",
+    "caption": "The assembled mirror of the Webb telescope at NASA Goddard, before its cryogenic tests.",
+    "credit": "NASA Goddard Space Flight Center",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000079",
+    "original": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000079/GSFC_20171208_Archive_e000079~orig.jpg",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "width": 2400,
+    "height": 1501
+  },
+  "atlantic-sunrise": {
+    "file": "atlantic-sunrise.jpg",
+    "kind": "Photograph",
+    "alt": "A blue and white line of dawn on the horizon above a dark sea of clouds.",
+    "caption": "Sunrise over the Atlantic from the International Space Station, May 2025.",
+    "credit": "NASA",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://images.nasa.gov/details/iss073e0028091",
+    "original": "https://images-assets.nasa.gov/image/iss073e0028091/iss073e0028091~orig.jpg",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "width": 2400,
+    "height": 1348
+  },
+  "robot-football": {
+    "file": "robot-football.jpg",
+    "kind": "Photograph",
+    "alt": "Two black humanoid robots in numbered bibs fight for a football on green turf, in front of a standing crowd.",
+    "caption": "Two humanoid robots contest the ball at RoboCup 2026.",
+    "credit": "Ayleen Lührsen",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diagonal_Shot.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/30/Diagonal_Shot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "42% 50%",
+    "width": 2400,
+    "height": 1600
+  },
+  "google-bikes": {
+    "file": "google-bikes.jpg",
+    "kind": "Photograph",
+    "alt": "A long row of yellow, blue and red bicycles in front of a dark glass building carrying the Google sign.",
+    "caption": "The bicycles of the Google campus in Mountain View, April 2014.",
+    "credit": "Noah_Loverbear",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Campus_Mountain_View_California_-_panoramio.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Google_Campus_Mountain_View_California_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "35% 55%",
+    "width": 2400,
+    "height": 1793
+  },
+  "spartan-wall": {
+    "file": "spartan-wall.jpg",
+    "kind": "Photograph",
+    "alt": "A person in silhouette against the sun comes down a steep wall of heavy wooden beams.",
+    "caption": "The slip wall at a Spartan Sprint at Fort Bragg, North Carolina, September 2015.",
+    "credit": "Staff Sgt. Marianique Santos, U.S. Air Force",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:MPOTY_2015_Tough_Mudding_Spartan_Sprint_Race_at_Fort_Bragg_slip_wall_obstacle.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/MPOTY_2015_Tough_Mudding_Spartan_Sprint_Race_at_Fort_Bragg_slip_wall_obstacle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "75% 6%",
+    "width": 2400,
+    "height": 1737
+  },
+  "nersc-cables": {
+    "file": "nersc-cables.jpg",
+    "kind": "Photograph",
+    "alt": "Thick bundles of orange cable run in trays above rows of black computer cabinets.",
+    "caption": "Cable trays at the National Energy Research Scientific Computing Center, California, January 2010.",
+    "credit": "U.S. Department of Energy",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_391_004_010_(9522400937).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4b/U.S._Department_of_Energy_-_Science_-_391_004_010_%289522400937%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 45%",
+    "width": 2400,
+    "height": 1600
+  },
+  "campanile-mist": {
+    "file": "campanile-mist.jpg",
+    "kind": "Photograph",
+    "alt": "Berkeley’s bell tower in golden evening mist, with the Bay and Mount Tamalpais behind it.",
+    "caption": "The Campanile, the Bay and Mount Tamalpais at sunset, 2006.",
+    "credit": "Tristan Harward",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:CampanileMtTamalpiasSunset-original.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/95/CampanileMtTamalpiasSunset-original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "cropped, reduced",
+    "focus": "50% 40%",
+    "width": 2400,
+    "height": 1792,
+    "focusTall": "88% 40%"
+  },
+  "admiring-san-francisco": {
+    "file": "admiring-san-francisco.jpg",
+    "kind": "Photograph",
+    "alt": "A person alone on the deck of a ship looks at the lit towers of San Francisco at nightfall.",
+    "caption": "San Francisco from a ship at Pier 27, May 2017.",
+    "credit": "Cadbytimm",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Admiring_SF.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Admiring_SF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "75% 55%",
+    "at": [
+      37.8067,
+      -122.4038
+    ],
+    "width": 2400,
+    "height": 1714
+  },
+  "columbus-tower-night": {
+    "file": "columbus-tower-night.jpg",
+    "kind": "Photograph",
+    "alt": "The rounded green Columbus Tower lit up at night, with the Transamerica Pyramid behind it and traffic in front.",
+    "caption": "Columbus Tower and the Transamerica Pyramid, January 2013.",
+    "credit": "Allie_Caulfield from Germany",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013-01-13_01-20_San_Francisco_075_Columbus_Tower_(8455815910).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/2013-01-13_01-20_San_Francisco_075_Columbus_Tower_%288455815910%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "48% 50%",
+    "at": [
+      37.7965,
+      -122.4049
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "chinatown-dusk": {
+    "file": "chinatown-dusk.jpg",
+    "kind": "Photograph",
+    "alt": "Red lanterns and strings of flags over Grant Avenue at dusk, between pagoda roofs and lit shop signs.",
+    "caption": "Chinatown at dusk, September 2014.",
+    "credit": "Bruce Tuten from Savannah, Georgia, United States",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinatown_San_Francisco_076B3139_(16583939113).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Chinatown_San_Francisco_076B3139_%2816583939113%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 50%",
+    "at": [
+      37.7947,
+      -122.4064
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "market-street-night": {
+    "file": "market-street-night.jpg",
+    "kind": "Photograph",
+    "alt": "San Francisco at night from a hill, with Market Street drawn as one bright golden line toward the towers.",
+    "caption": "Market Street from Twin Peaks, September 2019.",
+    "credit": "Alexey Komarov",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_view_of_San_Francisco_from_Twin_Peaks_2019-09-29-2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/da/A_view_of_San_Francisco_from_Twin_Peaks_2019-09-29-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "66% 55%",
+    "at": [
+      37.7544,
+      -122.4477
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "bioreactor-loading": {
+    "file": "bioreactor-loading.jpg",
+    "kind": "Photograph",
+    "alt": "Two scientists in white coats lean over a steel bioreactor in blue and orange laboratory light.",
+    "caption": "Yeast goes into a bioreactor that makes ethanol from corncobs, in a U.S. Department of Agriculture laboratory, February 2013.",
+    "credit": "USDA",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Loading_bioreactor.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Loading_bioreactor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "55% 45%",
+    "width": 2400,
+    "height": 1542
+  },
+  "chip-die": {
+    "file": "chip-die.jpg",
+    "kind": "Photograph",
+    "alt": "The surface of an integrated circuit under a microscope: gold and violet squares joined by a maze of fine lines.",
+    "caption": "A signal amplifier seen under the microscope, 2019. Its lines are far coarser than those of an AI processor.",
+    "credit": "VektorF",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3472C_1_%D0%9C.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6e/3472C_1_%D0%9C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "reduced",
+    "focus": "50% 50%",
+    "width": 2400,
+    "height": 2131
   }
 }

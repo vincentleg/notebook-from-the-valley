@@ -1,5 +1,6 @@
 # Search
 
+- Social images are JPEG photographs (`/og/….jpg`), with `og:image:type`, dimensions and alternative text.
 - Each page has its own title, description, canonical and social image. Tests check that they are unique.
 - Structured data: WebSite, Article or BlogPosting, Person, ProfilePage, BreadcrumbList.
 - `/sitemap-index.xml`, `/robots.txt`, `/feed/`. Search and 404 pages are `noindex`.

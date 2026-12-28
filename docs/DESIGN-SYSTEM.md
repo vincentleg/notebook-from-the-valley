@@ -30,7 +30,7 @@ The initial proposal (Paper, Ink, Forest, Copper, Stone) informed the ink and th
 - **Literata** (variable, optical sizes 7 to 72) for headlines and reading. Designed for long reading on screens; its display sizes are sharp enough for the masthead.
 - **Overpass** for navigation and metadata. Drawn from the lettering of American road signs.
 
-Both are SIL OFL and self-hosted. Reading: 18 to 20 px, line height 1.66, at most 41 rem, about 70 characters. No monospace: it had no job to do.
+Both are SIL OFL and self-hosted. Literata is served from `src/assets/fonts/`, cut to the weights in use, 400 to 700, which makes it 28% lighter (`fonttools varLib.instancer … wght=400:700`, then `pyftsubset … --unicodes='*'`). In the original file the ʻokina (U+02BB) has no width and collides with the next letter, so ours points it to the left quotation mark, which has the same shape. Reading: 18 to 20 px, line height 1.66, at most 41 rem, about 70 characters. No monospace: it had no job to do.
 
 ## Mark
 
@@ -40,7 +40,7 @@ Contours crossing a valley bend into a V. Three nested contours make the mark, w
 
 `scripts/plates/subjects.mjs` describes each subject as geometry. `build.mjs` turns it into an elevation field, surrounds it with rolling ground, and traces the contours. The output is deterministic: no image model, no stock. An article without a plate gets open ground in its topic colour. `ground: 'ink'` gives the dark version; use it for about one in four.
 
-Social images (`/og/…png`) are made at build time from the plate and the title. For LinkedIn or a newsletter header, use the same file or the SVG plate.
+Social images (`/og/….jpg`, 1200 × 630) are made at build time. An article with a photograph gets it across the whole card, cropped around its focal point, with the title on its dark foot. An article without one keeps its plate beside the title.
 
 ## Page compositions
 
@@ -52,10 +52,10 @@ In article bodies, series of short lines ("Engineers. Researchers. Founders.") a
 
 Contour plates are the signature, not the rule. A cover is chosen for its subject:
 
-- a photograph or painting for a place, a person, a machine or a moment (18 articles);
+- a photograph or painting for a place, a person, a machine or a moment (nearly every article);
 - two of those are hybrids, with survey lines drawn over the picture (`node scripts/plates/overlays.mjs`);
 - a technical drawing for a mechanism (`scripts/plates/drawings.mjs`: the accelerator, the four floors);
-- a contour plate when the subject is an idea (6 articles).
+- a contour plate when the subject is an idea. Five are kept on purpose.
 
 ## Motion
 
@@ -135,3 +135,23 @@ Six components, styled in `src/styles/california.css`. Each is complete without 
 | `<Sides id>` | `sides.json` | Two columns of facts, without a winner |
 | `<Scale id>` | `scales.json` | Lengths drawn to one scale |
 | `<Fabric />` | none | Switch ports against cluster size, computed in the page |
+
+## Photographic direction, December 28, 2026
+
+**Choice.** A cover has to make someone want to go there, or to understand the thing. Prefer low sun, blue hour, night, fog, a single figure for scale, a strong line. Avoid car parks, façades with a logo, and rooms full of people looking at slides. Compare at least three pictures. The caption says what is really in the picture and when, above all when it is not the event described.
+
+**Framing.** `focus` in `src/data/photos.json` is the focal point; `focusTall` replaces it on a phone. `at` holds the latitude and longitude of the subject and prints them in the caption and on the corner of the card, as in an atlas. Leave it out when the place is not known exactly.
+
+**Full openings.** On a wide screen the shade leans toward the headline, on the left, and the subject keeps its own light on the right. Choose pictures whose subject stands right of centre. On a phone the photograph fills the upper two thirds and dissolves into the ground colour, with the headline below its subject. The picture settles once on arrival, then sinks as the page rises over it.
+
+**Tone.** Photographs are not regraded. Unity comes from the choice of light, the shared ground colour and the coordinates.
+
+**Files.** Masters are 2,400 pixels wide when the original allows. Openings and full-width pictures are served in AVIF and WebP, cards in WebP.
+
+## Profile and contact
+
+- The path: overlapping spans over a year scale, then twelve steps. One colour per category, always with its name in words. Dates in tabular figures.
+- Events: photographs for the large ones, contour lines for the others, a coloured label for the role. Four selects, combined, with a spoken count. Complete without JavaScript; phones show ten and a button.
+- Contact: the reasons on the left, the letter on the right. Red marks the action and the errors, and errors are always written out.
+- Fonts: Literata keeps optical sizes 12 to 72 and weights 400 to 700; Overpass weights 400 to 700. Both are cut to Latin-1 and the signs in use, 80 KB for the two that load first.
+- Maps go through `compact()` in `src/lib/survey.ts`: whole units, relative steps. `.cv-pic` uses `content-visibility`, so a cover loads when the reader approaches it.

@@ -4,6 +4,7 @@ slug: the-cables-between-the-chips
 description: "A cluster of a hundred thousand processors spends much of its time waiting for messages. A visit, on paper, to the network that decides how fast AI really is."
 author: vincent-leguide
 datePublished: 2026-12-28T14:15:00Z
+dateModified: 2026-12-28T21:00:00Z
 eventDate: 2026-08-25
 eventLabel: "Networking @Scale, August 25, 2026, Santa Clara, California"
 later:
@@ -42,7 +43,7 @@ sources:
   - title: "Fat tree"
     publisher: "Wikipedia"
     url: https://en.wikipedia.org/wiki/Fat_tree
-photo: network-rack
+photo: fiber-technician
 editorNote: "The author attended an @Scale event at Meta’s headquarters in Menlo Park. It was a different edition from Networking @Scale 2026, held in Santa Clara, whose public program is the occasion for this article and which he does not describe as a witness. The article explains the subject from the organizers’ and companies’ own publications. Announcements made elsewhere are identified as such."
 ---
 
@@ -52,7 +53,9 @@ Take a large hall. From one end to the other and back there may be two hundred m
 
 The networks of artificial intelligence are built around this disproportion. On August 25, 2026, engineers who spend their lives in it met at the Santa Clara Convention Center for [Networking @Scale](https://atscaleconference.com/events/networking-2026/), a one-day conference started by Meta, in which large operators explain to one another what broke. The theme of that year was finding faults across the entire stack.
 
-I know the family from another of its gatherings. The @Scale series has several editions, on data, on products, on reliability, on networks, and I attended one of them at Meta’s own headquarters in Menlo Park. Networking is the edition that comes closest to my trade, and I have read its program as one reads the menu of a restaurant where one has eaten well at another table. What follows comes from what the speakers and their companies have published.
+<Pull>A model is trained at the speed of its slowest message.</Pull>
+
+I know the family from another of its gatherings. The @Scale series has several editions, on data, on products, on reliability, on networks, and I attended one of them at Meta’s own headquarters in Menlo Park. Networking is the edition that comes closest to my trade, and I have read its program the way you read the menu of a restaurant where you once ate well at another table. What follows comes from what the speakers and their companies have published.
 
 ## Why the chips have to talk
 
@@ -61,8 +64,6 @@ A large model does not fit in one processor. It does not fit in eight. To train 
 All of them have the same consequence. After a fraction of a second of calculation everyone must exchange results and agree on a common version before going further. Engineers call these operations collectives, and the most common, the all-reduce, resembles a meeting in which each person gives a number and everybody has to leave with the total. Nobody can go back to work before the end of the meeting.
 
 It follows that the average speed of the network is of little interest. If 99,999 messages arrive on time and one is late, a hundred thousand processors wait for that one. A model is trained at the speed of its slowest message.
-
-<Pull>A model is trained at the speed of its slowest message.</Pull>
 
 This is what separates such a network from the Internet. The Internet is made for millions of independent conversations. If your page takes a tenth of a second longer, your neighbor knows nothing of it. In a training cluster the conversations all start at the same instant, all are enormous, and all depend on one another. It is as if everyone in a city left home at exactly 8:00 in the same truck.
 
@@ -74,21 +75,23 @@ The word “network” covers three quite different things, which follow distanc
 
 **Within a building**, or a group of them, comes the network proper, with its switches and fiber. In the trade it is said that the first kind scales up and the second scales out.
 
-**Between buildings**, sometimes hundreds of kilometers apart, the problem changes again. No single site has enough electricity, so the operators try to train one model in several places. There the delay counts in milliseconds and one must reorganize the calculation itself so that it consults the far end as seldom as possible.
+**Between buildings**, sometimes hundreds of kilometers apart, the problem changes again. No single site has enough electricity, so the operators try to train one model in several places. There the delay is counted in milliseconds, and the calculation itself has to be reorganized so that it consults the far end as rarely as possible.
 
 <Chart id="fiber" />
 
-Copper is losing ground on the second distance. The faster the signal, the sooner it dies in the metal. At current speeds, two or three meters are about the limit for a simple cable. Beyond that one converts to light, and each conversion takes a small laser, electronics, and power. A module at the end of a fiber uses fifteen to thirty watts, and a large cluster has hundreds of thousands of them. They also fail, more often than anything else in the room. Much of the present research consists of moving the optics closer to the switch chip, or onto the same package, to save those last few centimeters of copper, which have become the most expensive in the building.
+Copper is losing ground on the second distance. The faster the signal, the sooner it dies in the metal. At current speeds, two or three meters are about the limit for a simple cable. Beyond that the signal has to be converted to light, and each conversion takes a small laser, electronics, and power. A module at the end of a fiber uses fifteen to thirty watts, and a large cluster has hundreds of thousands of them. They also fail, more often than anything else in the room. Much of the present research consists of moving the optics closer to the switch chip, or onto the same package, to save those last few centimeters of copper, which have become the most expensive in the building.
 
 ## How many can one switch serve?
 
-The switch is the crossroads. Its quality is measured by its total capacity, and by the number of ports among which that capacity is divided. With many ports, one needs fewer levels.
+The switch is the crossroads. Its quality is measured by its total capacity, and by the number of ports among which that capacity is divided. With many ports, you need fewer levels.
 
 <Fabric />
 
 The figure rewards a minute of play. The classic arrangement is called a fat tree. Its first level connects the machines, the second connects the first, and so on. With switches of *k* ports two levels can serve *k*²/2 machines at full speed, and three levels *k*³/4. When you double the number of ports, two levels serve four times as many. A level less means fewer switches, fewer lasers, less electricity, and one less place where a message can wait.
 
 This explains why operators do strange things with cables. If a port of 800 gigabits is divided into eight of 100, a machine can be connected to eight separate, parallel networks. Each of these is flatter. At the [OCP summit in San José](/the-engineers-who-want-hardware-to-be-open/) on October 12, seven weeks after the Santa Clara conference, Meta described [a design of this kind](https://engineering.fb.com/category/networking-traffic/), with switches of 102.4 terabits a second and one level removed. Microsoft and OpenAI, at the same time, spoke of more than a hundred thousand processors on two levels. A few years ago it would have taken three or four.
+
+<Photo id="network-rack" />
 
 ## The family quarrel
 

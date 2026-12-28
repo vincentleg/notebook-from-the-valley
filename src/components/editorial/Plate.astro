@@ -1,17 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import { plateFor, type Article } from '@/lib/content';
 import { coverOf } from '@/lib/photos';
 interface Props { article: Article; eager?: boolean; decorative?: boolean; ratio?: string; sizes?: string; class?: string }
 const { article, eager = false, decorative = false, ratio, sizes = '(min-width: 62rem) 40vw, 100vw', class: c } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/plates/*.svg', { eager: true });
 const p = plateFor(article), cover = coverOf(article);
+// Openings and full-width pictures are served large and in AVIF; cards stay small.
+const wide = eager || /^100vw/.test(sizes);
+const shot = cover && { src: cover.src, alt: decorative ? '' : cover.alt, sizes, loading: eager ? 'eager' as const : 'lazy' as const, fetchpriority: eager ? 'high' as const : 'auto' as const, style: `--fo:${cover.focus ?? '50% 50%'}${cover.focusTall ? `;--ft:${cover.focusTall}` : ''}` };
 const src = files[`/src/assets/plates/${p.slug}.svg`]?.default.src, survey = eager ? cover?.survey : undefined;
 ---
 <span class:list={['plate', !eager && 'r-img', cover ? 'is-photo' : 'is-plate', c]} data-plate={article.data.slug} data-r={!eager || undefined} style={ratio && `aspect-ratio:${ratio}`}>
-  {cover
-    ? <Image src={cover.src} alt={decorative ? '' : cover.alt} widths={[480, 800, 1200, 1600]} sizes={sizes} quality={68} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} style={cover.focus && `object-position:${cover.focus}`} />
+  {shot
+    ? wide ? <Picture {...shot} formats={['avif', 'webp']} widths={[640, 960, 1280, 1800, 2400]} quality={50} /> : <Image {...shot} widths={[480, 800, 1200, 1600]} quality={70} />
     : <img src={src} alt={decorative ? '' : p.alt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
   {survey && <svg class="survey" viewBox={`0 0 ${survey.w} ${survey.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{survey.lines.map((d, i) => <path class={i % 4 ? undefined : 'idx'} style={`--i:${i}`} pathLength="1" d={d} />)}</svg>}
   {!eager && <svg class="tr" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><use href="#hills" /></svg>}
+  <slot />
 </span>

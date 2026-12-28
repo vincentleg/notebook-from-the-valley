@@ -99,3 +99,7 @@ Thirty articles written on 28 December 2026. Their publication date is real. Nin
 
 - `datePublished` for the articles dated January to May 2026 still holds the date recorded by the first site. Changing it needs the author's decision.
 - The Apple Park and Y Combinator pages named CORE by early June, while the CORE article places its first conversations in August.
+
+## Photographic edition
+
+No story date and no publication date changed. Only `dateModified` moved, to December 28, 2026, on the articles that were edited.

@@ -1,7 +1,7 @@
 import data from '@/data/photos.json';
 import type { Article } from './content';
-export interface Photo { file: string; kind: string; alt: string; caption: string; credit: string; licence: string; licenceUrl: string; source: string; original: string; changes: string; focus?: string; width: number; height: number }
-export const photos = data as Record<string, Photo>;
+export interface Photo { file: string; kind: string; alt: string; caption: string; credit: string; licence: string; licenceUrl: string; source: string; original: string; changes: string; focus?: string; /** Focal point on a phone, where a full opening is cropped to a tall frame. */ focusTall?: string; /** Where it was taken or what it shows, as latitude and longitude in degrees. */ at?: [number, number]; width: number; height: number }
+export const photos = data as unknown as Record<string, Photo>;
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true });
 const overlays = import.meta.glob<{ default: { w: number; h: number; lines: string[] } }>('/src/assets/overlays/*.json', { eager: true });
 
@@ -16,3 +16,6 @@ export function coverOf(a: Article): Pick<Cover, 'src' | 'alt' | 'caption' | 'cr
   if (a.data.photo) return photo(a.data.photo);
   const c = a.data.cover; return c && { src: c.src, alt: c.alt, caption: c.caption ?? '', credit: c.credit, licence: c.licence, kind: c.aiGenerated ? 'AI-generated illustration' : 'Photograph', ai: c.aiGenerated };
 }
+
+/** Coordinates as an atlas prints them: 37°49′ N, 122°29′ W. */
+export const coordinates = ([lat, lon]: [number, number]) => [[lat, 'N', 'S'], [lon, 'E', 'W']].map(([v, a, b]) => { const m = Math.round(Math.abs(v as number) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′\u00a0${(v as number) < 0 ? b : a}`; }).join(', ');

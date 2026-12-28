@@ -1,7 +1,7 @@
 ---
 import { IS_PRODUCTION, SITE_NAME } from '@/lib/content';
 export interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; noindex?: boolean; published?: Date; modified?: Date; section?: string; tags?: string[]; jsonLd?: object[] }
-const { title, description, image = '/og/default.png', imageAlt = SITE_NAME, type = 'website', noindex = false, published, modified, section, tags = [], jsonLd = [] } = Astro.props;
+const { title, description, image = '/og/default.jpg', imageAlt = SITE_NAME, type = 'website', noindex = false, published, modified, section, tags = [], jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site), img = new URL(image, Astro.site);
 const robots = !IS_PRODUCTION || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 ---
@@ -16,6 +16,7 @@ const robots = !IS_PRODUCTION || noindex ? 'noindex, nofollow' : 'index, follow,
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={img} />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />

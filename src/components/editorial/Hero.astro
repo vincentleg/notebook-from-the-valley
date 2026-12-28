@@ -6,6 +6,7 @@ import When from './When.astro';
 import photo from '@/assets/hero/golden-gate.jpg';
 import tower from '@/assets/hero/tower.webp';
 import relief from '@/assets/hero/relief.json';
+import { compact } from '@/lib/survey';
 import credits from '@/data/photos.json';
 import { url, FORMATS, minutes, type Article } from '@/lib/content';
 interface Props { lead: Article; tagline: string }
@@ -18,7 +19,7 @@ const { lead, tagline } = Astro.props, c = credits['golden-gate-fog'], sizes = '
     <Picture src={tower} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes} quality={70} loading="eager" class="hero-img" />
     <div class="mist"></div><div class="mist mist-2"></div><div class="hero-fog"></div>
   </div>
-  <svg class="hero-relief" viewBox={`0 0 ${relief.w} ${relief.h}`} aria-hidden="true" focusable="false">{relief.lines.map((l, i) => <path class={l.lv === 0 ? 'shore' : l.lv < 0 ? 'deep' : undefined} style={`--i:${i}`} pathLength="1" d={l.d} />)}<path class="span" style="--i:14" pathLength="1" d="M641 296 646 350" /></svg>
+  <svg class="hero-relief" viewBox={`0 0 ${relief.w} ${relief.h}`} aria-hidden="true" focusable="false">{relief.lines.map((l, i) => <path class={l.lv === 0 ? 'shore' : l.lv < 0 ? 'deep' : undefined} style={`--i:${i}`} pathLength="1" d={compact(l.d)} />)}<path class="span" style="--i:14" pathLength="1" d="M641 296 646 350" /></svg>
   <div class="hero-text"><p class="hero-line">{tagline}</p>
   <div class="hero-story">
     <h2><a href={url(lead)}>{lead.data.title}</a></h2>

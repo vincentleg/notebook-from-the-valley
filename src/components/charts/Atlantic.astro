@@ -2,6 +2,7 @@
 // The two shores. Coastlines from Natural Earth. The long line is the true great circle between San Francisco and Paris, the shortest way over the globe:
 // it is a measurement, not a recorded flight. Equirectangular projection, which is why a shortest line looks like a detour by Greenland.
 import geo from '@/data/geo.json';
+import { compact } from '@/lib/survey';
 interface Spot { name: string; at: [number, number]; note?: string; side?: 'l' | 'r' | 't' | 'b' }
 interface Props { spots?: Spot[]; label: string }
 const { spots = [], label } = Astro.props;
@@ -19,7 +20,7 @@ const off = { l: [-20, 10, 'end'], r: [20, 10, 'start'], t: [0, -24, 'middle'], 
 ---
 <svg class="atl" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} data-r>
   <g class="atl-grid">{grid.map((y) => <path d={`M0 ${y.toFixed(1)}H${W}`} />)}{mer.map((x) => <path d={`M${x.toFixed(1)} 0V${H}`} />)}</g>
-  <path class="atl-land" d={land} />
+  <path class="atl-land" d={compact(land)} />
   <path class="atl-arc" pathLength="1" d={arc} /><path class="atl-run" pathLength="1" d={arc} />
   {all.map((p, i) => { const [x, y] = px(p.at), o = off[p.side ?? 'r']; return <g class:list={['atl-spot', i < 2 && 'is-main']} style={`--i:${i}`}><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={i < 2 ? 10 : 7} /><text x={(x + o[0]).toFixed(1)} y={(y + o[1]).toFixed(1)} text-anchor={o[2]}>{p.name}</text></g>; })}
 </svg>
