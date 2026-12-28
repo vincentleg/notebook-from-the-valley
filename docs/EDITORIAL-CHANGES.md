@@ -152,4 +152,5 @@ Covers: see `DESIGN-SYSTEM.md` and `MEDIA-RIGHTS.md`. A photograph replaced as a
 - **Dell Technologies World.** The author was not there. The four-conference article says so in its description, introduction, section and correction note; the retrospective, the dossier, the map and About no longer list it.
 - **TreeHacks.** The author did not take part. The article on hackathons says so; the map of the Bay no longer mentions it.
 - **About.** Twelve professional steps, former employers described and never named; thirty events with the confirmed role. Data and sources: `src/data/profile.ts`.
-- **To confirm by the author:** the portfolio says "Attendee" for CES where the published article says exhibitor; the edition of @Scale; the month of AI Talks in Palo Alto; the names of the Google, OpenAI and Anthropic hackathons.
+- **Confirmed by the author afterwards:** exhibitor at CES 2026; @Scale at Meta headquarters in 2026; AI Talks in Palo Alto in October 2025.
+- **Still to come from the author:** the names of the Google, OpenAI and Anthropic hackathons.
