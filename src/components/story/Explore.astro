@@ -1,0 +1,18 @@
+---
+// A machine, a building or a process, with numbered parts. The drawing is src/figures/<id>.svg, the words are in src/data/explore.json. Every note is readable without JavaScript.
+import data from '@/data/explore.json';
+interface X { title: string; sub: string; alt: string; view: number[]; r?: number; parts: { n: string; at: number[]; t: string }[]; caption: string; source?: string; url?: string }
+interface Props { id: keyof typeof data }
+const { id } = Astro.props, x = (data as unknown as Record<string, X>)[id], r = x.r ?? 22;
+const art = (import.meta.glob<string>('/src/figures/*.svg', { query: '?raw', import: 'default', eager: true }))[`/src/figures/${id}.svg`];
+---
+<figure class={`explore wide ex-${id}`} data-r>
+  <p class="c-title"><strong>{x.title}</strong> <span>{x.sub}</span></p>
+  <svg viewBox={`0 0 ${x.view.join(' ')}`} role="img" aria-label={x.alt}><Fragment set:html={art} />{x.parts.map((p, i) => <g class:list={['ex-spot', i === 0 && 'on']} data-i={i}><circle cx={p.at[0]} cy={p.at[1]} r={r} /><text x={p.at[0]} y={p.at[1] + r * .4} text-anchor="middle">{i + 1}</text></g>)}</svg>
+  <div class="ex-side"><fieldset class="chips" hidden><legend class="vh">{x.title}: choose a part</legend>{x.parts.map((p, i) => <label><input type="radio" name={`ex-${id}`} value={i} checked={i === 0} /><span>{i + 1}. {p.n}</span></label>)}</fieldset><div aria-live="polite"><ol class="ex-notes">{x.parts.map((p, i) => <li class={i === 0 ? 'on' : ''}><b>{p.n}</b> {p.t}</li>)}</ol></div></div>
+  <figcaption>{x.caption}{x.url && <> <a href={x.url}>{x.source}</a>.</>}</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.explore')) { const spots = [...t.querySelectorAll<SVGGElement>('.ex-spot')], notes = [...t.querySelectorAll('.ex-notes li')], chips = [...t.querySelectorAll<HTMLInputElement>('.chips input')], show = (i: number) => { [spots, notes].forEach((l) => l.forEach((e, k) => e.classList.toggle('on', k === i))); chips[i].checked = true; t.dataset.at = String(i); };
+    t.classList.add('is-live'); t.querySelector<HTMLElement>('.chips')!.hidden = false; t.addEventListener('change', (e) => show(Number((e.target as HTMLInputElement).value))); spots.forEach((s, i) => s.addEventListener('click', () => show(i))); }
+</script>

@@ -11,6 +11,20 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
+## Corrections to the California edition, December 28, 2026
+
+- Unit: 22 passed, one of them new: no employer or relative of the author is named.
+- Browser: 274 passed (Chromium 167, Firefox 54, WebKit 53). Two skipped: Safari does not tab to links by default, and the preview indexing rule, which passed on its own server.
+- One test counted the notes of every figure on the bridge page and now checks both figures, since the page has two.
+- Secrets: 0 problems in 518 files. Content: 82 articles, 0 errors.
+
+## Results, 28 December 2026 (California edition, 82 articles)
+
+- Unit: 21 passed. Browser: 268 passed (Chromium 165, Firefox 52, WebKit 51). Two skipped: Safari does not tab to links by default, and the preview indexing rule, which passed on its own server.
+- `tests/e2e/california.spec.ts` covers the nine maps, the nine explorable figures and the third dossier.
+- External links of the thirty articles and new figures: 157 of 172 answered on the first pass. Three dead addresses were replaced, six refuse automated visits, one timed out, and five were misread by the checker because their address contains a parenthesis.
+- Lighthouse, one run each, local build: performance 100 on the archive, bridge, bay and transit pages (mobile) and on the front page (desktop). The front page on mobile gave 63 on the first run, with 2.4 s of blocking, then 100 three times in a row. Accessibility and best practices 100 throughout.
+
 ## Results, 27 December 2026 (front page, maps and DEFCON, 52 articles)
 
 - Unit: 19 passed. Browser: 220 passed (Chromium 127, Firefox 47, WebKit 46), and one skipped by design in WebKit, where Safari does not tab to links by default. The preview indexing rule starts its own server and passed separately.

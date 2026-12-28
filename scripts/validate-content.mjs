@@ -36,7 +36,7 @@ for (const f of await fs.readdir(dir)) {
   if (!subjects[d.slug] && !d.cover && !d.photo) warnings.push(`${f}: no plate or photograph yet, using open ground`);
 }
 const home = JSON.parse(await fs.readFile('src/data/home.json', 'utf8'));
-for (const s of [home.lead, ...home.focus, ...home.country, ...home.infrastructure, ...home.field, ...home.profiles, ...home.progress]) if (!arts[s]) errors.push(`home.json: unknown article ${s}`);
+for (const s of [home.lead, home.core, home.quote, ...home.covers.map((c) => c.article), ...Object.values(home.sections).flatMap((x) => x.articles)]) if (!arts[s]) errors.push(`home.json: unknown article ${s}`);
 for (const f of await fs.readdir('src/content/dossiers')) { const d = YAML.parse(await fs.readFile(`src/content/dossiers/${f}`, 'utf8'));
   const kinds = Object.keys(d.kinds ?? {}); let prev = '';
   for (const x of d.entries ?? []) { if (!kinds.includes(x.kind)) errors.push(`${f}: unknown kind "${x.kind}" in "${x.title}"`); if (x.article && !arts[x.article]) errors.push(`${f}: unknown article ${x.article}`); if (x.article && !d.articles.includes(x.article)) errors.push(`${f}: ${x.article} is missing from articles`); if (x.date.slice(0, 7) < prev) errors.push(`${f}: "${x.title}" is out of order`); prev = x.date.slice(0, 7); }

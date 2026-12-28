@@ -240,5 +240,118 @@
         "August 7 to 9, at the Gilroy Rodeo Grounds."
       ]
     ]
-  }
+  },
+  "ames": {
+    "label": "Moffett Field and Ames",
+    "items": [
+      [
+        "1931",
+        "The Navy starts to build a base for airships on land bought by local subscription."
+      ],
+      [
+        "1935",
+        "The USS Macon is lost off Point Sur."
+      ],
+      [
+        "1939",
+        "A second national laboratory for aeronautics is founded next door."
+      ],
+      [
+        "1944",
+        "A wind tunnel large enough for a complete airplane begins work."
+      ],
+      [
+        "1958",
+        "The laboratory becomes part of the new NASA."
+      ],
+      [
+        "1972",
+        "Pioneer 10, managed from Ames, leaves for Jupiter."
+      ],
+      [
+        "1994",
+        "The Navy hands over the airfield to NASA."
+      ],
+      [
+        "2009",
+        "Kepler is launched to look for planets."
+      ],
+      [
+        "2014",
+        "A Google subsidiary leases the airfield and its hangars."
+      ],
+      [
+        "2026",
+        "The restored Hangar One is celebrated in March."
+      ]
+    ]
+  },
+  "worldcup": {
+    "label": "Six matches in Santa Clara",
+    "items": [
+      [
+        "June 13",
+        "Qatar 1, Switzerland 1."
+      ],
+      [
+        "June 16",
+        "Austria 3, Jordan 1."
+      ],
+      [
+        "June 19",
+        "Türkiye 0, Paraguay 1."
+      ],
+      [
+        "June 22",
+        "Algeria 2, Jordan 1."
+      ],
+      [
+        "June 25",
+        "Paraguay 0, Australia 0."
+      ],
+      [
+        "July 1",
+        "United States 2, Bosnia and Herzegovina 0, in the first knockout round."
+      ]
+    ]
+  },
+  "chinatown": {
+    "label": "A neighborhood and the law",
+    "items": [
+      [
+        "1850",
+        "The city welcomes its Chinese residents at a public ceremony."
+      ],
+      [
+        "1882",
+        "The Exclusion Act bars Chinese laborers and denies citizenship."
+      ],
+      [
+        "1898",
+        "The Supreme Court rules that Wong Kim Ark, born in San Francisco, is a citizen."
+      ],
+      [
+        "1906",
+        "Earthquake and fire. The neighborhood refuses to move and rebuilds."
+      ],
+      [
+        "1910",
+        "The immigration station opens on Angel Island. It closes in 1940."
+      ],
+      [
+        "1943",
+        "Exclusion is repealed, with a quota of 105 people a year."
+      ],
+      [
+        "1965",
+        "A new law ends quotas by national origin."
+      ],
+      [
+        "2005",
+        "New homes for the elderly open on the site of the International Hotel."
+      ]
+    ]
+  },
+  "spartan": {"label": "Three events, three medals", "items": [["April 4 and 5, 2026", "Woodward Reservoir, Oakdale, California. Dust, water and a round stone."], ["May 30 and 31, 2026", "Toro Park, near Salinas, California. Fog, hills and sandbags."], ["August 15, 2026", "Dillingham Ranch, Waialua, Oʻahu. The official races are canceled by a storm, and a shorter course replaces them."]]},
+  "bay": {"label": "How the Bay was filled, and stopped being filled", "items": [["About 10,000 years ago", "The ocean enters the Golden Gate."], ["1850s", "Mining debris begins to come down from the Sierra. Diking of the marshes follows."], ["1884", "A federal judge stops the mines from dumping in the rivers."], ["1959", "A government map shows what would be left of the Bay in 2020."], ["1961", "Three women in Berkeley start Save the Bay."], ["1965", "The state creates a commission that must approve any fill."], ["2003", "More than 15,000 acres of salt ponds pass into public hands."], ["December 2024", "The commission adopts common rules for the shoreline plans of all the cities."]]}
 }

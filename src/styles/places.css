@@ -30,3 +30,6 @@
 }
 @keyframes pulse { from { scale: 1; opacity: .8; } to { scale: 3.4; opacity: 0; } } @keyframes pulse-2 { from { scale: 1; opacity: .9; } to { scale: 3.8; opacity: 0; } }
 @media (max-width: 47.99rem) { .pl-usa [data-way='los-angeles'] text { translate: 0 16px; } }
+
+/* A light runs along the chosen line, from San Francisco outward */
+@media (prefers-reduced-motion: no-preference) { .way.on .way-glow { stroke-dasharray: .16 1; animation: way-run 2.4s linear infinite; opacity: .8; } @keyframes way-run { from { stroke-dashoffset: .16; } to { stroke-dashoffset: -1; } } }

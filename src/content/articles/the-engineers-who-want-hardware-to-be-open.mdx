@@ -1,0 +1,112 @@
+---
+title: "The Engineers Who Want Hardware to Be Open"
+slug: the-engineers-who-want-hardware-to-be-open
+description: "Fifteen years ago Facebook published the drawings of its servers. The Open Compute Project now fills a convention center in San José, and the drawings have changed the market."
+author: vincent-leguide
+datePublished: 2026-12-28T14:16:00Z
+eventDate: 2026-10-15
+eventStart: 2026-10-12
+eventLabel: "OCP Global Summit, October 12 to 15, 2026, San José, California"
+topic: infrastructure-energy
+secondaryTopics:
+  - emerging-technology
+  - entrepreneurship
+format: report
+tags:
+  - open compute project
+  - ocp
+  - servers
+  - data centers
+  - standards
+  - oem
+  - san jose
+  - meta
+status: published
+pullQuote: "Openness, in hardware, begins with the shape of a screw."
+sources:
+  - title: "2026 OCP Global Summit by the numbers"
+    publisher: "Open Compute Project"
+    url: https://www.opencompute.org/news/2026-ocp-global-summit-by-the-numbers/
+  - title: "Open Compute Project"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Open_Compute_Project
+  - title: "Rack and Power project"
+    publisher: "Open Compute Project"
+    url: https://www.opencompute.org/projects/rack-and-power
+  - title: "Hyperscale at the 2026 summit"
+    publisher: "Data Center Frontier"
+    url: https://www.datacenterfrontier.com/hyperscale
+  - title: "Engineering at Meta"
+    publisher: "Meta"
+    url: https://engineering.fb.com/
+photo: open-compute-server
+editorNote: "A documentary report on the Open Compute Project and its 2026 summit, from the organizers’ and participants’ publications. The author does not claim to have attended this edition. His view is that of someone who has worked with server makers and integrators."
+---
+
+In 2009 three people at Facebook were given a problem that no supplier could solve for them. The company was growing so fast that renting space in other people’s data centers was going to ruin it. They were to design a building of their own, and, while they were at it, everything inside.
+
+What they noticed first was what could be removed. The servers on the market came with a plastic front bearing a logo, which blocked the air. They had a video output that nobody would ever look at, a lid that took a minute to open, screws of four kinds. Each of these was defensible for a customer who bought ten machines. For one who would buy a hundred thousand it was absurd. The new server had no front, no paint, and could be taken apart almost without tools. The data center opened in Prineville, Oregon, and according to the company it used [38% less energy and cost 24% less](https://en.wikipedia.org/wiki/Open_Compute_Project) than what it had before.
+
+Up to here it is a story of good engineering. What they did next is less usual. On April 7, 2011, Facebook put the drawings on the Internet.
+
+## Why give it away
+
+There was generosity in this, and an interest. Facebook does not sell servers. It could gain nothing by keeping them secret, and it could gain a good deal if other people adopted them, since a part made for five customers costs less than a part made for one. It also hoped that they would improve it for free. Google, which had been building its own machines for years, regarded them as a competitive advantage and said nothing. Facebook was the latecomer, and publishing is an excellent strategy for latecomers.
+
+The [Open Compute Project](https://www.opencompute.org/) was set up as a foundation the same year, with members from outside, Intel, Rackspace and Goldman Sachs among the first. Microsoft joined in 2014 with designs of its own. Google itself came in 2016, bringing a rack that ran on 48 volts. By then the clan of those who shared was larger than any one of them.
+
+<Photo id="half-racks" />
+
+## The shape of a screw
+
+People who come from software have a clear idea of openness: the code is readable, and one may copy it and change it. In hardware it is more laborious. A drawing is not a machine. Between the two there are molds, a factory, and a supplier of sheet metal who has a minimum order.
+
+What can be opened is the way in which parts meet. Openness, in hardware, begins with the shape of a screw. If everyone agrees on the width of a tray, the position of a connector, the voltage of a bar and the pressure of a liquid, then a server from one maker will go in the rack of another. If they do not, “compatible” means that a technician will spend the day with an adapter.
+
+<Explore id="open-rack" />
+
+It is dull work and there is a lot of politics in it. Each company around the table has a product half finished that corresponds to one of the options. The committees are full of courteous engineers who defend three millimeters as if they were a province. I have a great respect for them. A standard is a peace treaty, and this one has lasted for fifteen years.
+
+<Pull>Openness, in hardware, begins with the shape of a screw.</Pull>
+
+## San José, October 2026
+
+The summit held in [San José](/san-jose-is-more-than-a-convention-center/) from October 12 to 15 shows what became of the three people of 2009. The organizers counted [15,000 participants](https://www.opencompute.org/news/2026-ocp-global-summit-by-the-numbers/), more than a third above the previous year, for 948 speakers in 578 sessions. Next year it moves to Moscone, in San Francisco, because the convention center of San José has become too small.
+
+Everything there revolved around the rack for artificial intelligence. A few years ago the unit of design was the server. Now it is a cabinet that weighs well over a ton and behaves as one computer, and the biggest names came to deposit their versions: NVIDIA with the designs of its Vera Rubin generation, AMD with a rack called Helios, built on a wide format that Meta had proposed. Microsoft showed a system in which the power supplies leave the rack altogether and move into a cabinet of their own next to it.
+
+Power was the other great subject. For decades the current delivered inside a rack was at 12 volts, and then 48. At a given power, the lower the voltage the greater the current, and the thicker the copper. With racks planned for several hundred kilowatts and then a megawatt, the copper would take the place of the computers. So the industry is preparing to distribute direct current at 800 volts, which is approximately what is found in an electric car, and for the same reason. It is a profound change. It touches the building, the safety rules, the training of electricians. If each large operator had chosen its own voltage and plug, the makers of components would have had to wait for a winner. The value of having a common table can be seen there better than in any speech.
+
+On the network side the participants published a first version of a specification for Ethernet inside the rack, and Meta presented switches and [fabrics](/the-cables-between-the-chips/) whose design it is contributing. It also described tents, or something like them: light structures that can be put up in a few months, to shelter machines without waiting for a building.
+
+## Who has gained
+
+The project had a visible victim and some discreet winners.
+
+The victim was the comfortable margin of the big server brands. When the largest customers know exactly what they want and can hand the drawing to anyone, the brand on the front is worth nothing, there being no front. The winners were companies in Taiwan which had always built machines for those brands, and which began to sell directly to the operators: Quanta, Wiwynn, Accton. Most people have never heard of them. A considerable share of what is called the cloud came out of their factories.
+
+In networks the change went deeper. A switch used to be bought with its software, from the same maker, like a telephone with its system. Facebook separated them. It published the hardware of its Wedge switch and wrote its own software. Today one can buy a bare switch from one supplier and an operating system from another, or take a free one. This broke a relation of dependence that had lasted for a quarter of a century.
+
+## And for the others?
+
+Here I must temper the enthusiasm, from the position of somebody who has worked with integrators and not with giants.
+
+Open designs were made by operators of enormous buildings, for enormous buildings. An open rack has its own width, its own power system, its own way of being delivered, whole, on a truck with a tail lift. A hospital or an engineering firm that needs four servers has a room with ordinary racks and ordinary plugs. For this customer the openness is theoretical. The part that would cost less by the thousand costs more by the dozen, if one can find anybody to sell it.
+
+There is also the question of who answers. With a brand you have a telephone number. With an open design made by one company, assembled by a second and running the software of a third, you have three, and each will courteously give you the number of the others. The integrator exists to be the one who does not. [That role](/when-a-software-company-needs-a-physical-machine/) becomes more important as hardware becomes more open, because somebody has to put his name on the whole.
+
+The benefits do come down, slowly. Modular server boards, whose processors can be changed without changing the rest, started among the giants and now appear in the catalogs of ordinary manufacturers. The same goes for common management software, for connectors that can be plugged in by feel, and for the liquid cooling couplings on which the entire industry is at present trying to agree.
+
+Then there is second life. When a large operator retires its machines after four or five years, they still work very well. European companies, some of them French and Dutch, have made a business of taking these open servers, testing them and selling them again, which is easier when the documents are public. As a way of [reducing the footprint of computing](/ai-energy-and-water-the-sustainability-challenge-nobody-talks-about/), I know of few that are so simple. Manufacturing accounts for a good part of a server’s total impact, and the best server in that respect is one that already exists.
+
+## A European question
+
+Europe talks a lot about technological sovereignty, generally in connection with software and law. Open hardware deserves a chapter of its own there. A continent that will not have its own NVIDIA in the next five years could at least know how to assemble, repair and modify the machines that it buys. Published specifications make this possible. They do not make it happen. For that you need factories, orders, and engineers who are sent to the committees with the time to stay there.
+
+That last point is the least costly and the most neglected. A standard is written by those who come to the meetings. The attendance at San José was very largely American and Taiwanese. European laboratories and firms take part, some of them very well, and in small numbers. If you do not come, you will receive the drawing when it is finished, with the screws already chosen.
+
+## How open?
+
+One should end with the difficulty. The rack is open, the tray is open, the plug and the pipe are open. In the middle sits an accelerator that is not open at all, made by a company that earns more than all the others in the room combined, and which contributes the designs of the cabinet with evident pleasure. It is quite rational. The more easily everyone can build the box, the more boxes there will be to put the chip in.
+
+This is how openness usually works. It advances up to the point where somebody makes his living, and there it stops and becomes courteous. The three engineers of 2009 did not abolish that point. They moved it, a long way, by giving away something that everybody else was hiding, and they started with the plastic front.

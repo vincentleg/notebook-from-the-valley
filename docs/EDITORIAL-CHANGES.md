@@ -108,3 +108,28 @@ Submissions, scores and deliberations of the CES and Globee awards appear nowher
 | Companies | Eleven organizations, each with an open question. Company figures are attributed |
 | Critics | The protest of October 6, autonomous weapons, and the dispute between the Pentagon and Anthropic. The two court rulings are both given |
 | Links | Seven articles linked from the report. Six link back, with dated updates where the article is older |
+
+## California edition (thirty articles, awaiting validation)
+
+| Point | Decision |
+|---|---|
+| Presence | Attended, invited, admitted and documentary subjects are told apart in the text and in a closing note. See `CHRONOLOGY.md` |
+| Memories | Nothing is told as lived unless the author said so. No scene, remark or encounter was invented |
+| Employers | No employer, past or present, is named in the new articles |
+| Topics | Two added, California and Science & Research. The other subjects suggested were covered by existing topics |
+| Dossiers | "The ground under Silicon Valley" added. "The systems beneath AI" goes from six to eleven articles. Six entries added to the chronology |
+| Front page | One new section, California. The November section keeps three stories; Prometheus is reached through the chronology |
+| Existing articles | Text unchanged. Links added in four: Sixteen months, CORE, Hawaiʻi and Gilroy |
+
+## California edition, author's corrections of December 28, 2026
+
+| Point | Decision |
+|---|---|
+| HumanX | Rewritten as a report by someone who attended. Statements by speakers come from published accounts, all linked |
+| AI Talks | Two talks in 2025, one hosted by Qlay in San Francisco, one in Palo Alto. No title and no words of the talks are given |
+| Spartan | Rewritten as the story of three events, with a new title and the same address |
+| @Scale | The article keeps the Santa Clara program as its subject and says that the author attended another edition |
+| OCP and AI Infra Summit | Unchanged status: documentary |
+| Three long articles | The Bay, the bridge and the AI factory extended, with two new drawings to explore, a sizing table that recalculates, five charts and a timeline |
+| Personal essays | Light edits in six, mostly cuts of general remarks |
+| Dates | Story dates added or corrected. The publication date is the real one for all thirty |

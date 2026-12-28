@@ -21,5 +21,7 @@
 [data-topic='national-security'] { --t-ink: #4A5A2C; --t-tint: #DDE2C8; --t-deep: #27310F; --t-text: #3F4D25; }
 [data-topic='american-culture'] { --t-ink: #A02A52; --t-tint: #F1D3DB; --t-deep: #561128; --t-text: #8A2045; }
 [data-topic='personal-field-notes'] { --t-ink: #6F5410; --t-tint: #EDE2BE; --t-deep: #3C2D06; --t-text: #5E460C; }
+[data-topic='science-research'] { --t-ink: #3F4F5E; --t-tint: #D9E0E5; --t-deep: #1C262F; --t-text: #33414E; }
+[data-topic='california'] { --t-ink: #A65F00; --t-tint: #F8DFA8; --t-deep: #4F2C00; --t-text: #7D4700; }
 @font-face { font-family: 'Literata Fallback'; src: local('Georgia'); size-adjust: 99%; ascent-override: 116%; descent-override: 31%; line-gap-override: 0%; }
 @font-face { font-family: 'Overpass Fallback'; src: local('Arial'); size-adjust: 97%; ascent-override: 91%; descent-override: 39%; line-gap-override: 0%; }

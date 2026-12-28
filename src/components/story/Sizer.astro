@@ -1,0 +1,15 @@
+---
+// From a number of racks to a number of homes. Site power counts 1.2 watts drawn for each watt of computing; an average American home uses about 10,500 kWh a year.
+const D = [{ kw: 10, n: 'Ordinary servers' }, { kw: 40, n: 'Accelerators in air' }, { kw: 130, n: 'Liquid-cooled rack' }, { kw: 600, n: 'Announced next' }], RACKS = 500, PUE = 1.2, HOME = 10500;
+const f = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 1 : 0 }), calc = (r: number, kw: number) => { const site = (r * kw * PUE) / 1000; return { site, homes: Math.round((site * 8.76e6) / HOME / 100) * 100 }; };
+---
+<figure class="fabric sizer wide" data-r>
+  <p class="c-title"><strong>How big is it, in megawatts</strong> <span>Same number of racks, four generations of machines</span></p>
+  <p class="sz-in" hidden><label for="sz-racks">Number of racks</label> <input id="sz-racks" type="range" min="50" max="2000" step="50" value={RACKS} /> <output for="sz-racks">{RACKS}</output></p>
+  <table><thead><tr><th scope="col">Type of rack</th><th scope="col">Power per rack</th><th scope="col">The site draws</th><th scope="col">As many homes as</th></tr></thead><tbody>{D.map((d) => { const c = calc(RACKS, d.kw); return <tr data-kw={d.kw}><th scope="row">{d.n}</th><td>{d.kw} kW</td><td>{f(c.site)} MW</td><td>{f(c.homes)}</td></tr>; })}</tbody></table>
+  <figcaption>Calculated for this article, with 500 racks unless you move the slider. Rounded values per rack; 1.2 watts drawn for each watt of computing; 10,500 kilowatt-hours a year for an average American home, after the <a href="https://www.eia.gov/tools/faqs/faq.php?id=97">U.S. Energy Information Administration</a>.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.sizer')) { const i = t.querySelector<HTMLInputElement>('input')!, o = t.querySelector('output')!, f = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 1 : 0 });
+    t.querySelector<HTMLElement>('.sz-in')!.hidden = false; i.addEventListener('input', () => { const r = Number(i.value); o.textContent = f(r); for (const row of t.querySelectorAll<HTMLElement>('tbody tr')) { const site = (r * Number(row.dataset.kw) * 1.2) / 1000; row.children[2].textContent = `${f(site)} MW`; row.children[3].textContent = f(Math.round((site * 8.76e6) / 10500 / 100) * 100); } }); }
+</script>

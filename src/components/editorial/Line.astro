@@ -1,0 +1,8 @@
+---
+// A story carried by its headline alone, for the lists that sit beside the photographs.
+import When from './When.astro';
+import { url, nb, minutes, FORMATS, type Article } from '@/lib/content';
+interface Props { article: Article }
+const { article: a } = Astro.props;
+---
+<article data-topic={a.data.topic.id}><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="meta"><span class="ink">{FORMATS[a.data.format]}</span> <When article={a} /> <span>{minutes(a)} min</span></p></article>

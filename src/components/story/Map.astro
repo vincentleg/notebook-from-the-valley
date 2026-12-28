@@ -1,0 +1,57 @@
+---
+// A map from src/data/maps.json, drawn at build time from src/data/geo.json. Places are listed in full under the drawing; the script only adds the filter and the pairing.
+import geo from '@/data/geo.json';
+import maps from '@/data/maps.json';
+interface Place { name: string; at: number[]; layer?: string; note?: string; side?: string; dy?: number; dx?: number; quiet?: boolean }
+interface Line { rail?: keyof typeof geo.rail; at?: number[][]; layer?: string; look: string; curve?: number }
+interface M { title: string; sub: string; alt: string; box: number[]; world?: boolean; layers?: Record<string, string>; lines?: Line[]; words?: { t: string; at: number[]; turn?: number }[]; places: Place[]; caption: string; source: string; url: string }
+interface Props { id: keyof typeof maps }
+const { id } = Astro.props, m = (maps as unknown as Record<string, M>)[id], [w, s, e, n] = m.box, W = 1000, k = m.world ? 1 : Math.cos((((s + n) / 2) * Math.PI) / 180), H = Math.round((W * (n - s)) / ((e - w) * k));
+// The Pacific is drawn from Asia to America, so longitudes west of Greenwich are carried past 180.
+const lon = (x: number) => (m.world && x < 0 ? x + 360 : x), px = ([x, y]: number[]) => [((lon(x) - w) / (e - w)) * W, ((n - y) / (n - s)) * H], f = (v: number) => Math.round(v * 10) / 10;
+const clip = (ring: number[][]) => { let p = ring; for (const [ax, lim, g] of [[0, -40, 1], [0, W + 40, -1], [1, -40, 1], [1, H + 40, -1]]) { const out: number[][] = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ia = g * (a[ax] - lim) >= 0, ib = g * (b[ax] - lim) >= 0; if (ia) out.push(a); if (ia !== ib) { const t = (lim - a[ax]) / (b[ax] - a[ax]); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } } p = out; if (!p.length) return p; } return p; };
+const rough = (p: number[][]) => p.filter((a, i) => !i || i === p.length - 1 || Math.hypot(a[0] - p[i - 1][0], a[1] - p[i - 1][1]) > 1.2);
+// On the Pacific map every ring is drawn twice, once as it is and once a full turn to the east; the frame keeps the part it needs.
+const flat = ([x, y]: number[], o: number) => [((x + o - w) / (e - w)) * W, ((n - y) / (n - s)) * H];
+const d = (m.world ? [0, 360] : [0]).flatMap((o) => (m.world ? geo.world : geo.land).map((r) => clip((r as number[][]).map((q) => flat(q, o))))).filter((r) => r.length > 2).map((r) => rough(r).map((p, i) => `${i ? 'L' : 'M'}${f(p[0])} ${f(p[1])}`).join('') + 'Z').join('');
+const path = (l: Line) => { const p = (l.rail ? geo.rail[l.rail] as number[][] : l.at!).map(px); if (l.curve) { const [a, b] = [p[0], p.at(-1)!]; return `M${f(a[0])} ${f(a[1])}Q${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2 - l.curve)} ${f(b[0])} ${f(b[1])}`; } return p.map((q, i) => `${i ? 'L' : 'M'}${f(q[0])} ${f(q[1])}`).join(''); };
+const listed = m.places.filter((p) => p.note), num = (p: Place) => listed.indexOf(p) + 1, layers = Object.entries(m.layers ?? {});
+---
+<figure class:list={['atlas wide', m.world && 'is-world']} data-r>
+  <p class="c-title"><strong>{m.title}</strong> <span>{m.sub}</span></p>
+  {layers.length > 1 && <fieldset class="chips" hidden><legend class="vh">Show on the map</legend><label><input type="radio" name={`map-${id}`} value="" checked /><span>Everything</span></label>{layers.map(([v, t]) => <label><input type="radio" name={`map-${id}`} value={v} /><span>{t}</span></label>)}</fieldset>}
+  <div class="at-in">
+    <div class="at-stage"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={m.alt}>
+      <rect class="at-sea" width={W} height={H} />
+      {[30, 19, 9].map((q) => <path class="at-depth" stroke-width={q} d={d} />)}<path class="at-coast" d={d} /><path class="at-land" d={d} />
+      {(m.words ?? []).map((t) => { const [x, y] = px(t.at); return <text class="at-word" transform={`translate(${f(x)} ${f(y)}) rotate(${t.turn ?? 0})`} text-anchor="middle">{t.t}</text>; })}
+      {(m.lines ?? []).map((l) => <path class={`at-line is-${l.look}`} data-layer={l.layer} d={path(l)} />)}
+      {m.places.map((p) => { const [x, y] = px(p.at), g = p.side ?? 'r', ax = g === 'l' ? -1 : g === 'm' ? 0 : 1; return <g class:list={['at-spot', p.quiet && 'is-quiet']} data-layer={p.layer} data-n={p.note ? num(p) : undefined}><circle cx={f(x)} cy={f(y)} r={p.note ? 17 : 7} />{p.note && <text class="at-n" x={f(x)} y={f(y) + 7.5} text-anchor="middle">{num(p)}</text>}<text class="at-name" x={f(x) + ax * (p.note ? 25 : 14) + (p.dx ?? 0)} y={f(y) + 8 + (p.dy ?? 0)} text-anchor={g === 'l' ? 'end' : g === 'm' ? 'middle' : 'start'}>{p.name}</text></g>; })}
+    </svg><p class="at-tip" aria-hidden="true" hidden></p><button type="button" class="at-out" hidden>Whole map</button></div>
+    <ol class="at-notes">{listed.map((p) => <li data-layer={p.layer}><b>{p.name}</b> {p.note}</li>)}</ol>
+  </div>
+  <figcaption>{m.caption} <a href={m.url}>{m.source}</a>.</figcaption>
+</figure>
+<script>
+  // Added to a map that is already complete: a filter, the pairing of each point with its note, a note beside the pointer, and a closer look at one place.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const t of document.querySelectorAll<HTMLElement>('.atlas')) {
+    const all = [...t.querySelectorAll<HTMLElement | SVGElement>('[data-layer]')], notes = [...t.querySelectorAll<HTMLElement>('.at-notes li')], chips = t.querySelector<HTMLElement>('.chips');
+    if (chips) { chips.hidden = false; chips.addEventListener('change', (e) => { const v = (e.target as HTMLInputElement).value; all.forEach((x) => x.classList.toggle('off', !!v && x.dataset.layer !== v)); }); }
+    const svg = t.querySelector<SVGSVGElement>('.at-stage svg')!, tip = t.querySelector<HTMLElement>('.at-tip')!, out = t.querySelector<HTMLButtonElement>('.at-out')!, W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height;
+    let box = [0, 0, W, H], run = 0;
+    const go = (to: number[]) => { cancelAnimationFrame(run); const from = box, t0 = performance.now(), ms = calm.matches ? 0 : 650, step = (now: number) => { const k = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - (1 - k) ** 3; box = from.map((v, i) => v + (to[i] - v) * e); svg.setAttribute('viewBox', box.map((v) => v.toFixed(1)).join(' ')); if (k < 1) run = requestAnimationFrame(step); }; run = requestAnimationFrame(step); };
+    const whole = () => { go([0, 0, W, H]); out.hidden = true; notes.forEach((n) => n.querySelector('button')?.setAttribute('aria-pressed', 'false')); };
+    out.addEventListener('click', whole);
+    for (const s of t.querySelectorAll<SVGElement>('.at-spot[data-n]')) {
+      const li = notes[Number(s.dataset.n) - 1], c = s.querySelector('circle')!, name = li.querySelector('b')!, b = document.createElement('button');
+      b.type = 'button'; b.className = 'at-go'; b.setAttribute('aria-pressed', 'false'); b.title = 'Look closer on the map'; b.append(...name.childNodes); name.append(b);
+      const on = (v: boolean) => { s.classList.toggle('on', v); li.classList.toggle('on', v); };
+      const near = () => { const again = b.getAttribute('aria-pressed') === 'true'; whole(); if (again) return; const x = Number(c.getAttribute('cx')), y = Number(c.getAttribute('cy')), w = W / 2.1, h = H / 2.1; go([Math.max(0, Math.min(W - w, x - w / 2)), Math.max(0, Math.min(H - h, y - h / 2)), w, h]); b.setAttribute('aria-pressed', 'true'); out.hidden = false; };
+      b.addEventListener('click', () => { near(); if (svg.getBoundingClientRect().bottom < 120) svg.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }); s.addEventListener('click', near); b.addEventListener('focus', () => on(true)); b.addEventListener('blur', () => on(false));
+      for (const x of [s, li]) { x.addEventListener('pointerenter', () => on(true)); x.addEventListener('pointerleave', () => on(false)); }
+      s.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType !== 'mouse') return; tip.textContent = li.textContent; tip.hidden = false; const r = c.getBoundingClientRect(), p = svg.parentElement!.getBoundingClientRect(), x = r.left + r.width / 2 - p.left; tip.classList.toggle('is-below', r.top - p.top < 150); tip.style.left = `${Math.max(150, Math.min(p.width - 150, x))}px`; tip.style.top = `${r.top - p.top + (r.top - p.top < 150 ? r.height + 12 : -12)}px`; });
+      s.addEventListener('pointerleave', () => { tip.hidden = true; });
+    }
+  }
+</script>

@@ -5,8 +5,8 @@ import { published, url, SITE_NAME } from '@/lib/content';
 const all = await published(), topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 const rows = topics.map((t) => ({ t, list: all.filter((a) => a.data.topic.id === t.id) }));
 ---
-<Base title={`Topics | ${SITE_NAME}`} description="The ten subjects of Notebook from the Valley, from artificial intelligence and infrastructure to space, geopolitics and American culture.">
-  <div class="wrap"><header class="page-head"><h1>Topics</h1><p>Ten ways into the same question: what holds up the things everyone is looking at?</p></header>
+<Base title={`Topics | ${SITE_NAME}`} description="The twelve subjects of Notebook from the Valley, from artificial intelligence and infrastructure to science, space, geopolitics and California.">
+  <div class="wrap"><header class="page-head"><h1>Topics</h1><p>Twelve ways into the same question: what holds up the things everyone is looking at?</p></header>
     <ul class="t-index">{rows.map(({ t, list }) => <li data-topic={t.id}><h2><a href={`/topics/${t.id}/`}>{t.data.title}</a></h2><p>{t.data.description}</p>{list[0] && <p class="t-last"><small>{list.length} {list.length === 1 ? 'article' : 'articles'}. Latest:</small> <a href={url(list[0])}>{list[0].data.title}</a></p>}</li>)}</ul>
   </div>
 </Base>

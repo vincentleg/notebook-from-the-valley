@@ -122,3 +122,16 @@ Invented figures are always announced as such in the caption.
 | `OnRecord` | Announcements before, at and after the conference |
 
 Their text is in `src/data/defcon.json`. Without JavaScript every note is shown.
+
+## California edition
+
+Six components, styled in `src/styles/california.css`. Each is complete without JavaScript and still under reduced motion.
+
+| Component | Data | Use |
+|---|---|---|
+| `<Map id>` | `maps.json`, `geo.json` | Nine local maps with numbered places and layers. Shoreline built by `scripts/maps/california.mjs` |
+| `<Explore id>` | `explore.json`, `src/figures/*.svg` | Nine drawings with numbered parts, by mouse or arrow keys |
+| `<PhotoLine id>` | `photolines.json` | Timelines carrying period photographs |
+| `<Sides id>` | `sides.json` | Two columns of facts, without a winner |
+| `<Scale id>` | `scales.json` | Lengths drawn to one scale |
+| `<Fabric />` | none | Switch ports against cluster size, computed in the page |

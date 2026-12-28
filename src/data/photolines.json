@@ -1,0 +1,182 @@
+{
+ "silicon": {
+  "label": "Seventy years to a nickname",
+  "items": [
+   {
+    "d": "1891",
+    "h": "A university in the orchards",
+    "t": "Stanford opens on a horse farm, among orchards and wheat.",
+    "photo": "prune-orchard"
+   },
+   {
+    "d": "1909",
+    "h": "Radio",
+    "t": "Federal Telegraph is founded in Palo Alto. Within a few years Lee de Forest is making vacuum tubes amplify there."
+   },
+   {
+    "d": "1939",
+    "h": "A garage",
+    "t": "Hewlett and Packard set up their partnership in Palo Alto, encouraged by their professor, Frederick Terman.",
+    "photo": "hp-garage"
+   },
+   {
+    "d": "1951",
+    "h": "A lease",
+    "t": "Stanford, which may not sell its land, opens an industrial park and rents to electronics companies."
+   },
+   {
+    "d": "1956",
+    "h": "Silicon",
+    "t": "William Shockley opens his laboratory in Mountain View and receives the Nobel Prize the same year.",
+    "photo": "shockley"
+   },
+   {
+    "d": "1957",
+    "h": "The departure",
+    "t": "Eight of his engineers leave and found Fairchild Semiconductor.",
+    "photo": "fairchild-building"
+   },
+   {
+    "d": "1968",
+    "h": "Intel",
+    "t": "Robert Noyce and Gordon Moore leave in their turn. Others already have, and many more will."
+   },
+   {
+    "d": "1971",
+    "h": "A headline",
+    "t": "Don Hoefler publishes “Silicon Valley, USA” in Electronic News. In November Intel puts a microprocessor on sale."
+   },
+   {
+    "d": "1972",
+    "h": "The money moves in",
+    "t": "Kleiner Perkins and Sequoia are founded within months of each other."
+   }
+  ]
+ },
+ "computers": {
+  "label": "Machines with a weight",
+  "items": [
+   {
+    "d": "1956",
+    "h": "IBM RAMAC",
+    "t": "Fifty disks, two feet across, made in San José. Five million characters in more than a ton.",
+    "photo": "ramac"
+   },
+   {
+    "d": "1959",
+    "h": "IBM 1401",
+    "t": "A business computer for rent at about $2,500 a month. More than ten thousand were installed.",
+    "photo": "ibm-1401"
+   },
+   {
+    "d": "1964",
+    "h": "System/360",
+    "t": "One family of machines able to run the same programs, from small to large.",
+    "photo": "ibm-360"
+   },
+   {
+    "d": "1971",
+    "h": "Intel 4004",
+    "t": "A processor on one chip, first made for a Japanese calculator. The machine begins to disappear into its case."
+   },
+   {
+    "d": "1976",
+    "h": "Cray-1",
+    "t": "The fastest computer of its day, with a padded bench around it that hid the power supplies.",
+    "photo": "cray-1"
+   },
+   {
+    "d": "1985",
+    "h": "Cray-2",
+    "t": "Its circuits sat in a clear liquid that carried the heat away.",
+    "photo": "cray-2"
+   },
+   {
+    "d": "2022",
+    "h": "Frontier",
+    "t": "Seventy-four cabinets in Tennessee, and the first machine recognized above a billion billion operations a second.",
+    "photo": "frontier"
+   }
+  ]
+ },
+ "bridge": {
+  "label": "How the bridge was made",
+  "items": [
+   {
+    "d": "1923",
+    "h": "A law",
+    "t": "California allows the counties to form a district, borrow, build and charge tolls. Lawsuits follow for years."
+   },
+   {
+    "d": "1930",
+    "h": "A vote",
+    "t": "In November, one year into the Depression, voters accept bonds for $35 million, with their homes and farms as security."
+   },
+   {
+    "d": "January 1933",
+    "h": "Work begins",
+    "t": "The northern pier rises quickly. The southern one stands in open ocean, and storms and a stray ship destroy the trestle leading to it.",
+    "photo": "golden-gate-1933"
+   },
+   {
+    "d": "1934 and 1935",
+    "h": "Towers",
+    "t": "Steel cells, riveted together from inside by men who learn the plan by getting lost in it.",
+    "photo": "bridge-1934"
+   },
+   {
+    "d": "1935 and 1936",
+    "h": "Cables",
+    "t": "The wire is spun across the strait in a little over six months.",
+    "photo": "bridge-cable"
+   },
+   {
+    "d": "February 17, 1937",
+    "h": "The net tears",
+    "t": "A platform falls through the safety net that had saved nineteen men. Ten die."
+   },
+   {
+    "d": "May 1937",
+    "h": "Open",
+    "t": "On May 27 the bridge belongs to people on foot. Cars follow the next day."
+   }
+  ]
+ },
+ "richmond": {
+  "label": "Five years in Richmond",
+  "items": [
+   {
+    "d": "December 1940",
+    "h": "Mud",
+    "t": "Work begins on the first yard, for a British order."
+   },
+   {
+    "d": "November 1942",
+    "h": "Four days",
+    "t": "The Robert E. Peary is launched 4 days, 15 hours and 29 minutes after her keel was laid."
+   },
+   {
+    "d": "1943",
+    "h": "A ship with a name",
+    "t": "The George Washington Carver is launched at Yard No. 1, one of a small number of Liberty ships named after Black Americans.",
+    "photo": "carver-launch"
+   },
+   {
+    "d": "1944",
+    "h": "A city",
+    "t": "About ninety thousand people work in the four yards.",
+    "photo": "shipyard-1944"
+   },
+   {
+    "d": "1945",
+    "h": "Silence",
+    "t": "The last ship is delivered. The yards close."
+   },
+   {
+    "d": "2000",
+    "h": "A park",
+    "t": "Congress creates the Rosie the Riveter/World War II Home Front National Historical Park."
+   }
+  ]
+ }
+}

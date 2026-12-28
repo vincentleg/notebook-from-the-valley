@@ -1,0 +1,121 @@
+---
+title: "The Cables Between the Chips"
+slug: the-cables-between-the-chips
+description: "A cluster of a hundred thousand processors spends much of its time waiting for messages. A visit, on paper, to the network that decides how fast AI really is."
+author: vincent-leguide
+datePublished: 2026-12-28T14:15:00Z
+eventDate: 2026-08-25
+eventLabel: "Networking @Scale, August 25, 2026, Santa Clara, California"
+later:
+  - October 12
+topic: infrastructure-energy
+secondaryTopics:
+  - artificial-intelligence
+  - science-research
+format: analysis
+tags:
+  - networking
+  - data centers
+  - gpu
+  - ethernet
+  - infiniband
+  - optics
+  - meta
+status: published
+pullQuote: "A model is trained at the speed of its slowest message."
+sources:
+  - title: "Networking @Scale 2026"
+    publisher: "@Scale"
+    url: https://atscaleconference.com/events/networking-2026/
+  - title: "Engineering at Meta, networking"
+    publisher: "Meta"
+    url: https://engineering.fb.com/category/networking-traffic/
+  - title: "InfiniBand"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/InfiniBand
+  - title: "Remote direct memory access"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Remote_direct_memory_access
+  - title: "2026 OCP Global Summit by the numbers"
+    publisher: "Open Compute Project"
+    url: https://www.opencompute.org/news/2026-ocp-global-summit-by-the-numbers/
+  - title: "Fat tree"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Fat_tree
+photo: network-rack
+editorNote: "The author attended an @Scale event at Meta’s headquarters in Menlo Park. It was a different edition from Networking @Scale 2026, held in Santa Clara, whose public program is the occasion for this article and which he does not describe as a witness. The article explains the subject from the organizers’ and companies’ own publications. Announcements made elsewhere are identified as such."
+---
+
+In one billionth of a second light travels about thirty centimeters in empty space, and only about twenty in a glass fiber. It is a distance that you can show with your hands. In the same billionth of a second a modern accelerator has completed several operations, on thousands of numbers at a time, and is ready for the next.
+
+Take a large hall. From one end to the other and back there may be two hundred meters of fiber, or a microsecond. To us it is nothing. To the processor it is an afternoon.
+
+The networks of artificial intelligence are built around this disproportion. On August 25, 2026, engineers who spend their lives in it met at the Santa Clara Convention Center for [Networking @Scale](https://atscaleconference.com/events/networking-2026/), a one-day conference started by Meta, in which large operators explain to one another what broke. The theme of that year was finding faults across the entire stack.
+
+I know the family from another of its gatherings. The @Scale series has several editions, on data, on products, on reliability, on networks, and I attended one of them at Meta’s own headquarters in Menlo Park. Networking is the edition that comes closest to my trade, and I have read its program as one reads the menu of a restaurant where one has eaten well at another table. What follows comes from what the speakers and their companies have published.
+
+## Why the chips have to talk
+
+A large model does not fit in one processor. It does not fit in eight. To train it, the work is cut up, and there are several ways to cut: by data, each group of processors reading different texts; by layers, one group passing its results to the next as on an assembly line; inside the layers, the same multiplication shared among several chips.
+
+All of them have the same consequence. After a fraction of a second of calculation everyone must exchange results and agree on a common version before going further. Engineers call these operations collectives, and the most common, the all-reduce, resembles a meeting in which each person gives a number and everybody has to leave with the total. Nobody can go back to work before the end of the meeting.
+
+It follows that the average speed of the network is of little interest. If 99,999 messages arrive on time and one is late, a hundred thousand processors wait for that one. A model is trained at the speed of its slowest message.
+
+<Pull>A model is trained at the speed of its slowest message.</Pull>
+
+This is what separates such a network from the Internet. The Internet is made for millions of independent conversations. If your page takes a tenth of a second longer, your neighbor knows nothing of it. In a training cluster the conversations all start at the same instant, all are enormous, and all depend on one another. It is as if everyone in a city left home at exactly 8:00 in the same truck.
+
+## Three distances
+
+The word “network” covers three quite different things, which follow distance.
+
+**Within a rack**, processors are joined by links so fast that the software may treat several dozen of them almost as one. NVIDIA calls its version NVLink. An industry group works on an open equivalent, named UALink, and another on Ethernet for this purpose. These links are made of copper, thousands of short cables, because at a meter or two copper is cheap, reliable and uses hardly any power.
+
+**Within a building**, or a group of them, comes the network proper, with its switches and fiber. In the trade it is said that the first kind scales up and the second scales out.
+
+**Between buildings**, sometimes hundreds of kilometers apart, the problem changes again. No single site has enough electricity, so the operators try to train one model in several places. There the delay counts in milliseconds and one must reorganize the calculation itself so that it consults the far end as seldom as possible.
+
+<Chart id="fiber" />
+
+Copper is losing ground on the second distance. The faster the signal, the sooner it dies in the metal. At current speeds, two or three meters are about the limit for a simple cable. Beyond that one converts to light, and each conversion takes a small laser, electronics, and power. A module at the end of a fiber uses fifteen to thirty watts, and a large cluster has hundreds of thousands of them. They also fail, more often than anything else in the room. Much of the present research consists of moving the optics closer to the switch chip, or onto the same package, to save those last few centimeters of copper, which have become the most expensive in the building.
+
+## How many can one switch serve?
+
+The switch is the crossroads. Its quality is measured by its total capacity, and by the number of ports among which that capacity is divided. With many ports, one needs fewer levels.
+
+<Fabric />
+
+The figure rewards a minute of play. The classic arrangement is called a fat tree. Its first level connects the machines, the second connects the first, and so on. With switches of *k* ports two levels can serve *k*²/2 machines at full speed, and three levels *k*³/4. When you double the number of ports, two levels serve four times as many. A level less means fewer switches, fewer lasers, less electricity, and one less place where a message can wait.
+
+This explains why operators do strange things with cables. If a port of 800 gigabits is divided into eight of 100, a machine can be connected to eight separate, parallel networks. Each of these is flatter. At the [OCP summit in San José](/the-engineers-who-want-hardware-to-be-open/) on October 12, seven weeks after the Santa Clara conference, Meta described [a design of this kind](https://engineering.fb.com/category/networking-traffic/), with switches of 102.4 terabits a second and one level removed. Microsoft and OpenAI, at the same time, spoke of more than a hundred thousand processors on two levels. A few years ago it would have taken three or four.
+
+## The family quarrel
+
+For a long time high-performance computing had its own network, [InfiniBand](https://en.wikipedia.org/wiki/InfiniBand), designed at the end of the 1990s. It has an excellent habit: a sender may transmit only if the receiver has announced that there is room. Nothing is dropped. Its main supplier was an Israeli company, Mellanox, which NVIDIA bought in 2020 for about seven billion dollars, in what must be one of the best purchases of the decade.
+
+Ethernet, the network of offices and of the Internet, was brought up differently. It sends, and if there is a jam it throws packets away and starts again. This is robust and cheap, and everyone makes it. For a web page it is perfect. For an all-reduce, a lost packet is the late truck for which a hundred thousand people wait.
+
+Nevertheless Ethernet is winning ground, by learning. A technique named RDMA, borrowed from InfiniBand, lets a machine [write directly into the memory of another](https://en.wikipedia.org/wiki/Remote_direct_memory_access) without bothering either processor. Congestion signals tell senders to slow down before the jam. An industry consortium has written a version of the protocol for these uses. The very large operators prefer it, since they can buy from several suppliers, and they already have thousands of people who know how it behaves on a bad day.
+
+The Santa Clara program showed how far this has gone. OpenAI presented work on spreading each transfer over many paths at once. Traditional networks assign a conversation to one road, so that packets arrive in order, and when two large conversations are put on the same road both suffer while others stay empty. If packets can be scattered over a hundred roads and put back in order on arrival, the jam disappears, and when a link breaks the traffic goes round it before anyone has been called. Meta described its own variant of RDMA and gave the interface card a larger role. An article published by its engineers the day before the conference put the idea in one line: “The fabric sees packets, but the NIC sees intent.”
+
+The network card, for twenty years the least glamorous component of a server, has become one of the places where the design is decided.
+
+## Looking for the bad cable
+
+What I liked in this program was the time given to failure. A cluster with a hundred thousand accelerators has several hundred thousand links. If each is so good that it fails once in ten years, there are still about a hundred failures a day.
+
+The clean ones are no problem. A link goes out, an alarm goes on. The difficult ones are those that go on working badly: a connector with a speck of dust on it, a laser growing old, a fiber bent slightly too much behind a door. The link transmits, makes mistakes, corrects them, and loses a few microseconds. No indicator is red. The training simply goes three percent slower than it did last week and nobody can say why.
+
+At that point the fault may be in the model’s code, the library, the driver, the card, the cable, the switch, or a room that is too warm. Each belongs to a team that can show that its own part is fine. Debugging “across the full stack” means first of all persuading these teams to look at the same clock. I recognize this from smaller installations. The cause is often something you can hold between two fingers, and the search for it takes three days and eleven people.
+
+Hence some very material habits. Fibers are cleaned before being plugged in, each time, even when they come out of the bag. Links are tested one by one under load before the machine is handed over. Spare modules are kept in the hall by the hundred. The most advanced computers in the world depend on somebody with a lint-free wipe.
+
+## The physical limit, again
+
+It is tempting to believe that all this will be settled by faster links. Bandwidth does grow, doubling about every two or three years. Delay does not. No product will make light go faster in glass, though there are now fibers with a hollow core, in which it travels through air and gains about a third. They are being installed between some data centers, for exactly that reason.
+
+So the size of a computer has a natural limit, set by how long its parts can afford to wait for one another. This is why racks become so dense, and [so hot](/what-an-immersion-tank-taught-me-about-ai/), although spreading them out would make the cooling far easier. Every meter saved is five nanoseconds. The architects of the next clusters draw buildings on several floors, like nineteenth-century factories, in which machines were stacked around a driving shaft because the power could not be carried far. We have the same constraint, and what has to be carried is the answer.
+
+When people ask how many processors a company has, they expect the number to mean something. It is like counting the musicians. What you will hear depends on how well they listen to one another, and that part is made of glass, dust caps and patience.

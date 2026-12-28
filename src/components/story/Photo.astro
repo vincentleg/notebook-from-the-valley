@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { photo } from '@/lib/photos';
-interface Props { id: string }
-const p = photo(Astro.props.id);
+interface Props { id: string; full?: boolean }
+const { id, full } = Astro.props, p = photo(id);
 ---
-<figure class="photo"><div class="photo-in" data-r><Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 60rem) 56rem, 100vw" loading="lazy" /></div><figcaption>{p.caption} <span class="credit">{p.kind}: <a href={p.source}>{p.credit}</a>, {p.licence}</span></figcaption></figure>
+<figure class:list={['photo', full && 'is-full']}><div class="photo-in" data-r><Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} sizes={full ? '100vw' : '(min-width: 60rem) 56rem, 100vw'} loading="lazy" /></div><figcaption>{p.caption} <span class="credit">{p.kind}: <a href={p.source}>{p.credit}</a>, {p.licence}</span></figcaption></figure>

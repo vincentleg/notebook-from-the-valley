@@ -1,0 +1,7 @@
+---
+// The date of a story. A day or a month is a time element; a span of years is plain text, because no machine-readable value would be true.
+import { storyShort, storyLong, isoDay, type Article } from '@/lib/content';
+interface Props { article: Article; long?: boolean; [k: string]: unknown }
+const { article: a, long, ...rest } = Astro.props, iso = isoDay(a), text = long ? storyLong(a) : storyShort(a);
+---
+{iso ? <time datetime={iso} {...rest}>{text}</time> : <span class="when" {...rest}>{text}</span>}

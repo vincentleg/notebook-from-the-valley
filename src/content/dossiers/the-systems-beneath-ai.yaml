@@ -1,5 +1,5 @@
 title: The systems beneath AI
-description: Six pieces that follow artificial intelligence down through compute, power, heat and water to the people who keep it all running.
+description: Eleven pieces that follow artificial intelligence down through compute, power, heat and water to the people who keep it all running.
 intro: A model looks weightless from above. Follow what it needs, one layer at a time, and you arrive at power stations, cooling loops and the people who maintain them. Every passage below is taken from an article in this publication.
 articles:
   - why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era
@@ -7,6 +7,11 @@ articles:
   - the-future-will-not-run-entirely-in-the-cloud
   - cloud-edge-and-the-new-geography-of-intelligence
   - building-ai-infrastructure-between-europe-and-silicon-valley
+  - when-a-software-company-needs-a-physical-machine
+  - the-cables-between-the-chips
+  - what-an-immersion-tank-taught-me-about-ai
+  - the-engineers-who-want-hardware-to-be-open
+  - how-do-you-actually-build-an-ai-factory
   - the-people-who-build-civilization-rarely-become-famous
 strata:
   - name: Intelligence

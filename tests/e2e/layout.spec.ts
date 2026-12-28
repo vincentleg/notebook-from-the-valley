@@ -7,7 +7,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) test(`layout at
     // Leaving while the search worker is still loading crashes Playwright's WebKit inspector (not the page), so wait for the results.
     if (p.startsWith('/search/')) await expect(page.locator('#status')).toContainText('result');
     const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth,
-      clipped: [...document.querySelectorAll('h1,h2,h3,p,li,a:not(.way, .tri, .eco-pt),summary,.way text,.eco-pt text')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.pl-insets,.skip,.vh,.g-strip,.brand-mini,.edge') && (b.right > innerWidth + 1 || b.left < -1); }).map((e) => e.textContent!.trim().slice(0, 40)),
+      clipped: [...document.querySelectorAll('h1,h2,h3,p,li,a:not(.way, .tri, .eco-pt),summary,.way text,.eco-pt text')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.pl-insets,.strip,.skip,.vh,.g-strip,.brand-mini,.edge') && (b.right > innerWidth + 1 || b.left < -1); }).map((e) => e.textContent!.trim().slice(0, 40)),
       small: innerWidth < 700 ? [...document.querySelectorAll('button,summary,.nav a,.site-foot nav a,.filters label')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height < 40; }).map((e) => `${e.textContent!.trim()} ${Math.round(e.getBoundingClientRect().height)}`) : [] }));
     expect(r, p).toEqual({ over: 0, clipped: [], small: [] });
   }

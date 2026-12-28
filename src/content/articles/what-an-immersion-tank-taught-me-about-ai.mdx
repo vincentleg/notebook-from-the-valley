@@ -1,0 +1,104 @@
+---
+title: "What an Immersion Tank Taught Me About AI"
+slug: what-an-immersion-tank-taught-me-about-ai
+description: "Before California, I spent years in France designing tanks in which computers work under liquid. It turned out to be a good place from which to watch the AI boom arrive."
+author: vincent-leguide
+datePublished: 2026-12-28T14:06:00Z
+covers: "1985 to today"
+coverage: "1985/2026"
+topic: infrastructure-energy
+secondaryTopics:
+  - personal-field-notes
+  - mobility-engineering
+format: essay
+tags:
+  - immersion cooling
+  - liquid cooling
+  - data centers
+  - hardware
+  - energy
+status: published
+pullQuote: "A server is a heater that does calculations."
+sources:
+  - title: "Immersion cooling"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Immersion_cooling
+  - title: "Cray-2"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Cray-2
+  - title: "3M to exit PFAS manufacturing by the end of 2025"
+    publisher: "3M, December 2022"
+    url: https://news.3m.com/2022-12-20-3M-to-Exit-PFAS-Manufacturing-by-the-End-of-2025
+  - title: "2024 United States Data Center Energy Usage Report"
+    publisher: "Lawrence Berkeley National Laboratory"
+    url: https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
+  - title: "2026 OCP Global Summit by the numbers"
+    publisher: "Open Compute Project"
+    url: https://www.opencompute.org/news/2026-ocp-global-summit-by-the-numbers/
+photo: cray-2
+editorNote: "The author worked in immersion cooling in France before moving to California. This essay describes principles that are public. It gives no test results, company names, customer names or design details, and it speaks for no employer, past or present. The photographs show other machines."
+---
+
+Lowering a running computer into a tank of liquid goes against everything one was taught as a child about electricity and bathtubs.
+
+Nothing happens. That is the demonstration. The liquid does not conduct electricity, so the circuits do not notice that they are wet. The fans have been taken out. The machine goes on calculating at the bottom of what looks like a very clean fish tank, in a silence that people who know server rooms find more disturbing than the liquid.
+
+For nearly five years before I moved to the United States, this was part of my work. In France I took part in the design of immersion cooling systems: concepts of tanks, drawings, integration of the components, how the object should look and be used, and then the explaining of it, to customers and at trade shows. I came to AI infrastructure through a door marked plumbing.
+
+## Heat first
+
+A server is a heater that does calculations. Practically all the electricity that enters it leaves it as heat, and the useful part, the answer, weighs nothing and warms nobody. If you design the room before you have accepted this, you will design it twice.
+
+Air is the usual way of taking the heat out, and it is a poor one. It is free, harmless and everywhere, which are great qualities. But it carries very little. A given volume of a suitable liquid can take away on the order of a thousand times more heat than the same volume of air. Servers make up for it with fans that spin at the speed of a dentist’s drill, and the room around them with cold aisles, raised floors and refrigeration machines. All of it consumes electricity to correct a bad choice of fluid.
+
+Immersion corrects the choice. You put the computer in the liquid that carries the heat, and most of the machinery in between is no longer needed.
+
+<Explore id="immersion" />
+
+## What the drawing does not say
+
+A tank is one of those objects that look finished on the first day. It is a box, with liquid and a pump. Then you begin.
+
+Liquid is lazy. It takes the easiest way round, and the easiest way is between the servers, where there is nothing to cool. Making it go through the heat sinks means guiding it, closing gaps, thinking about the bottom of the tank more than the top. Heat sinks themselves are a surprise: the ones on the market were shaped for fast air, with thin fins set close together, and in a thicker fluid flowing slowly the best shape is a different one. We spend a century perfecting an object for one environment and then wonder why it is mediocre in another.
+
+The thermal paste between the chip and its cooler, which nobody thinks about, may dissolve little by little in certain fluids. Labels come off and float. Some plastics harden and some rubbers swell. A cable jacket gives up its plasticizer and becomes brittle. You learn that a server is a collection of materials chosen by people who all assumed the presence of air. A list of compatible parts, tested patiently, is worth more than a clever tank.
+
+Then there is the liquid that leaves. It climbs inside cables, between the strands, by capillarity, and comes out at the other end, in the network switch. It drips from a server that is lifted out. It makes the floor slippery, and it does not come out of trousers.
+
+And there is the hand. A technician has to be able to take one machine out, at two in the morning, without help, without a bath, and without stopping the others. This is where industrial design stops being decoration. The height of the edge, the way the lid opens, the place where the server hangs while it drains, the drawing in the manual: if these are wrong, the best thermal performance in the world will be abandoned after the first repair. If I had to pass on one rule for drawing such an object, it would be to begin with that person.
+
+## Testing, or the art of being told no
+
+I will not give results here. They are not mine to publish, and a number without its conditions would be worthless anyway. What I can describe is the logic.
+
+You want to know whether a processor under full load stays at a temperature it can live with, and for how long, with the liquid at a temperature you would really have in August. You load it, and you wait. A tank contains hundreds of liters and takes hours to settle, so a test that looks splendid after twenty minutes means nothing. Then you change one thing. GPUs were a separate lesson. Their heat is concentrated on a few square centimeters, and there you see that the difficulty lies in the last millimeter, between the chip and the fluid, more than in the size of the tank.
+
+The habit stayed with me. When I am shown a performance figure, in any field, I ask what the temperature of the room was and how long they waited. It is not always a welcome question, and it saves a lot of time.
+
+## Two families, often confused
+
+“Liquid cooling” is often used for everything wet. There are two quite different families.
+
+In **direct liquid cooling**, a metal plate with water running inside it is pressed on the hottest chips. The rest of the server stays in air. Racks look like racks, technicians recognize what they see, and one can pull out a tray after undoing two connectors. The weak point is the number of those connectors, and the part of the heat, often a fifth or so, that still goes into the air and still needs fans.
+
+In **immersion**, everything is in the fluid and everything is cooled, including the memory, the power stages and the small components that nobody had thought about. There are no fans and no dust. But the rack is laid down on its back, the building has to accept it, the warranty has to be discussed, and the supplier of each part must agree.
+
+Immersion itself has two branches. In single-phase tanks the liquid stays liquid. In two-phase tanks it boils on the chips, at a low temperature, and condenses on a coil under the lid. The second is a marvel of physics, and it relied on fluorinated fluids from a very small number of makers. In December 2022 one of them, 3M, [announced that it would leave](https://news.3m.com/2022-12-20-3M-to-Exit-PFAS-Manufacturing-by-the-End-of-2025) the whole family of such chemicals, known as PFAS, by the end of 2025. An entire technology discovered that its future depended on a paragraph in a press release. I think of it whenever somebody tells me that performance decides.
+
+## The machine that was there first
+
+I had assumed, like most people in the field, that we were doing something new. In Mountain View, in the building where [the history of computers is kept](/before-the-cloud-there-were-computers-you-could-touch/), there is a Cray-2. It dates from 1985. Its circuits were packed so tightly that no air could have cooled them, and Seymour Cray’s team plunged them in a clear fluorinated liquid, the kind then used in medicine and electronics. The liquid flowed past the modules and through a transparent tower next to the machine, where one could see it move. Owners called it Bubbles. One of the first [went to NASA](/nasa-in-the-middle-of-silicon-valley/), a few miles from the museum.
+
+So the problem had been met and solved, forty years earlier, by people whose machines had less memory than a telephone. Then processors became more efficient, air was good enough again, and the solution went into a museum. It came back when the heat came back. A good deal of engineering is like this. Ideas wait for their temperature.
+
+<Pull>A server is a heater that does calculations.</Pull>
+
+## What I recognized in California
+
+I arrived in the summer of 2025 expecting to explain why cooling mattered. I found that the subject had moved from the basement to [the keynote](/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/). Racks that would have drawn ten kilowatts in my first years in the trade were being announced at more than a hundred, and at that density air is no longer an option that anyone defends.
+
+The large operators have chosen the cold plate. I understand why, even as someone whose heart is with the tank. It fits the buildings they have, the suppliers they have and the hands they have. When you must equip a hundred thousand accelerators in a year, the solution that disturbs the fewest people wins. Immersion keeps the places where its qualities matter more than its strangeness: dusty sites, hot climates, small rooms with no machine hall, places where silence counts, computers on the edge.
+
+What the tank taught me about AI has little to do with which of them wins. It is an order of questions. Before “how intelligent is it” comes “where does the heat go.” The answer tells you what the building looks like, how much water it needs, which town will accept it, and whether [the heat can be useful to somebody](/building-ai-infrastructure-between-europe-and-silicon-valley/) or is thrown at the sky. According to the Lawrence Berkeley laboratory, American data centers used 4.4% of the country’s electricity in 2023. All of it ended as warm air or warm water. We argue a great deal about what the machines say, and that is the part of their output which is easiest to turn off.
+
+It also left me with a mild allergy to the word “cloud.” Seen from the workbench, the thing is heavy and warm, it drips, and it has to be wiped up before somebody slips.

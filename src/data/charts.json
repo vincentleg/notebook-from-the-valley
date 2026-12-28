@@ -378,5 +378,59 @@
         "note": "5,327 approved out of 8,010"
       }
     ]
-  }
+  },
+  "fiber": {
+    "title": "How long light takes in glass",
+    "unit": "nanoseconds, one way",
+    "max": 1000,
+    "source": "Calculated for this article at about 5 nanoseconds per meter, the usual figure for standard fiber.",
+    "url": "https://en.wikipedia.org/wiki/Optical_fiber",
+    "rows": [
+      {
+        "label": "Across a rack, 2 m",
+        "value": 10,
+        "note": "Copper can still do this."
+      },
+      {
+        "label": "Along a row, 30 m",
+        "value": 150,
+        "note": "Time for hundreds of operations on a processor."
+      },
+      {
+        "label": "Across a hall, 100 m",
+        "value": 500,
+        "note": "Before counting any switch."
+      },
+      {
+        "label": "To the next building, 200 m",
+        "value": 1000,
+        "note": "One microsecond."
+      }
+    ]
+  },
+  "wetlands": {
+    "title": "How much of the Bay’s wetland was lost",
+    "unit": "percent, by source",
+    "max": 100,
+    "suffix": "%",
+    "source": "U.S. Fish and Wildlife Service, December 2023. Agencies use different definitions, and published figures run from about 80% to 90%.",
+    "url": "https://www.fws.gov/press-release/2023-12/historic-breach-opens-san-francisco-bay-tidal-marsh-restoration",
+    "rows": [
+      {
+        "label": "Lost in the 20th century",
+        "value": 85,
+        "note": "More than 150,000 acres"
+      },
+      {
+        "label": "Remaining",
+        "value": 15,
+        "note": "Restoration began to reverse the trend"
+      }
+    ]
+  },
+  "searise": {"title": "How fast the sea has risen here", "unit": "millimeters a year", "max": 20, "source": "U.S. Geological Survey, Professional Paper 1014 (1977), for the first two; the last is the trend of the San Francisco tide gauge, NOAA.", "url": "https://pubs.usgs.gov/publication/pp1014", "rows": [{"label": "9,500 to 8,000 years ago", "value": 20, "note": "The valley floods. Up to 100 feet of shore a year on flat ground."}, {"label": "The last 6,000 years", "value": 1, "note": "Slow enough for marshes to grow with it.", "high": 2, "show": "1 to 2"}, {"label": "Tide gauge, 1897 to 2025", "value": 2, "note": "0.78 inch per decade, averaged over the whole period."}]},
+  "baybill": {"title": "The bill for the shore", "unit": "billions of dollars, to 2050", "max": 230, "prefix": "$", "suffix": " bn", "source": "Metropolitan Transportation Commission and BCDC. Rough estimates, for the nine counties.", "url": "https://mtc.ca.gov/news/sea-level-rise-adaptation-funding-investment-framework-report-released", "rows": [{"label": "Cost of doing nothing", "value": 230, "note": "More than this, in damage."}, {"label": "Cost of protection", "value": 110, "note": "Levees, walls, raised roads, marshes."}, {"label": "Money in sight", "value": 5, "note": "At the time of the report."}]},
+  "bridgemove": {"title": "How far it is allowed to move", "unit": "feet, at the middle of the main span", "max": 27.7, "suffix": " ft", "source": "Golden Gate Bridge District", "url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/", "rows": [{"label": "Sideways", "value": 27.7, "note": "In a long, strong wind from the side."}, {"label": "Down", "value": 10.8, "note": "Full load on a hot day, when the cables lengthen."}, {"label": "Up", "value": 5.8, "note": "Cold weather, with the load on the side spans."}]},
+  "llama": {"title": "What stopped the machine", "unit": "percent of 419 unexpected interruptions, 54 days, 16,384 processors", "max": 100, "suffix": "%", "source": "Meta, The Llama 3 herd of models, 2024. The first figure includes the second.", "url": "https://arxiv.org/abs/2407.21783", "rows": [{"label": "All hardware, confirmed or suspected", "value": 78, "note": "Processors, hosts, silent errors, unplanned maintenance."}, {"label": "Of which processors and their memory", "value": 58.7, "note": "The largest single category."}]},
+  "factorytime": {"title": "What takes how long", "unit": "months, usual ranges", "max": 84, "source": "Ranges used in this article, which vary a great deal from site to site. On the wait for transformers: The Next Web", "url": "https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment", "rows": [{"label": "Connection to the grid", "value": 36, "note": "When lines or a substation have to be built.", "high": 84, "show": "36 to 84"}, {"label": "Large transformers", "value": 36, "note": "Ordered today.", "high": 60, "show": "36 to 60"}, {"label": "Building", "value": 9, "note": "Conventional shell. Light structures take 3 to 5.", "high": 18, "show": "9 to 18"}, {"label": "Commissioning", "value": 1, "note": "The part that gets shortened.", "high": 3, "show": "1 to 3"}]}
 }

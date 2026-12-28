@@ -1,0 +1,98 @@
+{
+  "transit": { "title": "The Valley by rail", "sub": "Caltrain, BART and the places this publication keeps returning to", "alt": "Map of the San Francisco Peninsula and the East Bay with the Caltrain line from San Francisco to San José and Gilroy, and the BART lines around the Bay.", "box": [-122.62, 37.24, -121.72, 37.94],
+    "layers": { "caltrain": "Caltrain", "bart": "BART" },
+    "lines": [ { "rail": "yellow", "layer": "bart", "look": "metro" }, { "rail": "orange", "layer": "bart", "look": "metro" }, { "rail": "red", "layer": "bart", "look": "metro" }, { "rail": "blue", "layer": "bart", "look": "metro" }, { "rail": "caltrain", "layer": "caltrain", "look": "rail" }, { "rail": "south", "layer": "caltrain", "look": "walk" } ],
+    "words": [ { "t": "Pacific Ocean", "at": [-122.53, 37.4], "turn": 62 }, { "t": "San Francisco Bay", "at": [-122.215, 37.625], "turn": 52 } ],
+    "places": [
+      { "name": "San Francisco", "at": [-122.3943, 37.7764], "layer": "caltrain", "side": "l", "note": "The Caltrain terminus at Fourth and King stands about a mile from Market Street, where BART runs. The two railroads that serve the city do not meet in its center." },
+      { "name": "Millbrae", "at": [-122.3867, 37.6003], "side": "l", "note": "The one station where a passenger steps from Caltrain to BART, next to the airport." },
+      { "name": "Palo Alto", "at": [-122.1651, 37.4434], "layer": "caltrain", "side": "l", "dy": -8, "note": "Thirty miles from San Francisco. Stanford’s free shuttle leaves from the station, and the campus begins across the road." },
+      { "name": "Mountain View", "at": [-122.0763, 37.3946], "layer": "caltrain", "side": "l", "dy": 14, "note": "Google’s offices are three miles from the platform, on the other side of a freeway. This is where the last mile becomes a subject of conversation." },
+      { "name": "Santa Clara", "at": [-121.9636, 37.3708], "side": "r", "dy": -16, "note": "NVIDIA, the convention center and the stadium lie between two rail lines, near neither. A light rail line fills part of the gap." },
+      { "name": "San José", "at": [-121.9027, 37.3297], "layer": "caltrain", "side": "r", "dy": 12, "note": "Diridon station, 47 miles from the other end. The electric line stops just south of here, and diesel trains go on toward Gilroy." },
+      { "name": "Berkeley", "at": [-122.2681, 37.8701], "layer": "bart", "side": "r", "note": "BART comes up in the middle of town, a few minutes on foot from the university’s gate." }
+    ], "caption": "Coast from the U.S. Census Bureau. Lines drawn from the timetable files the two agencies publish. The dashed part is run by diesel trains. BART data:", "source": "Bay Area Rapid Transit", "url": "https://www.bart.gov/schedules/developers/gtfs" },
+  "marin": { "title": "Across the strait", "sub": "San Francisco’s northern edge, Sausalito and the Headlands", "alt": "Map of the Golden Gate with the bridge between San Francisco and Marin, the road down to Sausalito, and the ferry across the Bay.", "box": [-122.575, 37.775, -122.375, 37.915],
+    "layers": { "bike": "By bicycle", "ferry": "By ferry" },
+    "lines": [ { "at": [[-122.4194, 37.8068], [-122.4313, 37.8063], [-122.4485, 37.8056], [-122.4665, 37.8062], [-122.4745, 37.8078], [-122.4783, 37.8199], [-122.4803, 37.8322], [-122.4768, 37.8362], [-122.4812, 37.8455], [-122.4783, 37.8528], [-122.4786, 37.8561]], "layer": "bike", "look": "walk" }, { "at": [[-122.3933, 37.7963], [-122.4005, 37.808], [-122.425, 37.8215], [-122.462, 37.845], [-122.4775, 37.8562]], "layer": "ferry", "look": "boat" }, { "at": [[-122.4754, 37.8096], [-122.4797, 37.8324]], "look": "bridge" } ],
+    "words": [ { "t": "Pacific Ocean", "at": [-122.545, 37.797] }, { "t": "San Francisco Bay", "at": [-122.41, 37.882] }, { "t": "Marin Headlands", "at": [-122.515, 37.84] } ],
+    "places": [
+      { "name": "Aquatic Park", "at": [-122.4225, 37.8063], "layer": "bike", "side": "r", "dy": 18, "note": "The usual start of the ride: flat, along the water, with the whole bridge in view and the wind in your face." },
+      { "name": "The bridge", "at": [-122.4783, 37.8199], "layer": "bike", "side": "l", "note": "1.7 miles from end to end. Cyclists and walkers share the deck with six lanes of traffic." },
+      { "name": "Sausalito", "at": [-122.4786, 37.8561], "side": "r", "dy": -10, "note": "The descent ends on Bridgeway, among restaurants and boats. The ferry dock is a few steps away." },
+      { "name": "Marinship", "at": [-122.4945, 37.8665], "side": "l", "note": "A wartime shipyard that launched 93 ships between 1942 and 1945. Boatbuilders, artists and small offices took over the sheds." },
+      { "name": "Ferry Building", "at": [-122.3933, 37.7963], "layer": "ferry", "side": "l", "dy": 18, "note": "The other way home, about half an hour across the Bay, with the bicycle on the lower deck." }
+    ], "caption": "Coast from the U.S. Census Bureau. The two routes are drawn approximately, to show their shape. Practical directions for the crossing:", "source": "Golden Gate Bridge District", "url": "https://www.goldengate.org/bridge/visiting-the-bridge/bikes-pedestrians/" },
+  "silicon": { "title": "Where the silicon was", "sub": "Seven addresses, 1909 to 1971", "alt": "Map of the southern Peninsula from Palo Alto to San José showing seven places where electronics and semiconductors began.", "box": [-122.345, 37.3, -121.84, 37.49],
+    "layers": { "before": "Before the transistor", "chip": "Silicon" }, "lines": [ { "rail": "caltrain", "look": "rail" } ], "words": [ { "t": "San Francisco Bay", "at": [-122.045, 37.468] } ],
+    "places": [
+      { "name": "Federal Telegraph", "at": [-122.1601, 37.4395], "layer": "before", "side": "l", "dy": 8, "note": "Palo Alto, 1909. A radio company where Lee de Forest worked on the vacuum tube amplifier between 1911 and 1913." },
+      { "name": "Hewlett and Packard’s garage", "at": [-122.1535, 37.4455], "layer": "before", "side": "r", "dy": -10, "note": "367 Addison Avenue, 1938 and 1939. The state’s plaque calls it the birthplace of Silicon Valley. It made audio oscillators, and no silicon." },
+      { "name": "Stanford Research Park", "at": [-122.1465, 37.4115], "layer": "before", "side": "l", "note": "1951. The university could not sell its land, so it rented it to companies. Varian came first, then Hewlett-Packard." },
+      { "name": "IBM San José", "at": [-121.8945, 37.337], "layer": "before", "side": "l", "dy": 6, "note": "99 Notre Dame Avenue. A small laboratory opened in 1952 and delivered the first commercial disk drive in 1956." },
+      { "name": "Shockley", "at": [-122.1105, 37.4047], "layer": "chip", "side": "l", "dy": 18, "note": "391 San Antonio Road, Mountain View, 1956. The first company here to work on silicon devices." },
+      { "name": "Fairchild", "at": [-122.1034, 37.4245], "layer": "chip", "side": "r", "note": "844 East Charleston Road, Palo Alto, 1957. The planar process and the first practical integrated circuit came out of this building." },
+      { "name": "Intel", "at": [-122.0555, 37.3985], "layer": "chip", "side": "r", "dy": -8, "note": "Mountain View, 1968, before the move to Santa Clara. Memory first, and in 1971 a microprocessor." }
+    ], "caption": "Seven company sites and a railroad. Positions are approximate to a block or so. The history of the first addresses is kept by", "source": "the Computer History Museum", "url": "https://computerhistory.org/blog/who-named-silicon-valley/" },
+  "ames": { "title": "A mile from the search engine", "sub": "NASA Ames, Moffett Field and their neighbors", "alt": "Map of the shoreline between Mountain View and Sunnyvale with the airfield, Hangar One, the research center and nearby companies.", "box": [-122.166, 37.37, -121.97, 37.46],
+    "lines": [ { "rail": "caltrain", "look": "rail" }, { "at": [[-122.0560, 37.4065], [-122.0440, 37.4265]], "look": "bridge" } ], "words": [ { "t": "Salt ponds and marsh", "at": [-122.045, 37.445] } ],
+    "places": [
+      { "name": "Hangar One", "at": [-122.0549, 37.4115], "side": "m", "dy": 42, "note": "Finished in 1933 for one airship, the USS Macon, which was lost off Point Sur less than two years later." },
+      { "name": "NASA Ames", "at": [-122.0635, 37.4195], "side": "m", "dy": -36, "note": "Founded in 1939 as a laboratory for aircraft. Wind tunnels, flight simulators and a supercomputing center share the grounds." },
+      { "name": "Google", "at": [-122.0841, 37.4220], "side": "l", "dy": 0, "note": "The company’s main campus begins across a creek. Since 2014 a subsidiary has leased the airfield and its three hangars." },
+      { "name": "Lockheed Martin", "at": [-122.0285, 37.4165], "side": "r", "note": "Missiles and satellites have been built in Sunnyvale since the 1950s. For a generation this was the Valley’s largest employer." },
+      { "name": "Computer History Museum", "at": [-122.0777, 37.4143], "side": "l", "dy": 14, "note": "It arrived from Boston in 1996 and lived for some years in a building at Moffett Field before moving to Shoreline Boulevard." }
+    ], "caption": "Shoreline from the U.S. Census Bureau, which draws the salt ponds partly as land. The runways are shown by one line. On the hangar:", "source": "NASA History", "url": "https://www.nasa.gov/history/hangar-one-restoration-project" },
+  "pacific": { "title": "Heavy things float, small things fly", "sub": "How goods for the Bay Area cross the Pacific", "alt": "Map of the Pacific with sea routes from Shanghai, Kaohsiung and Tokyo to Los Angeles and Oakland, and air routes from Taipei, Seoul and Shenzhen to San Francisco.", "box": [90, 2, 252, 62], "world": true,
+    "layers": { "sea": "By sea", "air": "By air" },
+    "lines": [ { "at": [[122, 31], [237.7, 37.8]], "layer": "sea", "look": "sea", "curve": 150 }, { "at": [[120.3, 22.6], [241.8, 33.7]], "layer": "sea", "look": "sea", "curve": 70 }, { "at": [[241.8, 33.7], [237.7, 37.8]], "layer": "sea", "look": "sea", "curve": -12 }, { "at": [[139.8, 35.6], [237.7, 37.8]], "layer": "sea", "look": "sea", "curve": 95 }, { "at": [[121.2, 25.1], [237.6, 37.6]], "layer": "air", "look": "air", "curve": 235 }, { "at": [[126.5, 37.5], [237.6, 37.6]], "layer": "air", "look": "air", "curve": 200 } ],
+    "words": [ { "t": "Pacific Ocean", "at": [186, 17] } ],
+    "places": [
+      { "name": "Oakland", "at": [-122.3, 37.8], "layer": "sea", "side": "l", "dy": -34, "dx": 40, "note": "About 2.25 million container units in 2025, half of them imports and half exports, which is a rare balance on this coast." },
+      { "name": "Los Angeles, Long Beach", "at": [-118.2, 33.7], "layer": "sea", "side": "l", "dy": 26, "note": "The largest container complex in the country. Much of what is bought in Northern California lands here and comes up by road." },
+      { "name": "Shanghai", "at": [121.5, 31.2], "layer": "sea", "side": "l", "dy": -12, "note": "Furniture, machines, batteries, parts. Two weeks or more at sea." },
+      { "name": "Taiwan", "at": [121, 24], "layer": "air", "side": "l", "dy": 16, "note": "Finished processors and servers are valuable, light for their price, and wanted yesterday. They usually take the plane." },
+      { "name": "Seoul", "at": [126.5, 37.5], "layer": "air", "side": "l", "dy": -14, "note": "Memory. A pallet of it can be worth more than a shipload of something else." }
+    ], "caption": "Schematic routes, not ship or flight tracks. Port volumes:", "source": "Port of Oakland, 2025 results", "url": "https://www.portofoakland.com/port-of-oakland-closes-2025-with-stable-cargo-volumes" },
+  "biotech": { "title": "The wet laboratories", "sub": "Where the Bay Area grows cells", "alt": "Map of the Bay with biotechnology places in San Francisco, South San Francisco, Berkeley, Emeryville and Stanford.", "box": [-122.55, 37.39, -122.08, 37.9],
+    "lines": [ { "rail": "caltrain", "look": "rail" }, { "rail": "yellow", "look": "metro" } ], "words": [ { "t": "San Francisco Bay", "at": [-122.27, 37.7], "turn": 60 } ],
+    "places": [
+      { "name": "South San Francisco", "at": [-122.379, 37.655], "side": "l", "note": "Genentech arrived in a warehouse in 1978. Around it grew one of the densest groups of biotechnology companies anywhere." },
+      { "name": "Mission Bay", "at": [-122.3915, 37.7678], "side": "l", "note": "Former railroad yards, now a campus and hospitals of UC San Francisco with companies packed around them." },
+      { "name": "Stanford", "at": [-122.1755, 37.432], "side": "l", "note": "Stanley Cohen’s laboratory, one half of the 1973 experiment that made gene splicing a method." },
+      { "name": "Berkeley", "at": [-122.2585, 37.8719], "side": "r", "dy": -8, "note": "Jennifer Doudna’s laboratory, one of the places where CRISPR became a tool for editing genes." },
+      { "name": "Emeryville", "at": [-122.2905, 37.84], "side": "r", "dy": 12, "note": "Cetus worked here. The polymerase chain reaction, which multiplies DNA, was invented by one of its chemists in 1983." }
+    ], "caption": "Coast from the U.S. Census Bureau. On South San Francisco’s industry:", "source": "City of South San Francisco", "url": "https://www.ssf.net/" },
+  "faults": { "title": "Two lines under the city", "sub": "The San Andreas and Hayward faults, simplified", "alt": "Map of the Bay Area with two roughly parallel fault lines, one along the Peninsula and out to sea, the other under the East Bay hills.", "box": [-122.95, 37.0, -121.75, 38.1],
+    "lines": [ { "at": [[-122.95, 38.23], [-122.81, 38.07], [-122.69, 37.91], [-122.495, 37.668], [-122.36, 37.53], [-122.22, 37.38], [-121.99, 37.2], [-121.85, 37.1], [-121.68, 36.98]], "look": "fault" }, { "at": [[-122.42, 38.08], [-122.355, 37.99], [-122.2506, 37.871], [-122.21, 37.83], [-122.08, 37.67], [-121.95, 37.53], [-121.87, 37.43]], "look": "fault" } ],
+    "words": [ { "t": "San Andreas", "at": [-122.68, 37.78], "turn": 60 }, { "t": "Hayward", "at": [-122.03, 37.72], "turn": 56 } ],
+    "places": [
+      { "name": "San Francisco", "at": [-122.42, 37.775], "side": "r", "dy": -14, "note": "No active fault of this size crosses downtown. The city is shaken from both sides." },
+      { "name": "Crystal Springs", "at": [-122.36, 37.53], "side": "r", "note": "The reservoirs that hold San Francisco’s water lie in the valley the San Andreas made." },
+      { "name": "Berkeley", "at": [-122.2506, 37.871], "side": "r", "dy": -12, "note": "The Hayward Fault passes under the university’s football stadium, which was rebuilt in sections able to move apart." },
+      { "name": "Loma Prieta", "at": [-121.88, 37.04], "side": "l", "quiet": true }
+    ], "caption": "Lines reduced to a few points for legibility. They must not be used to locate a property. For the real trace, use the interactive map of the", "source": "USGS Quaternary Faults database", "url": "https://www.usgs.gov/programs/earthquake-hazards/faults" },
+  "bay": { "title": "The Bay as a machine", "sub": "Water, marsh, salt, ports and runways", "alt": "Large map of San Francisco Bay from San Pablo Bay to Alviso, with restored marshes, former salt ponds, ports, airports and bridges.", "box": [-122.72, 37.36, -121.86, 38.14],
+    "layers": { "nature": "Marsh and restoration", "work": "Ports and industry", "cross": "Crossings and runways" },
+    "lines": [ { "at": [[-122.4754, 37.8096], [-122.4797, 37.8324]], "layer": "cross", "look": "bridge" }, { "at": [[-122.389, 37.788], [-122.365, 37.81], [-122.32, 37.824]], "layer": "cross", "look": "bridge" }, { "at": [[-122.482, 37.943], [-122.405, 37.933]], "layer": "cross", "look": "bridge" }, { "at": [[-122.265, 37.572], [-122.13, 37.624]], "layer": "cross", "look": "bridge" }, { "at": [[-122.147, 37.487], [-122.08, 37.53]], "layer": "cross", "look": "bridge" } ],
+    "words": [ { "t": "Pacific Ocean", "at": [-122.56, 37.7], "turn": 70 }, { "t": "San Pablo Bay", "at": [-122.41, 38.05] } ],
+    "places": [
+      { "name": "Golden Gate", "at": [-122.4783, 37.8199], "layer": "cross", "side": "l", "note": "The only opening to the ocean, a mile wide. The tide moves through it twice in and twice out each day." },
+      { "name": "Sears Point", "at": [-122.46, 38.125], "layer": "nature", "side": "r", "dy": 26, "note": "Farmland behind dikes since the nineteenth century. Its levee was opened in 2015 and the tide came back." },
+      { "name": "Richmond", "at": [-122.365, 37.908], "layer": "work", "side": "r", "note": "Four wartime shipyards, then a port for cars and oil. The refinery has been there since the beginning of the last century." },
+      { "name": "Port of Oakland", "at": [-122.315, 37.803], "layer": "work", "side": "r", "dy": 6, "note": "Built largely on fill, on a shore that used to be tidal flats." },
+      { "name": "San Francisco Airport", "at": [-122.379, 37.6165], "layer": "cross", "side": "l", "note": "Runways on filled land, a few feet above the water. The airport is planning a protective wall around its shore." },
+      { "name": "Eden Landing", "at": [-122.12, 37.605], "layer": "nature", "side": "r", "note": "Former salt ponds in Hayward, being returned in stages to marsh." },
+      { "name": "Alviso", "at": [-121.985, 37.435], "layer": "nature", "side": "l", "dy": 24, "note": "The bottom of the Bay and of San José. Parts of it sank several feet when farms and towns pumped the groundwater." }
+    ], "caption": "Present shoreline from the U.S. Census Bureau. Bridges drawn as straight lines. On the largest wetland restoration on this coast:", "source": "U.S. Fish and Wildlife Service", "url": "https://www.fws.gov/project/south-san-francisco-bay-restoration" },
+  "presidio": { "title": "Fourteen hundred acres at the Gate", "sub": "What stood there, what stands there", "alt": "Map of the northern tip of San Francisco with six places in the Presidio.", "box": [-122.495, 37.788, -122.438, 37.816],
+    "lines": [ { "at": [[-122.4754, 37.8096], [-122.4797, 37.8324]], "look": "bridge" } ], "words": [ { "t": "San Francisco Bay", "at": [-122.451, 37.8125] }, { "t": "Pacific Ocean", "at": [-122.488, 37.8075] } ],
+    "places": [
+      { "name": "Main Post", "at": [-122.459, 37.799], "side": "r", "note": "The Spanish quadrangle of 1776, then parade ground and barracks. Now a lawn, a hotel, offices and museums." },
+      { "name": "Crissy Field", "at": [-122.464, 37.8042], "side": "r", "dy": -14, "note": "Tidal marsh, then an Army airfield, then asphalt. A smaller marsh was dug again and opened to the tide in 1999." },
+      { "name": "Fort Point", "at": [-122.477, 37.8106], "side": "r", "note": "Brick fort of 1861 on the site of a Spanish battery, under the arch of the bridge." },
+      { "name": "Letterman", "at": [-122.4487, 37.7993], "side": "m", "dy": 40, "note": "An Army hospital that received the wounded of several wars. Lucasfilm’s offices opened on the site in 2005." },
+      { "name": "National Cemetery", "at": [-122.4627, 37.7992], "side": "l", "dy": 12, "note": "Some thirty thousand graves, still under the care of the nation." },
+      { "name": "Fort Scott", "at": [-122.4745, 37.8015], "side": "l", "dy": -4, "note": "Coast artillery barracks around a parade ground. The part of the park whose future is still argued over." }
+    ], "caption": "Coast from the U.S. Census Bureau, simplified at this scale. On the place and its buildings:", "source": "Presidio Trust", "url": "https://presidio.gov/about" }
+}

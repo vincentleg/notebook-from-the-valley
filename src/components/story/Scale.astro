@@ -1,0 +1,8 @@
+---
+// Lengths drawn to one scale, under one ruler.
+import data from '@/data/scales.json';
+interface Props { id: keyof typeof data }
+const t = data[Astro.props.id] as { title: string; sub: string; max: number; step: number; unit: string; rows: { n: string; v: number; show: string; t: string }[]; caption: string; source: string; url: string };
+const p = (v: number) => `${Math.round((v / t.max) * 10000) / 100}%`, ticks = Array.from({ length: Math.floor(t.max / t.step) + 1 }, (_, i) => i * t.step);
+---
+<figure class="scale wide" data-r><p class="c-title"><strong>{t.title}</strong> <span>{t.sub}</span></p><div class="sc-rule" aria-hidden="true">{ticks.map((v) => <i style={`left:${p(v)}`}><span>{v.toLocaleString('en-US')}{v === ticks.at(-1) ? ` ${t.unit}` : ''}</span></i>)}</div><ul>{t.rows.map((r, i) => <li style={`--v:${p(r.v)};--i:${i}`}><p><b>{r.n}</b> <span>{r.show}</span></p><i class="sc-bar" aria-hidden="true"></i><p class="sc-t">{r.t}</p></li>)}</ul><figcaption>{t.caption} <a href={t.url}>{t.source}</a>.</figcaption></figure>

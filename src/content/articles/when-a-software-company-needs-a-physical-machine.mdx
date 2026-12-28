@@ -1,0 +1,122 @@
+---
+title: "When a Software Company Needs a Physical Machine"
+slug: when-a-software-company-needs-a-physical-machine
+description: "Some programs end up being sold inside a box. Why that happens, what it takes, and what a team that has only shipped code tends to discover in the wrong order."
+author: vincent-leguide
+datePublished: 2026-12-28T14:02:00Z
+covers: "2002 to today"
+coverage: "2002/2026"
+topic: infrastructure-energy
+secondaryTopics:
+  - emerging-technology
+  - entrepreneurship
+format: analysis
+tags:
+  - appliances
+  - edge computing
+  - hardware
+  - oem
+  - servers
+  - cybersecurity
+status: published
+pullQuote: "Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away."
+sources:
+  - title: "Google Search Appliance"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Google_Search_Appliance
+  - title: "Equipment authorization, RF devices"
+    publisher: "Federal Communications Commission"
+    url: https://www.fcc.gov/oet/ea/rfdevice
+  - title: "Cyber Resilience Act"
+    publisher: "European Commission"
+    url: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
+  - title: "Radio Equipment Directive"
+    publisher: "European Commission"
+    url: https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red_en
+  - title: "NDAA Section 889"
+    publisher: "Acquisition.gov"
+    url: https://www.acquisition.gov/Section-889-Policies
+  - title: "NEBS"
+    publisher: "Wikipedia"
+    url: https://en.wikipedia.org/wiki/Network_Equipment-Building_System
+photo: google-appliance
+editorNote: "The author has worked for several years in IT infrastructure and edge computing, on the supplier’s side. This article describes the trade in general, from public sources. It contains no information about any employer, client, negotiation or product."
+---
+
+In 2002 a company whose whole charm was that it lived nowhere began to sell a yellow box. You bought it, screwed it into a rack next to your other servers, and it indexed your company’s documents. It was Google. The machine underneath was made by Dell, the paint was not subtle, and the product [stayed on sale until the second half of the 2010s](https://en.wikipedia.org/wiki/Google_Search_Appliance).
+
+I am fond of that box because it settles an argument. If Google, with the best network of data centers in the world, needed at one point to put its software inside a piece of sheet metal and ship it on a pallet, then the need is real. It comes back in every generation, and it is back now. I spent sixteen months in the Bay Area working on the hardware side of this question. The situation has a standard form. Someone has a program that works. A customer wants it, and the customer has just said that it cannot go to the cloud.
+
+## Five reasons a program acquires a body
+
+The first is that **the data will not travel**. A hospital, a defense contractor or a bank may be forbidden to send certain files outside its walls, or may simply have decided not to. If the model cannot go to the data by network, it goes by truck.
+
+The second is **volume**. A camera of ordinary quality produces a few megabits a second, all day, all night, mostly of nothing happening. One camera is trivial. Four hundred of them, in a warehouse or a train station, are a permanent flood, and paying to carry it to a distant data center so that software can report an empty corridor is poor economics. Video surveillance has had local recorders for decades for precisely this reason. Adding analysis to the recorder was the natural next step.
+
+The third is **delay**. A machine that rejects a defective bottle on a conveyor has a few tens of milliseconds to do so. The round trip to a cloud region might fit, on a good day. Nobody designs a factory for good days. I have written elsewhere about [what the speed of light allows](/cloud-edge-and-the-new-geography-of-intelligence/).
+
+The fourth is **absence**. Ships, mines, wind farms, rural clinics and military vehicles have poor connections or none, and the software is expected to go on working.
+
+The fifth is less noble and just as common: **control of the environment**. A program installed on the customer’s own servers meets every combination of operating system, driver and forgotten setting in existence. Support engineers spend their nights there. Shipping the machine with the program replaces ten thousand possible environments with one. Many appliances exist because somebody in support finally did the arithmetic.
+
+## What “a machine” means
+
+The word covers very different objects. At one end is a fanless computer the size of a dictionary, bolted inside an electrical cabinet, drawing thirty watts. At the other is a server with eight accelerators, which draws as much as several houses and cannot be lifted by one person. In between come the ordinary rack servers that do most of the world’s work.
+
+They also reach the market by different roads. An **OEM** server is a known brand’s machine, sold to be resold: you get their engineering, their spare parts in many countries, and their name behind or beside yours. An **ODM** design comes from the companies, largely Taiwanese, that build for the brands and for the cloud giants. It gives more freedom over the board, the case and the price, and expects you to know what to do with it. An **integrator** stands between those worlds and yours. It assembles, loads, tests, labels, ships and keeps stock.
+
+For local inference the choice begins with memory. A language model must fit into the accelerator’s memory before its speed becomes an interesting subject, with room for the context of everyone using it at the same time. The first question is usually which processor is fastest. The more useful question is what must fit, for how many people, for how many years.
+
+<Explore id="appliance" />
+
+## The order in which things go wrong
+
+A software team works in weeks and can repair yesterday’s mistake this afternoon. The habits that follow from this are excellent, and almost every one of them is dangerous once there is a box. I would group the surprises into four.
+
+### A configuration is a promise
+
+A server is a list of perhaps two hundred parts, and the makers of those parts go on living their lives. A network card is discontinued. A disk is replaced by “an equivalent” with different firmware. In the spring a memory module costs one price and in the autumn double, because someone is building data centers. The prototype on the desk was made of whatever was available. The product must be made of what will still be available, in the same form, in three or five years, which is why embedded processors are sold with a published lifetime and why they cost more.
+
+It follows that the configuration has to be frozen, documented and changed on purpose. This is a cultural shock. For the developer the machine is where the program runs. For the customer the machine *is* the program, and unit 400 must behave like unit 1.
+
+### Certification comes at the start
+
+A computer is, among other things, an accidental radio transmitter. In the United States it must comply with the rules of the FCC, either through a [declaration by the supplier or through a formal certification](https://www.fcc.gov/oet/ea/rfdevice), depending on what it contains. Add a wireless card and you change category. Electrical safety is tested by recognized laboratories, and a large customer’s insurer may refuse a machine without their mark. In telecommunications there is a family of requirements known as NEBS, under which equipment is [baked, shaken and set on fire](https://en.wikipedia.org/wiki/Network_Equipment-Building_System) to see whether it takes the building with it.
+
+Europe uses one symbol, the CE mark, and puts more and more behind it. The manufacturer declares that the product meets all the applicable texts and keeps the file to prove it. Since August 2025, devices with radio functions connected to the Internet have had to meet cybersecurity requirements as well. The larger change is the [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), in force since December 2024. Since September 11, 2026, manufacturers must report vulnerabilities that are being actively exploited. From December 11, 2027, products with digital elements sold in the Union must be secure by design and receive security updates over a declared support period.
+
+It concerns a Californian company as much as a German one, as soon as it sells in Europe, and it applies to the software as well as to the box. The question to ask is who, legally, is the manufacturer. If your name is on the front, the answer may well be you.
+
+There is a mirror image in the United States. Section 889 of the 2019 defense act [bars federal agencies](https://www.acquisition.gov/Section-889-Policies) from buying telecommunications and video equipment from certain Chinese companies, and from contracting with firms that use it. Someone selling cameras to a city that receives federal money needs to know where the chip inside the camera comes from. The origin of parts has become a feature.
+
+### Security now includes the door
+
+In a cloud, physical security is somebody else’s department. An appliance sits in a cupboard. Somebody can plug in a keyboard, take out the disk, or take away the whole machine.
+
+So the disk is encrypted, with keys held in a dedicated chip. The boot sequence accepts only signed software. Unused ports are closed. Remote access, which the support team wants and the customer’s security officer does not, has to be negotiated and recorded. And updates must survive the worst moment: power fails halfway through, in a place with no technician for two hundred miles. The usual answer is to keep two copies of the system and to start from the old one if the new one does not come up. It is simple to add to a design and miserable to add to a fleet.
+
+### Somebody has to go there
+
+<Pull>Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away.</Pull>
+
+Software is delivered. A machine is delivered, installed, dusted, repaired and eventually taken away. Each verb costs money and implies a person. What happens when a power supply dies in Denver on a Friday? Is the replacement already there, does it leave the next day, is there a second supply in the machine so that nobody has to hurry? Who owns the disk that is sent back, with the customer’s data on it? Three years of warranty on five hundred machines is a stock of parts, a contract with a repair company, and a line in the accounts called a provision, which software companies often meet for the first time in this way.
+
+Money turns around as well. A subscription brings in cash before the costs. Hardware wants its costs first: parts ordered months ahead, an inventory, customs. A young company with a splendid margin on its code can be brought down by a successful quarter in boxes.
+
+## The same box on two continents
+
+I worked between Europe and the United States, and the difference between them is easy to caricature. American customers tend to ask how soon, and accept that version one will be imperfect. European customers tend to ask who is responsible. The European procedure is slower, and the resulting file is one you are glad to have on the day something fails.
+
+The words differ too. In Europe a local machine is often defended in terms of sovereignty: the fear is that a foreign law or a foreign company could reach the data or stop the service. In the United States the same architecture is more often justified by cost, speed or liability, and seldom by the nation, except in defense. The machine in the crate was identical. Only the first page of the presentation had to be translated, and not merely into English.
+
+Then there are the plugs. An American office gives 120 volts and an outlet that runs out of breath at about 1,400 watts of continuous load. A European one gives 230 volts and more than twice the power from the same hole in the wall. A machine tested in Lyon can trip a breaker in Palo Alto. It is a small thing, and it seldom appears on a slide.
+
+## Before building one
+
+Most software companies should resist for as long as they decently can. There are intermediate steps: a list of certified configurations that the customer buys alone, a software image for a machine from a well-known brand, an integrator who takes the whole physical side under contract. Each gives away some margin and some control and keeps a number of problems out of the house.
+
+Hardware is worth it when it removes a problem that the customer really has. The appliance installs in an hour in a place with no computer staff. It keeps the data where the law wants it. It turns a project of nine months into a purchase. If the only advantage is that a box looks serious, the box will be returned.
+
+When it is worth it, three decisions seem to me to matter more than the choice of processor, and they can be made on a sheet of paper. How long will this exact configuration exist? How does it recover, alone, from a failed update? Who picks up the telephone in year four?
+
+Google stopped selling the yellow box, moved its customers to the cloud, and the logic looked final. A few years later its cloud division began offering [racks and small rugged servers](https://cloud.google.com/distributed-cloud) to be installed on customers’ premises, for governments and companies that could not send their data away. I do not know what color they are.

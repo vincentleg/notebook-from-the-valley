@@ -1,40 +1,50 @@
 ---
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Card from '@/components/editorial/Card.astro';
 import Plate from '@/components/editorial/Plate.astro';
+import Line from '@/components/editorial/Line.astro';
+import When from '@/components/editorial/When.astro';
 import Hero from '@/components/editorial/Hero.astro';
-import Feature from '@/components/editorial/Feature.astro';
+import Covers from '@/components/editorial/Covers.astro';
 import Edge from '@/components/story/Edge.astro';
 import Rise from '@/components/story/Rise.astro';
 import Strata from '@/components/charts/Strata.astro';
 import Places from '@/components/charts/Places.astro';
+import Atlantic from '@/components/charts/Atlantic.astro';
+import portrait from '@/assets/portrait/vincent-leguide.jpg';
 import home from '@/data/home.json';
-import { published, url, SITE_NAME, TAGLINE, FORMATS, storyShort, isoDay, nb, minutes, type Article } from '@/lib/content';
+import { person } from '@/lib/author';
+import { published, url, SITE_NAME, TAGLINE, FORMATS, shelf, nb, minutes } from '@/lib/content';
+import '@/styles/home.css';
 
 // The front page is edited in src/data/home.json. A story appears once; anything not placed falls through to Latest or the archive.
 const all = await published(), used = new Set<string>();
-const claim = (a: Article) => (used.add(a.data.slug), a);
-const pick = (slugs: string[]) => slugs.map((s) => all.find((a) => a.data.slug === s)).filter((a): a is Article => !!a && !used.has(a.data.slug)).map(claim);
-const [lead] = pick([home.lead]);
-const [feature] = pick([home.feature.article]);
-const placed = [home.focus, home.infrastructure, home.country, home.field, home.profiles, home.progress].map(pick);
-const [focus, infra, country, field, profiles, progress] = placed;
-const latest = all.filter((a) => !used.has(a.data.slug)).slice(0, home.latestCount).map(claim);
+const one = (slug: string) => { const a = all.find((x) => x.data.slug === slug); if (!a || used.has(slug)) throw new Error(`src/data/home.json: ${slug} is unknown or placed twice`); used.add(slug); return a; };
+const lead = one(home.lead), covers = home.covers.map((c) => ({ ...c, a: one(c.article) }));
+const S = home.sections, files = S.files.articles.map(one), california = S.california.articles.map(one), frontier = S.frontier.articles.map(one), france = S.france.articles.map(one), machines = S.machines.articles.map(one);
+const core = one(home.core), quote = one(home.quote);
+const latest = all.filter((a) => !used.has(a.data.slug) && shelf(a) === 'month').slice(0, home.latestCount); latest.forEach((a) => used.add(a.data.slug));
 const rest = all.filter((a) => !used.has(a.data.slug));
-const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai'), systems = await getEntry('dossiers', home.systems as 'the-systems-beneath-ai');
-if (!dossier || !systems || !lead || !feature) throw new Error('src/data/home.json names a lead or dossier that does not exist');
+const dossier = await getEntry('dossiers', home.dossier as 'the-systems-beneath-ai'), systems = await getEntry('dossiers', home.systems as 'the-systems-beneath-ai'), ground = await getEntry('dossiers', home.ground as 'the-systems-beneath-ai');
+if (!dossier || !systems || !ground) throw new Error('src/data/home.json names a dossier that does not exist');
 const site = Astro.site!.href;
-const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: SITE_NAME, description: TAGLINE, inLanguage: 'en', publisher: { '@type': 'Person', name: 'Vincent Leguide', url: 'https://vincentleguide.com' } }];
+const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: SITE_NAME, description: TAGLINE, inLanguage: 'en', publisher: await person(Astro.site!) }];
+const RATIO = ['4/5', '3/2', '1/1', '4/5', '3/2', '3/2', '1/1', '3/2'];
 ---
 <Base title={`${SITE_NAME} | ${TAGLINE.replace('.', '')}`} description="Technology, infrastructure, ideas and the people building what comes next. An independent publication by Vincent Leguide." home jsonLd={jsonLd} bodyClass="home">
   <Hero lead={lead} tagline={home.line} />
+  <Covers items={covers} />
 
-  <section class="focus wrap" data-tint="paper" aria-labelledby="h-focus">
-    <h2 id="h-focus" class="vh">In focus</h2>
-    {focus[0] && <Card article={focus[0]} size="l" plate="16/10" class="f-a" />}
-    {focus[1] && <article class="f-b quote-card" data-topic={focus[1].data.topic.id}><h3><a href={url(focus[1])}>{nb(focus[1].data.title)}</a></h3><p class="dek">{focus[1].data.description}</p><p class="meta"><span class="ink">{FORMATS[focus[1].data.format]}</span> <time datetime={isoDay(focus[1])}>{storyShort(focus[1])}</time> <span>{minutes(focus[1])} min</span></p></article>}
-    {focus[2] && <Card article={focus[2]} size="s" plate="4/3" class="f-c" />}
+  <Edge seed={3.7} class="e-paper on-night" />
+  <section class="files wrap" data-tint="paper" aria-labelledby="h-files">
+    <header class="h-sec"><h2 id="h-files">{S.files.title}</h2><p>{S.files.line}</p></header>
+    <Card article={files[0]} size="xl" plate="16/10" class="fl-a" />
+    <Card article={files[1]} size="m" plate="4/5" class="fl-b" />
+    <Card article={files[2]} size="m" plate="3/2" class="fl-c" />
+    <Card article={files[3]} size="m" plate="1/1" class="fl-d" />
+    <div class="fl-list words">{files.slice(4).map((a) => <Line article={a} />)}</div>
   </section>
 
   <Edge seed={1.1} class="e-night on-paper" />
@@ -42,66 +52,73 @@ const jsonLd = [{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name:
     <div class="wrap"><Places teaser><h2 id="h-dossier"><a href={`/dossiers/${dossier.id}/`}>{dossier.data.title}</a></h2><p class="pl-lead">{dossier.data.description}</p><p><a class="go" href={`/dossiers/${dossier.id}/`}>Read the dossier</a></p></Places></div>
   </section>
 
-  <Edge seed={3.7} class="e-paper on-night" />
-  <section class="wrap latest" data-tint="paper" aria-labelledby="h-latest">
-    <h2 id="h-latest" class="sec">Latest</h2>
-    <ol class="rows">{latest.map((a) => <li data-topic={a.data.topic.id}><time datetime={isoDay(a)}>{storyShort(a)}</time><div><h3><a href={url(a)}>{a.data.title}</a></h3><p class="dek">{a.data.description}</p></div><Plate article={a} decorative ratio="3/2" /></li>)}</ol>
+  <Edge seed={5.2} class="e-paper on-night" />
+  <section class="shore" data-tint="paper" data-topic="california" aria-labelledby="h-cal">
+    <header class="h-sec wrap"><h2 id="h-cal"><a href="/topics/california/">{S.california.title}</a></h2><p>{S.california.line}</p><p class="sh-nav" hidden><button type="button" data-go="-1" aria-label="Previous stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button><button type="button" data-go="1" aria-label="More stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button></p></header>
+    <ol class="strip" aria-label={S.california.title}>{california.map((a, i) => <li style={`--r:${RATIO[i]}`}><Card article={a} size="m" plate={RATIO[i]} dek={i % 3 === 0} /></li>)}</ol>
+    <p class="wrap after"><a class="go" href={`/dossiers/${ground.id}/`}>{ground.data.title}, a dossier</a></p>
   </section>
 
-  <Edge seed={5.2} class="e-night on-paper" />
-  <Feature article={feature} photoId={home.feature.photo} line={home.feature.line} />
-
-  <Edge seed={6.3} class="e-red on-night" />
-  <section class="infra" data-tint="red" data-topic="infrastructure-energy" aria-labelledby="h-infra">
-    <div class="wrap infra-in">
-      <h2 id="h-infra" class="sec"><a href="/topics/infrastructure-energy/">Infrastructure & Energy</a></h2>
-      {infra[0] && <Card article={infra[0]} size="xl" plate="3/2" class="i-lead" />}
-      <div class="i-rest">{infra.slice(1).map((a) => <Card article={a} size="m" />)}</div>
+  <Edge seed={6.3} class="e-night on-paper" />
+  <section class="frontier" data-tint="night" aria-labelledby="h-front">
+    <div class="wrap">
+      <header class="h-sec"><h2 id="h-front">{S.frontier.title}</h2><p>{S.frontier.line}</p></header>
+      <ol>{frontier.map((a) => <li data-topic={a.data.topic.id}><div><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="dek">{a.data.description}</p><p class="meta"><span>{FORMATS[a.data.format]}</span> <When article={a} /> <span>{minutes(a)} min</span></p></div><Plate article={a} decorative ratio="4/3" /></li>)}</ol>
     </div>
   </section>
 
-  <Edge seed={2.9} class="e-night on-red" />
+  <Edge seed={4.4} class="e-blue on-night" />
+  <section class="france" data-tint="blue" data-topic="civilization-progress" aria-labelledby="h-fr">
+    <div class="fr-map"><Atlantic label="Map of the North Atlantic. A long arc, the shortest way over the globe, joins San Francisco to Paris by way of Greenland." /></div>
+    <div class="wrap fr-in">
+      <header class="h-sec"><h2 id="h-fr">{S.france.title}</h2><p>{S.france.line}</p></header>
+      <article class="fr-lead"><h3><a href={url(france[0])}>{nb(france[0].data.title)}</a></h3><p class="dek">{france[0].data.description}</p><p class="meta"><span class="ink">{FORMATS[france[0].data.format]}</span> <When article={france[0]} /> <span>{minutes(france[0])} min</span></p></article>
+      <Card article={france[1]} size="l" plate="16/10" class="fr-b" /><Card article={france[2]} size="m" plate="4/5" class="fr-c" />
+      <div class="words fr-list">{france.slice(3).map((a) => <Line article={a} />)}</div>
+      <p class="fr-note">The line is the great circle between San Francisco and Paris, about 8,950 kilometers. It is the shortest way over the globe, not the record of a flight.</p>
+    </div>
+  </section>
+
+  <Edge seed={2.9} class="e-red on-blue" />
+  <section class="infra" data-tint="red" data-topic="infrastructure-energy" aria-labelledby="h-infra">
+    <div class="wrap infra-in">
+      <header class="h-sec"><h2 id="h-infra"><a href="/topics/infrastructure-energy/">{S.machines.title}</a></h2><p>{S.machines.line}</p></header>
+      <Card article={machines[0]} size="xl" plate="3/2" class="i-lead" />
+      <div class="i-rest">{machines.slice(1).map((a) => <Card article={a} size="m" />)}</div>
+    </div>
+  </section>
+
+  <Edge seed={0.6} class="e-night on-red" />
   <section class="band" data-tint="night" aria-labelledby="h-systems">
     <div class="wrap band-in">
       <div class="band-text"><h2 id="h-systems"><a href={`/dossiers/${systems.id}/`}>{systems.data.title}</a></h2><p>{systems.data.description}</p><p><a class="go" href={`/dossiers/${systems.id}/`}>Read the dossier</a></p></div>
       <Strata strata={systems.data.strata} href={`/dossiers/${systems.id}/`} />
     </div>
+    <article class="wrap orbit" data-topic={core.data.topic.id} aria-labelledby="h-core"><Plate article={core} decorative sizes="(min-width: 62rem) 44vw, 100vw" /><div><h2 id="h-core"><a href={url(core)}>{nb(core.data.title)}</a></h2><p>{core.data.description}</p><p class="meta"><span>{FORMATS[core.data.format]}</span> <When article={core} /> <span>{minutes(core)} min</span></p></div></article>
   </section>
 
   <Edge seed={2.2} class="e-paper on-night" />
-  <section class="wrap country" data-tint="paper" aria-labelledby="h-country">
-    <h2 id="h-country" class="sec">Texas and Nevada, November 2026</h2>
-    <div class="country-in">{country.map((a, i) => <Card article={a} size={i ? 'm' : 'l'} plate={i ? '3/2' : '16/10'} />)}</div>
-  </section>
+  <section class="wrap said" data-tint="paper" aria-label="From an essay"><figure class="big-quote" data-r><blockquote><p><Rise text={quote.data.pullQuote ?? ''} /></p></blockquote><figcaption>From <a href={url(quote)}>{quote.data.title}</a></figcaption></figure></section>
 
-  <section class="wrap field" data-tint="paper" aria-labelledby="h-field">
-    <h2 id="h-field" class="sec">Notes from the field</h2>
-    <div class="field-in">{field.map((a, i) => <Card article={a} size="m" plate={['4/5', '1/1', '3/2'][i % 3]} />)}</div>
+  <section class="wrap latest" data-tint="paper" aria-labelledby="h-latest">
+    <h2 id="h-latest" class="sec">Most recent events</h2>
+    <ol class="rows">{latest.map((a) => <li data-topic={a.data.topic.id}><When article={a} /><div><h3><a href={url(a)}>{a.data.title}</a></h3><p class="dek">{a.data.description}</p></div><Plate article={a} decorative ratio="3/2" /></li>)}</ol>
   </section>
-
-  <section class="profiles" data-tint="paper" aria-labelledby="h-prof">
-    <div class="wrap"><h2 id="h-prof" class="sec">People and institutions</h2></div>
-    <div class="prof-in">{profiles.map((a) => <article data-topic={a.data.topic.id}><a href={url(a)}><Plate article={a} decorative /><h3>{a.data.title}</h3></a><p class="dek">{a.data.description}</p></article>)}</div>
-  </section>
-
-  <Edge seed={4.4} class="e-blue on-paper" />
-  <section class="progress" data-tint="blue" data-topic="civilization-progress" aria-labelledby="h-prog">
-    <div class="wrap prog-in">
-      <h2 id="h-prog" class="sec"><a href="/topics/civilization-progress/">Civilization & Progress</a></h2>
-      {progress[0] && <figure class="big-quote" data-r><blockquote><p><Rise text={progress[0].data.pullQuote ?? ''} /></p></blockquote><figcaption>From <a href={url(progress[0])}>{progress[0].data.title}</a></figcaption></figure>}
-      {progress[1] && <Card article={progress[1]} size="m" plate="3/2" class="p-side" />}
-    </div>
-  </section>
-
-  <Edge seed={0.6} class="e-paper on-blue" />
   <section class="wrap more" data-tint="paper" aria-labelledby="h-more">
     <h2 id="h-more" class="sec">From the archive</h2>
-    <ul class="index">{rest.slice(0, 8).map((a) => <li><a href={url(a)}>{a.data.title}</a> <time datetime={isoDay(a)}>{storyShort(a)}</time></li>)}</ul>
+    <ul class="index">{rest.slice(0, 8).map((a) => <li><a href={url(a)}>{a.data.title}</a> <When article={a} /></li>)}</ul>
     <p><a class="go" href="/archive/">All {all.length} articles</a></p>
   </section>
 
   <section class="wrap colophon" aria-labelledby="h-about">
-    <h2 id="h-about">An independent publication by Vincent Leguide</h2>
-    <p>Technology, infrastructure, ideas and the people building what comes next. It began in Silicon Valley, with one question: what holds up the things everyone is looking at? <a href="/about/">About the publication</a></p>
+    <Image src={portrait} alt="Portrait of Vincent Leguide" widths={[240, 480]} sizes="14rem" quality={72} loading="lazy" />
+    <div><h2 id="h-about">An independent publication by Vincent Leguide</h2>
+    <p>I came from France to work on the machines behind artificial intelligence, and stayed sixteen months. The notebook began with one question: what holds up the things everyone is looking at? <a href="/about/">About the author and the publication</a></p></div>
   </section>
 </Base>
+<script>
+  // The strip scrolls by hand, by trackpad and by keyboard on its own. The two buttons are an addition.
+  const s = document.querySelector<HTMLElement>('.strip'), n = document.querySelector<HTMLElement>('.sh-nav');
+  if (s && n) { n.hidden = false; const b = [...n.querySelectorAll('button')], at = () => { b[0].disabled = s.scrollLeft < 8; b[1].disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 8; }; at(); s.addEventListener('scroll', at, { passive: true }); addEventListener('resize', at);
+    for (const x of b) x.addEventListener('click', () => s.scrollBy({ left: Number(x.dataset.go) * s.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); }
+</script>

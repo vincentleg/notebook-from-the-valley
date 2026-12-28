@@ -24,6 +24,9 @@ const articles = defineCollection({
     later: z.array(z.string()).default([]),
     period: z.string().max(40).optional(),
     eventLabel: z.string().max(80).optional(),
+    // For a piece tied to no single event: the span it covers, in words and as an ISO 8601 interval. Shown in place of a day, so that a history of 1891 is not filed under the month it was written.
+    covers: z.string().max(40).optional(),
+    coverage: z.string().regex(/^\d{4}(-\d{2})?\/\d{4}(-\d{2})?$/).optional(),
     // Date of a substantial rewrite. Shown to readers; the original date never moves.
     revised: z.coerce.date().optional(),
     topic: reference('topics'),
@@ -37,6 +40,8 @@ const articles = defineCollection({
     cover: z.object({ src: image(), alt: z.string().min(10), caption: z.string().optional(), credit: z.string().min(2), licence: z.string().min(2), aiGenerated: z.boolean().default(false) }).optional(),
     sources: z.array(z.object({ title: z.string(), url: z.url(), publisher: z.string().optional() })).default([]),
     editorNote: z.string().optional(),
+    // 'full' gives the cover the whole first screen, with the headline standing on it. For wide photographs only.
+    opening: z.enum(['full']).optional(),
     legacyWordPressId: z.number().optional(),
     legacyUrl: z.url().optional(),
     seo: z.object({ title: z.string().max(70).optional(), description: z.string().max(180).optional() }).optional(),

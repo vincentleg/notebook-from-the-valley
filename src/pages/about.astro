@@ -1,6 +1,145 @@
 ---
-import { getEntry } from 'astro:content';
-import Page from '@/components/article/Page.astro';
-const a = (await getEntry('authors', 'vincent-leguide'))!.data, u = new URL('/about/', Astro.site).href;
+// The author, the work and the publication. Facts come from the author’s portfolio and from articles already published here; former employers are described and never named.
+import { getCollection, getEntry } from 'astro:content';
+import { Image, Picture } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Card from '@/components/editorial/Card.astro';
+import Edge from '@/components/story/Edge.astro';
+import Rise from '@/components/story/Rise.astro';
+import Atlantic from '@/components/charts/Atlantic.astro';
+import relief from '@/assets/hero/relief.json';
+import portrait from '@/assets/portrait/vincent-leguide.jpg';
+import { photo } from '@/lib/photos';
+import { person } from '@/lib/author';
+import { published, SITE_NAME } from '@/lib/content';
+import '@/styles/about.css';
+const page = (await getEntry('pages', 'about'))!.data, all = await published(), topics = await getCollection('topics'), u = new URL('/about/', Astro.site).href;
+const by = (s: string) => { const a = all.find((x) => x.data.slug === s); if (!a) throw new Error(`about: unknown article ${s}`); return a; };
+const FOLIO = 'https://vincentleguide.com';
+const TITLES = ['Innovation Analyst', 'AI Infrastructure & Edge AI', 'Technology & Sustainability', 'Entrepreneur', 'Founder of CORE', 'CES Innovation Awards Judge', 'Globee Awards Judge'];
+const KINDS = { work: 'Work', words: 'Writing and speaking', judge: 'Judging', build: 'Building' } as const;
+const PATH: { when: string; year: string; k: keyof typeof KINDS; title: string; text: string; to?: string }[] = [
+  { when: 'Before', year: 'France', k: 'work', title: 'Charente-Maritime', text: 'I come from the country of cognac and of Pineau des Charentes, where my family made wine. I studied marketing and project management, with a good deal of digital production along the way.', to: 'what-californias-vineyards-can-teach-silicon-valley' },
+  { when: 'From 2021', year: '2021', k: 'work', title: 'Computers in a bath', text: 'Nearly five years in sustainable computing and immersion cooling: concepts for cooling tanks, their drawings in two and three dimensions, heat recovery, and the work of explaining all this to people who had never seen a wet server.', to: 'what-an-immersion-tank-taught-me-about-ai' },
+  { when: 'August 2025', year: '2025', k: 'work', title: 'San Francisco', text: 'I move to California to develop the American market for a French company that integrates professional computing hardware. I do not have a car.', to: 'silicon-valley-without-a-car' },
+  { when: 'September 2025', year: '2025', k: 'words', title: 'First talks in English', text: 'One minute on stage in San Francisco for a sponsor, then a talk in Palo Alto. The subject is Edge AI and the difficulty is the word “edge.”', to: 'speaking-about-edge-ai-in-america' },
+  { when: 'January 2026', year: '2026', k: 'work', title: 'CES, behind the counter', text: 'Las Vegas as an exhibitor. The first texts of what will become this notebook date from the same weeks.', to: 'from-ces-exhibitor-to-innovation-judge' },
+  { when: 'Spring 2026', year: '2026', k: 'words', title: 'The large halls', text: 'NVIDIA GTC, HumanX, Dell Technologies World, Google I/O. I take notes on what is plugged in behind the stage.', to: 'what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing' },
+  { when: 'June 2026', year: '2026', k: 'words', title: 'The notebook opens', text: 'Notebook from the Valley goes online and says what it intends to do.', to: 'these-are-my-notes-from-the-valley' },
+  { when: 'August 2026', year: '2026', k: 'build', title: 'CORE', text: 'It starts as a tool to optimize data centers. A few weeks later there is a planet in it.', to: 'core-virtual-earth' },
+  { when: 'September 2026', year: '2026', k: 'judge', title: 'Two juries and a fellowship', text: 'I evaluate entries for the Globee Awards and for the CES Innovation Awards 2027, and I am admitted to the Climatebase Fellowship.', to: 'judging-innovation-beyond-the-pitch' },
+  { when: 'Autumn 2026', year: '2026', k: 'build', title: 'About thirty hackathons', text: 'Most of them on one question: how much can an AI agent be allowed to do, and who answers for it?', to: 'what-thirty-hackathons-taught-me-about-silicon-valley' },
+  { when: 'December 2026', year: '2026', k: 'words', title: 'Back in France', text: 'I return on December 15, with a venture to build and a publication that now has two countries to look at.', to: 'back-in-france-with-unfinished-business-in-america' },
+];
+// From what the public sees down to what carries it.
+const FIELDS = [
+  { name: 'Innovation analysis', photo: 'ces', to: 'judging-innovation-beyond-the-pitch', text: 'I read claims about technology for a living and for juries. Compared with what, measured by whom, and over how long? The method is dull and it saves a great deal of time.' },
+  { name: 'International development', photo: 'cable-fleet', to: 'building-ai-infrastructure-between-europe-and-silicon-valley', text: 'Opening the American market for a European company: finding the software firms that need hardware, qualifying what they need, and building partnerships between teams who work nine hours apart.' },
+  { name: 'Cybersecurity', photo: 'google-appliance', to: 'when-a-software-company-needs-a-physical-machine', text: 'I met it from the hardware side, in my professional work: the appliances on which security software is delivered, the sites that cannot send their data elsewhere, the questions of supply and certification. I am not a security researcher and do not write as one.' },
+  { name: 'Edge AI', photo: 'network-rack', to: 'cloud-edge-and-the-new-geography-of-intelligence', text: 'What should be computed next to the camera, the machine or the patient, and what can travel to a distant data center? The answer decides the machine, its price and who controls the data.' },
+  { name: 'Hardware and AI infrastructure', photo: 'half-racks', to: 'how-do-you-actually-build-an-ai-factory', text: 'GPU servers, workstations, on-premise platforms, industrial and embedded systems, and the OEM and ODM arrangements by which they are really made.' },
+  { name: 'Cooling, energy and sustainability', photo: 'cray-2', to: 'what-an-immersion-tank-taught-me-about-ai', text: 'Immersion tanks, thermal management, heat recovery. This is where I started, and it is still the first thing I look for in an announcement about artificial intelligence.' },
+];
+const MARKS = [
+  { year: '2027', name: 'CES Innovation Awards', role: 'Judge', text: 'I took part in the official judging of the 2027 program, on entries in emerging technologies, some of them in energy and sustainability.', href: 'https://cta.secure-platform.com/ces-judging-application/gallery?roundId=82014', link: 'Official list of judges', to: 'from-ces-exhibitor-to-innovation-judge' },
+  { year: '2026', name: 'Globee Awards', role: 'Judge', text: 'I evaluated entries submitted by companies for the innovation program, comparing the substance of each with the way it was told.', to: 'judging-innovation-beyond-the-pitch' },
+  { year: '2026', name: 'Climatebase Fellowship', role: 'Admitted in September', text: 'A program for people who already have a profession and want to put it to work on climate. It extends what I learned about heat and electricity.', to: 'a-climate-fellowship-in-the-middle-of-the-ai-boom' },
+];
+const ROOMS: [string, string, string][] = [['CES', 'Las Vegas', 'from-ces-exhibitor-to-innovation-judge'], ['HumanX', 'San Francisco', 'humanx-walking-through-the-ai-economy'], ['NVIDIA GTC and Google I/O', 'San José and Mountain View', 'what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing'], ['@Scale, at Meta', 'Bay Area', 'the-cables-between-the-chips'], ['Stanford DEFCON', 'Stanford', 'stanford-defcon-technology-and-national-security'], ['TechCrunch Disrupt', 'San Francisco', 'inside-techcrunch-disrupt-2026'], ['Vercel Ship', 'San Francisco', 'vercel-ship-2026-building-for-the-agentic-web']];
+const PICKS = ['why-silicon-valley-is-called-silicon-valley', 'the-bay-is-the-valleys-largest-piece-of-infrastructure', 'the-rise-of-physical-ai', 'between-two-countries-the-french-community-in-california'].map(by);
+const jsonLd = [{ '@type': 'ProfilePage', url: u, name: page.title, description: page.description, inLanguage: 'en', mainEntity: { ...(await person(Astro.site!)), description: 'French innovation analyst and entrepreneur. Founder of CORE, founder and author of Notebook from the Valley, judge for the CES Innovation Awards 2027 and the Globee Awards 2026.', knowsAbout: ['AI infrastructure', 'Edge AI', 'Computer hardware', 'Immersion cooling', 'Sustainable data centers', 'Innovation analysis', 'International business development'] } }];
 ---
-<Page id="about" jsonLd={[{ '@type': 'ProfilePage', url: u, mainEntity: { '@type': 'Person', '@id': `${u}#vincent-leguide`, name: a.name, url: a.url, sameAs: a.sameAs, jobTitle: 'Technology professional and writer' } }]} />
+<Base title={`About Vincent Leguide | ${SITE_NAME}`} description={page.description} image="/og/default.png" jsonLd={jsonLd} bodyClass="is-about">
+  <div data-pagefind-body>
+  <header class="ab-open">
+    <svg class="ab-relief" viewBox={`0 0 ${relief.w} ${relief.h}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">{relief.lines.map((l, i) => <path style={`--i:${i}`} pathLength="1" d={l.d} />)}</svg>
+    <h1><Rise text="Vincent Leguide" /></h1>
+    <figure class="ab-face"><Picture src={portrait} alt="Portrait of Vincent Leguide, in a black polo shirt, looking to one side." formats={['avif', 'webp']} fallbackFormat="jpg" widths={[420, 720, 1122]} sizes="(min-width: 62rem) 34vw, 78vw" quality={72} loading="eager" fetchpriority="high" /></figure>
+    <div class="ab-intro"><p class="ab-first">I am a French entrepreneur and innovation analyst. I worked on the machines that carry artificial intelligence, and on the heat they give off, before I began to write about them.</p>
+    <ul class="ab-titles">{TITLES.map((t) => <li>{t}</li>)}</ul></div>
+  </header>
+
+  <section class="wrap ab-letter" data-tint="paper" aria-labelledby="ab-1">
+    <h2 id="ab-1">Sixteen months away from home</h2>
+    <div>
+      <p>In August 2025 I left France for the San Francisco Bay Area. I was expecting to find the center of artificial intelligence. In the conference centers, the lecture halls and the conversations that follow a panel, I found people talking about electricity, cooling, chips and land.</p>
+      <p>Those were subjects I knew. For nearly five years I had worked on sustainable data centers in France, on cooling and on what becomes of the heat. California added the founders, the customers and the investors, and the speed at which an idea crosses a room.</p>
+      <p>I came back in December 2026. In between I had represented a French company, sat on two juries, spoken in public in a language that is not mine, built prototypes at night, run three Spartan races and taken a very large number of trains.</p>
+    </div>
+  </section>
+
+  <section class="wrap ab-path" data-tint="paper" aria-labelledby="ab-2">
+    <div class="ab-side"><h2 id="ab-2">The path so far</h2><p class="ab-year" aria-hidden="true">France</p>
+      <fieldset class="chips"><legend class="vh">Show in the timeline</legend><label><input type="radio" name="path" value="" checked /><span>Everything</span></label>{Object.entries(KINDS).map(([k, t]) => <label><input type="radio" name="path" value={k} /><span>{t}</span></label>)}</fieldset></div>
+    <ol>{PATH.map((p) => <li data-k={p.k} data-year={p.year}><p class="ab-when">{p.when} <span>{KINDS[p.k]}</span></p><h3>{p.title}</h3><p>{p.text}</p>{p.to && <p class="ab-to"><a href={`/${p.to}/`}>{by(p.to).data.title}</a></p>}</li>)}</ol>
+  </section>
+
+  <Edge seed={6.3} class="e-red on-paper" />
+  <section class="ab-fields" data-tint="red" aria-labelledby="ab-3">
+    <div class="wrap">
+      <header><h2 id="ab-3">What I know something about</h2><p>In order of depth, from what the public sees down to what carries it.</p></header>
+      <div class="ab-core">{FIELDS.map((f, i) => { const p = photo(f.photo); return <details name="field" open={i === 0} style={`--i:${i}`}><summary><span>{f.name}</span></summary><div class="ab-layer"><div><p>{f.text}</p><p><a href={`/${f.to}/`}>{by(f.to).data.title}</a></p></div><figure><Image src={p.src} alt={p.alt} widths={[420, 840]} sizes="(min-width: 62rem) 26rem, 90vw" quality={66} loading="lazy" style={p.focus && `object-position:${p.focus}`} /><figcaption>{p.credit}, {p.licence}</figcaption></figure></div></details>; })}</div>
+      <p class="ab-small">The photographs illustrate each subject. They do not show projects of mine. Credits and sources are given with the articles in which they appear.</p>
+    </div>
+  </section>
+
+  <Edge seed={2.9} class="e-blue on-red" />
+  <section class="ab-map" data-tint="blue" aria-labelledby="ab-4">
+    <Atlantic label="Map of the places named on this page: France, San Francisco, Las Vegas, South Texas and Hawaiʻi, with the great circle between San Francisco and Paris." spots={[{ name: 'Las Vegas', at: [-115.14, 36.17], side: 'r' }, { name: 'South Texas', at: [-97.4, 25.95], side: 'r' }, { name: 'Hawaiʻi', at: [-157.86, 21.3], side: 'r' }]} />
+    <div class="wrap ab-two"><h2 id="ab-4">France and the United States</h2>
+      <div><p>My work in California consisted in bringing the two closer: American companies that write software, and European teams that know how to build, certify and maintain the machine it runs on. Much of the job was translation, and only part of it was from French.</p>
+      <p>The two countries also share a longer history than the one of software. I try to write for readers in both, without flattering either. <a href="/america-at-250-reflecting-on-independence-innovation-and-the-future/">America at 250</a> and <a href="/the-french-ecosystem-inside-silicon-valley/">the French of Silicon Valley</a> are two attempts.</p>
+      <p class="ab-small">The points are places where I lived, worked or reported. The line is the shortest way over the globe between San Francisco and Paris, about 8,950 kilometers, and not the record of a flight.</p></div></div>
+  </section>
+
+  <Edge seed={3.7} class="e-paper on-blue" />
+  <section class="wrap ab-marks" data-tint="paper" aria-labelledby="ab-5">
+    <h2 id="ab-5">On the other side of the table</h2>
+    <ul>{MARKS.map((m, i) => <li><svg viewBox="0 0 200 200" aria-hidden="true" data-r>{[92, 80, 69, 59].map((r, k) => <path pathLength="1" style={`--i:${k}`} d={Array.from({ length: 61 }, (_, j) => { const a = (j / 60) * 2 * Math.PI, q = r + 3.4 * Math.sin(a * (3 + i) + k * 0.5 + i) + 1.8 * Math.sin(a * 5 - k); return `${j ? 'L' : 'M'}${(100 + q * Math.cos(a)).toFixed(1)} ${(100 + q * Math.sin(a)).toFixed(1)}`; }).join('') + 'Z'} />)}<text x="100" y="114" text-anchor="middle">{m.year}</text></svg>
+      <div><h3>{m.name}</h3><p class="ab-role">{m.role}</p><p>{m.text}</p><p class="ab-to"><a href={`/${m.to}/`}>{by(m.to).data.title}</a>{m.href && <><br /><a href={m.href} rel="noopener">{m.link}</a></>}</p></div></li>)}</ul>
+    <p class="ab-small">Entries, scores and deliberations are confidential, and nothing learned in them is published here.</p>
+  </section>
+
+  <section class="wrap ab-rooms" data-tint="paper" aria-labelledby="ab-6">
+    <div><h2 id="ab-6">Rooms I have sat in</h2><p>Several hundred evenings around San Francisco and Stanford, and a few very large halls. I spoke at two AI Talks evenings in 2025. The rest of the time I listened, which is how most of these pages were made.</p></div>
+    <ul>{ROOMS.map(([n, w, s]) => <li><a href={`/${s}/`}>{n}</a> <span>{w}</span></li>)}</ul>
+  </section>
+
+  <Edge seed={1.1} class="e-night on-paper" />
+  <section class="ab-orbit" data-tint="night" aria-labelledby="ab-7">
+    <div class="wrap">
+      <figure data-r><Image src={photo('earth-apollo-17').src} alt={photo('earth-apollo-17').alt} widths={[480, 900]} sizes="(min-width: 62rem) 42vw, 90vw" quality={66} loading="lazy" /><figcaption>{photo('earth-apollo-17').credit}, {photo('earth-apollo-17').licence}</figcaption></figure>
+      <div><h2 id="ab-7">CORE</h2><p>I founded CORE to work on a question that the hardware had left open: if people and software agents had the right place to work in, what could they solve together?</p>
+      <p>There is an early public prototype. It has an Earth in three dimensions, a first city, San Francisco, and investigations tied to dated sources, some of them carried out by AI agents and recorded. The simulations are not yet calibrated against reality, and no improvement in the real world has been verified. Getting to the first one is the work ahead.</p>
+      <p><a class="go" href="/core-virtual-earth/">{by('core-virtual-earth').data.title}</a><br /><a class="go" href="https://creationofrebornearth.com" rel="noopener">Visit CORE</a></p></div>
+    </div>
+  </section>
+
+  <Edge seed={5.2} class="e-paper on-night" />
+  <section class="wrap ab-pub" data-tint="paper" aria-labelledby="ab-8">
+    <h2 id="ab-8">Why this notebook</h2>
+    <dl><div><dt>{all.length}</dt><dd>articles</dd></div><div><dt>{topics.length}</dt><dd>topics</dd></div><div><dt>16</dt><dd>months in California</dd></div><div><dt>1</dt><dd>author, no advertising</dd></div></dl>
+    <div class="ab-why">
+      <p>I founded Notebook from the Valley because what I heard in California rarely matched what I had read about it. The articles were about products and valuations. The conversations were about why something did not work yet.</p>
+      <p>It is an independent publication, written and published by one person. It covers technology and also what stands around it: orchards, shipyards, an old Army base, a rodeo, a bridge that everyone photographs. I write some of it from what I saw and some of it from archives, and each page says which.</p>
+      <h3>What I mean by progress</h3>
+      <p>A technology interests me for what someone becomes able to do with it. A faster model is a beginning. I would like the way we power and cool our machines to receive as much ambition as the models themselves, and I believe that a small team with a real problem still teaches us more than a large promise.</p>
+      <p>I am an optimist who asks for the figures. Progress has costs, they fall on particular people and particular places, and they belong in the story.</p>
+    </div>
+  </section>
+
+  <section class="wrap ab-picks" data-tint="paper" aria-labelledby="ab-9"><h2 id="ab-9">Four places to begin</h2><div>{PICKS.map((a, i) => <Card article={a} size="m" plate={i % 2 ? '1/1' : '4/5'} />)}</div></section>
+
+  <section class="wrap ab-apart" data-tint="paper" aria-labelledby="ab-10">
+    <h2 id="ab-10">Two activities, kept apart</h2>
+    <div><p>My professional work and this publication are separate. In California I represented a French computing company; its clients, projects and results are not discussed here, and nothing published here speaks for it. This publication, CORE and the hackathons are personal undertakings, in my own name.</p>
+    <p>I work in some of the industries I write about. That is where the knowledge comes from, and it is also a reason for you to read critically. The <a href="/editorial-policy/">editorial policy</a> explains how I handle conflicts of interest, sources, dates, AI tools and corrections. The <a href="/manifesto/">manifesto</a> makes the longer argument.</p>
+    <p class="ab-end"><a class="ab-folio" href={FOLIO} rel="me"><span>Projects, case studies and professional background</span><strong>vincentleguide.com</strong></a> <a class="go" href="/contact/">Write to me</a></p></div>
+  </section>
+  </div>
+</Base>
+<script>
+  // The large year follows the entry being read. It repeats what each entry already says.
+  const y = document.querySelector<HTMLElement>('.ab-year'), li = [...document.querySelectorAll<HTMLElement>('.ab-path li')];
+  if (y) { const o = new IntersectionObserver((es) => { for (const e of es) { e.target.classList.toggle('is-now', e.isIntersecting); if (e.isIntersecting) { const v = (e.target as HTMLElement).dataset.year!; if (y.textContent !== v) { y.textContent = v; y.getAnimations().forEach((a) => a.cancel()); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) y.animate([{ opacity: 0, translate: '0 .25em' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.1,1)' }); } } } }, { rootMargin: '-38% 0px -52% 0px' }); li.forEach((x) => o.observe(x)); }
+</script>

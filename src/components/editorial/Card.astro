@@ -1,7 +1,8 @@
 ---
 // One story. `plate` sets the crop; without it the story is carried by its headline alone.
 import Plate from './Plate.astro';
-import { url, minutes, storyShort, isoDay, nb, FORMATS, type Article } from '@/lib/content';
+import When from './When.astro';
+import { url, minutes, nb, FORMATS, type Article } from '@/lib/content';
 interface Props { article: Article; size?: 's' | 'm' | 'l' | 'xl'; plate?: string | false; dek?: boolean; eager?: boolean; as?: 'h2' | 'h3'; class?: string }
 const { article: a, size = 'm', plate = false, dek = true, eager, as: H = 'h3', class: c } = Astro.props;
 ---
@@ -10,6 +11,6 @@ const { article: a, size = 'm', plate = false, dek = true, eager, as: H = 'h3', 
   <div class="card-text">
     <H><a href={url(a)}>{nb(a.data.title)}</a></H>
     {dek && <p class="dek">{a.data.description}</p>}
-    <p class="meta"><span class="ink">{FORMATS[a.data.format]}</span> <time datetime={isoDay(a)}>{storyShort(a)}</time> <span>{minutes(a)} min</span></p>
+    <p class="meta"><span class="ink">{FORMATS[a.data.format]}</span> <When article={a} /> <span>{minutes(a)} min</span></p>
   </div>
 </article>

@@ -1,0 +1,20 @@
+---
+// How far a network of identical switches can reach. Arithmetic of a non-blocking tree: two tiers of k-port switches join k²/2 machines, three tiers k³/4.
+const K = [64, 128, 256, 512], n = (v: number) => v.toLocaleString('en-US'), rows = K.map((k) => ({ k, two: (k * k) / 2, three: (k * k * k) / 4 }));
+---
+<figure class="fabric wide" data-r>
+  <p class="c-title"><strong>How many ports, how many floors</strong> <span>The size of cluster a switch allows</span></p>
+  <fieldset class="chips" hidden><legend>Ports on each switch</legend>{K.map((k, i) => <label><input type="radio" name="fabric" value={i} checked={i === 0} /><span>{k}</span></label>)}</fieldset>
+  <svg viewBox="0 0 1000 330" role="img" aria-label="A tree of network switches. A bottom row of accelerators is joined to a row of leaf switches, each leaf to every spine switch above, and in the dashed part a third row joins several such groups.">
+    <g class="fb-core">{[300, 500, 700].map((x) => <rect x={x - 48} y="14" width="96" height="34" />)}<path d={[300, 500, 700].flatMap((x) => [150, 383, 617, 850].map((q) => `M${x} 48L${q} 112`)).join('')} /></g>
+    <path class="fb-link" d={[150, 383, 617, 850].flatMap((x) => [110, 240, 370, 500, 630, 760, 890].map((q) => `M${x} 146L${q} 214`)).join('')} />
+    {[150, 383, 617, 850].map((x) => <rect class="fb-sw" x={x - 58} y="112" width="116" height="34" />)}{[110, 240, 370, 500, 630, 760, 890].map((x) => <><path class="fb-link" d={[-39, -13, 13, 39].map((o) => `M${x + o * .6} 248L${x + o} 288`).join('')} /><rect class="fb-sw" x={x - 50} y="214" width="100" height="34" />{[-39, -13, 13, 39].map((o) => <rect class="fb-gpu" x={x + o - 10} y="288" width="20" height="26" />)}</>)}
+  </svg>
+  <table><thead><tr><th scope="col">Ports per switch</th><th scope="col">Two tiers reach</th><th scope="col">Three tiers reach</th></tr></thead><tbody>{rows.map((r, i) => <tr data-i={i} class={i === 0 ? 'on' : ''}><th scope="row">{r.k}</th><td>{n(r.two)}</td><td>{n(r.three)}</td></tr>)}</tbody></table>
+  <p class="fb-say" aria-live="polite" hidden></p>
+  <figcaption>Accelerators, counting one network port each, with as much capacity going up as coming down. The drawing shows a handful of each and the dashed top row is the third tier. Real clusters give each accelerator several ports and bend these rules. The formulas are those of the fat tree described by <a href="https://dl.acm.org/doi/10.1145/1402958.1402967">Al-Fares, Loukissas and Vahdat, 2008</a>.</figcaption>
+</figure>
+<script>
+  for (const t of document.querySelectorAll<HTMLElement>('.fabric')) { const rows = [...t.querySelectorAll('tbody tr')], say = t.querySelector<HTMLElement>('.fb-say')!, show = (i: number) => { rows.forEach((r, k) => r.classList.toggle('on', k === i)); const [a, b, c] = [...rows[i].children].map((x) => x.textContent); say.textContent = `With ${a} ports, ${b} accelerators can talk through two layers of switches. One more and the building needs a third floor, good for ${c}.`; };
+    t.querySelector<HTMLElement>('.chips')!.hidden = false; say.hidden = false; show(0); t.addEventListener('change', (e) => show(Number((e.target as HTMLInputElement).value))); }
+</script>

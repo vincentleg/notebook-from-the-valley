@@ -32,5 +32,14 @@
       "bucking-bronco-1891",
       "salinas-rodeo"
     ]
+  },
+  "sausalito": {
+    "label": "Sausalito, and the way back",
+    "photos": [
+      "sausalito-harbor",
+      "sausalito-dusk",
+      "sausalito-park",
+      "golden-gate-fog"
+    ]
   }
 }

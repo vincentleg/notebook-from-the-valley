@@ -77,6 +77,24 @@ The author's dates are kept. The domain was registered on May 29, 2026, and the 
 | `waymo-the-first-time-i-felt-like-i-was-living-in-the-future` | Jan 8, 2026 |
 | `the-future-will-not-run-entirely-in-the-cloud` | Jan 3, 2026 |
 
+## California edition
+
+Thirty articles written on 28 December 2026. Their publication date is real. Nine carry a story date, because they concern an event; the others are dated by publication only.
+
+| Article | Story date | Presence |
+|---|---|---|
+| `humanx-walking-through-the-ai-economy` | April 6 to 9, 2026, Moscone Center, San Francisco | Attended, with a full conference badge for the four days |
+| `a-world-cup-in-my-backyard-without-a-ticket` | June 13 to July 1, 2026, Santa Clara, California | Looked for a ticket, did not attend |
+| `speaking-about-edge-ai-in-america` | September 22, 2025, San Francisco, and another evening in Palo Alto in 2025 | Spoke at both. Qlay evening as the representative of a sponsor, which is not named |
+| `a-climate-fellowship-in-the-middle-of-the-ai-boom` | Climatebase Fellowship, admission in September 2026 | Admitted, joined in September 2026 |
+| `training-for-a-spartan-race-in-california` | April 4 to August 15, 2026, Oakdale, Salinas and Waialua | Entered three events, finished three. The Hawaiʻi course was a shortened replacement. No time claimed |
+| `inside-nvidias-headquarters` | none | Evening events attended; no guided visit claimed |
+| `the-cables-between-the-chips` | Networking @Scale, August 25, 2026, Santa Clara, California | Documentary for this edition. Attended another @Scale event, at Meta headquarters in Menlo Park; edition not stated |
+| `the-engineers-who-want-hardware-to-be-open` | OCP Global Summit, October 12 to 15, 2026, San José, California | Documentary, attendance not claimed |
+| `how-do-you-actually-build-an-ai-factory` | AI Infra Summit, September 15 to 17, 2026, Santa Clara, California | Documentary, attendance not claimed |
+| `a-hackathon-in-walt-disneys-museum` | AI Commerce Gallery, October 3, 2026, Walt Disney Family Museum, San Francisco | Attended |
+| `a-japanese-american-conversation-about-ai` | none | Spoke at one Qlay evening in September 2025. The rest is documentary |
+
 ## Open points
 
 - `datePublished` for the articles dated January to May 2026 still holds the date recorded by the first site. Changing it needs the author's decision.

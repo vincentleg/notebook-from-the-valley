@@ -4,9 +4,9 @@
 
 The publication is not a personal blog and not a news feed. It explains what sits beneath visible technology: compute, power, cooling, institutions, people. Silicon Valley is its origin, not its limit.
 
-## Ten topics
+## Twelve topics
 
-Entrepreneurship & Venture Capital (9), Personal Field Notes (6), Infrastructure & Energy (6), Civilization & Progress (5), American Culture (5), Emerging Technology (5), Artificial Intelligence (4), Mobility & Engineering (3), Space Exploration (2), National Security & Geopolitics (1). The number is that of main articles; most articles also belong to one or two other topics. Formats are independent of topics. Nine subjects were chosen by Vincent in December 2026; Civilization & Progress was kept because five articles belong nowhere else.
+Infrastructure & Energy (13), California (11), Personal Field Notes (10), American Culture (10), Entrepreneurship & Venture Capital (10), Emerging Technology (6), Mobility & Engineering (5), Civilization & Progress (5), Artificial Intelligence (5), Science & Research (3), Space Exploration (3), National Security & Geopolitics (1). The number is that of main articles; most articles also belong to one or two other topics. Formats are independent of topics. Nine subjects were chosen by Vincent in December 2026; Civilization & Progress was kept because five articles belong nowhere else.
 
 ## Principles
 

@@ -1,0 +1,7 @@
+---
+// Two columns that answer the same questions. A real table, so it reads in order aloud.
+import data from '@/data/sides.json';
+interface Props { id: keyof typeof data }
+const t = data[Astro.props.id] as { title: string; sub: string; heads: string[]; rows: string[][]; caption: string; source?: string; url?: string };
+---
+<figure class="sides wide" data-r><table><caption class="c-title"><strong>{t.title}</strong> <span>{t.sub}</span></caption><thead><tr>{t.heads.map((h) => <th scope="col">{h || <span class="vh">Subject</span>}</th>)}</tr></thead><tbody>{t.rows.map((r) => <tr>{r.map((c, i) => i ? <td data-h={t.heads[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table><figcaption>{t.caption}{t.url && <> <a href={t.url}>{t.source}</a>.</>}</figcaption></figure>

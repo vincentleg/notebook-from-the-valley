@@ -14,5 +14,7 @@ export default defineConfig({
   // Typography is the author's: never rewrite quotes or dashes.
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [mdx(), sitemap({ filter: (p) => !/\/(search|404)\/$/.test(p), serialize: (i) => { const d = changed[new URL(i.url).pathname]; return d ? { ...i, lastmod: new Date(d).toISOString() } : i; } })],
+  // Without targets the CSS minifier folds animation-timeline into the animation shorthand, a form no browser accepts, and every scroll-driven effect is silently lost.
+  vite: { build: { cssTarget: ['chrome111', 'safari16.4', 'firefox114'] } },
   devToolbar: { enabled: false },
 });

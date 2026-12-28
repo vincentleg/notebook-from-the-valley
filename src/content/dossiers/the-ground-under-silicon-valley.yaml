@@ -1,0 +1,45 @@
+title: The ground under Silicon Valley
+description: Orchards, shipyards, airships, a fault line and a shallow bay. Twelve pieces on the California that was there before the software, and still carries it.
+intro: The technology industry likes to begin its history in a garage. Go down a few layers and there is an older region, which built ships and airplanes, packed fruit, kept people out, filled in its own bay and lives above two faults. Every passage below is taken from an article in this publication.
+articles:
+  - why-silicon-valley-is-called-silicon-valley
+  - before-the-bay-built-chips-it-built-ships
+  - nasa-in-the-middle-of-silicon-valley
+  - a-particle-accelerator-in-startup-country
+  - the-port-that-makes-the-valley-possible
+  - chinatown-and-the-older-american-dream
+  - san-jose-is-more-than-a-convention-center
+  - how-an-army-base-became-a-public-park
+  - the-bridge-everyone-photographs-but-few-understand
+  - building-a-city-that-will-shake-again
+  - the-bay-is-the-valleys-largest-piece-of-infrastructure
+  - gilroy-rodeo-the-other-california
+strata:
+  - name: Chips
+    link: were made by people who left
+    quote: The region owes a good deal to a man almost nobody could bear to work for.
+    article: why-silicon-valley-is-called-silicon-valley
+  - name: Aircraft
+    link: needed a flat shore
+    quote: The Valley’s most visible building was made for a machine that flew for less than two years.
+    article: nasa-in-the-middle-of-silicon-valley
+  - name: Ships
+    link: brought workers from everywhere
+    quote: The Bay Area learned to scale in steel, with welders who had been hairdressers in the spring.
+    article: before-the-bay-built-chips-it-built-ships
+  - name: Newcomers
+    link: were not all welcome
+    quote: The most famous immigrant neighborhood in the country was built by people the law had forbidden to come.
+    article: chinatown-and-the-older-american-dream
+  - name: The harbor
+    link: stands on filled mud
+    quote: The most expensive cargo in Silicon Valley arrives by air, and almonds leave by sea.
+    article: the-port-that-makes-the-valley-possible
+  - name: The faults
+    link: run on both sides
+    quote: A code protects your life. It does not promise that you will ever live in the building again.
+    article: building-a-city-that-will-shake-again
+  - name: The Bay
+    link: ""
+    quote: The Valley’s most expensive real estate has the elevation of a dinner table.
+    article: the-bay-is-the-valleys-largest-piece-of-infrastructure

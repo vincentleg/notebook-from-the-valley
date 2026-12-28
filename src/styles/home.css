@@ -1,0 +1,71 @@
+/* The front page. Five selections, each with a layout of its own, so that no two parts of the page read alike. */
+.h-sec { display: grid; gap: .5rem; padding-bottom: var(--s3); } .h-sec h2 { font-size: var(--h-xl); letter-spacing: -.032em; line-height: 1; } .h-sec h2 a { text-decoration: none; } .h-sec h2 a:hover { text-decoration: underline; text-decoration-thickness: .04em; } .h-sec p { font-size: 1.2rem; line-height: 1.4; max-width: 34rem; color: var(--ink-2); }
+.words { display: grid; } .words article { position: relative; border-top: 1px solid color-mix(in oklab, currentColor 28%, transparent); padding-block: 1rem 1.1rem; } .words h3 { font-size: var(--h-s); line-height: 1.22; } .words h3 a, .fr-lead h3 a, .frontier h3 a, .orbit h2 a { text-decoration: none; } .words h3 a::after { content: ''; position: absolute; inset: 0; } .words article:hover h3 a, .fr-lead h3 a:hover, .orbit h2 a:hover { text-decoration: underline; text-decoration-thickness: .05em; } .words .meta { margin-top: .35rem; }
+.latest :is(time, .when) { font: 700 .9375rem/1.4 var(--sans); color: var(--t-ink); } .index .when { font: 500 .9375rem/1.6 var(--sans); color: var(--ink-2); white-space: nowrap; }
+
+/* Mist over the strait: two banks of light that drift, painted once and moved by the compositor. */
+.mist { position: absolute; inset: 42% -60% auto; height: 34%; pointer-events: none; background: radial-gradient(38% 60% at 22% 55%, #F6F1F0E0, #F6F1F000 70%), radial-gradient(34% 48% at 58% 62%, #EFE6E8C7, #EFE6E800 72%), radial-gradient(30% 42% at 86% 50%, #F6F1F0C7, #F6F1F000 70%); opacity: .72; } .mist-2 { inset: 56% -60% auto; height: 30%; opacity: .85; scale: -1 1; }
+
+/* Cover stories */
+.covers { background: var(--night); color: #fff; position: relative; --focus: #fff; } .covers :focus-visible { outline-color: #fff; }
+.cv-in { position: relative; height: 100svh; min-height: 34rem; overflow: clip; background: var(--night); display: grid; align-items: end; isolation: isolate; }
+.cv-pic { position: absolute; inset: 0; z-index: -1; } .cv-pic img { width: 100%; height: 100%; object-fit: cover; } .cv-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(24 35 30 / .5), transparent 22%, transparent 34%, rgb(24 35 30 / .82) 68%, rgb(24 35 30 / .97)); }
+.cv-text { padding: 0 var(--gutter) 5.5rem; display: grid; gap: .8rem; max-width: 74rem; } .cv-text h3 { font-size: clamp(2.2rem, 1.2rem + 5vw, 5.6rem); letter-spacing: -.038em; line-height: .98; } .cv-text h3 a { color: #fff; text-decoration: none; } .cv-text h3 a:hover { text-decoration: underline; text-decoration-thickness: .035em; } .cv-text h3 a::after { content: ''; position: absolute; inset: 0; }
+.cv-when { font: 600 1.0625rem/1.3 var(--sans); color: #F1D9B8; } .cv-line { font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.42; max-width: 38rem; } .cv-text .meta { color: #E3E9E1; }
+.cv-credit { position: absolute; inset: auto var(--gutter) 1rem; font: 500 .8125rem/1.35 var(--sans); color: #D5DDD3; }
+
+/* The Silicon Valley Files: a table on which prints have been laid */
+.files { padding-block: var(--s4) var(--s5); display: grid; gap: var(--s4) clamp(1.5rem, 3vw, 3rem); }
+/* The California Notebook: a shore to walk along */
+.shore { padding-block: var(--s4) var(--s3); } .strip { display: flex; align-items: end; gap: clamp(1.2rem, 2.4vw, 2.4rem); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); padding: .5rem var(--gutter) 1.5rem; scrollbar-color: var(--t-ink) transparent; }
+.strip li { flex: none; scroll-snap-align: start; width: min(74vw, 19rem); display: grid; align-items: start; } .strip .plate { height: clamp(17rem, 46vh, 27rem); width: auto; aspect-ratio: auto !important; } .strip .card { align-content: start; } .strip .card-text { min-height: 12.5rem; align-content: start; }
+.sh-nav { display: flex; gap: .6rem; } .sh-nav[hidden] { display: none; } .sh-nav button { width: 3rem; height: 3rem; border: 1.5px solid var(--t-ink); background: none; border-radius: 50%; cursor: pointer; display: grid; place-items: center; } .sh-nav button:hover { background: var(--t-text); color: #fff; } .sh-nav button:disabled { opacity: .35; cursor: default; } .sh-nav svg { width: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; }
+/* America's Industrial Frontier: a list whose pictures share one window */
+.frontier { background: var(--night); color: #EDF1E8; padding-block: var(--s4) var(--s5); --focus: #fff; } .frontier :focus-visible { outline-color: #fff; } .frontier .h-sec p, .frontier .dek { color: #CBD5CA; } .frontier .meta { color: #CBD5CA; margin-top: .5rem; }
+.frontier ol { display: grid; } .frontier li { border-top: 1px solid #46554C; padding-block: 1.5rem; display: grid; gap: 1rem; position: relative; } .frontier h3 { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.9rem); letter-spacing: -.025em; line-height: 1.05; } .frontier h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; } .frontier .dek { margin-top: .5rem; max-width: 36rem; }
+/* France and America */
+.france { background: #CFE0E4; position: relative; padding-block: var(--s2) var(--s5); } .france .h-sec p, .france .dek, .france .meta { color: #2E444C; } .france .ink { color: #12506F; } .fr-map { max-width: 110rem; margin-inline: auto; }
+.atl { width: 100%; height: auto; overflow: hidden; } .atl-land { fill: #B4CDD2; stroke: #1B6286; stroke-width: 1.2; } .atl-grid { fill: none; stroke: #1B6286; stroke-opacity: .2; } .atl-arc { fill: none; stroke: #B3261E; stroke-width: 3; } .atl-run { fill: none; stroke: #B3261E; stroke-width: 9; stroke-linecap: round; opacity: 0; } .atl-spot circle { fill: #fff; stroke: #B3261E; stroke-width: 4; } .atl text { font: 600 27px var(--sans); fill: #0C2A38; paint-order: stroke; stroke: #CFE0E4; stroke-width: 7px; stroke-linejoin: round; } .atl .is-main text { font: 500 36px var(--serif); }
+.fr-in { display: grid; gap: var(--s4) clamp(1.5rem, 3vw, 3rem); } .fr-lead { display: grid; gap: var(--s2); align-content: start; } .fr-lead h3 { font-size: clamp(2rem, 1.3rem + 3vw, 3.9rem); letter-spacing: -.035em; line-height: 1; } .fr-lead .dek { font-size: 1.2rem; } .fr-note { font: 500 .9375rem/1.45 var(--sans); color: #2E444C; max-width: 40rem; }
+/* CORE, at the bottom of the night */
+.orbit { display: grid; gap: var(--s3) var(--s5); margin-top: var(--s5); align-items: center; } .orbit .plate { aspect-ratio: 1; background: none; } .orbit h2 { font-size: var(--h-xl); letter-spacing: -.03em; } .orbit p { font-size: 1.15rem; color: #CBD5CA; margin-top: var(--s2); max-width: 32rem; } .orbit .meta { font-size: .9375rem; } .home .orbit .r-img::after { background: none; } .home .band { overflow-x: clip; } .orbit .plate img { -webkit-mask: radial-gradient(circle, #000 62%, transparent 70%); mask: radial-gradient(circle, #000 62%, transparent 70%); }
+.said { padding-block: var(--s4) var(--s5); }
+.colophon { display: grid; gap: var(--s3) var(--s4); } .colophon img { width: 14rem; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; }
+
+@media (max-width: 61.99rem) { .atl text { font-size: 40px; } .atl .is-main text { font-size: 52px; } }
+@media (min-width: 40rem) { .colophon { grid-template-columns: auto 1fr; align-items: end; } .orbit { grid-template-columns: 1fr 1fr; } .files { grid-template-columns: 1fr 1fr; } .files :is(.h-sec, .fl-a, .fl-list) { grid-column: 1/-1; } .fl-list, .fr-list { grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); } .frontier li { grid-template-columns: 1fr 14rem; align-items: center; } .fr-in { grid-template-columns: 1fr 1fr; } .fr-in :is(.h-sec, .fr-lead, .fr-list, .fr-note) { grid-column: 1/-1; } .strip li:nth-child(4n+1) { width: 27rem; } .strip li:nth-child(4n+2) { width: 21rem; } .strip li:nth-child(4n+2) .plate { height: clamp(13rem, 36vh, 21rem); } .strip li:nth-child(4n+3) .plate { height: clamp(15rem, 40vh, 24rem); } }
+@media (min-width: 62rem) {
+  .files { grid-template-columns: repeat(12, 1fr); row-gap: var(--s5); }
+  .files .h-sec { grid-column: 1/13; padding-bottom: 0; grid-template-columns: 7fr 4fr; align-items: end; column-gap: 3rem; }
+  /* The first headline stands partly on its photograph */
+  .fl-a { grid-column: 1/9 !important; margin-left: calc(-1 * var(--gutter)); gap: 0; } .fl-a .card-text { background: var(--paper); margin: -5.5rem 0 0 32%; padding: 1.8rem 0 0 2rem; position: relative; z-index: 1; }
+  .fl-b { grid-column: 9/13; margin-top: 7rem; } .fl-c { grid-column: 2/6; } .fl-d { grid-column: 6/10; margin-top: 5rem; } .fl-list { grid-column: 10/13 !important; grid-template-columns: 1fr; align-content: end; }
+  .shore .h-sec { grid-template-columns: 1fr auto; } .shore .h-sec h2 { grid-column: 1/-1; } .sh-nav { grid-column: 2; grid-row: 2; }
+  .france { padding-top: 0; } .fr-map { margin-bottom: -7rem; } .fr-in { grid-template-columns: repeat(12, 1fr); position: relative; } .fr-in .h-sec { grid-column: 1/6; grid-row: 1; } .fr-lead { grid-column: 1/6 !important; grid-row: 2; } .fr-b { grid-column: 6/10; grid-row: 1/3; align-self: end; } .fr-c { grid-column: 10/13; grid-row: 1/3; } .fr-list { grid-template-columns: repeat(5, 1fr) !important; }
+  .infra-in .h-sec { grid-column: 1/-1; }
+  .orbit { grid-template-columns: 6fr 5fr; }
+}
+/* One window for all the pictures of the frontier, where a pointer can hover */
+@media (min-width: 62rem) and (hover: hover) {
+  .frontier ol { position: relative; } .frontier li { position: static; display: block; width: 52%; padding-block: 1.7rem; } .frontier li > div { position: relative; } .frontier .dek, .frontier .meta { transition: opacity .3s; }
+  .frontier .plate { position: absolute; right: 0; top: 0; width: 42%; height: 100%; aspect-ratio: auto !important; opacity: 0; transition: opacity .5s; pointer-events: none; } .frontier li:first-child .plate, .frontier li:is(:hover, :focus-within) .plate { opacity: 1; } .frontier li:is(:hover, :focus-within) .plate { z-index: 1; }
+  .frontier ol:has(li:is(:hover, :focus-within)) li:not(:hover, :focus-within) h3 { color: #A9B8AC; } .frontier h3 { transition: color .3s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mist { animation: drift-1 48s ease-in-out infinite alternate; will-change: transform; } .mist-2 { animation: drift-2 64s ease-in-out infinite alternate; }
+  .atl-arc { stroke-dasharray: 1; } .js .atl:not(.in) .atl-arc { stroke-dashoffset: 1; } .atl.in .atl-arc { transition: stroke-dashoffset 2.6s cubic-bezier(.45, .05, .25, 1); } .atl.in .atl-run { stroke-dasharray: .001 1; animation: run 5s 2.6s cubic-bezier(.4, 0, .6, 1) 3 both; }
+  .js .atl:not(.in) .atl-spot { opacity: 0; } .atl-spot { transition: opacity .6s; transition-delay: calc(.2s + var(--i) * .5s); }
+  @supports (animation-timeline: view()) {
+    .cv { height: calc(200svh); view-timeline: --cv; position: relative; } .cv + .cv { margin-top: -100svh; } .cv:last-child { height: 100svh; } .cv-in { position: sticky; top: 0; min-height: 0; }
+    .cv { min-height: 0; } .cv-in { background: none; } .cv:first-child .cv-in { background: var(--night); }
+    .cv-pic { animation: cv-open linear both; animation-timeline: --cv; animation-range: entry 0% entry 92%; } .cv-pic img { animation: cv-far linear both; animation-timeline: --cv; animation-range: entry 0% contain 100%; }
+    .cv-text, .cv-credit { animation: cv-in linear both, cv-out linear both; animation-timeline: --cv, --cv; animation-range: entry 48% entry 100%, contain 25% contain 72%; } .cv:last-child :is(.cv-text, .cv-credit) { animation: cv-in linear both; animation-range: entry 48% entry 100%; animation-timeline: --cv; }
+    .fl-b { animation: slow linear both; animation-timeline: view(); } .fl-d { animation: slow linear both reverse; animation-timeline: view(); } .fl-a .plate > img { animation: drift linear both; animation-timeline: view(); height: 112%; margin-top: -6%; }
+    .strip .plate > img { width: 116%; max-width: none; margin-left: -8%; animation: pan linear both; animation-timeline: view(inline); }
+    .orbit .plate { animation: rise-globe linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  }
+}
+@keyframes drift-1 { from { transform: translateX(-9%); } to { transform: translateX(11%); } } @keyframes drift-2 { from { transform: translateX(-12%); } to { transform: translateX(10%); } }
+@keyframes cv-open { from { clip-path: inset(9% 17% 0 17%); } to { clip-path: inset(0); } } @keyframes cv-far { from { scale: 1.16; } to { scale: 1; } } @keyframes cv-in { from { opacity: 0; translate: 0 3rem; } } @keyframes cv-out { to { opacity: 0; translate: 0 -2.5rem; } }
+@keyframes slow { from { translate: 0 2.4rem; } to { translate: 0 -2.4rem; } } @keyframes pan { from { translate: 5% 0; } to { translate: -5% 0; } } @keyframes rise-globe { from { translate: 0 22%; rotate: -14deg; } }
+@keyframes run { 0% { stroke-dashoffset: 0; opacity: 0; } 8%, 90% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }

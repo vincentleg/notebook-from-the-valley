@@ -67,7 +67,7 @@
   .g-open img { transition: scale .8s cubic-bezier(.2, .7, .1, 1); } .g-open:hover img { scale: 1.025; } .g-view[open] { animation: view .35s cubic-bezier(.2, .7, .1, 1); } @keyframes view { from { opacity: 0; translate: 0 20px; } }
 }
 
-:is([data-topic='space-exploration'], [data-topic='emerging-technology'], [data-topic='mobility-engineering'], [data-topic='national-security'], [data-topic='american-culture'], [data-topic='personal-field-notes']) .update-h { color: var(--t-text); }
+:is([data-topic='space-exploration'], [data-topic='emerging-technology'], [data-topic='mobility-engineering'], [data-topic='national-security'], [data-topic='american-culture'], [data-topic='personal-field-notes'], [data-topic='science-research'], [data-topic='california']) .update-h { color: var(--t-text); }
 
 /* Winter 2026: flight diagram, regional maps, two small calculators, the O-1 list */
 .map-line { fill: none; stroke: var(--ink); stroke-opacity: .38; stroke-width: 2.5; stroke-dasharray: 9 7; } .is-quiet text { fill: #3A4540; font-weight: 500; }

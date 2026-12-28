@@ -29,9 +29,9 @@ Many articles are first-hand accounts: what I saw, heard and concluded. Where an
 
 ## Dates
 
-Pages are arranged by the date of the story. For a report, that is the day of the event or its last day. For a piece that looks back, it is the period it covers. When only a month or a season is known, the page gives the month or the season.
+Pages are arranged by the date of the story. For a report, that is the day of the event or its last day. For a piece that looks back, it is the period it covers. When only a month or a season is known, the page gives the month or the season. A history or a technical explanation tied to no event shows the years it covers, such as 1933 to today, and stands in its own section of the [archive](/archive/).
 
-The date of the story is not the date of publication. Twenty-six articles about 2025 and 2026 were published together on December 27, 2026, and each of them says so. The main text stops at the date of the story, apart from press accounts of the event itself in the days that followed. Anything later is in a dated update.
+The date of the story is not the date of publication. Twenty-six articles were published together on December 27, 2026, and thirty more on December 28. Each of them gives its publication date under the title. The main text stops at the date of the story, apart from press accounts of the event itself in the days that followed. Anything later is in a dated update.
 
 The older articles carry the date given by the author. The first site went online at the end of May 2026, so the earlier dates among them are not the days on which the pages appeared.
 
@@ -43,7 +43,7 @@ Photographs and paintings are used only when their author and rights are known, 
 
 When an article contains a factual error, I correct it and add a dated note saying what changed. Spelling and formatting may be fixed without a note. When a date is corrected, the page says so.
 
-In December 2026 the publication added twenty-six articles and a chronology, and marked later developments in earlier pieces as updates.
+In December 2026 the publication added fifty-six articles and a chronology, and marked later developments in earlier pieces as updates.
 
 When an article is substantially rewritten, the page says so, gives the date of the revision and keeps the original date and title on record. Facts learned later appear in a box marked as an update.
 

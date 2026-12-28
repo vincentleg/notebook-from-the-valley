@@ -2,8 +2,8 @@
 
 | Material | Author | Status |
 |---|---|---|
-| 33 plates (16 of them article covers) and 10 open grounds | Drawn by code for this publication | Used |
-| 60 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
+| 48 plates and open grounds | Drawn by code for this publication | Used |
+| 138 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
 | Front page photograph (`src/assets/hero/golden-gate.jpg`) and the bridge tower cut out of the same picture (`tower.webp`) | Brocken Inaglory, CC BY-SA 3.0 | Used, credited on the page. The cutout is an adaptation and keeps the same licence |
 | Relief of the Golden Gate on the front page | Contours computed from Terrain Tiles on AWS (`scripts/hero/relief.mjs`) | Used, credited on the page |
 | Coastlines and borders of the maps | Natural Earth, public domain | Used |
@@ -84,3 +84,87 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [el-toro-loco](https://commons.wikimedia.org/wiki/File:El_Toro_Loco_Oakland_2014.jpg) | Jesse Wagstaff | CC BY 2.0 | Cover: monster-jam-oakland-the-engineers-behind-the-spectacle |
 | [grave-digger](https://commons.wikimedia.org/wiki/File:Grave_Digger_Moonwalk.jpg) | TaurusEmerald | CC BY-SA 4.0 | Inside an article |
 | [chandon-door](https://commons.wikimedia.org/wiki/File:Domaine_Chandon_%284973565640%29.jpg) | Mack Male | CC BY-SA 2.0 | Inside an article |
+| [caltrain-palo-alto](https://commons.wikimedia.org/wiki/File:Caltrain_EMU_at_Palo_Alto_Station.jpg) | DJTechYT | CC BY-SA 4.0 | Cover: silicon-valley-without-a-car |
+| [caltrain-inside](https://commons.wikimedia.org/wiki/File:Caltrain_EMU_interior_upper_deck.jpg) | San Mateo County Transit District | Public domain | Inside an article |
+| [bart-hill](https://commons.wikimedia.org/wiki/File:BART_train_from_Farallones_Street_footbridge_(1),_July_2023.JPG) | Pi.1415926535 | CC BY-SA 4.0 | Inside an article |
+| [bart-bike](https://commons.wikimedia.org/wiki/File:Bike_on_BART.jpg) | Mx. Granger | CC0 | Inside an article |
+| [sausalito-bridgeway](https://commons.wikimedia.org/wiki/File:Storefronts_on_Bridgeway,_Sausalito-L1003865.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Cover: across-the-bridge-a-different-california |
+| [sausalito-dusk](https://commons.wikimedia.org/wiki/File:Richardson_Bay_and_Sausalito,_1_Nov_2025.jpg) | E bailey | CC BY-SA 4.0 | Inside an article |
+| [sausalito-fog](https://commons.wikimedia.org/wiki/File:Fog_rolling_into_Sausalito,_California.jpg) | Poshotenk | CC BY-SA 4.0 | Inside an article |
+| [sausalito-houseboat](https://commons.wikimedia.org/wiki/File:Sausalito_houseboats.JPG) | Stephen Sommerhalter | CC BY 3.0 | Inside an article |
+| [sausalito-harbor](https://commons.wikimedia.org/wiki/File:Sausalito_Yacht_Harbor_panorama.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside an article |
+| [sausalito-park](https://commons.wikimedia.org/wiki/File:Gabrielson_Park.jpg) | (User: Wgreaves ) | CC BY-SA 3.0 | Inside an article |
+| [berkeley-view](https://commons.wikimedia.org/wiki/File:UC-Berkeley-007-Dwinelle-VLSB-downtown-Berkeley.jpg) | Firstcultural | CC0 | Cover: berkeley-is-not-stanford |
+| [sather-gate](https://commons.wikimedia.org/wiki/File:Berkeley_University_Sather_Gate.jpg) | Franco Folini | CC BY-SA 2.0 | Inside an article |
+| [haas](https://commons.wikimedia.org/wiki/File:Haas_School_of_Business_west_entrance.JPG) | BrokenSphere | CC BY-SA 3.0 | Inside an article |
+| [box-office-closed](https://commons.wikimedia.org/wiki/File:Boxed-up_box_office_at_San_Francisco_Bay_Area_Stadium.jpg) | Mxn | CC BY-SA 4.0 | Cover: a-world-cup-in-my-backyard-without-a-ticket |
+| [world-cup-gate](https://commons.wikimedia.org/wiki/File:Outside_Gate_A_at_San_Francisco_Bay_Area_Stadium.jpg) | Mxn | CC BY-SA 4.0 | Inside an article |
+| [moscone-south](https://commons.wikimedia.org/wiki/File:Moscone_South_entrance_and_Howard_St._footbridge_-_Dec._2025.jpg) | 9yz | CC BY-SA 4.0 | Cover: humanx-walking-through-the-ai-economy |
+| [google-appliance](https://commons.wikimedia.org/wiki/File:Google_Search_Appliance.jpg) | Barabas | CC BY-SA 3.0 | Cover: when-a-software-company-needs-a-physical-machine |
+| [cray-2](https://commons.wikimedia.org/wiki/File:Cray_2_Supercomputer_-_GPN-2000-001633.jpg) | NASA / Wade Sisler | Public domain | Cover: what-an-immersion-tank-taught-me-about-ai |
+| [altamont](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Altamont_Pass_Wind_Farm,_September_2018.JPG) | Pi.1415926535 | CC BY-SA 3.0 | Cover: a-climate-fellowship-in-the-middle-of-the-ai-boom |
+| [moss-landing](https://commons.wikimedia.org/wiki/File:Moss_Landing_power_plant,_Aug_2019.jpg) | Thomson200 | CC0 | Inside an article |
+| [nvidia-endeavor](https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg) | Coolcaesar | CC BY-SA 4.0 | Cover: inside-nvidias-headquarters |
+| [nvidia-atrium](https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_atrium_and_cocoon_Prostak_Gensler.jpg) | Daniel J. Prostak | CC BY-SA 4.0 | Inside an article |
+| [nvidia-wall](https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_lighting_effect.jpg) | Daniel J. Prostak | CC BY-SA 4.0 | Inside an article |
+| [network-rack](https://commons.wikimedia.org/wiki/File:Eqiadwmf_9046.jpg) | RobH | CC BY-SA 3.0 | Cover: the-cables-between-the-chips |
+| [open-compute-server](https://commons.wikimedia.org/wiki/File:Open_Compute_Server_Front.jpg) | Robert.Harker | CC BY-SA 3.0 | Cover: the-engineers-who-want-hardware-to-be-open |
+| [half-racks](https://commons.wikimedia.org/wiki/File:Half_filled_server_racks.jpg) | Alexis Lê-Quôc from New York, United States | CC BY-SA 2.0 | Inside an article |
+| [transformer](https://commons.wikimedia.org/wiki/File:Transformer-Limestone-Generating-Station.JPG) | Jasonbook99 | CC BY-SA 3.0 | Inside an article |
+| [backup-batteries](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg) | Jelson25 | CC BY 3.0 | Inside an article |
+| [disney-museum](https://commons.wikimedia.org/wiki/File:Walt_Disney_Family_Museum_by_Joy_of_Museums.jpg) | Joyofmuseums | CC BY-SA 4.0 | Cover: a-hackathon-in-walt-disneys-museum |
+| [multiplane](https://commons.wikimedia.org/wiki/File:Disney_1937_multiplane_camera.jpg) | HarshLight from San Jose, CA, USA | CC BY 2.0 | Inside an article |
+| [japan-plaza](https://commons.wikimedia.org/wiki/File:Japantown-plaza-14jul2005.jpg) | Christopher Beland | Public domain | Inside an article |
+| [fanuc-robots](https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg) | Phasmatisnox | CC BY 3.0 | Cover: a-japanese-american-conversation-about-ai |
+| [prune-orchard](https://commons.wikimedia.org/wiki/File:Prune_Orchard_near_Santa_Clara,_California_(3655751146).jpg) | OSU Special Collections & Archives | No known copyright restrictions | Cover: why-silicon-valley-is-called-silicon-valley |
+| [shockley](https://commons.wikimedia.org/wiki/File:William_Shockley,_Stanford_University.jpg) | Chuck Painter, Stanford News Service | CC BY 3.0 | Inside an article |
+| [shockley-site](https://commons.wikimedia.org/wiki/File:Shockley_sidewalk_circuit.jpg) | Dicklyon | CC BY-SA 4.0 | Inside an article |
+| [ramac](https://commons.wikimedia.org/wiki/File:IBM_305_RAMAC_system_(1).jpg) | Norsk Teknisk Museum | CC BY-SA 4.0 | Inside an article |
+| [ibm-1401](https://commons.wikimedia.org/wiki/File:IBM1401_729Tape_1405Disk_1407Console_COLOR.jpg) | Lucaseverini66 | CC BY-SA 4.0 | Cover: before-the-cloud-there-were-computers-you-could-touch |
+| [chm](https://commons.wikimedia.org/wiki/File:Computer_History_Museum_2024a.jpg) | Antony-22 | CC BY-SA 4.0 | Inside an article |
+| [cray-1](https://commons.wikimedia.org/wiki/File:Cray-1-p1010233.jpg) | Rama | CC BY-SA 2.0 fr | Inside an article |
+| [hangar-frame](https://commons.wikimedia.org/wiki/File:Construction_of_Hangar_One_at_NAS_Sunnyvale_circa_1931_-_1934.jpg) | NASA/Ames Research Center | Public domain | Inside an article |
+| [macon-hangar](https://commons.wikimedia.org/wiki/File:USS_Macon_at_Hangar_One.jpg) | United States Navy | Public domain | Inside an article |
+| [hangar-aerial](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Moffett_Field%27s_Hangar_One_(2012).jpg) | Nelson Minar | CC BY-SA 2.0 | Cover: nasa-in-the-middle-of-silicon-valley |
+| [hyperwall](https://commons.wikimedia.org/wiki/File:Hyperwall-2.jpg) | NASA Advanced Supercomputing Division | Public domain | Inside an article |
+| [slac-aerial](https://commons.wikimedia.org/wiki/File:Stanford-linear-accelerator-usgs-ortho-kaminski-5900.jpg) | U.S. Geological Survey, assembled by Peter Kaminski | Public domain | Cover: a-particle-accelerator-in-startup-country |
+| [slac-gallery](https://commons.wikimedia.org/wiki/File:SLAC_long_view.jpg) | Justin Lebar | CC BY-SA 3.0 | Inside an article |
+| [wendy-welder](https://commons.wikimedia.org/wiki/File:Wendy_Welder_Richmond_Shipyards.jpg) | Ann Rosener | Public domain | Inside an article |
+| [eastine-cowner](https://commons.wikimedia.org/wiki/File:Liberty_Ship_scaler_HD-SN-99-02466.JPG) | E. F. Joseph | Public domain | Cover: before-the-bay-built-chips-it-built-ships |
+| [oakland-terminal](https://commons.wikimedia.org/wiki/File:Port_of_Oakland.jpg) | Daniel Parks from Berkeley, United States | CC BY 2.0 | Inside an article |
+| [oakland-cranes](https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_Port_of_Oakland.jpg) | Cullen328 | CC BY-SA 4.0 | Cover: the-port-that-makes-the-valley-possible |
+| [genentech](https://commons.wikimedia.org/wiki/File:Genentechheadquarters.jpg) | Coolcaesar at English Wikipedia | CC BY-SA 3.0 | Cover: the-other-silicon-valley |
+| [south-city-sign](https://commons.wikimedia.org/wiki/File:South_San_Francisco_gateway_sign.jpg) | Coolcaesar at en.wikipedia | CC BY-SA 3.0 | Inside an article |
+| [mission-bay](https://commons.wikimedia.org/wiki/File:UCSF-Mission_Bay_Campus.jpg) | Masur | CC BY-SA 4.0 | Inside an article |
+| [sf-fire-1906](https://commons.wikimedia.org/wiki/File:San_Francisco_Fire_Sacramento_Street_1906-04-18.jpg) | Arnold Genthe | Public domain | Cover: building-a-city-that-will-shake-again |
+| [marina-1989](https://commons.wikimedia.org/wiki/File:LomaPrieta-Marina.jpeg) | J.K. Nakata, United States Geological Survey | Public domain | Inside an article |
+| [cypress-1989](https://commons.wikimedia.org/wiki/File:022srUSGSCyprusVia.jpg) | H.G. Wilshire, U.S. Geological Survey | Public domain | Inside an article |
+| [bay-bridge-two](https://commons.wikimedia.org/wiki/File:San_Francisco%E2%80%93Oakland_Bay_Bridge-_New_and_Old_bridges.jpg) | Frank Schulenburg | CC BY-SA 3.0 | Inside an article |
+| [chinatown-2026](https://commons.wikimedia.org/wiki/File:Commercial_and_Grant,_San_Francisco_(2026)-L1000523.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside an article |
+| [waverly-place](https://commons.wikimedia.org/wiki/File:Waverly_Place,_San_Francisco_(2026)-L1000547.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside an article |
+| [angel-island](https://commons.wikimedia.org/wiki/File:Detention_center_at_U.S._Immigration_Station_Angel_Island.jpg) | E bailey | CC BY-SA 4.0 | Inside an article |
+| [san-jose-downtown](https://commons.wikimedia.org/wiki/File:Downtown_San_Jose,_California_01.jpg) | GualdimG | CC BY-SA 4.0 | Cover: san-jose-is-more-than-a-convention-center |
+| [san-jose-tower](https://commons.wikimedia.org/wiki/File:San_Jose_Electric_Light_Tower_Postcard.jpg) | Curt Teich & Co. | Public domain | Inside an article |
+| [san-jose-1874](https://commons.wikimedia.org/wiki/File:Harvesting_near_San_Jose,_California_2_(Boston_Public_Library).jpg) | John Ross Key, L. Prang & Co.; Boston Public Library | Public domain | Inside an article |
+| [san-jose-japantown](https://commons.wikimedia.org/wiki/File:Intersection_of_Jackson_%26_N_5th_Streets,_San_Jose,_CA_2_(cropped).JPG) | BrokenSphere | CC BY-SA 3.0 | Inside an article |
+| [napa-mustard](https://commons.wikimedia.org/wiki/File:Mustards_in_the_spring,_Napa_Valley.jpg) | Ebryden at English Wikipedia | Public domain | Cover: what-californias-vineyards-can-teach-silicon-valley |
+| [bridge-1934](https://commons.wikimedia.org/wiki/File:Aerial_view_with_Golden_Gate_Bridge_under_construction_3b44743u.jpg) | Associated Oil Company, Chas. M. Hiller; Library of Congress | Public domain | Inside an article |
+| [bridge-fort-point](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Fort_Point.jpg) | Goldrock95 | CC0 | Cover: the-bridge-everyone-photographs-but-few-understand |
+| [bridge-cable](https://commons.wikimedia.org/wiki/File:GG-bridge-cable.jpg) | David Ball | Attribution | Inside an article |
+| [bridge-rivet](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_Rivet_1937.jpg) | Centpacrr at English Wikipedia | CC BY-SA 3.0 | Inside an article |
+| [presidio-1822](https://commons.wikimedia.org/wiki/File:Victor_Adam_after_Louis_Choris_-_Vue_du_Presidio_san_Francisco,_1822.jpg) | Victor Adam after Louis Choris, restored by Adam Cuerden | Public domain | Inside an article |
+| [tunnel-tops](https://commons.wikimedia.org/wiki/File:Presidio_of_San_Francisco_(2023)-L1003404.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Cover: how-an-army-base-became-a-public-park |
+| [salt-ponds](https://commons.wikimedia.org/wiki/File:Salt_evaporation_ponds_on_San_Francisco_Bay.jpg) | Doc Searls from Santa Barbara, USA | CC BY 2.0 | Inside an article |
+| [south-bay-ponds](https://commons.wikimedia.org/wiki/File:South_San_Francisco_Bay_salt_ponds_and_wildlife_refuges.jpg) | Dicklyon | CC BY-SA 4.0 | Cover: the-bay-is-the-valleys-largest-piece-of-infrastructure |
+| [eden-landing](https://commons.wikimedia.org/wiki/File:Eden_Landing_Ecological_Reserve_San_Francisco_Bay_Area.jpg) | Mercurywoodrose | CC BY-SA 3.0 | Inside an article |
+| [fairchild-building](https://commons.wikimedia.org/wiki/File:Fairchild_Bldg.jpg) | Dick Lyon | Copyrighted free use | Inside an article |
+| [carver-launch](https://commons.wikimedia.org/wiki/File:SS_George_Washington_Carver.jpg) | E. F. Joseph, U.S. Office of War Information | Public domain | Inside an article |
+| [shipyard-1944](https://commons.wikimedia.org/wiki/File:RichmondShipyard3_1944.jpg) | US Navy | Public domain | Inside an article |
+| [sf-ruins-1906](https://commons.wikimedia.org/wiki/File:Willard_Worden_view_from_Kearny_St_after_1906_San_Francisco_earthquake_and_fire.jpg) | Willard Worden | Public domain | Inside an article |
+| [chinatown-1910](https://commons.wikimedia.org/wiki/File:Dupon_Gai.jpg) | The Bancroft Library, University of California, Berkeley | Public domain | Cover: chinatown-and-the-older-american-dream |
+
+### Notes on the California edition
+
+The 78 pictures above were added on 28 December 2026. Licences were read from the Wikimedia Commons record of each file. Four are not Creative Commons or public domain in the strict sense: "prune-orchard" carries no known copyright restrictions, "fairchild-building" is copyrighted with free use allowed, "bridge-cable" asks only for attribution, and "cray-1" uses the French version of CC BY-SA 2.0. No picture shows the author or a visit by the author, and captions give the year of each photograph where it is known.
+
+Maps and explorable figures were drawn for this publication. Coastlines: U.S. Census Bureau and Natural Earth, public domain. Rail lines: published timetable files of Caltrain and BART.

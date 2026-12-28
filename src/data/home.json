@@ -1,14 +1,23 @@
 {
-  "line": "Exploring technology, civilization and the systems shaping our future.",
+  "line": "Field reports, essays and maps on the technology, the industry and the country behind it.",
   "lead": "sixteen-months-in-silicon-valley",
-  "focus": ["core-virtual-earth", "from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work", "starship-flight-15-from-south-texas"],
-  "feature": { "article": "stanford-defcon-technology-and-national-security", "photo": "centrifuges", "line": "Generals, founders and a former president of Taiwan on one student program. I followed the money down to the factories, the fuel and the machines that decide alone." },
+  "covers": [
+    { "article": "why-silicon-valley-is-called-silicon-valley", "photo": "prune-orchard", "focus": "50% 70%", "line": "Before the chips there were prunes. How a county of orchards, a difficult Nobel laureate and eight people who resigned made a place with a new name." },
+    { "article": "the-bridge-everyone-photographs-but-few-understand", "photo": "bridge-1934", "focus": "50% 40%", "line": "In 1934 one tower stood alone on the far shore. What the fog hides about cables, wind, rust and a color that began as primer." },
+    { "article": "starship-flight-15-from-south-texas", "photo": "starship", "focus": "42% 50%", "line": "The days before a launch, between Brownsville and South Padre Island, and what the flight itself did and did not prove." },
+    { "article": "stanford-defcon-technology-and-national-security", "photo": "centrifuges", "focus": "60% 40%", "line": "Generals, founders and a former president of Taiwan on one student program. I followed the money down to the factories, the fuel and the machines that decide alone." }
+  ],
+  "sections": {
+    "files": { "title": "The Silicon Valley Files", "line": "A place, its habits and its older machines, seen from the train.", "articles": ["silicon-valley-without-a-car", "nasa-in-the-middle-of-silicon-valley", "berkeley-is-not-stanford", "before-the-cloud-there-were-computers-you-could-touch", "in-silicon-valley-networking-is-the-new-nightlife", "the-invisible-university-of-silicon-valley", "y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval", "fei-fei-li-the-godmother-of-ai", "inside-nvidias-headquarters"] },
+    "california": { "title": "The California Notebook", "line": "Water, faults, ports and neighborhoods. Follow the shore to the right.", "articles": ["the-bay-is-the-valleys-largest-piece-of-infrastructure", "across-the-bridge-a-different-california", "the-port-that-makes-the-valley-possible", "building-a-city-that-will-shake-again", "chinatown-and-the-older-american-dream", "how-an-army-base-became-a-public-park", "san-jose-is-more-than-a-convention-center", "gilroy-rodeo-the-other-california"] },
+    "frontier": { "title": "America’s Industrial Frontier", "line": "Shipyards, accelerators, launch sites and arenas: the country that still builds large things, and argues about them.", "articles": ["brownsville-the-other-side-of-the-space-revolution", "before-the-bay-built-chips-it-built-ships", "a-particle-accelerator-in-startup-country", "monster-jam-oakland-the-engineers-behind-the-spectacle", "las-vegas-where-formula-1-meets-technology"] },
+    "france": { "title": "France and America", "line": "One life in two countries, and what each of them does better.", "articles": ["back-in-france-with-unfinished-business-in-america", "america-at-250-reflecting-on-independence-innovation-and-the-future", "what-californias-vineyards-can-teach-silicon-valley", "between-two-countries-the-french-community-in-california", "building-ai-infrastructure-between-europe-and-silicon-valley", "an-american-thanksgiving-with-french-friends", "speaking-about-edge-ai-in-america", "the-o-1-visa-earning-the-right-to-return"] },
+    "machines": { "title": "Science, Machines and Progress", "line": "What artificial intelligence stands on, and the people who keep it standing.", "articles": ["humanx-walking-through-the-ai-economy", "how-do-you-actually-build-an-ai-factory", "the-rise-of-physical-ai", "what-an-immersion-tank-taught-me-about-ai", "when-a-software-company-needs-a-physical-machine"] }
+  },
+  "core": "core-virtual-earth",
+  "quote": "the-people-who-build-civilization-rarely-become-famous",
   "dossier": "sixteen-months-in-silicon-valley",
   "systems": "the-systems-beneath-ai",
-  "latestCount": 5,
-  "infrastructure": ["why-infrastructure-is-becoming-the-most-important-technology-sector-of-the-ai-era", "ai-energy-and-water-the-sustainability-challenge-nobody-talks-about", "cloud-edge-and-the-new-geography-of-intelligence", "building-ai-infrastructure-between-europe-and-silicon-valley"],
-  "country": ["brownsville-the-other-side-of-the-space-revolution", "prometheus-in-the-shadow-of-starship", "las-vegas-where-formula-1-meets-technology"],
-  "field": ["a-night-with-the-san-jose-sharks", "an-endless-summer-at-googles-headquarters", "an-american-thanksgiving-with-french-friends"],
-  "profiles": ["fei-fei-li-the-godmother-of-ai", "sam-altman-the-face-of-the-ai-era", "y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval"],
-  "progress": ["the-people-who-build-civilization-rarely-become-famous", "we-are-living-through-the-second-age-of-engineering"]
+  "ground": "the-ground-under-silicon-valley",
+  "latestCount": 4
 }

@@ -1,0 +1,33 @@
+{
+  "campuses": { "title": "Two founding documents", "sub": "Facts that explain more than a ranking does", "heads": ["", "Berkeley", "Stanford"], "rows": [
+    ["Founded", "1868, by the state, as a land-grant university", "1885, by a railroad fortune, in memory of a son"],
+    ["Who owns it", "The public, through the University of California", "A private board of trustees"],
+    ["Students", "About 45,700 in the fall of 2022, most of them undergraduates", "About 17,200 in 2019–20, most of them graduate students"],
+    ["The ground", "A slope above a city, streets on three sides", "More than 8,000 acres of its own, with a road to the gate"],
+    ["From the train", "BART, then a few minutes on foot", "Caltrain, then a shuttle or a long avenue of palms"],
+    ["A story it tells", "Elements discovered, and the sit-in of 1964", "Companies founded, and the garage"]
+  ], "caption": "Enrollment figures are for different years and are given for scale. History of the older one:", "source": "University of California, Berkeley", "url": "https://www.berkeley.edu/about/history-discoveries/" },
+  "presidio": { "title": "Same ground, new use", "sub": "Six places in the Presidio", "heads": ["Place", "Under the Army", "Now"], "rows": [
+    ["Montgomery Street barracks", "Beds for infantry companies, in brick, from the 1890s", "Offices, a hotel, the Walt Disney Family Museum"],
+    ["Letterman Hospital", "One of the Army’s largest hospitals", "Lucasfilm’s campus and a public garden"],
+    ["Crissy Field", "Airfield, then parking and storage", "Beach, meadow and a tidal marsh"],
+    ["Officers’ quarters", "Houses assigned by rank", "Homes rented at market prices, which pay for much of the rest"],
+    ["Doyle Drive", "An elevated highway of the 1930s", "Tunnels, with fourteen acres of park on top"],
+    ["Officers’ Club", "Adobe walls from the Spanish post inside a later building", "Exhibitions and meetings"]
+  ], "caption": "Uses change. For what is open today, see", "source": "the Presidio Trust", "url": "https://presidio.gov/" },
+  "biotech": { "title": "Two kinds of startup", "sub": "The same street, a different clock", "heads": ["", "Software", "A new medicine"], "rows": [
+    ["First version", "Weeks", "Years, before any person receives it"],
+    ["Who may say no", "The customer", "Biology, then a regulator, then an insurer"],
+    ["Chance of getting there", "Unknown, and rarely counted", "About 8% from the first human trial to approval, 2011 to 2020"],
+    ["After a mistake", "A new release", "A stopped trial, and sometimes a harmed patient"],
+    ["What is owned", "Code, users, habits", "Patents and the data from trials"],
+    ["The room", "Desks", "Hoods, freezers, drains, emergency power"]
+  ], "caption": "The success rate comes from a study of 9,704 development programs:", "source": "BIO, 2021", "url": "https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020" },
+  "wine": { "title": "One plant, two rulebooks", "sub": "Broad tendencies, with exceptions on both sides", "heads": ["", "France, in an appellation", "California"], "rows": [
+    ["What the label leads with", "A place", "Often a grape and a name"],
+    ["Which grapes", "Listed by the rules", "The grower’s choice"],
+    ["Irrigation", "Restricted, long forbidden", "Common, and in many places necessary"],
+    ["How to change a practice", "Convince the neighbors, then the authority", "Try it on a row"],
+    ["What is protected", "The reputation of all", "The freedom of each"]
+  ], "caption": "A summary by the author. The French framework is run by", "source": "INAO", "url": "https://www.inao.gouv.fr/" }
+}

@@ -1,0 +1,9 @@
+---
+// A chronology in which some of the dates have a photograph.
+import { Image } from 'astro:assets';
+import { photo } from '@/lib/photos';
+import data from '@/data/photolines.json';
+interface Props { id: keyof typeof data }
+const t = data[Astro.props.id] as { label: string; items: { d: string; h: string; t: string; photo?: string }[] };
+---
+<figure class="pline wide" data-r><p class="c-title"><strong>{t.label}</strong></p><ol>{t.items.map((i, k) => { const p = i.photo ? photo(i.photo) : undefined; return <li class:list={[p && 'has-photo']} style={`--i:${k}`}><p class="pl-d">{i.d}</p><div><p class="pl-h">{i.h}</p><p>{i.t}</p></div>{p && <div class="pl-pic"><Image src={p.src} alt={p.alt} widths={[320, 640]} sizes="(min-width: 48rem) 18rem, 90vw" loading="lazy" /><p class="credit">{p.kind}: <a href={p.source}>{p.credit}</a>, {p.licence}</p></div>}</li>; })}</ol></figure>

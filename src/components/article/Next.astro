@@ -1,0 +1,14 @@
+---
+// The end of an article opens on the next one: its picture unfolds to the width of the page, and becomes its cover if you follow it.
+import Plate from '../editorial/Plate.astro';
+import When from '../editorial/When.astro';
+import { url, nb, minutes, FORMATS, type Article } from '@/lib/content';
+interface Props { article: Article; from?: string }
+const { article: a, from } = Astro.props;
+---
+<nav class="next" aria-label="Next article" data-topic={a.data.topic.id} data-pagefind-ignore>
+  <a href={url(a)} rel="next">
+    <span class="next-pic"><Plate article={a} decorative sizes="100vw" /></span>
+    <span class="next-text wrap"><span class="next-from">{from ? `Next in ${from}` : 'Next article'}</span> <strong>{nb(a.data.title)}</strong> <span class="next-meta"><span>{FORMATS[a.data.format]}</span> <When article={a} /> <span>{minutes(a)} min</span></span></span>
+  </a>
+</nav>

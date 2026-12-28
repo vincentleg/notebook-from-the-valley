@@ -1,6 +1,6 @@
 # Sources
 
-Every article lists its own sources. This is the full set, checked on 27 December 2026.
+Every article lists its own sources. This is the full set, checked on 28 December 2026.
 
 Ten of the 80 links refuse automated visits (cacm.acm.org, data.unicef.org, datacenterdynamics.com twice, emp.lbl.gov, time.com, axios.com, bls.gov, loc.gov, princeton.edu): open those by hand before the official launch.
 
@@ -85,7 +85,7 @@ Three weak sources of the first versions (two aggregators and a transcript site)
 
 ## Winter 2026
 
-68 sources for the twenty new articles, checked on 27 December 2026. gvwire.com, funcheap.com, techcrunch.com and econlib.org refuse automated visits, so open those by hand; the Jevons quotation was compared with a second transcription.
+68 sources for the twenty new articles, checked on 28 December 2026. gvwire.com, funcheap.com, techcrunch.com and econlib.org refuse automated visits, so open those by hand; the Jevons quotation was compared with a second transcription.
 
 Figures from OpenAI, Vercel, SpaceX, TechCrunch and Formula 1 are the companies’ own, and the articles say so. The O-1 figures are read directly from the USCIS spreadsheets. The rate without a request for evidence is a subtraction: (29,722 − 5,327) / (32,751 − 8,010). The OpenAI evening is dated by the author. Starship: every source in the body concerns Flight 15 (13 and 14 November); one source, identified as such, concerns the later Flight 16.
 
@@ -253,3 +253,195 @@ Read on 27 December 2026. TechCrunch refuses automated visits and MarineLink did
 | [The grid is a target in waiting](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a) | CISA, 2024 |
 | [The road to the data matters too](https://www.cisa.gov/news-events/news/cisa-and-partners-release-joint-advisory-countering-chinese-state-sponsored-actors-compromise) | CISA, 2025 |
 | [Concentration makes a larger target](https://www.tomshardware.com/tech-industry/drone-strikes-hit-three-aws-data-centers-in-the-uae-and-bahrain) | Tom’s Hardware |
+
+## California edition, checked on 28 December 2026
+
+Thirty articles. Six addresses refuse automated visits and should be opened by hand: climatebase.org, seatgeek.com, bart.gov, census.gov, opc.ca.gov and ucanr.edu. The FEMA page answered too slowly to be checked. Wikipedia serves as a doorway for general history; where a figure matters, the institution concerned is cited first when it publishes one.
+
+| Source | Publisher | Articles |
+|---|---|---|
+| [3M to exit PFAS manufacturing by the end of 2025](https://news.3m.com/2022-12-20-3M-to-Exit-PFAS-Manufacturing-by-the-End-of-2025) | 3M, December 2022 | 1 |
+| [Networking @Scale 2026](https://atscaleconference.com/events/networking-2026/) | @Scale | 1 |
+| [Angel Island Immigration Station Foundation](https://www.aiisf.org/) | AIISF | 1 |
+| [NDAA Section 889](https://www.acquisition.gov/Section-889-Policies) | Acquisition.gov | 1 |
+| [Clinical development success rates, 2011 to 2020](https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020) | Biotechnology Innovation Organization | 1 |
+| [Caltrain ridership remains strong through FY26](https://www.caltrain.com/news/caltrain-ridership-remains-strong-through-fy26) | Caltrain | 2 |
+| [Caltrain commences fully electrified service](https://www.caltrain.com/news/caltrain-commences-fully-electrified-service) | Caltrain | 1 |
+| [How Japan pushed to globalize its startup ecosystem](https://carnegieendowment.org/posts/2023/12/how-japan-pushed-to-globalize-its-startup-ecosystem-during-the-apec-week) | Carnegie Endowment for International Peace, 2023 | 1 |
+| [Climatebase Fellowship](https://climatebase.org/fellowship) | Climatebase | 1 |
+| [Who named Silicon Valley?](https://computerhistory.org/blog/who-named-silicon-valley/) | Computer History Museum | 1 |
+| [Silicon Valley turns 50](https://computerhistory.org/blog/silicon-valley-turns-50/) | Computer History Museum, January 2021 | 1 |
+| [Hyperscale at the 2026 summit](https://www.datacenterfrontier.com/hyperscale) | Data Center Frontier | 2 |
+| [World Cup sticker shock](https://www.espn.com/soccer/story/_/id/48947095/) | ESPN | 1 |
+| [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) | European Commission | 1 |
+| [Radio Equipment Directive](https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red_en) | European Commission | 1 |
+| [AI Commerce Gallery](https://luma.com/6bbloggr) | Event page, Luma | 1 |
+| [AI Talks](https://luma.com/hhp6yshg) | Event page, Luma | 1 |
+| [Building science](https://www.fema.gov/emergency-managers/risk-management/building-science) | FEMA | 1 |
+| [San Francisco Bay Area Stadium at the World Cup](https://inside.fifa.com/en/news/san-francisco-bay-area-stadium-world-cup-2026-49ers-dzeko) | FIFA | 1 |
+| [Equipment authorization, RF devices](https://www.fcc.gov/oet/ea/rfdevice) | Federal Communications Commission | 1 |
+| [Japanese corporate funds and AI](https://fortune.com/2026/04/21/pegasus-tech-ventures-japanet-corporate-japan-ai/) | Fortune, April 2026 | 1 |
+| [The triangles of NVIDIA’s headquarters](https://fortune.com/2025/08/19/nvidia-hq-triangles-symbolism-history-graphics/) | Fortune, August 2025 | 1 |
+| [NVIDIA headquarters](https://www.gensler.com/projects/nvidia) | Gensler | 1 |
+| [Bicycles and pedestrians on the bridge](https://www.goldengate.org/bridge/visiting-the-bridge/bikes-pedestrians/) | Golden Gate Bridge District | 1 |
+| [Seismic retrofit](https://www.goldengate.org/bridge/seismic-retrofit/) | Golden Gate Bridge District | 2 |
+| [Design and construction statistics](https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/) | Golden Gate Bridge District | 1 |
+| [Building the bridge](https://www.goldengate.org/bridge/history-research/bridge-construction/) | Golden Gate Bridge District | 1 |
+| [Bridge maintenance](https://www.goldengate.org/bridge/bridge-maintenance/) | Golden Gate Bridge District | 1 |
+| [HumanX: between prophecy and procurement](https://www.heyfuturenexus.com/posts/humanx-between-prophecy-and-procurement) | Hey Future Nexus | 1 |
+| [Institut national de l’origine et de la qualité](https://www.inao.gouv.fr/) | INAO | 1 |
+| [Energy and AI, executive summary](https://www.iea.org/reports/energy-and-ai/executive-summary) | International Energy Agency | 1 |
+| [Energy and AI](https://www.iea.org/reports/energy-and-ai) | International Energy Agency | 1 |
+| [Survey of Japanese companies in California, 2024](https://www.jetro.go.jp/usa/topics/2024-survey-japanese-companies-ca.html) | JETRO | 1 |
+| [Regional transit measure, results of November 2026](https://www.kqed.org/news/12107133/) | KQED | 1 |
+| [2024 United States Data Center Energy Usage Report](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf) | Lawrence Berkeley National Laboratory | 4 |
+| [Caltrain begins under-an-hour electric service](https://localnewsmatters.org/2024/09/23/caltrain-begins-under-an-hour-electric-service-between-san-francisco-and-san-jose/) | Local News Matters, September 2024 | 1 |
+| [Engineering at Meta, networking](https://engineering.fb.com/category/networking-traffic/) | Meta | 1 |
+| [Engineering at Meta](https://engineering.fb.com/) | Meta | 1 |
+| [Sea level rise adaptation funding and investment framework](https://mtc.ca.gov/news/sea-level-rise-adaptation-funding-investment-framework-report-released) | Metropolitan Transportation Commission and BCDC | 1 |
+| [The Walt Disney Family Museum](https://www.waltdisney.org/) | Museum | 1 |
+| [Computer History Museum](https://computerhistory.org/) | Museum | 1 |
+| [Ames history](https://www.nasa.gov/reference/ames-history) | NASA | 1 |
+| [Hangar One restoration project](https://www.nasa.gov/history/hangar-one-restoration-project) | NASA | 1 |
+| [Atmosphere of Freedom: 75 Years at the NASA Ames Research Center](https://www.nasa.gov/wp-content/uploads/2023/04/sp-4314-2014.pdf) | NASA SP-4314, Glenn Bugos | 1 |
+| [Chinese Exclusion Act (1882)](https://www.archives.gov/milestone-documents/chinese-exclusion-act) | National Archives | 1 |
+| [Unitary Plan Wind Tunnel](https://www.nps.gov/articles/unitary-plan-wind-tunnel.htm) | National Park Service | 1 |
+| [Rosie the Riveter/World War II Home Front, history](https://www.nps.gov/rori/learn/historyculture/index.htm) | National Park Service | 1 |
+| [Fort Point](https://www.nps.gov/goga/learn/historyculture/fort-point.htm) | National Park Service | 2 |
+| [The Nobel Prize in Physics, 1976 and 1990](https://www.nobelprize.org/prizes/physics/1990/summary/) | Nobel Foundation | 1 |
+| [The Nobel Prize in Chemistry 2020](https://www.nobelprize.org/prizes/chemistry/2020/summary/) | Nobel Foundation | 1 |
+| [The Nobel Prize in Chemistry 2024](https://www.nobelprize.org/prizes/chemistry/2024/summary/) | Nobel Foundation | 1 |
+| [Oakland, CA: trade profile](https://oec.world/en/profile/subnational_usa_port/oakland-ca) | Observatory of Economic Complexity | 1 |
+| [Sea level rise and California](https://opc.ca.gov/climate-change/sea-level-rise/) | Ocean Protection Council | 1 |
+| [2026 OCP Global Summit by the numbers](https://www.opencompute.org/news/2026-ocp-global-summit-by-the-numbers/) | Open Compute Project | 4 |
+| [Rack and Power project](https://www.opencompute.org/projects/rack-and-power) | Open Compute Project | 1 |
+| [Port of Oakland closes 2025 with stable cargo volumes](https://www.portofoakland.com/port-of-oakland-closes-2025-with-stable-cargo-volumes) | Port of Oakland | 1 |
+| [90 years of public service](https://www.portofoakland.com/90-years-of-public-service/) | Port of Oakland | 2 |
+| [What’s in the box? Top commodities](https://www.portofoakland.com/press-release-448) | Port of Oakland | 1 |
+| [What’s new at the Presidio in 2026](https://presidio.gov/about/press/whats-new-at-the-presidio-of-san-francisco-in-2026) | Presidio Trust | 1 |
+| [Our story](https://www6.slac.stanford.edu/about/our-story) | SLAC National Accelerator Laboratory | 1 |
+| [LCLS-II](https://lcls.slac.stanford.edu/lcls-ii) | SLAC National Accelerator Laboratory | 1 |
+| [Google unveils historic restoration of Hangar One](https://sanjosespotlight.com/google-unveils-historic-restoration-of-hangar-one-in-mountain-view/) | San José Spotlight, March 2026 | 1 |
+| [Ticket prices by U.S. city](https://seatgeek.com/blog/fifa-world-cup-2026-ticket-prices-by-u-s-city-where-are-the-cheapest-tickets) | SeatGeek | 1 |
+| [Japan-US semiconductor consortium opens Silicon Valley base](https://www.nationthailand.com/news/world/40065320) | The Nation, April 2026 | 1 |
+| [US power companies scramble for data centre equipment](https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment) | The Next Web | 1 |
+| [Grading the World Cup: five reporters assess the Bay Area experience](https://sfstandard.com/2026/07/03/grading-world-cup-5-reporters-assess-bay-area-experience/) | The San Francisco Standard | 1 |
+| [QuickFacts, San Jose city](https://www.census.gov/quickfacts/sanjosecitycalifornia) | U.S. Census Bureau | 1 |
+| [Physical Activity Guidelines for Americans](https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines) | U.S. Department of Health and Human Services | 1 |
+| [South San Francisco Bay restoration](https://www.fws.gov/project/south-san-francisco-bay-restoration) | U.S. Fish and Wildlife Service | 1 |
+| [Historic breach opens San Francisco Bay for tidal marsh restoration](https://www.fws.gov/press-release/2023-12/historic-breach-opens-san-francisco-bay-tidal-marsh-restoration) | U.S. Fish and Wildlife Service, December 2023 | 1 |
+| [What is the probability of an earthquake in the San Francisco Bay Area?](https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area) | U.S. Geological Survey | 1 |
+| [Berkeley SkyDeck](https://skydeck.berkeley.edu/) | UC Berkeley | 1 |
+| [Agriculture and Natural Resources](https://ucanr.edu/) | University of California | 1 |
+| [History and discoveries](https://www.berkeley.edu/about/history-discoveries/) | University of California, Berkeley | 1 |
+| [California vineyard removals, 2025 to 2026](https://www.vinetur.com/en/20261017109185/california-growers-removed-47229-vineyard-acres-in-one-year-mapping-project-finds.html) | Vinetur, October 2026 | 1 |
+| [Caltrain](https://en.wikipedia.org/wiki/Caltrain) | Wikipedia | 1 |
+| [Bay Area Rapid Transit](https://en.wikipedia.org/wiki/Bay_Area_Rapid_Transit) | Wikipedia | 1 |
+| [Santa Clara Valley](https://en.wikipedia.org/wiki/Santa_Clara_Valley) | Wikipedia | 2 |
+| [Shockley Semiconductor Laboratory](https://en.wikipedia.org/wiki/Shockley_Semiconductor_Laboratory) | Wikipedia | 1 |
+| [Traitorous eight](https://en.wikipedia.org/wiki/Traitorous_eight) | Wikipedia | 1 |
+| [Fairchild Semiconductor](https://en.wikipedia.org/wiki/Fairchild_Semiconductor) | Wikipedia | 1 |
+| [Stanford Research Park](https://en.wikipedia.org/wiki/Stanford_Research_Park) | Wikipedia | 1 |
+| [Federal Telegraph Company](https://en.wikipedia.org/wiki/Federal_Telegraph_Company) | Wikipedia | 1 |
+| [Intel](https://en.wikipedia.org/wiki/Intel) | Wikipedia | 1 |
+| [Google Search Appliance](https://en.wikipedia.org/wiki/Google_Search_Appliance) | Wikipedia | 1 |
+| [NEBS](https://en.wikipedia.org/wiki/Network_Equipment-Building_System) | Wikipedia | 1 |
+| [Sausalito, California](https://en.wikipedia.org/wiki/Sausalito,_California) | Wikipedia | 1 |
+| [Marinship](https://en.wikipedia.org/wiki/Marinship) | Wikipedia | 1 |
+| [Marincello](https://en.wikipedia.org/wiki/Marincello) | Wikipedia | 1 |
+| [Marin County, California](https://en.wikipedia.org/wiki/Marin_County,_California) | Wikipedia | 1 |
+| [USS Macon (ZRS-5)](https://en.wikipedia.org/wiki/USS_Macon_(ZRS-5)) | Wikipedia | 1 |
+| [Moffett Federal Airfield](https://en.wikipedia.org/wiki/Moffett_Federal_Airfield) | Wikipedia | 1 |
+| [Ames Research Center](https://en.wikipedia.org/wiki/Ames_Research_Center) | Wikipedia | 1 |
+| [Immersion cooling](https://en.wikipedia.org/wiki/Immersion_cooling) | Wikipedia | 1 |
+| [Cray-2](https://en.wikipedia.org/wiki/Cray-2) | Wikipedia | 2 |
+| [University of California, Berkeley](https://en.wikipedia.org/wiki/University_of_California,_Berkeley) | Wikipedia | 1 |
+| [Stanford University](https://en.wikipedia.org/wiki/Stanford_University) | Wikipedia | 1 |
+| [Haas School of Business](https://en.wikipedia.org/wiki/Haas_School_of_Business) | Wikipedia | 1 |
+| [Free Speech Movement](https://en.wikipedia.org/wiki/Free_Speech_Movement) | Wikipedia | 1 |
+| [Napa Valley AVA](https://en.wikipedia.org/wiki/Napa_Valley_AVA) | Wikipedia | 1 |
+| [Judgment of Paris (wine)](https://en.wikipedia.org/wiki/Judgment_of_Paris_(wine)) | Wikipedia | 1 |
+| [Great French Wine Blight](https://en.wikipedia.org/wiki/Great_French_Wine_Blight) | Wikipedia | 1 |
+| [Sonoma County wine](https://en.wikipedia.org/wiki/Sonoma_County_wine) | Wikipedia | 1 |
+| [Oakland Seaport](https://en.wikipedia.org/wiki/Oakland_Seaport) | Wikipedia | 1 |
+| [Containerization](https://en.wikipedia.org/wiki/Containerization) | Wikipedia | 1 |
+| [International Longshore and Warehouse Union](https://en.wikipedia.org/wiki/International_Longshore_and_Warehouse_Union) | Wikipedia | 1 |
+| [Levi’s Stadium](https://en.wikipedia.org/wiki/Levi%27s_Stadium) | Wikipedia | 1 |
+| [Altamont Pass wind farm](https://en.wikipedia.org/wiki/Altamont_Pass_wind_farm) | Wikipedia | 1 |
+| [Spartan Race](https://en.wikipedia.org/wiki/Spartan_Race) | Wikipedia | 1 |
+| [Nvidia](https://en.wikipedia.org/wiki/Nvidia) | Wikipedia | 1 |
+| [InfiniBand](https://en.wikipedia.org/wiki/InfiniBand) | Wikipedia | 1 |
+| [Remote direct memory access](https://en.wikipedia.org/wiki/Remote_direct_memory_access) | Wikipedia | 1 |
+| [Fat tree](https://en.wikipedia.org/wiki/Fat_tree) | Wikipedia | 1 |
+| [Open Compute Project](https://en.wikipedia.org/wiki/Open_Compute_Project) | Wikipedia | 1 |
+| [Multiplane camera](https://en.wikipedia.org/wiki/Multiplane_camera) | Wikipedia | 1 |
+| [The Walt Disney Family Museum](https://en.wikipedia.org/wiki/The_Walt_Disney_Family_Museum) | Wikipedia | 1 |
+| [NUMMI](https://en.wikipedia.org/wiki/NUMMI) | Wikipedia | 1 |
+| [Amdahl Corporation](https://en.wikipedia.org/wiki/Amdahl_Corporation) | Wikipedia | 1 |
+| [Digital Garage](https://en.wikipedia.org/wiki/Digital_Garage) | Wikipedia | 1 |
+| [IBM 1401](https://en.wikipedia.org/wiki/IBM_1401) | Wikipedia | 1 |
+| [IBM 305 RAMAC](https://en.wikipedia.org/wiki/IBM_305_RAMAC) | Wikipedia | 1 |
+| [Cray-1](https://en.wikipedia.org/wiki/Cray-1) | Wikipedia | 1 |
+| [Difference engine](https://en.wikipedia.org/wiki/Difference_engine) | Wikipedia | 1 |
+| [Semi-Automatic Ground Environment](https://en.wikipedia.org/wiki/Semi-Automatic_Ground_Environment) | Wikipedia | 1 |
+| [PDP-1](https://en.wikipedia.org/wiki/PDP-1) | Wikipedia | 1 |
+| [SLAC National Accelerator Laboratory](https://en.wikipedia.org/wiki/SLAC_National_Accelerator_Laboratory) | Wikipedia | 1 |
+| [Linac Coherent Light Source](https://en.wikipedia.org/wiki/Linac_Coherent_Light_Source) | Wikipedia | 1 |
+| [Richmond Shipyards](https://en.wikipedia.org/wiki/Richmond_Shipyards) | Wikipedia | 1 |
+| [SS Robert E. Peary](https://en.wikipedia.org/wiki/SS_Robert_E._Peary) | Wikipedia | 1 |
+| [Liberty ship](https://en.wikipedia.org/wiki/Liberty_ship) | Wikipedia | 1 |
+| [Betty Reid Soskin](https://en.wikipedia.org/wiki/Betty_Reid_Soskin) | Wikipedia | 1 |
+| [Richmond, California](https://en.wikipedia.org/wiki/Richmond,_California) | Wikipedia | 1 |
+| [Genentech](https://en.wikipedia.org/wiki/Genentech) | Wikipedia | 1 |
+| [South San Francisco, California](https://en.wikipedia.org/wiki/South_San_Francisco,_California) | Wikipedia | 1 |
+| [Mission Bay, San Francisco](https://en.wikipedia.org/wiki/Mission_Bay,_San_Francisco) | Wikipedia | 1 |
+| [1906 San Francisco earthquake](https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake) | Wikipedia | 1 |
+| [1989 Loma Prieta earthquake](https://en.wikipedia.org/wiki/1989_Loma_Prieta_earthquake) | Wikipedia | 1 |
+| [Hayward Fault Zone](https://en.wikipedia.org/wiki/Hayward_Fault_Zone) | Wikipedia | 1 |
+| [Millennium Tower (San Francisco)](https://en.wikipedia.org/wiki/Millennium_Tower_(San_Francisco)) | Wikipedia | 1 |
+| [ShakeAlert](https://en.wikipedia.org/wiki/ShakeAlert) | Wikipedia | 1 |
+| [Chinatown, San Francisco](https://en.wikipedia.org/wiki/Chinatown,_San_Francisco) | Wikipedia | 1 |
+| [United States v. Wong Kim Ark](https://en.wikipedia.org/wiki/United_States_v._Wong_Kim_Ark) | Wikipedia | 1 |
+| [Angel Island Immigration Station](https://en.wikipedia.org/wiki/Angel_Island_Immigration_Station) | Wikipedia | 1 |
+| [International Hotel (San Francisco)](https://en.wikipedia.org/wiki/International_Hotel_(San_Francisco)) | Wikipedia | 1 |
+| [San Jose, California](https://en.wikipedia.org/wiki/San_Jose,_California) | Wikipedia | 1 |
+| [A. P. Hamann](https://en.wikipedia.org/wiki/A._P._Hamann) | Wikipedia | 1 |
+| [Japantown, San Jose](https://en.wikipedia.org/wiki/Japantown,_San_Jose,_California) | Wikipedia | 1 |
+| [Chinatown, San Jose](https://en.wikipedia.org/wiki/Chinatown,_San_Jose) | Wikipedia | 1 |
+| [Golden Gate Bridge](https://en.wikipedia.org/wiki/Golden_Gate_Bridge) | Wikipedia | 1 |
+| [Charles Alton Ellis](https://en.wikipedia.org/wiki/Charles_Alton_Ellis) | Wikipedia | 1 |
+| [Irving Morrow](https://en.wikipedia.org/wiki/Irving_Morrow) | Wikipedia | 1 |
+| [Presidio of San Francisco](https://en.wikipedia.org/wiki/Presidio_of_San_Francisco) | Wikipedia | 1 |
+| [Presidio Trust](https://en.wikipedia.org/wiki/Presidio_Trust) | Wikipedia | 1 |
+| [Ohlone](https://en.wikipedia.org/wiki/Ohlone) | Wikipedia | 1 |
+| [San Francisco Bay](https://en.wikipedia.org/wiki/San_Francisco_Bay) | Wikipedia | 1 |
+| [Save the Bay](https://en.wikipedia.org/wiki/Save_the_Bay) | Wikipedia | 1 |
+| [Reber Plan](https://en.wikipedia.org/wiki/Reber_Plan) | Wikipedia | 1 |
+| [Emeryville Shellmound](https://en.wikipedia.org/wiki/Emeryville_Shellmound) | Wikipedia | 1 |
+| [Incident review: simultaneous loss of 1,500 megawatts of load](https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf) | North American Electric Reliability Corporation, January 2025 | 1 |
+| [Queued Up, 2026 edition](https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics) | Lawrence Berkeley National Laboratory | 1 |
+| [The Llama 3 herd of models](https://arxiv.org/abs/2407.21783) | Meta, 2024 | 1 |
+| [The stages of data center commissioning](https://www.jll.com/en-ca/guides/do-you-know-the-seven-stages-of-data-center-commissioning) | JLL | 1 |
+| [Pearl Street Station](https://en.wikipedia.org/wiki/Pearl_Street_Station) | Wikipedia | 1 |
+| [The Dalles, Oregon](https://en.wikipedia.org/wiki/The_Dalles,_Oregon) | Wikipedia | 1 |
+| [Six takeaways from HumanX](https://worth.com/six-takeaways-from-humanx/) | Worth | 1 |
+| [NVIDIA at HumanX 2026](https://www.nvidia.com/en-us/events/humanx) | NVIDIA | 1 |
+| [HumanX, attendance of the 2026 edition](https://www.humanx.co/us) | HumanX | 1 |
+| [HumanX announcements](https://www.humanx.co/announcements) | HumanX | 1 |
+| [AI this week: enterprise AI found its footing](https://trewknowledge.com/2026/04/17/ai-this-week-enterprise-ai-found-its-footing-now-its-running/) | Trew Knowledge, April 17, 2026 | 1 |
+| [HumanX conference puts agentic AI and Claude at center stage](https://dataconomy.com/2026/04/13/humanx-conference-puts-agentic-ai-and-claude-at-center-stage/) | Dataconomy, April 13, 2026 | 1 |
+| [Lambda at HumanX 2026](https://lambda.ai/humanx) | Lambda | 1 |
+| [Companies recorded at HumanX 2026](https://bouncewatch.com/companies-at-humanx-2026) | Bounce Watch | 1 |
+| [Late Quaternary depositional history and Holocene sea-level changes, southern San Francisco Bay](https://pubs.usgs.gov/publication/pp1014) | U.S. Geological Survey, Professional Paper 1014, 1977 | 1 |
+| [Giant sand waves at the mouth of San Francisco Bay](https://pubs.usgs.gov/publication/70028909) | U.S. Geological Survey | 1 |
+| [Hydraulic-mining debris in the Sierra Nevada](https://pubs.usgs.gov/publication/pp105) | G. K. Gilbert, U.S. Geological Survey, Professional Paper 105, 1917 | 1 |
+| [Woodruff v. North Bloomfield Gravel Mining Company](https://en.wikipedia.org/wiki/Woodruff_v._North_Bloomfield_Gravel_Mining_Company) | Wikipedia | 1 |
+| [Sea level trend, San Francisco, station 9414290](https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=9414290) | NOAA | 1 |
+| [Sediment for Survival](https://www.sfei.org/projects/sediment-survival) | San Francisco Estuary Institute, 2021 | 1 |
+| [Key dates](https://www.goldengate.org/bridge/history-research/moments-events/key-dates/) | Golden Gate Bridge District | 1 |
+| [Construction and financing](https://www.goldengate.org/bridge/history-research/bridge-construction/construction/) | Golden Gate Bridge District | 1 |
+| [Proposed solution for wind-induced sounds](https://goldengate.org/golden-gate-bridge-announces-proposed-solution-for-wind-induced-sounds) | Golden Gate Bridge District, December 2021 | 1 |
+| [Suicide deterrent net](https://www.goldengate.org/district/district-projects/suicide-deterrent-net/) | Golden Gate Bridge District | 1 |
+| [Bailey Willis](https://en.wikipedia.org/wiki/Bailey_Willis) | Wikipedia | 1 |
+| [San Jose Spartan Trifecta Weekend, April 4 and 5, 2026](https://www.spartan.com/en/races/9365) | Spartan | 1 |
+| [Monterey Spartan Event Weekend](https://spartan.com/en/races/monterey-california) | Spartan | 1 |

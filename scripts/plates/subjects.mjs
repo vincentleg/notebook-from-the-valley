@@ -14,6 +14,8 @@ export const inks = {
   'national-security': { ink: '#4A5A2C', ramp: ['#ECEFDF', '#DDE2C8', '#C2CBA0', '#93A166', '#4A5A2C'], deep: '#27310F' },
   'american-culture': { ink: '#A02A52', ramp: ['#F7E6EA', '#F1D3DB', '#E4B1BF', '#CC7C95', '#A02A52'], deep: '#561128' },
   'personal-field-notes': { ink: '#6F5410', ramp: ['#F5EFD9', '#EDE2BE', '#DFCD93', '#BFA452', '#6F5410'], deep: '#3C2D06' },
+  'science-research': { ink: '#3F4F5E', ramp: ['#EDF0F2', '#D9E0E5', '#BCC7CF', '#8496A4', '#3F4F5E'], deep: '#1C262F' },
+  'california': { ink: '#A65F00', ramp: ['#FBF0D6', '#F8DFA8', '#EFC673', '#D99A35', '#A65F00'], deep: '#4F2C00' },
   'civilization-progress': { ink: '#1B6286', ramp: ['#E3EDEE', '#CFE0E4', '#B0CDD6', '#76A7BA', '#1B6286'], deep: '#0C3347' },
 };
 
@@ -38,6 +40,8 @@ export const subjects = {
   'open-ground-mobility-engineering': { topic: 'mobility-engineering', alt: '', f: open },
   'open-ground-national-security': { topic: 'national-security', alt: '', f: open },
   'open-ground-american-culture': { topic: 'american-culture', alt: '', f: open },
+  'open-ground-science-research': { topic: 'science-research', alt: '', f: open },
+  'open-ground-california': { topic: 'california', alt: '', f: open },
   'open-ground-personal-field-notes': { topic: 'personal-field-notes', alt: '', f: open },
   // The mark at full scale: contours crossing a valley form a V, and an open notebook.
   'these-are-my-notes-from-the-valley': { topic: 'personal-field-notes', alt: 'A deep V-shaped valley, drawn as a survey map; its two slopes also read as the pages of an open notebook.',
@@ -118,4 +122,10 @@ export const subjects = {
   // A table long enough for two countries, seen from above.
   'between-two-countries-the-french-community-in-california': { topic: 'personal-field-notes', alt: 'A long table seen from above, laid with ten plates and shared dishes, with a chair drawn up at each place.',
     f: union(cut(box(600, 400, 900, 330, 26), box(600, 400, 852, 282, 14)), ...[0, 1, 2, 3, 4].flatMap((i) => [[250 + i * 175, 312], [250 + i * 175, 488]]).flatMap(([x, y]) => [ring(x, y, 42, 12), circle(x, y, 16)]), ...[0, 1, 2, 3, 4].flatMap((i) => [box(250 + i * 175, 172, 92, 50, 20), box(250 + i * 175, 628, 92, 50, 20)]), blend(16, circle(585, 400, 30), circle(620, 398, 26)), box(385, 400, 130, 22, 11), circle(790, 400, 26)) },
+  'speaking-about-edge-ai-in-america': { topic: 'personal-field-notes', alt: 'A microphone on a stand, facing four rows of round heads.',
+    f: union(box(330, 210, 120, 190, 60), cut(ring(330, 250, 118, 20), box(330, 150, 300, 150)), seg(330, 372, 330, 640, 13), box(330, 660, 200, 30, 12), ...[0, 1, 2, 3].flatMap((r) => Array.from({ length: 4 + (r % 2) }, (_, i) => circle(640 + i * 118 - (r % 2) * 59, 210 + r * 128, 38)))) },
+  'training-for-a-spartan-race-in-california': { topic: 'american-culture', ground: 'ink', alt: 'A tall wooden frame shaped like the letter A, with rungs, standing on a hill: an obstacle to climb.',
+    f: union(seg(600, 110, 330, 590, 16), seg(600, 110, 870, 590, 16), ...[0, 1, 2, 3, 4].flatMap((i) => { const t = 0.2 + i * 0.17, y = 110 + 480 * t, w = 270 * t; return [seg(600 - w, y, 600 + w, y, 9)]; }), blend(30, poly([[60, 760], [330, 610], [870, 610], [1140, 760]]), circle(600, 640, 60))) },
+  'how-do-you-actually-build-an-ai-factory': { topic: 'infrastructure-energy', ground: 'ink', alt: 'A factory with a sawtooth roof and rows of cabinets inside, a power line arriving on the left.',
+    f: union(cut(poly([[340, 640], [340, 330], [500, 220], [500, 330], [660, 220], [660, 330], [820, 220], [820, 330], [980, 220], [980, 640]]), box(660, 490, 580, 220, 6)), ...Array.from({ length: 8 }, (_, i) => box(418 + i * 69, 500, 44, 170, 4)), seg(150, 180, 100, 640, 9), seg(150, 180, 200, 640, 9), seg(70, 270, 230, 270, 9), seg(85, 360, 215, 360, 9), line([[230, 270], [290, 320], [345, 345]], 6)) },
 };

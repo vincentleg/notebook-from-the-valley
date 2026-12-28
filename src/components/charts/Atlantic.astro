@@ -1,0 +1,25 @@
+---
+// The two shores. Coastlines from Natural Earth. The long line is the true great circle between San Francisco and Paris, the shortest way over the globe:
+// it is a measurement, not a recorded flight. Equirectangular projection, which is why a shortest line looks like a detour by Greenland.
+import geo from '@/data/geo.json';
+interface Spot { name: string; at: [number, number]; note?: string; side?: 'l' | 'r' | 't' | 'b' }
+interface Props { spots?: Spot[]; label: string }
+const { spots = [], label } = Astro.props;
+const [w, s, e, n] = [-166, 13, 22, 76], W = 1400, k = Math.cos((40 * Math.PI) / 180), H = Math.round((W * (n - s)) / ((e - w) * k));
+const px = ([x, y]: number[]) => [((x - w) / (e - w)) * W, ((n - y) / (n - s)) * H];
+const clip = (ring: number[][]) => { let p = ring; for (const [ax, lim, g] of [[0, -20, 1], [0, W + 20, -1], [1, -20, 1], [1, H + 20, -1]]) { const out: number[][] = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ia = g * (a[ax] - lim) >= 0, ib = g * (b[ax] - lim) >= 0; if (ia) out.push(a); if (ia !== ib) { const t = (lim - a[ax]) / (b[ax] - a[ax]); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } } p = out; if (!p.length) return p; } return p; };
+const land = (geo.world as number[][][]).map((r) => clip(r.map(px))).filter((r) => r.length > 2).map((r) => r.filter((a, i) => !i || Math.hypot(a[0] - r[i - 1][0], a[1] - r[i - 1][1]) > 1.6).map((p, i) => `${i ? 'L' : 'M'}${Math.round(p[0])} ${Math.round(p[1])}`).join('') + 'Z').join('');
+const SF: [number, number] = [-122.42, 37.77], PARIS: [number, number] = [2.35, 48.86];
+const v = ([lo, la]: number[]) => { const a = (lo * Math.PI) / 180, b = (la * Math.PI) / 180; return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]; };
+const [A, B] = [v(SF), v(PARIS)], om = Math.acos(A[0] * B[0] + A[1] * B[1] + A[2] * B[2]);
+const arc = Array.from({ length: 49 }, (_, i) => { const t = i / 48, p = A.map((a, j) => (Math.sin((1 - t) * om) * a + Math.sin(t * om) * B[j]) / Math.sin(om)); return px([(Math.atan2(p[1], p[0]) * 180) / Math.PI, (Math.asin(p[2]) * 180) / Math.PI]); }).map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+const grid = [30, 45, 60].map((y) => px([w, y])[1]), mer = [-150, -120, -90, -60, -30, 0].map((x) => px([x, n])[0]);
+const all: Spot[] = [{ name: 'San Francisco', at: SF, side: 'l' }, { name: 'France', at: PARIS, side: 'b' }, ...spots];
+const off = { l: [-20, 10, 'end'], r: [20, 10, 'start'], t: [0, -24, 'middle'], b: [0, 46, 'middle'] } as const;
+---
+<svg class="atl" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} data-r>
+  <g class="atl-grid">{grid.map((y) => <path d={`M0 ${y.toFixed(1)}H${W}`} />)}{mer.map((x) => <path d={`M${x.toFixed(1)} 0V${H}`} />)}</g>
+  <path class="atl-land" d={land} />
+  <path class="atl-arc" pathLength="1" d={arc} /><path class="atl-run" pathLength="1" d={arc} />
+  {all.map((p, i) => { const [x, y] = px(p.at), o = off[p.side ?? 'r']; return <g class:list={['atl-spot', i < 2 && 'is-main']} style={`--i:${i}`}><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={i < 2 ? 10 : 7} /><text x={(x + o[0]).toFixed(1)} y={(y + o[1]).toFixed(1)} text-anchor={o[2]}>{p.name}</text></g>; })}
+</svg>
