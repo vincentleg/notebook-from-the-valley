@@ -15,6 +15,15 @@ The archive, topic pages, related articles, feed, sitemap, search and social ima
 
 The topics are the files in `src/content/topics/`. A new one also needs its colours in `src/styles/tokens.css` and `scripts/plates/subjects.mjs`.
 
+## Essays of a collection
+
+The Conditions of Progress lives at `/essays/`. An essay is an article with five more fields: `collection`, `order`, `chapter`, `question` (shown beside the picture), `doubt` (shown at the end, under "What would change my mind"), and `step`, a word or two for the drawing.
+
+- Drafts stay in `drafts/`, with their photographs in `drafts/photos.json` and `drafts/photos/`. Neither Git nor an ordinary build sees them.
+- To read them: `npm run dev`, or `PREVIEW_DRAFTS=1 npm run build`. Drafts are marked, not indexed, and left out of the feed and the sitemap.
+- To publish one: `node scripts/publish-essay.mjs <slug>`. It dates the essay today and moves it with its photographs. It refuses an essay that links to another draft. Then check, test, commit.
+- Figures: `Yeses`, `Heat`, `Payback`, `Tries`, `Copies` and `Groups` are small models whose arithmetic is in `src/lib/models.ts`.
+
 ## Fields
 
 Required: `title`, `slug`, `description`, `author`, `datePublished`, `topic`, `format`, `status`.

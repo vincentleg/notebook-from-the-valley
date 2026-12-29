@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-const ROOT = fileURLToPath(new URL('../', import.meta.url)), DIST = path.join(ROOT, 'dist'), port = +(process.env.PORT ?? 4321);
+const ROOT = fileURLToPath(new URL('../', import.meta.url)), DIST = path.resolve(ROOT, process.env.DIST_DIR ?? 'dist'), port = +(process.env.PORT ?? 4321);
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, 'vercel.json'), 'utf8'));
 const rx = (s) => new RegExp(`^${s.replace(/\./g, '\\.').replace(/\(\\\.\*\)/g, '(.*)').replace(/:\w+/g, '[^/]+')}$`);
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', ico: 'image/x-icon', woff2: 'font/woff2', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', wasm: 'application/wasm' };

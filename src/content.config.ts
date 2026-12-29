@@ -49,6 +49,7 @@ const articles = defineCollection({
     order: z.number().int().positive().optional(),
     chapter: z.string().optional(),
     question: z.string().max(260).optional(),
+    step: z.string().max(24).optional(),
     doubt: z.string().optional(),
     legacyWordPressId: z.number().optional(),
     legacyUrl: z.url().optional(),

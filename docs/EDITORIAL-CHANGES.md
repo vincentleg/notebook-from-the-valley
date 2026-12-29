@@ -170,3 +170,13 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 | Dossier | “The California Dream”, five chapters, a letter, a map of ties that is not an itinerary |
 | Front page | A lead essay, five covers, then selections by subject. No article appears twice |
 | Older articles | One or two links added in eighteen of them, where they help the reader. Nothing else changed in their text |
+
+## Essays and dates, December 29, 2026
+
+| Point | Decision |
+|---|---|
+| Dates | One date per article: that of the event or of the period told, by month when the day is not known. The real publication date stays in the metadata. No address changed |
+| Section | `/essays/`, in the main navigation. The Conditions of Progress opens it; the essays already published follow |
+| New essays | Written as drafts for the author to review. They are not in this repository until each is published |
+| Honesty | Every essay ends on what would change the author’s mind, and says which figures are models |
+| About | A passage on the question behind the work, and on CORE |

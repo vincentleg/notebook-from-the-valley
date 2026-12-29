@@ -93,3 +93,18 @@ Lighthouse, one run each, local build. Accessibility and best practices 100, blo
 | Friday Night Robot Fights | 99 | 2.2 s | 100 | 0.6 s |
 
 Not tested: a real phone, a screen reader with a person.
+
+## Essays, December 29, 2026
+
+- Ordinary build: Chromium 214 passed and 5 skipped, Firefox 63 passed, WebKit 62 passed and 1 skipped. The skipped tests need drafts, or another engine.
+- Build with the ten drafts: `essays.spec.ts` and `profile.spec.ts` pass in the three engines (16). They cover the six widths, accessibility, the models at the keyboard, and the absence of drafts from the feed and the sitemap.
+- External addresses in the essays: 133, all answered (two PubMed pages with 203).
+
+| Page, with drafts | Mobile | Mobile LCP | Desktop |
+|---|---|---|---|
+| Front page | 98 | 2.4 s | 100 |
+| Essays | 99 | 2.0 s | 100 |
+| An essay with figures | 98 to 99 | 2.1 to 2.3 s | 100 |
+| About | 100 | 1.9 s | not measured |
+
+Accessibility 100 on all. The italic face weighs 57 KB: it is not used on the front page, where it cost 0.3 s.

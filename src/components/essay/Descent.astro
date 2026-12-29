@@ -16,6 +16,6 @@ const stops = essays.map((a) => ({ a, n: a.data.order!, p: PATH[a.data.order! - 
     {[1, 2, 3, 4, 5, 6].map((k) => <path class="ds-line" style={`--i:${k}`} pathLength="1" d={line(k)} />)}
     <path class="ds-way" pathLength="1" d={line(0)} />
   </svg>
-  <ol>{stops.map(({ a, n, p }) => <li style={`--x:${p[0] / 10}%;--y:${((p[1] / H) * 100).toFixed(1)}%;--i:${n}`} class:list={[n > 6 && 'is-late', a.id === at && 'is-here']}><a href={url(a)} aria-current={a.id === at ? 'page' : undefined}><b>{n}</b><span><strong>{a.data.title}</strong>{!small && <small>{isDraft(a) ? 'Draft, ' : ''}{minutes(a)} min</small>}</span></a></li>)}</ol>
+  <ol>{stops.map(({ a, n, p }) => <li style={`--x:${p[0] / 10}%;--y:${((p[1] / H) * 100).toFixed(1)}%;--i:${n}`} class:list={[n > 7 && 'is-late', a.id === at && 'is-here']}><a href={url(a)} aria-current={a.id === at ? 'page' : undefined}><b>{n}</b><span>{a.data.step && <em aria-hidden="true">{a.data.step}</em>}<strong>{a.data.title}</strong>{!small && <small>{isDraft(a) ? 'Draft, ' : ''}{minutes(a)} min</small>}</span></a></li>)}</ol>
   {!small && <p class="ds-ends" aria-hidden="true"><span>{C.ends[0]}</span><span>{C.ends[1]}</span></p>}
 </nav>
