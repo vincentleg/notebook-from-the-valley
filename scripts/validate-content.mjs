@@ -6,7 +6,7 @@ import { subjects } from './plates/subjects.mjs';
 const dir = 'src/content/articles', errors = [], warnings = [], arts = {};
 const photos = JSON.parse(await fs.readFile('src/data/photos.json', 'utf8'));
 for (const [id, p] of Object.entries(photos)) { for (const k of ['alt', 'caption', 'credit', 'licence', 'source']) if (!p[k]) errors.push(`photos.json: ${id} has no ${k}`); await fs.access(`src/assets/photos/${p.file}`).catch(() => errors.push(`photos.json: ${p.file} is missing`)); }
-const RESERVED = new Set(['about', 'manifesto', 'contact', 'archive', 'topics', 'dossiers', 'search', 'feed', 'editorial-policy', 'getting-started-in-silicon-valley', 'og', '404', 'brand', 'pagefind']);
+const RESERVED = new Set(['about', 'manifesto', 'contact', 'archive', 'topics', 'dossiers', 'search', 'feed', 'editorial-policy', 'getting-started-in-silicon-valley', 'og', '404', 'brand', 'pagefind', 'essays']);
 for (const f of await fs.readdir(dir)) {
   if (!/\.mdx?$/.test(f)) continue;
   const s = await fs.readFile(path.join(dir, f), 'utf8'), m = s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) { errors.push(`${f}: no front matter`); continue; }

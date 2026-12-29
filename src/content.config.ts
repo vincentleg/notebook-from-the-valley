@@ -5,8 +5,8 @@ import { z } from 'astro/zod';
 const FORMATS = ['essay', 'analysis', 'field-note', 'profile', 'report', 'reading-list'] as const;
 
 const articles = defineCollection({
-  // drafts/ is ignored by Git and only read by `npm run dev`; it can never reach a build.
-  loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV ? ['drafts/*.{md,mdx}'] : []), ...(process.env.TEST_CONTENT_DIR ? [`${process.env.TEST_CONTENT_DIR}/*.md`] : [])], generateId: ({ data }) => String(data.slug) }),
+  // drafts/ is ignored by Git. It is read by `npm run dev` and by a build that asks for it (PREVIEW_DRAFTS=1, for a protected preview), never by the ordinary build.
+  loader: glob({ base: '.', pattern: ['src/content/articles/*.{md,mdx}', ...(import.meta.env.DEV || process.env.PREVIEW_DRAFTS === '1' ? ['drafts/*.{md,mdx}'] : []), ...(process.env.TEST_CONTENT_DIR ? [`${process.env.TEST_CONTENT_DIR}/*.md`] : [])], generateId: ({ data }) => String(data.slug) }),
   schema: ({ image }) => z.object({
     title: z.string().min(5).max(140),
     // The headline of the first publication, when it has been changed since.
@@ -23,7 +23,9 @@ const articles = defineCollection({
     // Days after the story date that the main text may name, because they were already on the calendar.
     later: z.array(z.string()).default([]),
     period: z.string().max(40).optional(),
-    eventLabel: z.string().max(80).optional(),
+    // The one date readers see, when it is neither the event day nor the publication: the month of the dated fact at the center of the piece, or 'stay' for what was observed all along the stay. Reasons: docs/CHRONOLOGY.md.
+    dateline: z.string().regex(/^(\d{4}-\d{2}|stay)$/).optional(),
+    place: z.string().max(80).optional(),
     // For a piece tied to no single event: the span it covers, in words and as an ISO 8601 interval. Shown in place of a day, so that a history of 1891 is not filed under the month it was written.
     covers: z.string().max(40).optional(),
     coverage: z.string().regex(/^\d{4}(-\d{2})?\/\d{4}(-\d{2})?$/).optional(),
@@ -42,6 +44,12 @@ const articles = defineCollection({
     editorNote: z.string().optional(),
     // 'full' gives the cover the whole first screen, with the headline standing on it. For wide photographs only.
     opening: z.enum(['full']).optional(),
+    // An essay of a collection: its place on the path, its chapter, the question it asks and what would prove it wrong.
+    collection: z.enum(['conditions-of-progress']).optional(),
+    order: z.number().int().positive().optional(),
+    chapter: z.string().optional(),
+    question: z.string().max(260).optional(),
+    doubt: z.string().optional(),
     legacyWordPressId: z.number().optional(),
     legacyUrl: z.url().optional(),
     seo: z.object({ title: z.string().max(70).optional(), description: z.string().max(180).optional() }).optional(),

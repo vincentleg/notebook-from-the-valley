@@ -7,9 +7,9 @@ const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.d
 const path = Astro.url.pathname;
 const all = topics.map((t) => ({ id: t.id as string | undefined, href: `/topics/${t.id}/`, label: t.data.short, full: t.data.title }));
 // The bar has room for a few topics; the menu and /topics/ carry them all.
-const BAR = ['artificial-intelligence', 'infrastructure-energy', 'space-exploration', 'entrepreneurship'];
+const BAR = ['artificial-intelligence', 'infrastructure-energy', 'space-exploration'], essays = { id: undefined as string | undefined, href: '/essays/', label: 'Essays', full: 'Essays' };
 const tail = [{ id: undefined as string | undefined, href: '/archive/', label: 'Archive', full: 'Archive' }, { id: undefined as string | undefined, href: '/about/', label: 'About', full: 'About' }];
-const links = [...all.filter((l) => BAR.includes(l.id!)), { id: undefined as string | undefined, href: '/topics/', label: 'All topics', full: 'All topics' }, ...tail], menu = [...all, ...tail];
+const links = [essays, ...all.filter((l) => BAR.includes(l.id!)), { id: undefined as string | undefined, href: '/topics/', label: 'All topics', full: 'All topics' }, ...tail], menu = [essays, ...all, ...tail];
 const cur = (h: string) => (path === h ? 'page' : undefined);
 ---
 <a class="skip" href="#main">Skip to content</a>

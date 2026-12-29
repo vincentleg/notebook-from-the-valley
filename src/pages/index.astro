@@ -16,13 +16,14 @@ import Atlantic from '@/components/charts/Atlantic.astro';
 import portrait from '@/assets/portrait/vincent-leguide.jpg';
 import home from '@/data/home.json';
 import { person } from '@/lib/author';
-import { published, url, SITE_NAME, TAGLINE, FORMATS, shelf, nb, minutes } from '@/lib/content';
+import { CONDITIONS } from '@/data/collections';
+import { published, collectionOf, url, SITE_NAME, TAGLINE, FORMATS, shelf, nb, minutes } from '@/lib/content';
 import { photo } from '@/lib/photos';
 import '@/styles/home.css';
 import '@/styles/dream.css';
 
 // The front page is edited in src/data/home.json. A story appears once; anything not placed falls through to Latest or the archive.
-const all = await published(), used = new Set<string>();
+const every = await published(), essays = collectionOf(every, CONDITIONS.id), all = every.filter((a) => !a.data.collection), used = new Set<string>();
 const one = (slug: string) => { const a = all.find((x) => x.data.slug === slug); if (!a || used.has(slug)) throw new Error(`src/data/home.json: ${slug} is unknown or placed twice`); used.add(slug); return a; };
 const lead = one(home.lead), covers = home.covers.map((c) => ({ ...c, a: one(c.article) }));
 const S = home.sections, files = S.files.articles.map(one), california = S.california.articles.map(one), frontier = S.frontier.articles.map(one), france = S.france.articles.map(one), machines = S.machines.articles.map(one);
@@ -40,8 +41,17 @@ const RATIO = ['4/5', '3/2', '1/1', '4/5', '3/2', '3/2', '1/1', '3/2'];
   <Hero lead={lead} tagline={home.line} />
   <Covers items={covers} />
 
-  <Edge seed={3.7} class="e-paper on-night" />
-  <section class="essential wrap" data-tint="paper" aria-labelledby="h-ess">
+  {essays.length > 0 && <>
+    <Edge seed={6.1} class="e-paper on-night" />
+    <section class="h-essays wrap" data-tint="paper" aria-labelledby="h-essays">
+      <header><h2 id="h-essays"><a href="/essays/">{CONDITIONS.title}</a></h2><p>{CONDITIONS.line}</p><p><a class="go" href="/essays/">All essays</a></p></header>
+      <Card article={essays[0]} size="xl" plate="4/5" class="he-lead" />
+      <ol>{essays.slice(1, 4).map((a) => <li data-topic={a.data.topic.id}><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="he-q">{a.data.question}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></li>)}</ol>
+    </section>
+  </>}
+
+  {essays.length === 0 && <Edge seed={3.7} class="e-paper on-night" />}
+  <section class:list={['essential', 'wrap']} data-tint="paper" aria-labelledby="h-ess">
     <header class="h-sec"><h2 id="h-ess">{S.essential.title}</h2><p>{S.essential.line}</p></header>
     <Card article={essential[0]} size="xl" plate="16/10" class="es-lead" />
     <div class="es-rest">{essential.slice(1).map((a) => <Card article={a} size="m" plate="3/2" />)}</div>
@@ -133,7 +143,7 @@ const RATIO = ['4/5', '3/2', '1/1', '4/5', '3/2', '3/2', '1/1', '3/2'];
   <section class="wrap more" data-tint="paper" aria-labelledby="h-more">
     <h2 id="h-more" class="sec">From the archive</h2>
     <ul class="index">{rest.slice(0, 8).map((a) => <li><a href={url(a)}>{a.data.title}</a> <When article={a} /></li>)}</ul>
-    <p><a class="go" href="/archive/">All {all.length} articles</a></p>
+    <p><a class="go" href="/archive/">All {every.length} articles</a></p>
   </section>
 
   <section class="wrap colophon" aria-labelledby="h-about">

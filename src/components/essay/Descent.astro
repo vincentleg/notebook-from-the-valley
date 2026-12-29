@@ -1,0 +1,21 @@
+---
+// The signature of the collection: a walk down from the summit, where an invention works once, to the plain, where it works everywhere. One stop for each essay.
+import { CONDITIONS as C, PATH } from '@/data/collections';
+import { url, minutes, isDraft, type Article } from '@/lib/content';
+interface Props { essays: Article[]; at?: string; small?: boolean }
+const { essays, at, small } = Astro.props, H = 360, R = Math.round;
+const pts: [number, number][] = [[0, 118], [40, 74], ...PATH, [1000, 316]];
+// A smooth line through the points (Catmull-Rom, written as cubic curves), lowered by k to draw the contours under it.
+const line = (k: number) => { const q = pts.map(([x, y], i) => [x, y + k * (9 + 15 * (1 - i / pts.length)) + (k ? 4 * Math.sin(i * 1.7 + k) : 0)]); let d = `M${R(q[0][0])} ${R(q[0][1])}`;
+  for (let i = 0; i < q.length - 1; i++) { const a = q[Math.max(0, i - 1)], b = q[i], c = q[i + 1], e = q[Math.min(q.length - 1, i + 2)]; d += `C${R(b[0] + (c[0] - a[0]) / 6)} ${R(b[1] + (c[1] - a[1]) / 6)} ${R(c[0] - (e[0] - b[0]) / 6)} ${R(c[1] - (e[1] - b[1]) / 6)} ${R(c[0])} ${R(c[1])}`; } return d; };
+const stops = essays.map((a) => ({ a, n: a.data.order!, p: PATH[a.data.order! - 1] }));
+---
+<nav class:list={['descent', small && 'is-small']} aria-label={C.title} data-r>
+  <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="ds-land" d={`${line(0)}V${H}H0Z`} />
+    {[1, 2, 3, 4, 5, 6].map((k) => <path class="ds-line" style={`--i:${k}`} pathLength="1" d={line(k)} />)}
+    <path class="ds-way" pathLength="1" d={line(0)} />
+  </svg>
+  <ol>{stops.map(({ a, n, p }) => <li style={`--x:${p[0] / 10}%;--y:${((p[1] / H) * 100).toFixed(1)}%;--i:${n}`} class:list={[n > 6 && 'is-late', a.id === at && 'is-here']}><a href={url(a)} aria-current={a.id === at ? 'page' : undefined}><b>{n}</b><span><strong>{a.data.title}</strong>{!small && <small>{isDraft(a) ? 'Draft, ' : ''}{minutes(a)} min</small>}</span></a></li>)}</ol>
+  {!small && <p class="ds-ends" aria-hidden="true"><span>{C.ends[0]}</span><span>{C.ends[1]}</span></p>}
+</nav>

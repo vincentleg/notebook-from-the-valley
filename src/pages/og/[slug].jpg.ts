@@ -4,7 +4,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import type { Sharp } from 'sharp';
 import type { APIContext } from 'astro';
-import { photos } from '@/lib/photos';
+import { photos, fileOf } from '@/lib/photos';
 import { published, plateFor, inkOf, SITE_NAME, TAGLINE, type Article } from '@/lib/content';
 
 const W = 1200, H = 630, HERO = 'src/assets/hero/golden-gate.jpg';
@@ -29,7 +29,7 @@ export async function GET({ props }: APIContext) {
   const size = title.length > 85 ? 46 : title.length > 55 ? 56 : 68, by = a ? 'Vincent Leguide' : 'notebookfromthevalley.com';
   let out: Buffer;
   if (id || !a) {
-    const base = await cropped(id ? `src/assets/photos/${photos[id].file}` : HERO, id ? photos[id].focus : '50% 40%');
+    const base = await cropped(id ? fileOf(id) : HERO, id ? photos[id].focus : '50% 40%');
     const text = await satori(el('div', { display: 'flex', boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', width: W, height: H, padding: '44px 56px 48px', color: '#fff', backgroundImage: 'linear-gradient(180deg, rgba(24,35,30,.62) 0%, rgba(24,35,30,.05) 26%, rgba(24,35,30,.12) 40%, rgba(24,35,30,.82) 74%, rgba(24,35,30,.95) 100%)' }, [
       name('#fff'),
       el('div', { display: 'flex', flexDirection: 'column' }, [

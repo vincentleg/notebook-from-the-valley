@@ -2,14 +2,44 @@
 
 On December 27, 2026, the site was reordered by the date of each story. Until then, 26 articles published together that day all showed December 27.
 
-## Four dates, never merged
+## One date for readers (December 29, 2026)
 
-| Date | Field | Where it appears |
+At the author's request, a page shows one date only. Publication and modification dates are real, and live in the metadata.
+
+| What | Field | Where it appears |
 |---|---|---|
-| Story date | `eventDate`, with `eventStart` for a span and `period` when no exact day is known | First on every page, cards, archive, order of the site, `contentReferenceTime`, `temporalCoverage`, `dcterms:temporal` |
-| Writing | Not recorded for any article, so not shown | Nowhere |
-| Publication | `datePublished` | Beside the story date, JSON-LD, Open Graph, RSS `pubDate` |
-| Last change | `dateModified` | Foot of the page, JSON-LD, Open Graph, sitemap `lastmod` |
+| The date readers see | `dateline` if present, else `eventDate` (with `eventStart` or `period`), else `covers`, else `datePublished` | Pages, cards, archive, search, dossiers, order of the site |
+| Place | `place` | Beside the date, on the page |
+| Period covered | `coverage`, `covers` | `temporalCoverage`, `dcterms:temporal` |
+| Publication | `datePublished` | JSON-LD, Open Graph, RSS `pubDate` |
+| Last change | `dateModified` | JSON-LD, Open Graph, sitemap `lastmod` |
+
+`dateline` is a month, or `stay`. It is only set for a reason that can be checked:
+
+| Article | Date shown | Reason |
+|---|---|---|
+| `from-ces-exhibitor-to-innovation-judge` | January 2026 | CES 2026, where the story starts |
+| `what-an-immersion-tank-taught-me-about-ai` | August 2025 | Arrival in California, which opens the personal part |
+| `a-japanese-american-conversation-about-ai` | September 2025 | The Qlay evening in which the author took part |
+| `what-nvidia-gtc-ces-google-i-o…` | May 2026 | Last of the conferences compared |
+| `reading-about-power-at-stanford` | May 2026 | Publication of the book |
+| `californias-126-billion-dollar-train` | June 2026 | Final 2026 Business Plan, source of the figure |
+| `a-world-cup-in-my-backyard-without-a-ticket` | June 2026 | Start of the matches in Santa Clara |
+| `an-evening-with-openai-in-san-francisco` | September 2026 | Month requested by the author |
+| `how-an-army-base-became-a-public-park` | September 2026 | 250th anniversary of the Presidio |
+| `friday-night-robot-fights-in-san-francisco` | September 2026 | The fight and the interview told in the piece |
+| `starship-flight-15-from-south-texas` | November 2026 | Month requested by the author |
+| `can-california-afford-to-lose-its-billionaires` | November 2026 | Vote on Proposition 40 |
+| `could-starfleet-become-real-in-san-francisco` | November 2026 | California's formal proposal, November 19 |
+| `the-ai-boom-is-coming-for-san-franciscos-rent` | November 2026 | Last rents quoted |
+| `a-few-months-to-build-something-that-matters` | December 2026 | Terms of the programs as read that month |
+| `the-day-i-went-to-the-musk-openai-trial` | Spring 2026 | The exact day is not known |
+
+`stay` (August 2025 to December 2026, shortened to “2025 to 2026” on cards) is used for places and habits observed all through the stay. Pure histories keep the years they cover. No month was chosen to fill a gap.
+
+## Story dates in detail
+
+The table below records why each story date was chosen. The page no longer shows the publication date beside it.
 
 The main text stops at the story date, apart from press accounts of the event itself in the following days. Later facts are inside `<Update>`. `npm run validate:content` refuses a later 2026 day outside those boxes; days already on the calendar are listed in `later`.
 

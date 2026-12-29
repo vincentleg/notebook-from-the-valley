@@ -3,8 +3,8 @@
 import charts from '@/data/charts.json';
 interface Row { label: string; value: number; high?: number; show?: string; note: string }
 interface C { title: string; unit: string; max: number; prefix?: string; suffix?: string; source: string; url: string; rows: Row[] }
-interface Props { id: keyof typeof charts }
-const c = charts[Astro.props.id] as C, w = (v: number) => `${Math.round((v / c.max) * 1000) / 10}%`;
+interface Props { id?: keyof typeof charts; data?: C }
+const c = (Astro.props.data ?? charts[Astro.props.id!]) as C, w = (v: number) => `${Math.round((v / c.max) * 1000) / 10}%`;
 ---
 <figure class="chart" data-r>
   <table role="table">

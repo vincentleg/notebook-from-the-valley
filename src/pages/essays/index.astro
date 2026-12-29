@@ -1,0 +1,44 @@
+---
+// The library of essays: first the collection, read as a path, then everything else written in this form.
+import { Picture } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Descent from '@/components/essay/Descent.astro';
+import Plate from '@/components/editorial/Plate.astro';
+import When from '@/components/editorial/When.astro';
+import Edge from '@/components/story/Edge.astro';
+import Rise from '@/components/story/Rise.astro';
+import { CONDITIONS as C } from '@/data/collections';
+import { coverOf } from '@/lib/photos';
+import { published, collectionOf, url, minutes, nb, isDraft, SITE_NAME, type Article } from '@/lib/content';
+import '@/styles/essays.css';
+const all = await published(), path = collectionOf(all, C.id), first = path.find((a) => a.data.order === 1), shot = first && coverOf(first);
+const rest = all.filter((a) => a.data.format === 'essay' && !a.data.collection), months = rest.length;
+const chapters = Object.entries(C.chapters).map(([id, c]) => ({ id, ...c, list: path.filter((a) => a.data.chapter === id && a !== first) })).filter((c) => c.list.length);
+const time = (l: Article[]) => l.reduce((n, a) => n + minutes(a), 0);
+const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url: new URL('/essays/', Astro.site).href, inLanguage: 'en', hasPart: path.filter((a) => !isDraft(a)).map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(url(a), Astro.site).href })) }];
+---
+<Base title={`Essays | ${SITE_NAME}`} description="Essays on technology, human ambition and the conditions that turn an invention into progress, by Vincent Leguide." jsonLd={jsonLd} bodyClass="is-essays">
+  <header class="wrap es-open"><h1><Rise text="Essays" /></h1><p>A report says what happened. An essay says what I make of it, and gives you the means to disagree.</p></header>
+  {first && <>
+    <section class="es-col" data-tint="night" aria-labelledby="es-c">
+      <div class="wrap es-head"><h2 id="es-c">{C.title}</h2><p class="es-line">{C.line}</p></div>
+      <Descent essays={path} />
+      <div class="wrap es-letter"><blockquote><p>{C.question}</p></blockquote><div>{C.letter.map((p) => <p>{p}</p>)}<p class="es-sign">Vincent Leguide</p></div></div>
+    </section>
+    <article class="es-first" data-tint="night" aria-labelledby="es-1">
+      <figure data-r><Picture src={shot!.src} alt={shot!.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1800, 2400]} sizes="(min-width: 62rem) 70vw, 140vw" quality={52} loading="lazy" style={`object-position:${shot!.focus ?? '50% 50%'}`} data-plate={first.data.slug} /></figure>
+      <div><p class="es-n">Begin here</p><h3 id="es-1"><a href={url(first)}>{nb(first.data.title)}</a></h3><p>{first.data.description}</p><p class="meta"><When article={first} /> <span>{minutes(first)} min</span></p></div>
+    </article>
+    <Edge seed={4.6} class="e-paper on-night" />
+    {chapters.map((c, i) => <section class:list={['wrap', 'es-ch', i % 2 && 'is-flip']} data-tint="paper" aria-labelledby={`c-${c.id}`}>
+      <header><h2 id={`c-${c.id}`}>{c.title}</h2><p>{c.line}</p></header>
+      <ol>{c.list.map((a, k) => <li data-topic={a.data.topic.id}><Plate article={a} decorative ratio={['16/10', '4/5', '3/2'][k]} /><div><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="es-q">{a.data.question}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></div></li>)}</ol>
+    </section>)}
+    <p class="wrap es-sum">{path.length} {path.length === 1 ? 'essay' : 'essays'}, about {time(path)} minutes of reading. Each can be read alone. In order, they answer one another.</p>
+    <Edge seed={2.7} class="e-wood on-paper" />
+  </>}
+  <section class="es-shelf" data-tint={first ? 'wood' : 'paper'} aria-labelledby="es-r"><div class="wrap">
+    <header><h2 id="es-r">{first ? 'From the notebook' : 'The library'}</h2><p>{months} essays written during the stay and after it, on work, ambition, places and the way back.</p></header>
+    <ol>{rest.map((a) => <li data-topic={a.data.topic.id}><a href={url(a)}>{nb(a.data.title)}</a><p>{a.data.description}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></li>)}</ol>
+  </div></section>
+</Base>

@@ -10,7 +10,7 @@ const formats = Object.keys(FORMATS).filter((f) => count('format', f));
 ---
 <Base title={`Archive | ${SITE_NAME}`} description={`Every article in Notebook from the Valley, arranged by the month of its story, with filters by topic and format.`}>
   <div class="wrap archive">
-    <header class="page-head"><h1>Archive</h1><p id="count" role="status">{all.length} articles</p><p class="dates-note">Arranged by the date of the story: the day of an event, or the period a piece covers. Accounts of the whole stay and histories that belong to no month come last. Each page also says when it was published. <a href="/editorial-policy/#dates">How dates work here</a></p></header>
+    <header class="page-head"><h1>Archive</h1><p id="count" role="status">{all.length} articles</p><p class="dates-note">Arranged by the date of the story: the day of an event, or the month a piece belongs to. What I observed all through the stay comes next, and histories tied to no month come last. <a href="/editorial-policy/#dates">How dates work here</a></p></header>
     <form class="filters" hidden>
       <fieldset><legend>Topic</legend><label><input type="radio" name="topic" value="" checked /><span>All</span></label>{topics.map((t) => <label data-topic={t.id}><input type="radio" name="topic" value={t.id} /><span>{t.data.short} <small>{count('topic', t.id)}</small></span></label>)}</fieldset>
       <fieldset><legend>Format</legend><label><input type="radio" name="format" value="" checked /><span>All</span></label>{formats.map((f) => <label><input type="radio" name="format" value={f} /><span>{FORMATS[f]} <small>{count('format', f)}</small></span></label>)}</fieldset>

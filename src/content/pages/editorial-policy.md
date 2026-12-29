@@ -29,11 +29,13 @@ Many articles are first-hand accounts: what I saw, heard and concluded. Where an
 
 ## Dates
 
-Pages are arranged by the date of the story. For a report, that is the day of the event or its last day. For a piece that looks back, it is the period it covers. When only a month or a season is known, the page gives the month or the season. A history or a technical explanation tied to no event shows the years it covers, such as 1933 to today, and stands in its own section of the [archive](/archive/).
+Each page shows one date, the date of its story. For a report, that is the day of the event. When only a month or a season is known, the page gives the month or the season. An analysis carries the month of the dated fact at its center, such as a vote or a published plan. What I observed all through my stay carries the dates of the stay, August 2025 to December 2026. A history tied to no event shows the years it covers, and stands in its own section of the [archive](/archive/).
 
-The date of the story is not the date of publication. Twenty-six articles were published together on December 27, 2026, and thirty more on December 28. Each of them gives its publication date under the title. The main text stops at the date of the story, apart from press accounts of the event itself in the days that followed. Anything later is in a dated update.
+The date of the story is not always the day the page went online. Many reports were written later, most of them in December 2026. The real days of publication and of the last change are recorded in the data of each page and in the [feed](/feed/), where search engines and feed readers find them. The main text of a report stops at the date of the story, apart from press accounts of the event itself in the days that followed. Anything later is in a dated update.
 
 The older articles carry the date given by the author. The first site went online at the end of May 2026, so the earlier dates among them are not the days on which the pages appeared.
+
+Essays carry the day on which they were published.
 
 ## Images
 
@@ -45,6 +47,6 @@ When an article contains a factual error, I correct it and add a dated note sayi
 
 In December 2026 the publication added fifty-six articles and a chronology, and marked later developments in earlier pieces as updates.
 
-When an article is substantially rewritten, the page says so, gives the date of the revision and keeps the original date and title on record. Facts learned later appear in a box marked as an update.
+When an article is substantially rewritten, the page says so and keeps the original title and first version on record. Facts learned later appear in a box marked as an update.
 
 To report an error, use the [contact page](/contact/).

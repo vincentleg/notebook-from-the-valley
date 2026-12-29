@@ -2,8 +2,8 @@
 // Change over time, one to four series on one axis. The values are also a table, so nothing depends on the drawing; a slider reads them out one date at a time.
 import data from '@/data/lines.json';
 interface L { title: string; unit: string; x: string[]; every?: number; min: number; max: number; step: number; prefix?: string; suffix?: string; series: { name: string; v: (number | null)[]; dy?: number }[]; caption?: string; source: string; url: string }
-interface Props { id: keyof typeof data }
-const { id } = Astro.props, c = (data as unknown as Record<string, L>)[id], W = 900, H = 400, l = 74, r = c.series.length > 1 ? 170 : 40, t = 20, b = 44;
+interface Props { id?: keyof typeof data; data?: L }
+const { id } = Astro.props, c = Astro.props.data ?? (data as unknown as Record<string, L>)[id!], W = 900, H = 400, l = 74, r = c.series.length > 1 ? 170 : 40, t = 20, b = 44;
 const X = (i: number) => l + (i / (c.x.length - 1)) * (W - l - r), Y = (v: number) => t + (1 - (v - c.min) / (c.max - c.min)) * (H - t - b), n = (v: number) => Math.round(v * 10) / 10, say = (v: number | null) => (v === null ? 'no figure' : `${c.prefix ?? ''}${v.toLocaleString('en-US')}${c.suffix ?? ''}`);
 const ticks: number[] = []; for (let v = c.min; v <= c.max + 1e-9; v += c.step) ticks.push(Math.round(v * 100) / 100);
 const path = (v: (number | null)[]) => v.map((y, i) => (y === null ? '' : `${i && v[i - 1] !== null ? 'L' : 'M'}${n(X(i))} ${n(Y(y))}`)).join(''), every = c.every ?? 1, end = (v: (number | null)[]) => v.findLastIndex((y) => y !== null);

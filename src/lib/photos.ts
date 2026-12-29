@@ -1,14 +1,19 @@
 import data from '@/data/photos.json';
 import type { Article } from './content';
 export interface Photo { file: string; kind: string; alt: string; caption: string; credit: string; licence: string; licenceUrl: string; source: string; original: string; changes: string; focus?: string; /** Focal point on a phone, where a full opening is cropped to a tall frame. */ focusTall?: string; /** Where it was taken or what it shows, as latitude and longitude in degrees. */ at?: [number, number]; width: number; height: number }
-export const photos = data as unknown as Record<string, Photo>;
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true });
+// Photographs chosen for a draft stay beside it, outside Git, until the essay is published (scripts/publish-essay.mjs).
+// @waiting is drafts/ in a preview that asks for it, and an empty folder in every other build.
+const waiting = Object.values(import.meta.glob<{ default: Record<string, Photo> }>('@waiting/photos.json', { eager: true }))[0]?.default ?? {};
+export const photos = { ...(data as unknown as Record<string, Photo>), ...waiting };
+export const fileOf = (id: string) => `${id in waiting ? 'drafts/photos' : 'src/assets/photos'}/${photos[id].file}`;
+const byName = (o: Record<string, { default: ImageMetadata }>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.split('/').pop()!, v.default]));
+const files = { ...byName(import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true })), ...byName(import.meta.glob<{ default: ImageMetadata }>('@waiting/photos/*.jpg', { eager: true })) };
 const overlays = import.meta.glob<{ default: { w: number; h: number; lines: string[] } }>('/src/assets/overlays/*.json', { eager: true });
 
 /** A photograph from the register. Everything shown on the site comes through here, so nothing can appear without a credit. */
 export function photo(id: string) {
   const p = photos[id]; if (!p) throw new Error(`Unknown photograph "${id}": add it to src/data/photos.json`);
-  return { id, ...p, src: files[`/src/assets/photos/${p.file}`].default, survey: overlays[`/src/assets/overlays/${id}.json`]?.default };
+  return { id, ...p, src: files[p.file], survey: overlays[`/src/assets/overlays/${id}.json`]?.default };
 }
 export type Cover = Omit<ReturnType<typeof photo>, 'src'> & { src: ImageMetadata; ai?: boolean };
 /** The article's own cover: a registered photograph, or one declared in the front matter. Otherwise the plate is used. */

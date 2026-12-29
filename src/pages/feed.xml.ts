@@ -6,7 +6,7 @@ import { published, storyLong, coverage, url, SITE_NAME, TAGLINE } from '@/lib/c
 const html = (md: string) => markdownToHtml(md.replace(/<\/?(Pull|Update)>/g, '\n').replace(/^<[A-Z]\w*[^>]*\/>$/gm, '')).html;
 // Served at /feed/, the historical address (see vercel.json). Author is a name, never an e-mail address.
 export async function GET(ctx: APIContext) {
-  const all = await published();
+  const all = (await published()).filter((a) => a.data.status === 'published');
   return rss({
     title: SITE_NAME, description: TAGLINE, site: ctx.site!, trailingSlash: true,
     xmlns: { dc: 'http://purl.org/dc/elements/1.1/', dcterms: 'http://purl.org/dc/terms/', atom: 'http://www.w3.org/2005/Atom' },

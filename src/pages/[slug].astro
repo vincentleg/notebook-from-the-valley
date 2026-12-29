@@ -5,7 +5,7 @@ import Plate from '@/components/editorial/Plate.astro';
 import Card from '@/components/editorial/Card.astro';
 import When from '@/components/editorial/When.astro';
 import Share from '@/components/article/Share.astro';
-import { published, related, url, minutes, longDate, storyDate, coverage, ONLINE_SINCE, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
+import { published, related, url, minutes, coverage, nb, plateFor, FORMATS, SITE_NAME, type Article } from '@/lib/content';
 import { coverOf, coordinates } from '@/lib/photos';
 import { presentBody } from '@/lib/html';
 import Rise from '@/components/story/Rise.astro';
@@ -68,7 +68,8 @@ const parts = { Lines, Canyon, Dilution, Film, Duo, Map, Explore, PhotoLine, Sid
 
 export async function getStaticPaths() {
   const all = await published();
-  return all.map((article, i) => ({ params: { slug: article.data.slug }, props: { article, all, older: all[i + 1] ?? all[0] } }));
+  // Essays of a collection have a page of their own design: [essay].astro.
+  return all.map((article, i) => ({ params: { slug: article.data.slug }, props: { article, all, older: all[i + 1] ?? all[0] } })).filter((p) => !p.props.article.data.collection);
 }
 interface Props { article: Article; all: Article[]; older: Article }
 const { article: a, all, older } = Astro.props, d = a.data;
@@ -76,7 +77,6 @@ const topic = (await getEntry(d.topic))!, author = (await getEntry(d.author))!, 
 const { Content, headings } = await render(a), html = a.rendered && a.filePath?.endsWith('.md') ? presentBody(a.rendered.html, (a.body ?? '').length > 4200 ? d.pullQuote : undefined) : null;
 const toc = headings.filter((h) => h.depth === 2), plate = plateFor(a), cover = coverOf(a), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.jpg`;
 const words = (a.body ?? '').split(/\s+/).length, updated = d.dateModified && d.dateModified > d.datePublished ? d.dateModified : undefined;
-const late = !!(d.eventDate || d.covers), sameDay = late && !d.period && longDate(storyDate(a)) === longDate(d.datePublished), byAuthor = d.datePublished < ONLINE_SINCE;
 const day = (x: Date) => x.toISOString().slice(0, 10), person = await author_(Astro.site!);
 // The next article: the one that follows in the same selection of the front page, or else the one just before in time.
 const shelfOf = Object.values(home.sections).find((s) => s.articles.includes(d.slug)), following = shelfOf && all.find((x) => x.data.slug === shelfOf.articles[(shelfOf.articles.indexOf(d.slug) + 1) % shelfOf.articles.length]), next = following ?? older;
@@ -98,8 +98,7 @@ const jsonLd = [
         <p class="kicker"><a href={`/topics/${topic.id}/`} data-pagefind-filter="topic">{topic.data.title}</a><span class="vh" data-pagefind-filter="format">{FORMATS[d.format]}</span></p>
         <h1><Rise text={nb(d.title)} /></h1>
         <p class="standfirst">{d.description}</p>
-        {d.eventLabel && <p class="event"><span>When and where:</span> {d.eventLabel}</p>}
-        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span>{late && !sameDay && <span class="pub">Published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time></span>}{d.revised && <a href="#version">Revised {longDate(d.revised)}</a>}</p>
+        <p class="byline" data-pagefind-ignore><span>{FORMATS[d.format]} by <a href="/about/" rel="author">{author.data.name}</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span>{d.place && <span class="pub">{d.place}</span>}</p>
       </div>
       <figure class="story-plate">
         <Plate article={a} eager sizes={full ? '(min-width: 62rem) 100vw, 130vw' : d.format === 'essay' ? '(min-width: 62rem) 60rem, 100vw' : d.format === 'field-note' ? '(min-width: 62rem) 34vw, 100vw' : '(min-width: 62rem) 55vw, 100vw'} />
@@ -113,8 +112,7 @@ const jsonLd = [
       {d.sources.length > 0 && <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.publisher && `, ${s.publisher}`}</li>)}</ol></section>}
       {d.editorNote && <p class="ednote">{d.editorNote}</p>}
       <footer class="story-foot" data-pagefind-ignore>
-        {d.revised && <p class="updated" id="version">{byAuthor ? <>Dated {longDate(d.datePublished)} by the author, on a first site that went online at the end of May 2026</> : <>First published {longDate(d.datePublished)}</>}{d.originalTitle && <>, as “{d.originalTitle.replace(/\.$/, '')}”</>}. Rewritten on {longDate(d.revised)} with further reporting and sources. Later developments are marked as updates, and the first version is kept.</p>}
-        {updated && !d.revised && <p class="updated">First published <time datetime={d.datePublished.toISOString()}>{longDate(d.datePublished)}</time>. Last updated <time datetime={updated.toISOString()}>{longDate(updated)}</time>.{late && !sameDay && ' The date at the top is that of the story. The main text stops there, and anything later is in a box marked as an update.'}</p>}
+        {d.revised && <p class="updated" id="version">Rewritten since its first version{d.originalTitle && <>, “{d.originalTitle.replace(/\.$/, '')}”</>}, with further reporting and sources. Later developments are marked as updates, and the first version is kept.</p>}
         <Share title={d.title} url={canonical} />
         <div class="author"><Image src={portrait} alt="" widths={[96, 192]} sizes="5.5rem" quality={70} loading="lazy" /><p><strong>{author.data.name}</strong> {author.body?.replace(author.data.name, '')}</p><p><a href="/about/">About the author</a></p></div>
         {secondary.length > 0 && <p class="also">Also in {secondary.map((t, i) => <>{i > 0 && ', '}<a href={`/topics/${t!.id}/`}>{t!.data.title}</a></>)}</p>}

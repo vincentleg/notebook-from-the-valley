@@ -1,0 +1,66 @@
+---
+// An essay of a collection. Same address level as every article, another page: a wide title, a picture pushed to the margin, the question in full, and room around the text.
+import { getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import When from '@/components/editorial/When.astro';
+import Card from '@/components/editorial/Card.astro';
+import Share from '@/components/article/Share.astro';
+import Next from '@/components/article/Next.astro';
+import Descent from '@/components/essay/Descent.astro';
+import Rise from '@/components/story/Rise.astro';
+import { CONDITIONS as C } from '@/data/collections';
+import { published, collectionOf, related, url, minutes, coverage, nb, isDraft, SITE_NAME, type Article } from '@/lib/content';
+import { coverOf } from '@/lib/photos';
+import { person as author_ } from '@/lib/author';
+import { parts } from '@/components/essay/parts';
+import '@/styles/story.css';
+import '@/styles/figures.css';
+import '@/styles/california.css';
+import '@/styles/dream.css';
+import '@/styles/essays.css';
+import '@/styles/models.css';
+export async function getStaticPaths() {
+  const all = await published(), path = collectionOf(all, 'conditions-of-progress');
+  return path.map((article, i) => ({ params: { essay: article.data.slug }, props: { article, all, path, next: path[(i + 1) % path.length] } }));
+}
+interface Props { article: Article; all: Article[]; path: Article[]; next: Article }
+const { article: a, all, path, next } = Astro.props, d = a.data, cover = coverOf(a)!, topic = (await getEntry(d.topic))!, { Content, headings } = await render(a);
+const toc = headings.filter((h) => h.depth === 2), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.jpg`, person = await author_(Astro.site!), size = d.title.length > 52 ? 'is-long' : d.title.length > 34 ? 'is-mid' : '';
+const jsonLd = [
+  { '@type': 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (d.dateModified ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), temporalCoverage: coverage(a), wordCount: (a.body ?? '').split(/\s+/).length, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', Astro.site!.href], ['Essays', new URL('/essays/', Astro.site).href], [d.title, canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+];
+---
+<Base title={`${d.seo?.title ?? d.title} | ${SITE_NAME}`} description={d.seo?.description ?? d.description} image={og} imageAlt={cover.alt} type="article" published={d.datePublished} section={topic.data.title} tags={d.tags} jsonLd={jsonLd} topic={d.topic.id} bodyClass="is-article is-essay" noindex={isDraft(a)}>
+  <div class="progress-line" aria-hidden="true"></div>
+  {isDraft(a) && <p class="es-draft" data-pagefind-ignore>Draft for the author’s review. Not published.</p>}
+  <article class="story essay" data-pagefind-body>
+    <header class="eh">
+      <p class="eh-in"><a href="/essays/">{C.title}</a> <span>{C.chapters[d.chapter!].title}, essay {d.order} of {path.length}</span><span class="vh" data-pagefind-filter="format">Essay</span><span class="vh" data-pagefind-filter="topic">{topic.data.title}</span></p>
+      <h1 class={size}><Rise text={nb(d.title)} /></h1>
+      <figure class="eh-pic"><Picture src={cover.src} alt={cover.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1800, 2400]} sizes="(min-width: 62rem) 72vw, 130vw" quality={52} loading="eager" fetchpriority="high" style={`--fo:${cover.focus ?? '50% 50%'};--ft:${cover.focusTall ?? cover.focus ?? '50% 50%'}`} data-plate={d.slug} /><figcaption>{cover.caption} <span class="credit">{cover.kind}: <a href={cover.source}>{cover.credit}</a>, {cover.licence}</span></figcaption></figure>
+      <div class="eh-side"><p class="eh-q">{d.question}</p><p class="byline" data-pagefind-ignore><span>By <a href="/about/" rel="author">Vincent Leguide</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span></p>
+        <button type="button" class="eh-quiet" aria-pressed="false" hidden>Text only, larger type</button></div>
+    </header>
+    <div class="es-body">
+      {toc.length > 2 && <nav class="es-rail" aria-label="In this essay" data-pagefind-ignore><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+      <div class="prose"><Content components={parts} /></div>
+      {d.doubt && <aside class="es-doubt" aria-labelledby="es-d"><h2 id="es-d">What would change my mind</h2><p>{d.doubt}</p></aside>}
+      {d.sources.length > 0 && <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.publisher && `, ${s.publisher}`}</li>)}</ol></section>}
+      {d.editorNote && <p class="ednote">{d.editorNote}</p>}
+      <footer class="story-foot" data-pagefind-ignore><Share title={d.title} url={canonical} /></footer>
+    </div>
+  </article>
+  <section class="es-where" data-tint="night" aria-labelledby="es-w"><div class="wrap"><h2 id="es-w"><a href="/essays/">{C.title}</a></h2></div><Descent essays={path} at={a.id} small /></section>
+  <section class="wrap related" aria-labelledby="rel-h"><h2 id="rel-h" class="sec">From the notebook</h2><div class="rel-in">{related(a, all.filter((x) => !x.data.collection)).map((r, i) => <Card article={r} size={i ? 's' : 'm'} plate="3/2" dek={i === 0} />)}</div></section>
+  {next.id !== a.id && <Next article={next} from={C.title} />}
+</Base>
+<script>
+  // Text only: pictures and figures step aside, the type grows. The choice is kept on this device.
+  const b = document.querySelector<HTMLButtonElement>('.eh-quiet'), KEY = 'quiet-reading', set = (on: boolean) => { document.body.classList.toggle('is-quiet', on); b?.setAttribute('aria-pressed', String(on)); };
+  if (b) { b.hidden = false; try { set(localStorage.getItem(KEY) === '1'); } catch {} b.addEventListener('click', () => { const on = !document.body.classList.contains('is-quiet'); set(on); try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} }); }
+  // The margin says which section is being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.es-rail a')], heads = links.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))!);
+  if (links.length) { const mark = () => { const i = heads.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * 0.35); links.forEach((l, k) => (k === i ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); }; let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; mark(); }); } }, { passive: true }); mark(); }
+</script>
