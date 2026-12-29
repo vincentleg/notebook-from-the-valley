@@ -1,0 +1,21 @@
+---
+// The heat of one rack, carried away by air or by water. The arithmetic is in src/lib/models.ts and can be redone by hand.
+import { flow } from '@/lib/models';
+interface Props { marks: { name: string; kW: number }[]; start?: number; source: string; url: string }
+const { marks, start = marks.at(-1)!.kW, source, url } = Astro.props, air = flow(start, 15, 'air'), water = flow(start, 10, 'water') * 1000;
+---
+<figure class="model wide heat" data-r>
+  <p class="c-title"><strong>What it takes to carry the heat away</strong> <span>One rack, two fluids</span></p>
+  <div class="mo-in"><div class="mo-set"><label><span>Power of the rack</span><output data-o="kw">{start} kW</output><input type="range" name="kw" min="5" max="250" step="1" value={start} disabled /></label><div class="mo-marks">{marks.map((m) => <button type="button" data-kw={m.kW} hidden>{m.name}, {m.kW} kW</button>)}</div>
+    <label><span>Share of the year at full load</span><output data-o="use">70%</output><input type="range" name="use" min="10" max="100" step="5" value="70" disabled /></label></div>
+  <div class="mo-out"><dl class="he-two"><div><dt>By air, warmed by 15 °C</dt><dd><b data-o="air">{air.toFixed(1)}</b> cubic meters every second</dd><dd class="he-pipe"><i class="is-air" style={`--d:${Math.sqrt(air / 3).toFixed(3)}`}></i></dd></div><div><dt>By water, warmed by 10 °C</dt><dd><b data-o="water">{water.toFixed(1)}</b> liters every second</dd><dd class="he-pipe"><i class="is-water" style={`--d:${Math.sqrt(water / 1000 / 2).toFixed(3)}`}></i></dd></div></dl>
+    <p class="mo-say" aria-live="polite">The two circles are openings drawn to one scale, for air at 3 meters a second and water at 2.</p></div></div>
+  <figcaption>Heat equals flow, times density, times heat capacity, times the rise in temperature. Air is taken at 1.2 kg per cubic meter, water at 997. All the power is assumed to end as heat, which is very nearly true of a computer. Rack powers: <a href={url}>{source}</a>.</figcaption>
+</figure>
+<script>
+  import { flow } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.heat')) { const [k, u] = [...f.querySelectorAll('input')], o = (x: string) => f.querySelector<HTMLElement>(`[data-o=${x}]`)!, [a, w] = [...f.querySelectorAll<HTMLElement>('.he-pipe i')], fix = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v)));
+    const run = () => { const kW = Number(k.value), use = Number(u.value), air = flow(kW, 15, 'air'), water = flow(kW, 10, 'water') * 1000, mwh = (kW * 8.76 * use) / 100; o('kw').textContent = `${kW} kW`; o('use').textContent = `${use}%`; o('air').textContent = fix(air); o('water').textContent = fix(water); a.style.setProperty('--d', String(Math.sqrt(air / 3))); w.style.setProperty('--d', String(Math.sqrt(water / 1000 / 2)));
+      f.querySelector('.mo-say')!.textContent = `Over a year, about ${Math.round(mwh).toLocaleString('en-US')} megawatt-hours, all of it turned into heat. The air of a room of 30 cubic meters would last ${fix(30 / air)} seconds. The circles are openings drawn to one scale, for air at 3 meters a second and water at 2.`; };
+    [k, u].forEach((x) => { x.disabled = false; x.addEventListener('input', run); }); f.querySelectorAll('button').forEach((b) => { b.hidden = false; b.addEventListener('click', () => { k.value = b.dataset.kw!; run(); }); }); run(); }
+</script>

@@ -1,0 +1,18 @@
+---
+// How many separate parties must agree before an invention is used, and what is left of the odds.
+import { allYes } from '@/lib/models';
+const N = 12, P = 90;
+---
+<figure class="model wide yeses" data-r>
+  <p class="c-title"><strong>The arithmetic of agreement</strong> <span>Every party must say yes, and each decides on its own</span></p>
+  <div class="mo-in"><div class="mo-set"><label><span>Parties who must agree</span><output data-o="n">{N}</output><input type="range" name="n" min="1" max="20" value={N} disabled /></label><label><span>Chance that each says yes</span><output data-o="p">{P}%</output><input type="range" name="p" min="50" max="99" value={P} disabled /></label></div>
+  <div class="mo-out"><p class="mo-big"><b data-o="all">{Math.round(allYes(P / 100, N) * 100)}%</b> <span>chance that they all agree</span></p><ol class="ye-row" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <li style={`--h:${(allYes(P / 100, i + 1) * 100).toFixed(1)}%`} class={i < N ? 'on' : ''}></li>)}</ol><p class="mo-say" aria-live="polite">With one party the odds would be {P}%.</p></div></div>
+  <figcaption>A calculation, not a measurement: the chance of each, multiplied by itself as many times as there are parties. In life the answers depend on one another. A first yes makes the second easier, and a refusal travels fast.</figcaption>
+</figure>
+<script>
+  import { allYes } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.yeses')) { const i = [...f.querySelectorAll('input')], o = (k: string) => f.querySelector<HTMLElement>(`[data-o=${k}]`)!, bars = [...f.querySelectorAll<HTMLElement>('.ye-row li')];
+    const run = () => { const [n, p] = i.map((x) => Number(x.value)), all = allYes(p / 100, n) * 100; o('n').textContent = String(n); o('p').textContent = `${p}%`; o('all').textContent = all < 1 ? 'under 1%' : `${Math.round(all)}%`; bars.forEach((b, k) => { b.style.setProperty('--h', `${allYes(p / 100, k + 1) * 100}%`); b.classList.toggle('on', k < n); });
+      const less = Math.max(1, n - 3); f.querySelector('.mo-say')!.textContent = n > 3 ? `Remove three parties and the odds rise to ${Math.round(allYes(p / 100, less) * 100)}%. Make each a little more willing, by five points, and they rise to ${Math.round(allYes(Math.min(99.9, p + 5) / 100, n) * 100)}%.` : `With one party the odds would be ${p}%.`; };
+    i.forEach((x) => { x.disabled = false; x.addEventListener('input', run); }); run(); }
+</script>

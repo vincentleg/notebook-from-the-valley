@@ -1,0 +1,23 @@
+---
+// Does the computing save more energy than it uses? A threshold, with the rebound inside.
+import { threshold } from '@/lib/models';
+interface Props { base?: number; compute?: number; saved?: number; rebound?: number }
+const { base = 1000, compute = 10, saved = 5, rebound = 20 } = Astro.props, t = threshold(base, rebound / 100, compute) * 100, real = base * (saved / 100) * (1 - rebound / 100);
+const F = [['Energy the system used before, per year', 'base', 100, 5000, 100, base, ' MWh'], ['Energy the computing uses, per year', 'compute', 1, 200, 1, compute, ' MWh'], ['Saving that is promised', 'saved', 0, 40, 1, saved, '%'], ['Part of the saving lost to more use', 'rebound', 0, 100, 5, rebound, '%']] as const;
+---
+<figure class="model wide payback" data-r>
+  <p class="c-title"><strong>The smallest saving that counts</strong> <span>Put in the figures of a real project, or argue with these</span></p>
+  <div class="mo-in"><div class="mo-set">{F.map(([l, n, a, b, s, v, u]) => <label><span>{l}</span><output data-u={u}>{v.toLocaleString('en-US')}{u}</output><input type="range" name={n} min={a} max={b} step={s} value={v} disabled /></label>)}</div>
+  <div class="mo-out"><p class="mo-big"><b data-o="t">{t.toFixed(1)}%</b> <span>is the threshold. Below it, the clever system uses more energy than it saves.</span></p>
+    <dl class="pa-bars"><div><dt>Saved in the end</dt><dd style={`--v:${Math.min(100, (real / Math.max(real, compute)) * 100)}%`}><i></i><b data-o="real">{Math.round(real)} MWh</b></dd></div><div class="is-cost"><dt>Used by the computing</dt><dd style={`--v:${(compute / Math.max(real, compute)) * 100}%`}><i></i><b data-o="cost">{compute} MWh</b></dd></div></dl>
+    <p class="mo-say" aria-live="polite">Each unit of energy put into computing returns {(real / compute).toFixed(1)}.</p></div></div>
+  <figcaption>The starting values are invented, to show the reasoning. Threshold: energy of the computing, divided by the energy of the system before, times one minus the rebound. To count the making of the machines, add their yearly share to the computing. This compares energy only, and says nothing of water, land or minerals.</figcaption>
+</figure>
+<script>
+  import { threshold } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.payback')) { const i = [...f.querySelectorAll('input')], o = (x: string) => f.querySelector<HTMLElement>(`[data-o=${x}]`)!, bars = [...f.querySelectorAll<HTMLElement>('.pa-bars dd')], say = f.querySelector('.mo-say')!;
+    const run = () => { const [base, c, s, r] = i.map((x) => Number(x.value)); i.forEach((x) => { const u = x.previousElementSibling as HTMLElement; u.textContent = Number(x.value).toLocaleString('en-US') + u.dataset.u; }); const t = threshold(base, r / 100, c) * 100, real = base * (s / 100) * (1 - r / 100), m = Math.max(real, c);
+      o('t').textContent = t > 100 ? 'no saving' : `${t < 10 ? t.toFixed(1) : Math.round(t)}%`; o('real').textContent = `${Math.round(real).toLocaleString('en-US')} MWh`; o('cost').textContent = `${c} MWh`; bars[0].style.setProperty('--v', `${(real / m) * 100}%`); bars[1].style.setProperty('--v', `${(c / m) * 100}%`);
+      say.textContent = t > 100 ? 'With this rebound and this computing, no saving would be enough.' : s < t ? 'At the promised saving, the project adds to the bill it was meant to cut.' : `Each unit of energy put into computing returns ${(real / c).toFixed(1)}.`; };
+    i.forEach((x) => { x.disabled = false; x.addEventListener('input', run); }); run(); }
+</script>

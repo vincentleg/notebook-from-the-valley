@@ -1,0 +1,19 @@
+---
+// Why the second copy helps a great deal and the fifth hardly at all.
+import { down } from '@/lib/models';
+const Q = 1, B = 10, hours = (x: number) => x * 8760, H = (x: number) => (hours(x) >= 10 ? Math.round(hours(x)) : hours(x) >= 1 ? hours(x).toFixed(1) : (hours(x) * 60).toFixed(0) + ' min');
+---
+<figure class="model wide copies" data-r>
+  <p class="c-title"><strong>What the copies have in common</strong> <span>Hours without service in a year, by number of copies</span></p>
+  <div class="mo-in"><div class="mo-set"><label><span>Time that one copy is down</span><output data-o="q">{Q}%</output><input type="range" name="q" min="0.1" max="5" step="0.1" value={Q} disabled /></label><label><span>Failures that strike every copy together</span><output data-o="b">{B}%</output><input type="range" name="b" min="0" max="50" step="1" value={B} disabled /></label></div>
+  <div class="mo-out"><ol class="co-bars">{[1, 2, 3, 4, 5].map((n) => { const d = down(Q / 100, n, B / 100); return <li><span>{n} {n === 1 ? 'copy' : 'copies'}</span><i style={`--v:${(100 * d) / (Q / 100)}%`}></i><b>{typeof H(d) === 'string' && String(H(d)).includes('min') ? H(d) : `${H(d)} h`}</b></li>; })}</ol><p class="mo-say" aria-live="polite">After the second copy, almost everything that remains is what they share.</p></div></div>
+  <figcaption>A calculation with invented starting values, after the common-cause models used in nuclear safety. The shared part may be a supplier, a piece of software, a power line, a certificate, or one tired person with the password.</figcaption>
+</figure>
+<script>
+  import { down } from '@/lib/models';
+  const say = (h: number) => (h >= 10 ? `${Math.round(h)} h` : h >= 1 ? `${h.toFixed(1)} h` : h * 60 >= 1 ? `${Math.round(h * 60)} min` : 'under 1 min');
+  for (const f of document.querySelectorAll<HTMLElement>('.copies')) { const [q, b] = [...f.querySelectorAll('input')], rows = [...f.querySelectorAll<HTMLElement>('.co-bars li')], o = (x: string) => f.querySelector<HTMLElement>(`[data-o=${x}]`)!;
+    const run = () => { const Q = Number(q.value) / 100, B = Number(b.value) / 100, d = rows.map((_, k) => down(Q, k + 1, B) * 8760); o('q').textContent = `${q.value}%`; o('b').textContent = `${b.value}%`; rows.forEach((r, k) => { r.querySelector('i')!.style.setProperty('--v', `${(100 * d[k]) / d[0]}%`); r.querySelector('b')!.textContent = say(d[k]); });
+      f.querySelector('.mo-say')!.textContent = B === 0 ? 'With nothing in common, every copy divides the trouble again. No real system is like this.' : `Five copies leave ${say(d[4])}. Two copies left ${say(d[1])}. The rest is what they share.`; };
+    [q, b].forEach((x) => { x.disabled = false; x.addEventListener('input', run); }); run(); }
+</script>

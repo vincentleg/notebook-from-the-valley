@@ -1,0 +1,20 @@
+---
+// Two people of equal talent and unequal savings.
+import { tries, atLeastOne } from '@/lib/models';
+const P = 10, EACH = 6, A = 6, B = 36;
+---
+<figure class="model wide tries" data-r>
+  <p class="c-title"><strong>Same talent, different number of tries</strong> <span>Two founders whose ideas have the same odds</span></p>
+  <div class="mo-in"><div class="mo-set">{[['Odds that one try succeeds', 'p', 2, 40, 1, P, '%'], ['Months that a try takes', 'each', 2, 24, 1, EACH, ''], ['Months the first can live without income', 'a', 0, 60, 1, A, ''], ['Months the second can', 'b', 0, 60, 1, B, '']].map(([l, n, a, b, s, v, u]) => <label><span>{l}</span><output data-u={u}>{v}{u}</output><input type="range" name={n as string} min={a} max={b} step={s} value={v} disabled /></label>)}</div>
+  <div class="mo-out">{[['The first', A], ['The second', B]].map(([l, m]) => <div class="tr-one"><p><strong>{l}</strong> <span class="tr-n">{tries(m as number, EACH)} {tries(m as number, EACH) === 1 ? 'try' : 'tries'}</span></p><p class="tr-dots" aria-hidden="true">{Array.from({ length: tries(m as number, EACH) }, () => <i></i>)}</p><p class="mo-big"><b>{Math.round(atLeastOne(P / 100, tries(m as number, EACH)) * 100)}%</b> <span>chance that at least one works</span></p></div>)}
+    <p class="mo-say" aria-live="polite">Nothing separates them except time.</p></div></div>
+  <figcaption>A calculation with invented values. It assumes that each try has the same odds and teaches nothing, which is unfair to both of them. The number of tries is the months available divided by the months each one takes, rounded down.</figcaption>
+</figure>
+<script>
+  import { tries, atLeastOne } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.tries')) { const i = [...f.querySelectorAll('input')], cards = [...f.querySelectorAll<HTMLElement>('.tr-one')];
+    const run = () => { const [p, each, a, b] = i.map((x) => Number(x.value)); i.forEach((x) => { const u = x.previousElementSibling as HTMLElement; u.textContent = x.value + u.dataset.u; }); const c = [a, b].map((m) => { const n = tries(m, each); return [n, atLeastOne(p / 100, n)]; });
+      cards.forEach((e, k) => { const [n, q] = c[k]; e.querySelector('.tr-n')!.textContent = `${n} ${n === 1 ? 'try' : 'tries'}`; e.querySelector('.tr-dots')!.replaceChildren(...Array.from({ length: n }, () => document.createElement('i'))); e.querySelector('.mo-big b')!.textContent = `${Math.round(q * 100)}%`; });
+      f.querySelector('.mo-say')!.textContent = c[0][0] === c[1][0] ? 'With the same number of tries, they have the same odds.' : Math.min(c[0][0], c[1][0]) === 0 ? 'One of them never enters the statistics of failure, having never been able to try.' : `The one with more time is ${(Math.max(c[0][1], c[1][1]) / Math.min(c[0][1], c[1][1])).toFixed(1)} times as likely to succeed. Nothing else separates them.`; };
+    i.forEach((x) => { x.disabled = false; x.addEventListener('input', run); }); run(); }
+</script>

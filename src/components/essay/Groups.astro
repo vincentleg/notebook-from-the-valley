@@ -1,0 +1,15 @@
+---
+// A repeatable simulation: nine people, one number to estimate, four ways of answering together. The figures are computed at build with a fixed seed; the button runs new groups in the browser.
+import { groups } from '@/lib/models';
+const W = [['alone', 'One of them decides', 'The others are not asked.'], ['aloud', 'They speak in turn', 'Each leans on what has been said, for six tenths of the answer.'], ['written', 'They write, then compare', 'Nine separate answers, averaged.'], ['shared', 'They write, but read the same source', 'Half of what each one knows comes from the same place.']] as const, v = W.map(([w]) => groups(w));
+---
+<figure class="model wide groups" data-r>
+  <p class="c-title"><strong>Nine people, one number</strong> <span>Typical error of the group, when each person alone is wrong by about 20</span></p>
+  <ol class="gr-rows">{W.map(([w, t, x], i) => <li data-w={w} style={`--v:${((v[i] / 22) * 100).toFixed(1)}%`}><p><strong>{t}</strong> <span>{x}</span></p><i aria-hidden="true"></i><b>{v[i].toFixed(1)}</b></li>)}</ol>
+  <div class="gr-go"><button type="button" hidden>Run 4,000 new groups</button><p class="mo-say" aria-live="polite">These results come from 4,000 simulated groups for each line.</p></div>
+  <figcaption>A simulation with invisible people who never sulk, lie or tire. It shows what follows from the rules, and not what happens in a meeting. The code is short and public, with the seed that gives these figures: <a href="https://github.com/vincentleg/notebook-from-the-valley/blob/main/src/lib/models.ts">models.ts</a>.</figcaption>
+</figure>
+<script>
+  import { groups } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.groups')) { const b = f.querySelector('button')!; let n = 0; b.hidden = false; b.addEventListener('click', () => { n += 1; const seed = 1000 * n + 7; f.querySelectorAll<HTMLElement>('.gr-rows li').forEach((l) => { const v = groups(l.dataset.w as 'alone', { seed }); l.style.setProperty('--v', `${(v / 22) * 100}%`); l.querySelector('b')!.textContent = v.toFixed(1); }); f.querySelector('.mo-say')!.textContent = `Run ${n}, seed ${seed}. The figures move a little and the order does not.`; }); }
+</script>
