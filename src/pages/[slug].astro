@@ -63,7 +63,7 @@ import portrait from '@/assets/portrait/vincent-leguide.jpg';
 import Next from '@/components/article/Next.astro';
 import Edge from '@/components/story/Edge.astro';
 import home from '@/data/home.json';
-import { person as author_ } from '@/lib/author';
+import { person as author_, publication } from '@/lib/author';
 const parts = { Lines, Canyon, Dilution, Film, Duo, Map, Explore, PhotoLine, Sides, Scale, Fabric, Sizer, Ecosystem, HowFar, WhereItRuns, Triad, OnRecord, CoreEarth, CoreFlow, CoreAgents, Wafer, Specs, TwoPhases, Islands, Dive, Truck, LongTable, TexasMap, Flight, Rework, Baseline, Criteria, Pull, Update, Photo, Gallery, Timeline, System, Latency, Placement, YcDeal, Healthspan, BayMap, Chart };
 
 export async function getStaticPaths() {
@@ -86,7 +86,7 @@ const chron = (await getCollection('dossiers')).find((x) => x.data.entries.some(
 const told = chron?.data.entries.filter((e, i, l) => e.article && all.some((x) => x.id === e.article!.id) && l.findLastIndex((o) => o.article?.id === e.article!.id) === i) ?? [], at = told.findIndex((e) => e.article!.id === a.id);
 const near = [['Before', told[at - 1]], ['After', told[at + 1]]] as const;
 const jsonLd = [
-  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: day(d.eventDate) }), ...((d.eventDate || d.covers) && { temporalCoverage: coverage(a) }), wordCount: words, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
+  { '@type': d.format === 'field-note' ? 'BlogPosting' : 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (updated ?? d.datePublished).toISOString(), author: person, publisher: publication(Astro.site!), mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), ...(d.eventDate && { contentReferenceTime: day(d.eventDate) }), ...((d.eventDate || d.covers) && { temporalCoverage: coverage(a) }), wordCount: words, inLanguage: 'en', isPartOf: { '@id': `${Astro.site!.href}#website` } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: topic.data.title, item: new URL(`/topics/${topic.id}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: d.title, item: canonical }] },
 ];
 ---

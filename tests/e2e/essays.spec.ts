@@ -9,7 +9,6 @@ test('every essay opens, can be read and leads to the next one', async ({ page }
   for (const p of paths) {
     const errors: string[] = []; page.once('pageerror', (e) => errors.push(e.message));
     await page.goto(p); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('.es-draft')).toHaveCount(0); await expect(page.locator('.byline time')).toHaveCount(1);
-    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
     expect(await page.locator('.eh-pic img').evaluate(async (i: HTMLImageElement) => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(300);
     await expect(page.locator('.es-doubt')).toBeVisible(); await expect(page.locator('.next a')).toHaveAttribute('href', /^\//);
     for (const w of [320, 390, 768, 1024, 1440, 1920]) { await page.setViewportSize({ width: w, height: 900 }); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${p} at ${w}`).toBeLessThanOrEqual(0); }

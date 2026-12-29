@@ -10,7 +10,7 @@ import Atlantic from '@/components/charts/Atlantic.astro';
 import relief from '@/assets/hero/relief.json';
 import portrait from '@/assets/portrait/vincent-leguide.jpg';
 import { photo } from '@/lib/photos';
-import { person } from '@/lib/author';
+import { profile as identity } from '@/lib/author';
 import { published, SITE_NAME } from '@/lib/content';
 import { profile } from '@/lib/survey';
 import { PATH, KINDS, SPANS, OUTINGS, ROLES, FIELDS as DOMAINS, PLACES } from '@/data/profile';
@@ -18,7 +18,7 @@ import '@/styles/about.css';
 const page = (await getEntry('pages', 'about'))!.data, all = await published(), topics = await getCollection('topics'), u = new URL('/about/', Astro.site).href;
 const by = (s: string) => { const a = all.find((x) => x.data.slug === s); if (!a) throw new Error(`about: unknown article ${s}`); return a; };
 const FOLIO = 'https://vincentleguide.com';
-const TITLES = ['Innovation Analyst', 'AI Infrastructure & Edge AI', 'Technology & Sustainability', 'Entrepreneur', 'Founder of CORE', 'CES Innovation Awards Judge', 'Globee Awards Judge'];
+const TITLES = ['Innovation Analyst', 'AI Infrastructure & Edge AI', 'Technology & Sustainability', 'Entrepreneur', 'Founder of CORE', 'Independent Journalist & Writer', 'CES Innovation Awards Judge', 'Globee Awards Judge'];
 // From what the public sees down to what carries it.
 const FIELDS = [
   { name: 'Innovation analysis', photo: 'ces', to: 'judging-innovation-beyond-the-pitch', text: 'I read claims about technology for a living and for juries. Compared with what, measured by whom, and over how long? The method is dull and it saves a great deal of time.' },
@@ -36,7 +36,7 @@ const MARKS = [
 const YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], pos = (y: number) => `${(((y - 2019) / 8) * 100).toFixed(1)}%`;
 const SIFT = [['year', 'Year', [['2025', '2025'], ['2026', '2026']]], ['field', 'Field', Object.entries(DOMAINS)], ['place', 'Place', Object.entries(PLACES).filter(([k]) => OUTINGS.some((o) => o.place === k))], ['role', 'Role', Object.entries(ROLES)]] as [string, string, [string, string][]][];
 const PICKS = ['why-silicon-valley-is-called-silicon-valley', 'the-bay-is-the-valleys-largest-piece-of-infrastructure', 'the-rise-of-physical-ai', 'between-two-countries-the-french-community-in-california'].map(by);
-const jsonLd = [{ '@type': 'ProfilePage', url: u, name: page.title, description: page.description, inLanguage: 'en', mainEntity: { ...(await person(Astro.site!)), description: 'French innovation analyst and entrepreneur. Founder of CORE, founder and author of Notebook from the Valley, judge for the CES Innovation Awards 2027 and the Globee Awards 2026.', knowsAbout: ['AI infrastructure', 'Edge AI', 'Computer hardware', 'Immersion cooling', 'Sustainable data centers', 'Innovation analysis', 'International business development'] } }];
+const jsonLd = [{ '@type': 'ProfilePage', url: u, name: page.title, description: page.description, inLanguage: 'en', mainEntity: await identity(Astro.site!) }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: 'About', item: u }] }];
 ---
 <Base title={`About Vincent Leguide | ${SITE_NAME}`} description={page.description} image="/og/default.jpg" jsonLd={jsonLd} bodyClass="is-about">
   <div data-pagefind-body>

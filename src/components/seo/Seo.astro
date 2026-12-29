@@ -1,18 +1,28 @@
 ---
 import { IS_PRODUCTION, SITE_NAME } from '@/lib/content';
-export interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; noindex?: boolean; published?: Date; modified?: Date; section?: string; tags?: string[]; jsonLd?: object[] }
-const { title, description, image = '/og/default.jpg', imageAlt = SITE_NAME, type = 'website', noindex = false, published, modified, section, tags = [], jsonLd = [] } = Astro.props;
+import { publication } from '@/lib/author';
+export interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; noindex?: boolean; published?: Date; modified?: Date; section?: string; tags?: string[]; jsonLd?: object[]; pageType?: 'WebPage' | 'CollectionPage' | 'ContactPage'; under?: [string, string]; parts?: { data: { title: string; slug: string } }[] }
+const { title, description, image = '/og/default.jpg', imageAlt = SITE_NAME, type = 'website', noindex = false, published, modified, section, tags = [], jsonLd = [], pageType = 'WebPage', under, parts = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site), img = new URL(image, Astro.site);
 const robots = !IS_PRODUCTION || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+// The name of the site follows a short title. After a long one it would only be cut: Google prints it above the result anyway.
+const own = title.replace(` | ${SITE_NAME}`, ''), shown = title.length > 65 ? own : title;
+// A page that brings no data of its own is described as what it is, with its place in the site.
+const abs = (p: string) => new URL(p, Astro.site).href, home = Astro.url.pathname === '/';
+const data = noindex ? [] : jsonLd.length ? jsonLd : [
+  { '@type': pageType, '@id': canonical.href, url: canonical.href, name: own, description, inLanguage: 'en', isPartOf: { '@id': `${abs('/')}#website` }, publisher: publication(Astro.site!), ...(parts.length && { hasPart: parts.map((a) => ({ '@type': 'Article', headline: a.data.title, url: abs(`/${a.data.slug}/`) })) }) },
+  ...(home ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [['Home', abs('/')], ...(under ? [[under[0], abs(under[1])]] : []), [own, canonical.href]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }]),
+];
 ---
-<title>{title}</title>
+<title>{shown}</title>
 <meta name="description" content={description} />
+<meta name="author" content="Vincent Leguide" />
 <meta name="robots" content={robots} />
 {!noindex && <link rel="canonical" href={canonical} />}
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content={type} />
-<meta property="og:title" content={title.replace(` | ${SITE_NAME}`, '')} />
+<meta property="og:title" content={own} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={img} />
@@ -22,7 +32,11 @@ const robots = !IS_PRODUCTION || noindex ? 'noindex, nofollow' : 'index, follow,
 <meta property="og:image:alt" content={imageAlt} />
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+{type === 'article' && <meta property="article:author" content={abs('/about/')} />}
 {section && <meta property="article:section" content={section} />}
 {tags.map((t) => <meta property="article:tag" content={t} />)}
 <meta name="twitter:card" content="summary_large_image" />
-{jsonLd.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...d }).replaceAll('<', '\\u003c')} />)}
+<meta name="twitter:title" content={own} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={img} />
+{data.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...d }).replaceAll('<', '\\u003c')} />)}

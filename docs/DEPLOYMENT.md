@@ -2,9 +2,13 @@
 
 ## Now
 
-Vercel project `notebook-from-the-valley` (Hobby). Address: https://notebook-from-the-valley.vercel.app. Anyone with the address can open it; search engines are told not to index it. The official domain is **not** attached and DNS is untouched.
+The official domain https://notebookfromthevalley.com is served by the Vercel project `notebook-from-the-valley` (Hobby). A push to `main` deploys it within a few minutes. `vercel deploy` makes a separate preview behind a Vercel login.
 
-`vercel deploy --prod` updates that address; `vercel deploy` makes a separate preview behind a Vercel login. "Production" is Vercel's name for the default address, not our domain. The GitHub repository is not relied on for deployments: a push alone may not update the site.
+**Indexing, since December 29, 2026.** `PUBLIC_SITE_ENV=production` is set in Vercel for the Production scope only, so the domain says `index, follow`. Previews do not have the variable and say `noindex`; every `*.vercel.app` host also sends `X-Robots-Tag: noindex`. The address `notebook-from-the-valley.vercel.app` redirects to the domain, so that the site has one address. To close the site to search engines again, remove the variable and redeploy.
+
+After a deployment that adds or changes pages, `node scripts/indexnow.mjs /new-page/` tells Bing and the other IndexNow engines.
+
+The sections below describe the move from WordPress and are kept as a record.
 
 ## Before the switch
 

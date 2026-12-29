@@ -11,6 +11,13 @@
 
 Against a deployment: `BASE_URL=https://… npx playwright test --project=chromium`.
 
+## Opening to search engines, December 29, 2026 (local build)
+
+- Browser: 365 passed (Chromium 232, Firefox 67, WebKit 66), none failed, two skipped as before.
+- `tests/e2e/seo.spec.ts`: robots, title, description, social tags and structured data on every public page. It needs a build made with `PUBLIC_SITE_ENV=production`.
+- Lighthouse, mobile, performance and LCP: front page 98, 2.4 s; essays 99, 2.0 s; About 100, 1.9 s; topics 100, 1.5 s; The California Dream 98, 2.3 s; Highway 1 99, 2.0 s. Desktop: 100. SEO 100 on every page measured (it was 69), accessibility and best practices 100.
+- Privacy: no e-mail address, telephone number, key, draft, private file or withheld name in the site or in the history of `main`.
+
 ## Photographic edition, December 28, 2026 (local build, not published)
 
 - Unit: 23 passed. Browser: 289 passed (Chromium 172, Firefox 59, WebKit 58), none failed. Two skipped, as before.

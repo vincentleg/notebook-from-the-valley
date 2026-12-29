@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import subjects from '@/data/subjects.json';
 import { published, url, SITE_NAME } from '@/lib/content';
 const all = await published(), topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+const find = (s: string) => { const a = all.find((x) => x.data.slug === s); if (!a) throw new Error(`src/data/subjects.json: ${s} is unknown`); return a; };
 const rows = topics.map((t) => ({ t, list: all.filter((a) => a.data.topic.id === t.id) }));
 ---
-<Base title={`Topics | ${SITE_NAME}`} description="The twelve subjects of Notebook from the Valley, from artificial intelligence and infrastructure to science, space, geopolitics and California.">
+<Base title={`Topics | ${SITE_NAME}`} description="The twelve subjects of Notebook from the Valley, from artificial intelligence and infrastructure to science, space, geopolitics and California." pageType="CollectionPage">
   <div class="wrap"><header class="page-head"><h1>Topics</h1><p>Twelve ways into the same question: what holds up the things everyone is looking at?</p></header>
     <ul class="t-index">{rows.map(({ t, list }) => <li data-topic={t.id}><h2><a href={`/topics/${t.id}/`}>{t.data.title}</a></h2><p>{t.data.description}</p>{list[0] && <p class="t-last"><small>{list.length} {list.length === 1 ? 'article' : 'articles'}. Latest:</small> <a href={url(list[0])}>{list[0].data.title}</a></p>}</li>)}</ul>
+    <section class="t-subj" aria-labelledby="s-h"><header><h2 id="s-h">Where to begin</h2><p>A short reading list for each of the subjects this notebook returns to.</p></header>
+      <div>{subjects.map((s) => <section aria-labelledby={s.id}><h3 id={s.id}>{s.title}</h3><p>{s.line}</p><ul>{s.articles.map(find).map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></section>)}</div></section>
   </div>
 </Base>

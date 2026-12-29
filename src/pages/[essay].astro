@@ -12,7 +12,7 @@ import Rise from '@/components/story/Rise.astro';
 import { CONDITIONS as C } from '@/data/collections';
 import { published, collectionOf, related, url, minutes, coverage, nb, isDraft, SITE_NAME, type Article } from '@/lib/content';
 import { coverOf } from '@/lib/photos';
-import { person as author_ } from '@/lib/author';
+import { person as author_, publication } from '@/lib/author';
 import { parts } from '@/components/essay/parts';
 import '@/styles/story.css';
 import '@/styles/figures.css';
@@ -29,7 +29,7 @@ interface Props { article: Article; all: Article[]; path: Article[]; next: Artic
 const { article: a, all, path, next } = Astro.props, d = a.data, cover = coverOf(a)!, topic = (await getEntry(d.topic))!, { Content, headings } = await render(a);
 const toc = headings.filter((h) => h.depth === 2), canonical = new URL(url(a), Astro.site).href, og = `/og/${d.slug}.jpg`, person = await author_(Astro.site!), size = d.title.length > 52 ? 'is-long' : d.title.length > 34 ? 'is-mid' : '';
 const jsonLd = [
-  { '@type': 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (d.dateModified ?? d.datePublished).toISOString(), author: person, publisher: person, mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), temporalCoverage: coverage(a), wordCount: (a.body ?? '').split(/\s+/).length, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: Astro.site!.href } },
+  { '@type': 'Article', headline: d.title, description: d.description, image: [new URL(og, Astro.site).href], datePublished: d.datePublished.toISOString(), dateModified: (d.dateModified ?? d.datePublished).toISOString(), author: person, publisher: publication(Astro.site!), mainEntityOfPage: canonical, articleSection: topic.data.title, keywords: d.tags.join(', '), temporalCoverage: coverage(a), wordCount: (a.body ?? '').split(/\s+/).length, inLanguage: 'en', isPartOf: { '@id': `${Astro.site!.href}#website` } },
   { '@type': 'BreadcrumbList', itemListElement: [['Home', Astro.site!.href], ['Essays', new URL('/essays/', Astro.site).href], [d.title, canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
 ];
 ---

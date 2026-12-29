@@ -5,6 +5,7 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "notebook-from-the-valley.vercel.app" }], "destination": "https://notebookfromthevalley.com/$1", "permanent": true },
     { "source": "/about-2/", "destination": "/about/", "permanent": true },
     { "source": "/category/article/", "destination": "/archive/", "permanent": true },
     { "source": "/category/article/feed/", "destination": "/feed/", "permanent": true },

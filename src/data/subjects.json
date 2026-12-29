@@ -1,0 +1,102 @@
+[
+ {
+  "id": "silicon-valley",
+  "title": "Silicon Valley",
+  "line": "The place, its money, its manners and its name.",
+  "articles": [
+   "why-silicon-valley-is-called-silicon-valley",
+   "sand-hill-road-where-silicon-valley-gets-its-money",
+   "palo-alto-where-it-all-started",
+   "mountain-view-the-heart-of-silicon-valley",
+   "sixteen-months-in-silicon-valley",
+   "silicon-valley-without-a-car"
+  ]
+ },
+ {
+  "id": "san-francisco",
+  "title": "San Francisco",
+  "line": "A city of bridges, fog, rents and volunteers.",
+  "articles": [
+   "the-bridge-everyone-photographs-but-few-understand",
+   "a-few-blocks-from-the-future",
+   "the-ai-boom-is-coming-for-san-franciscos-rent",
+   "how-an-army-base-became-a-public-park",
+   "chinatown-and-the-older-american-dream",
+   "friday-night-robot-fights-in-san-francisco"
+  ]
+ },
+ {
+  "id": "stanford",
+  "title": "Stanford",
+  "line": "The university, its influence and its neighbors.",
+  "articles": [
+   "stanford-defcon-technology-and-national-security",
+   "reading-about-power-at-stanford",
+   "a-particle-accelerator-in-startup-country",
+   "berkeley-is-not-stanford",
+   "fei-fei-li-the-godmother-of-ai"
+  ]
+ },
+ {
+  "id": "ai-infrastructure",
+  "title": "AI infrastructure",
+  "line": "What stands behind the answer on the screen.",
+  "articles": [
+   "intelligence-is-becoming-abundant-infrastructure-is-not",
+   "how-do-you-actually-build-an-ai-factory",
+   "the-cables-between-the-chips",
+   "cloud-edge-and-the-new-geography-of-intelligence",
+   "the-future-will-not-run-entirely-in-the-cloud",
+   "the-engineers-who-want-hardware-to-be-open"
+  ]
+ },
+ {
+  "id": "sustainable-computing",
+  "title": "Sustainable computing",
+  "line": "Heat, water and electricity, by someone who worked on them.",
+  "articles": [
+   "what-an-immersion-tank-taught-me-about-ai",
+   "can-more-computing-mean-less-environmental-damage",
+   "ai-energy-and-water-the-sustainability-challenge-nobody-talks-about",
+   "a-climate-fellowship-in-the-middle-of-the-ai-boom",
+   "building-ai-infrastructure-between-europe-and-silicon-valley"
+  ]
+ },
+ {
+  "id": "spacex-and-starbase",
+  "title": "SpaceX and Starbase",
+  "line": "The rocket, the town next door and the statue by the road.",
+  "articles": [
+   "starship-flight-15-from-south-texas",
+   "brownsville-the-other-side-of-the-space-revolution",
+   "prometheus-in-the-shadow-of-starship",
+   "could-starfleet-become-real-in-san-francisco"
+  ]
+ },
+ {
+  "id": "france-and-the-united-states",
+  "title": "France and the United States",
+  "line": "Two countries seen from the airplane between them.",
+  "articles": [
+   "what-europe-can-learn-from-californias-culture-of-experimentation",
+   "the-french-ecosystem-inside-silicon-valley",
+   "healthcare-in-america-through-french-eyes",
+   "between-two-countries-the-french-community-in-california",
+   "human-potential-does-not-have-a-passport",
+   "america-at-250-reflecting-on-independence-innovation-and-the-future"
+  ]
+ },
+ {
+  "id": "progress-studies",
+  "title": "Progress Studies",
+  "line": "What turns an invention into progress, and what stops it.",
+  "articles": [
+   "the-last-mile-of-progress",
+   "why-we-can-build-artificial-intelligence-but-not-a-railway",
+   "the-economics-of-being-allowed-to-fail",
+   "the-hidden-cost-of-fragile-progress",
+   "the-coordination-problem-of-an-intelligent-civilization",
+   "californias-126-billion-dollar-train"
+  ]
+ }
+]

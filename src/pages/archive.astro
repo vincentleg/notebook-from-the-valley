@@ -8,7 +8,7 @@ const months = new Map<string, Article[]>(); for (const a of [...all].sort((x, y
 const count = (k: 'topic' | 'format', v: string) => all.filter((a) => (k === 'topic' ? a.data.topic.id : a.data.format) === v).length;
 const formats = Object.keys(FORMATS).filter((f) => count('format', f));
 ---
-<Base title={`Archive | ${SITE_NAME}`} description={`Every article in Notebook from the Valley, arranged by the month of its story, with filters by topic and format.`}>
+<Base title={`Archive | ${SITE_NAME}`} description={`Every article in Notebook from the Valley, arranged by the month of its story, with filters by topic and format.`} pageType="CollectionPage">
   <div class="wrap archive">
     <header class="page-head"><h1>Archive</h1><p id="count" role="status">{all.length} articles</p><p class="dates-note">Arranged by the date of the story: the day of an event, or the month a piece belongs to. What I observed all through the stay comes next, and histories tied to no month come last. <a href="/editorial-policy/#dates">How dates work here</a></p></header>
     <form class="filters" hidden>

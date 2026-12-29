@@ -24,7 +24,7 @@ const WAYS: [string, string, number][] = [
   ['Places and prototypes', 'A laboratory, a factory, a data center, a machine that works. I like to see what is behind the stage.', 4],
 ];
 ---
-<Base title={`Contact | ${SITE_NAME}`} description="Write to Vincent Leguide about a collaboration, an interview, a conference, a correction or an idea for Notebook from the Valley." bodyClass="is-contact">
+<Base title={`Contact | ${SITE_NAME}`} description="Write to Vincent Leguide about a collaboration, an interview, a conference, a correction or an idea for Notebook from the Valley." bodyClass="is-contact" pageType="ContactPage">
   <section class="ct-open" data-tint="night">
     <Picture src={sky.src} alt={sky.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1700, 2400]} sizes="(max-aspect-ratio: 1/1) 130vw, 100vw" quality={52} loading="eager" fetchpriority="high" style={`object-position:${sky.focus ?? '50% 50%'}`} />
     <div class="wrap"><h1>Write to me</h1><p>About a collaboration, an interview, a conference, a mistake I made or a machine I should see. I read every message myself.</p></div>

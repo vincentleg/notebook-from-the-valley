@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 interface Props { t: CollectionEntry<'topics'>; list: Article[]; also: Article[] }
 const { t, list, also } = Astro.props;
 ---
-<Base title={`${t.data.title} | ${SITE_NAME}`} description={t.data.description} topic={t.id}>
+<Base title={`${t.data.title} | ${SITE_NAME}`} description={t.data.description} topic={t.id} pageType="CollectionPage" under={['Topics', '/topics/']} parts={list} image={list[0] && `/og/${list[0].data.slug}.jpg`} imageAlt={t.data.title}>
   <header class="topic-head"><div class="wrap"><h1><Rise text={t.data.title} /></h1><p>{t.data.description}</p></div></header>
   <div class="wrap topic-list">
     {list[0] && <Card article={list[0]} as="h2" size="xl" plate="3/2" eager class="t-lead" />}

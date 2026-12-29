@@ -10,14 +10,15 @@ import Rise from '@/components/story/Rise.astro';
 import { CONDITIONS as C } from '@/data/collections';
 import { coverOf } from '@/lib/photos';
 import { published, collectionOf, url, minutes, nb, isDraft, SITE_NAME, type Article } from '@/lib/content';
+import { publication } from '@/lib/author';
 import '@/styles/essays.css';
 const all = await published(), path = collectionOf(all, C.id), first = path.find((a) => a.data.order === 1), shot = first && coverOf(first);
 const rest = all.filter((a) => a.data.format === 'essay' && !a.data.collection), months = rest.length;
 const chapters = Object.entries(C.chapters).map(([id, c]) => ({ id, ...c, list: path.filter((a) => a.data.chapter === id && a !== first) })).filter((c) => c.list.length);
 const time = (l: Article[]) => l.reduce((n, a) => n + minutes(a), 0);
-const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url: new URL('/essays/', Astro.site).href, inLanguage: 'en', hasPart: path.filter((a) => !isDraft(a)).map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(url(a), Astro.site).href })) }];
+const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url: new URL('/essays/', Astro.site).href, inLanguage: 'en', publisher: publication(Astro.site!), hasPart: [...path, ...rest].filter((a) => !isDraft(a)).map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(url(a), Astro.site).href })) }, { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Essays', '/essays/']].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(p, Astro.site).href })) }];
 ---
-<Base title={`Essays | ${SITE_NAME}`} description="Essays on technology, human ambition and the conditions that turn an invention into progress, by Vincent Leguide." jsonLd={jsonLd} bodyClass="is-essays">
+<Base title={`Essays | ${SITE_NAME}`} description="Essays on technology, human ambition and the conditions that turn an invention into progress, by Vincent Leguide." jsonLd={jsonLd} image={first && `/og/${first.data.slug}.jpg`} imageAlt={shot?.alt} bodyClass="is-essays">
   <header class="wrap es-open"><h1><Rise text="Essays" /></h1><p>A report says what happened. An essay says what I make of it, and gives you the means to disagree.</p></header>
   {first && <>
     <section class="es-col" data-tint="night" aria-labelledby="es-c">

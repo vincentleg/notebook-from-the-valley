@@ -11,10 +11,11 @@ import { SITE_NAME } from '@/lib/content';
 export async function getStaticPaths() { return (await getCollection('dossiers')).map((d) => ({ params: { dossier: d.id }, props: { d } })); }
 interface Props { d: CollectionEntry<'dossiers'> }
 const { d } = Astro.props, list = (await getEntries(d.data.articles)).filter((a) => a.data.status === 'published');
+const every = list.length ? list : (await getEntries(d.data.chapters.flatMap((c) => c.articles))).filter((a) => a.data.status === 'published');
 const topics = Object.fromEntries(list.map((a) => [a.id, a.data.topic.id]));
 const titles = Object.fromEntries(list.map((a) => [a.id, a.data.title]));
 ---
-<Base title={`${d.data.title} | ${SITE_NAME}`} description={d.data.description} topic={d.data.chapters.length ? 'california' : d.data.entries.length ? 'personal-field-notes' : 'infrastructure-energy'} bodyClass="is-dossier">
+<Base title={`${d.data.title} | ${SITE_NAME}`} description={d.data.description} topic={d.data.chapters.length ? 'california' : d.data.entries.length ? 'personal-field-notes' : 'infrastructure-energy'} bodyClass="is-dossier" pageType="CollectionPage" parts={every} image={every[0] && `/og/${every[0].data.slug}.jpg`} imageAlt={d.data.title}>
   {d.data.chapters.length > 0 ? <Dream d={d} /> : <>
   <div class="band dossier"><div class="wrap">
     <header><h1><Rise text={d.data.title} /></h1><p>{d.data.intro}</p></header>
