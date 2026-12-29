@@ -1,0 +1,8 @@
+---
+// Two photographs side by side, of equal weight. The one you point at takes a little more room.
+import { Image } from 'astro:assets';
+import { photo } from '@/lib/photos';
+interface Props { a: string; b: string; heads: [string, string] }
+const { a, b, heads } = Astro.props, two = [a, b].map(photo);
+---
+<figure class="duo wide" data-r><div class="du-in">{two.map((p, i) => <div class="du-one"><Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 46vw, 100vw" loading="lazy" style={`object-position:${p.focus ?? '50% 50%'}`} /><p>{heads[i]}</p></div>)}</div><figcaption>{two.map((p, i) => <><b>{heads[i]}.</b> {p.caption} <span class="credit">{p.kind}: <a href={p.source}>{p.credit}</a>, {p.licence}.</span> </>)}</figcaption></figure>

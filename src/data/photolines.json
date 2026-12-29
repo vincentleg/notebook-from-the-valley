@@ -1,182 +1,22 @@
 {
- "silicon": {
-  "label": "Seventy years to a nickname",
-  "items": [
-   {
-    "d": "1891",
-    "h": "A university in the orchards",
-    "t": "Stanford opens on a horse farm, among orchards and wheat.",
-    "photo": "prune-orchard"
-   },
-   {
-    "d": "1909",
-    "h": "Radio",
-    "t": "Federal Telegraph is founded in Palo Alto. Within a few years Lee de Forest is making vacuum tubes amplify there."
-   },
-   {
-    "d": "1939",
-    "h": "A garage",
-    "t": "Hewlett and Packard set up their partnership in Palo Alto, encouraged by their professor, Frederick Terman.",
-    "photo": "hp-garage"
-   },
-   {
-    "d": "1951",
-    "h": "A lease",
-    "t": "Stanford, which may not sell its land, opens an industrial park and rents to electronics companies."
-   },
-   {
-    "d": "1956",
-    "h": "Silicon",
-    "t": "William Shockley opens his laboratory in Mountain View and receives the Nobel Prize the same year.",
-    "photo": "shockley"
-   },
-   {
-    "d": "1957",
-    "h": "The departure",
-    "t": "Eight of his engineers leave and found Fairchild Semiconductor.",
-    "photo": "fairchild-building"
-   },
-   {
-    "d": "1968",
-    "h": "Intel",
-    "t": "Robert Noyce and Gordon Moore leave in their turn. Others already have, and many more will."
-   },
-   {
-    "d": "1971",
-    "h": "A headline",
-    "t": "Don Hoefler publishes “Silicon Valley, USA” in Electronic News. In November Intel puts a microprocessor on sale."
-   },
-   {
-    "d": "1972",
-    "h": "The money moves in",
-    "t": "Kleiner Perkins and Sequoia are founded within months of each other."
-   }
-  ]
- },
- "computers": {
-  "label": "Machines with a weight",
-  "items": [
-   {
-    "d": "1956",
-    "h": "IBM RAMAC",
-    "t": "Fifty disks, two feet across, made in San José. Five million characters in more than a ton.",
-    "photo": "ramac"
-   },
-   {
-    "d": "1959",
-    "h": "IBM 1401",
-    "t": "A business computer for rent at about $2,500 a month. More than ten thousand were installed.",
-    "photo": "ibm-1401"
-   },
-   {
-    "d": "1964",
-    "h": "System/360",
-    "t": "One family of machines able to run the same programs, from small to large.",
-    "photo": "ibm-360"
-   },
-   {
-    "d": "1971",
-    "h": "Intel 4004",
-    "t": "A processor on one chip, first made for a Japanese calculator. The machine begins to disappear into its case."
-   },
-   {
-    "d": "1976",
-    "h": "Cray-1",
-    "t": "The fastest computer of its day, with a padded bench around it that hid the power supplies.",
-    "photo": "cray-1"
-   },
-   {
-    "d": "1985",
-    "h": "Cray-2",
-    "t": "Its circuits sat in a clear liquid that carried the heat away.",
-    "photo": "cray-2"
-   },
-   {
-    "d": "2022",
-    "h": "Frontier",
-    "t": "Seventy-four cabinets in Tennessee, and the first machine recognized above a billion billion operations a second.",
-    "photo": "frontier"
-   }
-  ]
- },
- "bridge": {
-  "label": "How the bridge was made",
-  "items": [
-   {
-    "d": "1923",
-    "h": "A law",
-    "t": "California allows the counties to form a district, borrow, build and charge tolls. Lawsuits follow for years."
-   },
-   {
-    "d": "1930",
-    "h": "A vote",
-    "t": "In November, one year into the Depression, voters accept bonds for $35 million, with their homes and farms as security."
-   },
-   {
-    "d": "January 1933",
-    "h": "Work begins",
-    "t": "The northern pier rises quickly. The southern one stands in open ocean, and storms and a stray ship destroy the trestle leading to it.",
-    "photo": "golden-gate-1933"
-   },
-   {
-    "d": "1934 and 1935",
-    "h": "Towers",
-    "t": "Steel cells, riveted together from inside by men who learn the plan by getting lost in it.",
-    "photo": "bridge-1934"
-   },
-   {
-    "d": "1935 and 1936",
-    "h": "Cables",
-    "t": "The wire is spun across the strait in a little over six months.",
-    "photo": "bridge-cable"
-   },
-   {
-    "d": "February 17, 1937",
-    "h": "The net tears",
-    "t": "A platform falls through the safety net that had saved nineteen men. Ten die."
-   },
-   {
-    "d": "May 1937",
-    "h": "Open",
-    "t": "On May 27 the bridge belongs to people on foot. Cars follow the next day."
-   }
-  ]
- },
- "richmond": {
-  "label": "Five years in Richmond",
-  "items": [
-   {
-    "d": "December 1940",
-    "h": "Mud",
-    "t": "Work begins on the first yard, for a British order."
-   },
-   {
-    "d": "November 1942",
-    "h": "Four days",
-    "t": "The Robert E. Peary is launched 4 days, 15 hours and 29 minutes after her keel was laid."
-   },
-   {
-    "d": "1943",
-    "h": "A ship with a name",
-    "t": "The George Washington Carver is launched at Yard No. 1, one of a small number of Liberty ships named after Black Americans.",
-    "photo": "carver-launch"
-   },
-   {
-    "d": "1944",
-    "h": "A city",
-    "t": "About ninety thousand people work in the four yards.",
-    "photo": "shipyard-1944"
-   },
-   {
-    "d": "1945",
-    "h": "Silence",
-    "t": "The last ship is delivered. The yards close."
-   },
-   {
-    "d": "2000",
-    "h": "A park",
-    "t": "Congress creates the Rosie the Riveter/World War II Home Front National Historical Park."
-   }
-  ]
- }
+  "silicon": {"label": "Seventy years to a nickname", "items": [{"d": "1891", "h": "A university in the orchards", "t": "Stanford opens on a horse farm, among orchards and wheat.", "photo": "prune-orchard"}, {"d": "1909", "h": "Radio", "t": "Federal Telegraph is founded in Palo Alto. Within a few years Lee de Forest is making vacuum tubes amplify there."}, {"d": "1939", "h": "A garage", "t": "Hewlett and Packard set up their partnership in Palo Alto, encouraged by their professor, Frederick Terman.", "photo": "hp-garage"}, {"d": "1951", "h": "A lease", "t": "Stanford, which may not sell its land, opens an industrial park and rents to electronics companies."}, {"d": "1956", "h": "Silicon", "t": "William Shockley opens his laboratory in Mountain View and receives the Nobel Prize the same year.", "photo": "shockley"}, {"d": "1957", "h": "The departure", "t": "Eight of his engineers leave and found Fairchild Semiconductor.", "photo": "fairchild-building"}, {"d": "1968", "h": "Intel", "t": "Robert Noyce and Gordon Moore leave in their turn. Others already have, and many more will."}, {"d": "1971", "h": "A headline", "t": "Don Hoefler publishes “Silicon Valley, USA” in Electronic News. In November Intel puts a microprocessor on sale."}, {"d": "1972", "h": "The money moves in", "t": "Kleiner Perkins and Sequoia are founded within months of each other."}]},
+  "computers": {"label": "Machines with a weight", "items": [{"d": "1956", "h": "IBM RAMAC", "t": "Fifty disks, two feet across, made in San José. Five million characters in more than a ton.", "photo": "ramac"}, {"d": "1959", "h": "IBM 1401", "t": "A business computer for rent at about $2,500 a month. More than ten thousand were installed.", "photo": "ibm-1401"}, {"d": "1964", "h": "System/360", "t": "One family of machines able to run the same programs, from small to large.", "photo": "ibm-360"}, {"d": "1971", "h": "Intel 4004", "t": "A processor on one chip, first made for a Japanese calculator. The machine begins to disappear into its case."}, {"d": "1976", "h": "Cray-1", "t": "The fastest computer of its day, with a padded bench around it that hid the power supplies.", "photo": "cray-1"}, {"d": "1985", "h": "Cray-2", "t": "Its circuits sat in a clear liquid that carried the heat away.", "photo": "cray-2"}, {"d": "2022", "h": "Frontier", "t": "Seventy-four cabinets in Tennessee, and the first machine recognized above a billion billion operations a second.", "photo": "frontier"}]},
+  "bridge": {"label": "How the bridge was made", "items": [{"d": "1923", "h": "A law", "t": "California allows the counties to form a district, borrow, build and charge tolls. Lawsuits follow for years."}, {"d": "1930", "h": "A vote", "t": "In November, one year into the Depression, voters accept bonds for $35 million, with their homes and farms as security."}, {"d": "January 1933", "h": "Work begins", "t": "The northern pier rises quickly. The southern one stands in open ocean, and storms and a stray ship destroy the trestle leading to it.", "photo": "golden-gate-1933"}, {"d": "1934 and 1935", "h": "Towers", "t": "Steel cells, riveted together from inside by men who learn the plan by getting lost in it.", "photo": "bridge-1934"}, {"d": "1935 and 1936", "h": "Cables", "t": "The wire is spun across the strait in a little over six months.", "photo": "bridge-cable"}, {"d": "February 17, 1937", "h": "The net tears", "t": "A platform falls through the safety net that had saved nineteen men. Ten die."}, {"d": "May 1937", "h": "Open", "t": "On May 27 the bridge belongs to people on foot. Cars follow the next day."}]},
+  "richmond": {"label": "Five years in Richmond", "items": [{"d": "December 1940", "h": "Mud", "t": "Work begins on the first yard, for a British order."}, {"d": "November 1942", "h": "Four days", "t": "The Robert E. Peary is launched 4 days, 15 hours and 29 minutes after her keel was laid."}, {"d": "1943", "h": "A ship with a name", "t": "The George Washington Carver is launched at Yard No. 1, one of a small number of Liberty ships named after Black Americans.", "photo": "carver-launch"}, {"d": "1944", "h": "A city", "t": "About ninety thousand people work in the four yards.", "photo": "shipyard-1944"}, {"d": "1945", "h": "Silence", "t": "The last ship is delivered. The yards close."}, {"d": "2000", "h": "A park", "t": "Congress creates the Rosie the Riveter/World War II Home Front National Historical Park."}]},
+  "imaginary": {"label": "The film and the fact", "items": [{"d": "1878", "h": "A horse, in Palo Alto", "t": "Eadweard Muybridge photographs a galloping horse for Leland Stanford. Hollywood does not exist yet.", "photo": "horse-in-motion"}, {"d": "1938", "h": "A garage", "t": "Hewlett and Packard start work in Palo Alto. The state puts up a plaque in 1989.", "photo": "hp-garage"}, {"d": "1967", "h": "The wrong way across", "t": "In The Graduate, Dustin Hoffman drives to Berkeley on the deck of the Bay Bridge that goes to San Francisco.", "photo": "bay-bridge-two"}, {"d": "1975", "h": "A club", "t": "The Homebrew Computer Club meets for the first time. A television film tells the story in 1999."}, {"d": "1984", "h": "A small beige box", "t": "The Macintosh is unveiled in Cupertino. The film Steve Jobs restages it thirty-one years later."}, {"d": "2010", "h": "The Social Network", "t": "Seven years after the events, and set partly in a rented house in Palo Alto."}, {"d": "2014 to 2019", "h": "Silicon Valley", "t": "A comedy on HBO, which many engineers claim to have watched as a documentary."}]},
+  "oakland": {"label": "Oakland, in a few dates", "items": [{"d": "1852", "h": "A town", "t": "Oakland is incorporated, across the water from a gold rush."}, {"d": "1868", "h": "The end of the line", "t": "The Long Wharf reaches into the Bay. The transcontinental railroad will soon arrive there."}, {"d": "1906", "h": "Refugees", "t": "Tens of thousands cross from the burning city of San Francisco."}, {"d": "October 1966", "h": "Ten points", "t": "Huey Newton and Bobby Seale found the Black Panther Party."}, {"d": "January 1969", "h": "Breakfast", "t": "The Party begins serving free breakfasts to children, at St. Augustine’s church."}, {"d": "October 17, 1989", "h": "The freeway falls", "t": "The Cypress Structure collapses in the earthquake. Neighbors climb up to help.", "photo": "cypress-1989"}, {"d": "2019 to 2024", "h": "The teams go", "t": "Basketball, football and baseball leave, one after another."}, {"d": "2024", "h": "A museum", "t": "The Black Panther Party Museum opens on Broadway."}]},
+  "humanoids": {"label": "Learning to walk", "items": [{"d": "1973", "h": "WABOT-1", "t": "Waseda University in Tokyo shows a full-scale robot that walks, grips and speaks some Japanese."}, {"d": "1986", "h": "Fifteen seconds a step", "t": "Honda’s first walking legs, called E0."}, {"d": "2000", "h": "ASIMO", "t": "A robot the size of a child, which climbs stairs and becomes a diplomat."}, {"d": "June 2015", "h": "The falls", "t": "Twenty-three teams at the Pentagon’s robotics challenge in Pomona. A South Korean robot wins in 44 minutes.", "photo": "robot-darpa"}, {"d": "September 2022", "h": "Optimus", "t": "Tesla shows a prototype that walks on stage in Palo Alto."}, {"d": "2024", "h": "Electric Atlas", "t": "Boston Dynamics retires the hydraulic one."}, {"d": "2025", "h": "Gloves", "t": "Four small humanoids box in a televised tournament in China, under remote control."}, {"d": "September 2026", "h": "A man gets in", "t": "In San Francisco, Frankie LaPenna faces three robots."}]},
+  "musk-trial": {"label": "The case, step by step", "items": [{"d": "February 2024", "h": "A first suit", "t": "In state court. It is withdrawn in June."}, {"d": "August 5, 2024", "h": "A second", "t": "In federal court this time."}, {"d": "March 4, 2025", "h": "No freeze", "t": "The judge refuses to block the restructuring before trial."}, {"d": "April 9, 2025", "h": "A reply", "t": "OpenAI sues in its turn."}, {"d": "April 27, 2026", "h": "A jury", "t": "Nine people are chosen in Oakland."}, {"d": "April 28, 2026", "h": "Openings", "t": "Elon Musk testifies."}, {"d": "May 4, 2026", "h": "On the air", "t": "The court begins a public audio stream."}, {"d": "May 18, 2026", "h": "Too late", "t": "The jury advises that the claims came after the deadline. The judge dismisses them. The substance is not decided."}]},
+  "venture": {"label": "How risk became an industry", "items": [{"d": "1958", "h": "The state goes first", "t": "The Small Business Investment Company Act puts public money beside private money."}, {"d": "1961", "h": "Davis & Rock", "t": "A partnership in San Francisco, with a share of the profits for those who choose."}, {"d": "1969", "h": "3000 Sand Hill Road", "t": "Low buildings go up among the oaks."}, {"d": "1972", "h": "Two firms", "t": "Kleiner Perkins and Sequoia open within months of each other.", "photo": "sandhill-kleiner"}, {"d": "1979", "h": "Permission", "t": "A federal ruling lets pension funds take part."}, {"d": "2000", "h": "The peak", "t": "Offices here rent for more than in Manhattan. Then comes the crash."}, {"d": "2009", "h": "Another address", "t": "Andreessen Horowitz opens. Within a few years firms are renting in San Francisco too."}, {"d": "2026", "h": "A record, for a few", "t": "The largest year ever by value. Most of the money raised goes to a handful of funds."}]},
+  "southpark": {"label": "One small oval", "items": [{"d": "1854", "h": "An idea of London", "t": "Houses go up around a private garden, for people with carriages.", "photo": "south-park-old"}, {"d": "1897", "h": "Public", "t": "The city takes over the park."}, {"d": "1907", "h": "After the fire", "t": "A hotel is built, and a Japanese district grows around it."}, {"d": "1935", "h": "Gran Oriente", "t": "A Filipino lodge moves in. The hotel is preserved as affordable housing in 2018."}, {"d": "1992", "h": "Wired", "t": "The magazine starts up around the corner."}, {"d": "2001", "h": "For lease", "t": "The dot-com companies go. Their rooms stay."}, {"d": "March 21, 2006", "h": "Twenty-four characters", "t": "The first tweet is sent. The company that made it is called Odeo."}, {"d": "2010", "h": "Photographs", "t": "Instagram is launched, and soon takes over the same address."}, {"d": "2017", "h": "A new lawn", "t": "The park reopens after a redesign."}]},
+  "palo-alto": {"label": "Companies that were small here", "items": [{"d": "1909", "h": "Radio", "t": "Federal Telegraph starts in Palo Alto. The vacuum tube is made to amplify there."}, {"d": "1938", "h": "Hewlett-Packard", "t": "In a garage on Addison Avenue."}, {"d": "1951", "h": "A park for industry", "t": "Stanford begins leasing land to companies."}, {"d": "1970", "h": "Xerox PARC", "t": "The windows, the mouse and the network, a few years ahead of everybody."}, {"d": "1999", "h": "Google, briefly", "t": "On University Avenue, above the shops, before it leaves for Mountain View."}, {"d": "2005", "h": "Facebook", "t": "At 471 Emerson Street, for a few months. There is a plaque."}, {"d": "2021", "h": "Tesla goes", "t": "The head office moves to Texas. An engineering headquarters comes back in 2023."}]},
+  "ai-and-rent": {"label": "Money and rent, in order", "items": [{"d": "January 2021", "h": "The bottom", "t": "$2,905 on average, with the offices empty."}, {"d": "October 2025", "h": "A sale", "t": "OpenAI’s employees sell $6.6 billion in shares."}, {"d": "December 12, 2025", "h": "A plan", "t": "The mayor signs a zoning law that allows taller buildings in quiet districts."}, {"d": "June 2026", "h": "Filings", "t": "Anthropic, then OpenAI, begin the procedure for going public."}, {"d": "September 10, 2026", "h": "Emergency", "t": "A “rent emergency” is raised at City Hall. Three days later OpenAI’s listing is reported delayed."}, {"d": "November 19, 2026", "h": "The first bell", "t": "Anthropic’s shares begin trading. OpenAI is still private."}, {"d": "December 3, 2026", "h": "402 homes", "t": "The lowest construction in thirty years is reported."}, {"d": "December 10, 2026", "h": "A fund", "t": "Money is announced for homes that were waiting for a last piece of financing."}]},
+  "santa-cruz": {"label": "A beach and its inventions", "items": [{"d": "1885", "h": "Three princes", "t": "Hawaiian students ride redwood boards at the river mouth."}, {"d": "1904 and 1906", "h": "A casino, twice", "t": "Fred Swanton’s first one burns. He starts again."}, {"d": "June 15, 1907", "h": "The button", "t": "Thousands of electric bulbs light up along the sea.", "photo": "boardwalk-old"}, {"d": "1911", "h": "The carousel", "t": "Carved by Charles Looff. It still turns."}, {"d": "May 17, 1924", "h": "The Giant Dipper", "t": "His son’s roller coaster opens."}, {"d": "1987", "h": "Vampires", "t": "The Lost Boys is filmed here. The ride and the carousel become national landmarks."}, {"d": "1989", "h": "The earthquake", "t": "The town center is badly damaged. The coaster is inspected and reopens."}, {"d": "May 16, 2026", "h": "Drones", "t": "The summer season opens with a show over the water, the second of its kind."}]},
+  "fires": {"label": "What happened, and when it was known", "items": [{"d": "January 7, 2025", "h": "Two fires", "t": "One above Pacific Palisades in the morning, one above Altadena after dark."}, {"d": "January 8, 2025", "h": "3:25 a.m.", "t": "The first evacuation orders for much of the west of Altadena."}, {"d": "January 31, 2025", "h": "Contained", "t": "Both fires, after more than three weeks."}, {"d": "July 2025", "h": "Thirty-one", "t": "The last known victim is found."}, {"d": "September 25, 2025", "h": "A report", "t": "Consultants describe outdated rules and missing staff."}, {"d": "November 2025", "h": "The hydrants", "t": "The state concludes that a full reservoir would have helped only briefly."}, {"d": "August 2026", "h": "The tower", "t": "The county’s fire department attributes the Eaton fire to electric equipment."}, {"d": "November 20, 2026", "h": "A verdict", "t": "A jury convicts a man over the Palisades fire, after a first jury could not agree."}]},
+  "monterey": {"label": "Eating the sea, then studying it", "items": [{"d": "1850s", "h": "Junks", "t": "Chinese families settle on the shore and fish."}, {"d": "1902", "h": "The first cannery", "t": "Others follow, side by side.", "photo": "cannery-old"}, {"d": "1906", "h": "The village burns", "t": "Point Alones is destroyed and its people are kept from rebuilding."}, {"d": "1945", "h": "Cannery Row", "t": "Steinbeck’s novel comes out as the fish are leaving."}, {"d": "1953", "h": "One ton", "t": "The landings of a whole season."}, {"d": "October 20, 1984", "h": "The aquarium", "t": "On the site of the last cannery."}, {"d": "1987", "h": "The institute", "t": "David Packard founds MBARI."}, {"d": "1992", "h": "The sanctuary", "t": "Six thousand square miles of sea."}]},
+  "highway-1": {"label": "A road, and what it took", "items": [{"d": "1894", "h": "A night ride", "t": "A doctor needs almost four hours to reach a shipwreck at Point Sur."}, {"d": "1919", "h": "Dynamite", "t": "Work begins. Much of it will be done by prisoners."}, {"d": "1932", "h": "A bridge to nowhere yet", "t": "Bixby Creek Bridge is finished five years before the road."}, {"d": "June 1937", "h": "Open", "t": "From Carmel to San Simeon."}, {"d": "1983", "h": "The first long year", "t": "A slide closes the road for thirteen months. A worker is killed."}, {"d": "2013", "h": "Around, by going through", "t": "Two tunnels replace the road at Devil’s Slide."}, {"d": "2017", "h": "Mud Creek", "t": "A mountainside covers the highway."}, {"d": "January 14, 2026", "h": "Through again", "t": "After three years. February, August and November bring new closures."}]},
+  "hsr": {"label": "Eighteen years", "items": [{"d": "November 4, 2008", "h": "Yes", "t": "52.6% of voters approve $9.95 billion in bonds."}, {"d": "2013", "h": "The auditors’ regret", "t": "Construction contracts are signed with most of the land still to be bought."}, {"d": "January 2015", "h": "A ceremony", "t": "Ground is broken in Fresno."}, {"d": "2019", "h": "The middle first", "t": "The new governor concentrates on Merced to Bakersfield."}, {"d": "September 2024", "h": "Something fast at last", "t": "Electric trains start on Caltrain, partly paid for by the high-speed budget."}, {"d": "July 2025", "h": "Four billion fewer", "t": "Washington withdraws its grants. The state drops its lawsuit in December."}, {"d": "October 28, 2026", "h": "A departure", "t": "The chief executive resigns."}, {"d": "December 23, 2026", "h": "Ties", "t": "The governor announces the start of track installation. The rails are to come in 2027."}]},
+  "tenderloin": {"label": "A district that takes people in", "items": [{"d": "1906", "h": "From nothing", "t": "Destroyed by the earthquake and fire, rebuilt at once as hotels and apartments."}, {"d": "1963", "h": "Glide", "t": "Cecil Williams arrives at a church on Ellis Street."}, {"d": "August 1966", "h": "Compton’s Cafeteria", "t": "Transgender women and drag queens fight back against the police."}, {"d": "Late 1970s", "h": "Little Saigon", "t": "Families from Vietnam, Cambodia and Laos move in."}, {"d": "2011 to 2019", "h": "The tax break", "t": "Technology companies come to Market Street."}, {"d": "November 2018", "h": "Proposition C", "t": "Voters tax the largest companies to pay for housing and treatment."}, {"d": "2023", "h": "The worst year", "t": "More than eight hundred overdose deaths in the city."}, {"d": "December 14, 2026", "h": "A proposal", "t": "The mayor wants to change how that tax is spent. It would need a vote."}]},
+  "billionaire-tax": {"label": "A year of a tax that was not", "items": [{"d": "Late December 2025", "h": "Forwarding addresses", "t": "Companies linked to Google’s founders leave the state."}, {"d": "January 1, 2026", "h": "The date", "t": "Residents on this day would have been liable."}, {"d": "June 17, 2026", "h": "On the ballot", "t": "The measure has enough signatures."}, {"d": "June 18, 2026", "h": "An offer", "t": "Its sponsors suggest a lower rate, in vain."}, {"d": "November 3, 2026", "h": "The vote", "t": "No."}, {"d": "December 11, 2026", "h": "Certified", "t": "48.0% for, 52.0% against. A ban on such taxes passes with 51.1%."}]},
+  "health": {"label": "Two histories, side by side", "items": [{"d": "1929", "h": "A hospital in Dallas", "t": "Teachers pay in advance for their care. American insurance begins."}, {"d": "1940s", "h": "Benefits for wages", "t": "With pay frozen, American employers compete with health coverage."}, {"d": "October 1945", "h": "Paris", "t": "Two ordinances create the Sécurité sociale."}, {"d": "November 1945", "h": "Washington", "t": "President Truman proposes national insurance. It fails."}, {"d": "1965", "h": "Medicare and Medicaid", "t": "For the old and for the poor."}, {"d": "1986", "h": "The emergency room", "t": "American hospitals must examine and stabilize whoever comes."}, {"d": "2010", "h": "The Affordable Care Act", "t": "Subsidized private insurance, on public marketplaces."}, {"d": "2016", "h": "Everyone, by residence", "t": "French coverage no longer depends on work."}, {"d": "2026", "h": "Backward", "t": "The extra American subsidies have expired. Millions leave the marketplaces."}]}
 }

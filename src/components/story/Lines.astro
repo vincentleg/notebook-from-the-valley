@@ -1,0 +1,32 @@
+---
+// Change over time, one to four series on one axis. The values are also a table, so nothing depends on the drawing; a slider reads them out one date at a time.
+import data from '@/data/lines.json';
+interface L { title: string; unit: string; x: string[]; every?: number; min: number; max: number; step: number; prefix?: string; suffix?: string; series: { name: string; v: (number | null)[]; dy?: number }[]; caption?: string; source: string; url: string }
+interface Props { id: keyof typeof data }
+const { id } = Astro.props, c = (data as unknown as Record<string, L>)[id], W = 900, H = 400, l = 74, r = c.series.length > 1 ? 170 : 40, t = 20, b = 44;
+const X = (i: number) => l + (i / (c.x.length - 1)) * (W - l - r), Y = (v: number) => t + (1 - (v - c.min) / (c.max - c.min)) * (H - t - b), n = (v: number) => Math.round(v * 10) / 10, say = (v: number | null) => (v === null ? 'no figure' : `${c.prefix ?? ''}${v.toLocaleString('en-US')}${c.suffix ?? ''}`);
+const ticks: number[] = []; for (let v = c.min; v <= c.max + 1e-9; v += c.step) ticks.push(Math.round(v * 100) / 100);
+const path = (v: (number | null)[]) => v.map((y, i) => (y === null ? '' : `${i && v[i - 1] !== null ? 'L' : 'M'}${n(X(i))} ${n(Y(y))}`)).join(''), every = c.every ?? 1, end = (v: (number | null)[]) => v.findLastIndex((y) => y !== null);
+---
+<figure class="lines wide" data-r data-x={JSON.stringify(c.x.map((_, i) => n(X(i))))} data-w={W}>
+  <p class="c-title"><strong>{c.title}</strong> <span>{c.unit}</span></p>
+  {c.series.length > 1 && <ul class="li-key">{c.series.map((s, k) => <li class={`s${k}`}><i></i>{s.name}</li>)}</ul>}
+  <div class="li-stage"><svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    {ticks.map((v) => <><path class="li-grid" d={`M${l} ${n(Y(v))}H${W - r}`} /><text class="li-t" x={l - 12} y={n(Y(v)) + 6} text-anchor="end">{c.prefix}{v.toLocaleString('en-US')}{c.suffix}</text></>)}
+    {c.x.map((x, i) => i % every === 0 && <text class="li-t" x={n(X(i))} y={H - 12} text-anchor="middle">{x}</text>)}
+    {c.series.map((s, k) => <><path class={`li-line s${k}`} pathLength="1" d={path(s.v)} />{c.series.length > 1 && <text class="li-name" x={n(X(end(s.v))) + 12} y={n(Y(s.v[end(s.v)]!)) + 6 + (s.dy ?? 0)}>{s.name}</text>}</>)}
+    <g class="li-at" display="none"><path d={`M0 ${t}V${H - b}`} />{c.series.map((s, k) => <circle class={`s${k}`} r="7" data-y={JSON.stringify(s.v.map((v) => (v === null ? null : n(Y(v)))))} />)}</g>
+  </svg></div>
+  <div class="li-read" hidden><label><span class="vh">{c.title}: choose a date</span><input type="range" min="0" max={c.x.length - 1} value={c.x.length - 1} /></label><p aria-live="polite"></p></div>
+  <details class="li-table"><summary>The figures as a table</summary><div class="li-scroll" tabindex="0" role="region" aria-label={`Table: ${c.title}`}><table><thead><tr><th scope="col">Date</th>{c.series.map((s) => <th scope="col">{s.name}</th>)}</tr></thead><tbody>{c.x.map((x, i) => <tr><th scope="row">{x}</th>{c.series.map((s) => <td>{say(s.v[i])}</td>)}</tr>)}</tbody></table></div></details>
+  <figcaption>{c.caption} Source: <a href={c.url}>{c.source}</a>.</figcaption>
+</figure>
+<script>
+  for (const f of document.querySelectorAll<HTMLElement>('.lines')) {
+    const x = JSON.parse(f.dataset.x!) as number[], W = Number(f.dataset.w), svg = f.querySelector('svg')!, g = f.querySelector<SVGGElement>('.li-at')!, read = f.querySelector<HTMLElement>('.li-read')!, input = read.querySelector('input')!, out = read.querySelector('p')!, rows = [...f.querySelectorAll('tbody tr')], heads = [...f.querySelectorAll('thead th')].slice(1).map((h) => h.textContent!), ys = [...g.querySelectorAll('circle')].map((c) => JSON.parse(c.dataset.y!) as (number | null)[]);
+    const show = (i: number) => { input.value = String(i); g.removeAttribute('display'); g.querySelector('path')!.setAttribute('transform', `translate(${x[i]} 0)`); g.querySelectorAll('circle').forEach((c, k) => { const y = ys[k][i]; c.style.display = y === null ? 'none' : ''; if (y !== null) { c.setAttribute('cx', String(x[i])); c.setAttribute('cy', String(y)); } });
+      const cells = rows[i].children, b = document.createElement('b'); b.textContent = cells[0].textContent; out.replaceChildren(b, ' ' + heads.map((h, k) => (heads.length > 1 ? `${h} ${cells[k + 1].textContent}` : cells[k + 1].textContent)).join(', ')); };
+    read.hidden = false; show(x.length - 1); input.addEventListener('input', () => show(Number(input.value)));
+    svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) / r.width) * W; show(x.reduce((m, v, i) => (Math.abs(v - at) < Math.abs(x[m] - at) ? i : m), 0)); });
+  }
+</script>

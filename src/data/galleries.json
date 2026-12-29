@@ -41,5 +41,53 @@
       "sausalito-park",
       "golden-gate-fog"
     ]
+  },
+  "santa-cruz": {
+    "label": "The Boardwalk and its neighbors",
+    "photos": [
+      "boardwalk-dusk",
+      "boardwalk-old",
+      "rock-roll-sign",
+      "sea-lions"
+    ]
+  },
+  "hsr": {
+    "label": "What stands in the fields",
+    "photos": [
+      "san-joaquin-viaduct",
+      "wasco-viaduct",
+      "viaduct-2019"
+    ]
+  },
+  "monterey": {
+    "label": "The institute at work",
+    "photos": [
+      "packard-consoles",
+      "lampocteis",
+      "packard-crane",
+      "bat-stars"
+    ]
+  },
+  "mountainview": {
+    "label": "Two buildings by the marsh",
+    "photos": [
+      "bay-view",
+      "alza-palms"
+    ]
+  },
+  "volunteers": {
+    "label": "A distribution",
+    "photos": [
+      "food-bank-bags",
+      "food-bank-cart"
+    ]
+  },
+  "basketball": {
+    "label": "The same floor, on other days",
+    "photos": [
+      "chase-court",
+      "chase-works",
+      "curry-paris"
+    ]
   }
 }

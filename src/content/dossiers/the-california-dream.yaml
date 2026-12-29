@@ -1,0 +1,31 @@
+title: The California Dream
+description: A French perspective on the places, people, contradictions and ambitions that make California unlike anywhere else.
+intro: A French perspective on the places, people, contradictions and ambitions that make California unlike anywhere else.
+photo: golden-hills
+maps: [california-dream-bay, california-dream]
+letter:
+  - I lived in Silicon Valley from August 2025 to December 2026. I had come for the machines, and most of what I first wrote is about them. But one does not live inside a data center. One takes a train, looks for an apartment, falls off a surfboard, and asks why the hills are brown.
+  - These articles are about that California. Some of them are field notes from places where I stood. Others are histories, or inquiries made with documents, and each one says which it is. They do not always flatter the state. A place that can put a computer in every pocket, and cannot house its teachers, deserves to be looked at with both eyes.
+  - I went back to France on December 15, 2026. I still think that it is one of the few places in the world where a stranger with an idea is asked to go on with the sentence.
+articles: []
+chapters:
+  - title: Places and Landscapes
+    line: Towns that are smaller than their names, and a coast that is larger than its photographs.
+    photo: bixby-coast
+    articles: [highway-1-the-road-that-defines-california, los-angeles-and-san-francisco-two-californian-dreams, palo-alto-where-it-all-started, mountain-view-the-heart-of-silicon-valley, atherton-the-quiet-address-of-silicon-valleys-wealth, a-saturday-night-in-santa-cruz, monterey-and-the-world-beneath-the-pacific, oakland-beyond-the-headlines, the-bridge-everyone-photographs-but-few-understand, how-an-army-base-became-a-public-park, across-the-bridge-a-different-california, gilroy-rodeo-the-other-california]
+  - title: Ambition and Entrepreneurship
+    line: Where the money sits, where the ideas are tried, and what it is like to knock on the door.
+    photo: sand-hill-dusk
+    articles: [california-is-still-the-american-dream, sand-hill-road-where-silicon-valley-gets-its-money, raising-money-for-core-the-world-behind-the-application-forms, a-few-months-to-build-something-that-matters, south-park-before-social-media-changed-the-world, reading-about-power-at-stanford, could-starfleet-become-real-in-san-francisco, core-virtual-earth, y-combinator-silicon-valleys-ultimate-startup-stamp-of-approval]
+  - title: The California Way of Life
+    line: Cold water, fog, basketball, robots in a boxing ring, and people who give up their Saturdays.
+    photo: surf-watchers
+    articles: [learning-to-surf-in-california, friday-night-robot-fights-in-san-francisco, why-california-is-not-always-sunny, basketball-the-american-way, the-california-i-knew-before-i-arrived, a-james-bond-party-in-the-age-of-ai-agents, the-people-who-keep-san-francisco-going, between-two-countries-the-french-community-in-california, monster-jam-oakland-the-engineers-behind-the-spectacle]
+  - title: Progress and Contradictions
+    line: Rent, taxes, illness, fire, a train, and a courtroom. The bill for the dream, and who receives it.
+    photo: hanford-viaduct
+    articles: [californias-126-billion-dollar-train, the-ai-boom-is-coming-for-san-franciscos-rent, the-night-california-burned, the-day-i-went-to-the-musk-openai-trial, a-few-blocks-from-the-future, can-california-afford-to-lose-its-billionaires, healthcare-in-america-through-french-eyes, inside-garrys-list-discussing-californias-future-with-governor-newsom]
+  - title: Beyond the Edge
+    line: The American story does not end at the beach. Two thousand four hundred miles further on, it becomes another one.
+    photo: diamond-head
+    articles: [hawaii-below-the-surface-beyond-the-mainland, chinatown-and-the-older-american-dream, sixteen-months-in-silicon-valley]

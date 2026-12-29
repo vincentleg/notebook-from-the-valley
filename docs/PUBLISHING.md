@@ -30,6 +30,8 @@ Copy the YAML file in `src/content/dossiers/`. Each quote must be verbatim; `npm
 
 A chronology uses `kinds` and `entries` instead of `strata`: see `sixteen-months-in-silicon-valley.yaml`. An entry may point to an article, which must then be listed under `articles`.
 
+A dossier by chapters uses `photo`, `letter`, `maps` and `chapters`: see `the-california-dream.yaml`. An article belongs to one chapter only.
+
 ## Correcting an article
 
 Edit the file, set `dateModified`, and for a factual correction add `editorNote`. Never change `slug` or `datePublished`.

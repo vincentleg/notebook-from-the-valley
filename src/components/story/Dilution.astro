@@ -1,0 +1,16 @@
+---
+// What happens to a founder's share. A made-up company, computed in front of the reader with the arithmetic of a post-money SAFE.
+const START = [10, 15, 20];
+---
+<figure class="dilute wide" data-r>
+  <p class="c-title"><strong>What a share becomes</strong> <span>An invented company with two equal founders. Move the sliders.</span></p>
+  <div class="di-in"><div class="di-set">{[['Sold on SAFEs, before any round', 0, 30], ['Set aside for future employees', 0, 25], ['Sold in the first priced round', 0, 30]].map(([l, a, b], i) => <label><span>{l}</span><input type="range" min={a} max={b} value={START[i]} data-i={i} disabled /><output>{START[i]}%</output></label>)}</div>
+  <div class="di-out"><div class="di-bar" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><ul><li class="a"><i></i>Each founder <b data-o="each">29.3%</b> <span>(both: <span data-o="both">58.5%</span>)</span></li><li class="b"><i></i>SAFE investors <b data-o="safe">6.5%</b></li><li class="c"><i></i>Employees <b data-o="pool">15%</b></li><li class="d"><i></i>First-round investors <b data-o="round">20%</b></li></ul><p class="di-say" aria-live="polite"></p></div></div>
+  <figcaption>An educational example with invented numbers. It describes no real company, and not CORE. The SAFEs convert first, the employee pool is then created inside the pre-money valuation, and the new round dilutes everyone. Real contracts vary, and this is not financial advice.</figcaption>
+</figure>
+<script>
+  for (const f of document.querySelectorAll<HTMLElement>('.dilute')) { const ins = [...f.querySelectorAll('input')], bar = f.querySelectorAll<HTMLElement>('.di-bar i'), say = f.querySelector('.di-say')!, one = (v: number) => `${Math.round(v * 10) / 10}%`, put = (k: string, v: number) => { f.querySelector(`[data-o=${k}]`)!.textContent = one(v); };
+    const run = () => { const [s, p, r] = ins.map((i) => Number(i.value)); ins.forEach((i) => { (i.nextElementSibling as HTMLElement).textContent = `${i.value}%`; }); const left = 100 - r - p, safe = (left * s) / 100, both = left - safe; put('each', both / 2); put('both', both); put('safe', safe); put('pool', p); put('round', r); [both, safe, p, r].forEach((v, i) => { bar[i].style.flexGrow = String(v); });
+      say.textContent = both > 50 ? 'Together the founders still hold more than half.' : 'Together the founders no longer hold half of the company they started.'; };
+    ins.forEach((i) => { i.disabled = false; i.addEventListener('input', run); }); run(); }
+</script>

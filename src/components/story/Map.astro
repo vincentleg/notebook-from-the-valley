@@ -1,10 +1,12 @@
 ---
 // A map from src/data/maps.json, drawn at build time from src/data/geo.json. Places are listed in full under the drawing; the script only adds the filter and the pairing.
 import geo from '@/data/geo.json';
+import far from '@/data/geo-state.json';
 import maps from '@/data/maps.json';
-interface Place { name: string; at: number[]; layer?: string; note?: string; side?: string; dy?: number; dx?: number; quiet?: boolean }
-interface Line { rail?: keyof typeof geo.rail; at?: number[][]; layer?: string; look: string; curve?: number }
-interface M { title: string; sub: string; alt: string; box: number[]; world?: boolean; layers?: Record<string, string>; lines?: Line[]; words?: { t: string; at: number[]; turn?: number }[]; places: Place[]; caption: string; source: string; url: string }
+interface Place { name: string; at: number[]; layer?: string; note?: string; side?: string; dy?: number; dx?: number; quiet?: boolean; kind?: 'visited' | 'documented' | 'historical'; href?: string }
+interface Area { hood?: keyof typeof far.hoods; fire?: keyof typeof far.fires; look: string; layer?: string }
+interface Line { rail?: keyof typeof geo.rail | 'highway1'; at?: number[][]; layer?: string; look: string; curve?: number }
+interface M { title: string; sub: string; alt: string; box: number[]; world?: boolean; state?: boolean; areas?: Area[]; layers?: Record<string, string>; lines?: Line[]; words?: { t: string; at: number[]; turn?: number }[]; places: Place[]; caption: string; source: string; url: string }
 interface Props { id: keyof typeof maps }
 const { id } = Astro.props, m = (maps as unknown as Record<string, M>)[id], [w, s, e, n] = m.box, W = 1000, k = m.world ? 1 : Math.cos((((s + n) / 2) * Math.PI) / 180), H = Math.round((W * (n - s)) / ((e - w) * k));
 // The Pacific is drawn from Asia to America, so longitudes west of Greenwich are carried past 180.
@@ -13,22 +15,27 @@ const clip = (ring: number[][]) => { let p = ring; for (const [ax, lim, g] of [[
 const rough = (p: number[][]) => p.filter((a, i) => !i || i === p.length - 1 || Math.hypot(a[0] - p[i - 1][0], a[1] - p[i - 1][1]) > 1.2);
 // On the Pacific map every ring is drawn twice, once as it is and once a full turn to the east; the frame keeps the part it needs.
 const flat = ([x, y]: number[], o: number) => [((x + o - w) / (e - w)) * W, ((n - y) / (n - s)) * H];
-const d = (m.world ? [0, 360] : [0]).flatMap((o) => (m.world ? geo.world : geo.land).map((r) => clip((r as number[][]).map((q) => flat(q, o))))).filter((r) => r.length > 2).map((r) => rough(r).map((p, i) => `${i ? 'L' : 'M'}${f(p[0])} ${f(p[1])}`).join('') + 'Z').join('');
-const path = (l: Line) => { const p = (l.rail ? geo.rail[l.rail] as number[][] : l.at!).map(px); if (l.curve) { const [a, b] = [p[0], p.at(-1)!]; return `M${f(a[0])} ${f(a[1])}Q${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2 - l.curve)} ${f(b[0])} ${f(b[1])}`; } return p.map((q, i) => `${i ? 'L' : 'M'}${f(q[0])} ${f(q[1])}`).join(''); };
+const d = (m.world ? [0, 360] : [0]).flatMap((o) => (m.world ? geo.world : m.state ? far.state.CA : geo.land).map((r) => clip((r as number[][]).map((q) => flat(q, o))))).filter((r) => r.length > 2).map((r) => rough(r).map((p, i) => `${i ? 'L' : 'M'}${f(p[0])} ${f(p[1])}`).join('') + 'Z').join('');
+const ring = (p: number[][]) => rough(clip(p.map(px))).map((q, i) => `${i ? 'L' : 'M'}${f(q[0])} ${f(q[1])}`).join('') + 'Z', beside = m.state ? [...far.state.NV, ...far.state.OR, ...far.state.AZ].map((p) => ring(p as number[][])).join('') : '';
+const area = (a: Area) => ((a.hood ? far.hoods[a.hood] : far.fires[a.fire!].rings) as number[][][]).map(ring).join(''), KINDS = { visited: 'A place I went to', documented: 'Described from sources', historical: 'A place in the history' };
+const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((v) => m.places.some((p) => p.kind === v));
+const path = (l: Line) => { const p = (l.rail ? (l.rail === 'highway1' ? far.highway1 : geo.rail[l.rail]) as number[][] : l.at!).map(px); if (l.curve) { const [a, b] = [p[0], p.at(-1)!]; return `M${f(a[0])} ${f(a[1])}Q${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2 - l.curve)} ${f(b[0])} ${f(b[1])}`; } return p.map((q, i) => `${i ? 'L' : 'M'}${f(q[0])} ${f(q[1])}`).join(''); };
 const listed = m.places.filter((p) => p.note), num = (p: Place) => listed.indexOf(p) + 1, layers = Object.entries(m.layers ?? {});
 ---
 <figure class:list={['atlas wide', m.world && 'is-world']} data-r>
   <p class="c-title"><strong>{m.title}</strong> <span>{m.sub}</span></p>
   {layers.length > 1 && <fieldset class="chips" hidden><legend class="vh">Show on the map</legend><label><input type="radio" name={`map-${id}`} value="" checked /><span>Everything</span></label>{layers.map(([v, t]) => <label><input type="radio" name={`map-${id}`} value={v} /><span>{t}</span></label>)}</fieldset>}
+  {kinds.length > 1 && <ul class="at-key">{kinds.map((v) => <li class={`is-${v}`}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /></svg>{KINDS[v]}</li>)}</ul>}
   <div class="at-in">
     <div class="at-stage"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={m.alt}>
       <rect class="at-sea" width={W} height={H} />
-      {[30, 19, 9].map((q) => <path class="at-depth" stroke-width={q} d={d} />)}<path class="at-coast" d={d} /><path class="at-land" d={d} />
+      {[30, 19, 9].map((q) => <path class="at-depth" stroke-width={q} d={d} />)}{beside && <path class="at-beside" d={beside} />}<path class="at-coast" d={d} /><path class="at-land" d={d} />
+      {(m.areas ?? []).map((a) => <path class={`at-area is-${a.look}`} data-layer={a.layer} fill-rule="evenodd" d={area(a)} />)}
       {(m.words ?? []).map((t) => { const [x, y] = px(t.at); return <text class="at-word" transform={`translate(${f(x)} ${f(y)}) rotate(${t.turn ?? 0})`} text-anchor="middle">{t.t}</text>; })}
       {(m.lines ?? []).map((l) => <path class={`at-line is-${l.look}`} data-layer={l.layer} d={path(l)} />)}
-      {m.places.map((p) => { const [x, y] = px(p.at), g = p.side ?? 'r', ax = g === 'l' ? -1 : g === 'm' ? 0 : 1; return <g class:list={['at-spot', p.quiet && 'is-quiet']} data-layer={p.layer} data-n={p.note ? num(p) : undefined}><circle cx={f(x)} cy={f(y)} r={p.note ? 17 : 7} />{p.note && <text class="at-n" x={f(x)} y={f(y) + 7.5} text-anchor="middle">{num(p)}</text>}<text class="at-name" x={f(x) + ax * (p.note ? 25 : 14) + (p.dx ?? 0)} y={f(y) + 8 + (p.dy ?? 0)} text-anchor={g === 'l' ? 'end' : g === 'm' ? 'middle' : 'start'}>{p.name}</text></g>; })}
+      {m.places.map((p) => { const [x, y] = px(p.at), g = p.side ?? 'r', ax = g === 'l' ? -1 : g === 'm' ? 0 : 1; return <g class:list={['at-spot', p.quiet && 'is-quiet', p.kind && `is-${p.kind}`]} data-layer={p.layer} data-n={p.note ? num(p) : undefined}><circle cx={f(x)} cy={f(y)} r={p.note ? 17 : 7} />{p.note && <text class="at-n" x={f(x)} y={f(y) + 7.5} text-anchor="middle">{num(p)}</text>}<text class="at-name" x={f(x) + ax * (p.note ? 25 : 14) + (p.dx ?? 0)} y={f(y) + 8 + (p.dy ?? 0)} text-anchor={g === 'l' ? 'end' : g === 'm' ? 'middle' : 'start'}>{p.name}</text></g>; })}
     </svg><p class="at-tip" aria-hidden="true" hidden></p><button type="button" class="at-out" hidden>Whole map</button></div>
-    <ol class="at-notes">{listed.map((p) => <li data-layer={p.layer}><b>{p.name}</b> {p.note}</li>)}</ol>
+    <ol class="at-notes">{listed.map((p) => <li data-layer={p.layer}><b>{p.name}</b> {p.note}{p.href && <> <a href={p.href}>Read</a></>}</li>)}</ol>
   </div>
   <figcaption>{m.caption} <a href={m.url}>{m.source}</a>.</figcaption>
 </figure>

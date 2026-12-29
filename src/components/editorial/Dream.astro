@@ -1,0 +1,39 @@
+---
+// A dossier read by chapters: a full-width opening, a letter, a map, then one photograph and one lead story for each chapter.
+import { getEntries, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Rise from '@/components/story/Rise.astro';
+import Map from '@/components/story/Map.astro';
+import Edge from '@/components/story/Edge.astro';
+import Card from './Card.astro';
+import Line from './Line.astro';
+import { photo } from '@/lib/photos';
+import '@/styles/california.css';
+import '@/styles/home.css';
+import '@/styles/dream.css';
+interface Props { d: CollectionEntry<'dossiers'> }
+const { d } = Astro.props, open = photo(d.data.photo!);
+const chapters = await Promise.all(d.data.chapters.map(async (c) => ({ ...c, id: c.title.toLowerCase().replace(/[^a-z]+/g, '-'), shot: photo(c.photo), list: (await getEntries(c.articles)).filter((a) => a.data.status === 'published') })));
+const total = new Set(chapters.flatMap((c) => c.list.map((a) => a.id))).size, own = (id: string) => chapters.some((c) => c.list[0].data.photo === id);
+---
+<header class="dr-open">
+  <Picture src={open.src} alt={open.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1800, 2400]} sizes="100vw" quality={52} loading="eager" fetchpriority="high" style={`--fo:${open.focus ?? '50% 50%'};--ft:${open.focusTall ?? open.focus ?? '50% 50%'}`} />
+  <div class="wrap dr-title"><h1><Rise text={d.data.title} /></h1><p>{d.data.intro}</p></div>
+</header>
+<div class="wrap dr-letter">
+  <div>{d.data.letter.map((p) => <p>{p}</p>)}<p class="dr-sign">Vincent Leguide</p></div>
+  <nav aria-label="Chapters"><p class="dr-count">{total} articles in {chapters.length} chapters</p><ol>{chapters.map((c) => <li><a href={`#${c.id}`}>{c.title}</a> <span>{c.list.length}</span></li>)}</ol></nav>
+</div>
+{d.data.maps.length > 0 && <section class="wrap prose dr-map" aria-labelledby="dr-map"><h2 id="dr-map">Where it happened</h2>{d.data.maps.map((m) => <Map id={m as 'presidio'} />)}</section>}
+{chapters.map((c, i) => <>
+  <Edge seed={2.3 + i * 1.7} class={i % 2 ? 'e-paper on-night' : 'e-night on-paper'} />
+  <section id={c.id} class:list={['dr-ch', i % 2 ? 'is-day' : 'band']} data-tint={i % 2 ? 'paper' : 'night'} aria-labelledby={`h-${c.id}`}>
+    <div class="wrap">
+      <header><h2 id={`h-${c.id}`}>{c.title}</h2><p>{c.line}</p></header>
+      {own(c.photo) ? <Card article={c.list[0]} size="xl" plate="21/10" class="dr-lead" /> : <><figure class="dr-shot" data-r><Picture src={c.shot.src} alt={c.shot.alt} formats={['avif', 'webp']} widths={[640, 1000, 1600]} sizes="(min-width: 80rem) 76rem, 100vw" quality={52} loading="lazy" style={`object-position:${c.shot.focus ?? '50% 50%'}`} /><figcaption>{c.shot.caption} <span class="credit">{c.shot.kind}: <a href={c.shot.source}>{c.shot.credit}</a>, {c.shot.licence}</span></figcaption></figure><Card article={c.list[0]} size="xl" class="dr-lead" /></>}
+      <div class="dr-two">{c.list.slice(1, 4).map((a) => <Card article={a} size="m" plate="3/2" />)}</div>
+      {c.list.length > 4 && <div class="words dr-more">{c.list.slice(4).map((a) => <Line article={a} />)}</div>}
+    </div>
+  </section>
+</>)}
+<div class="wrap dr-open-credit"><p>Opening photograph: {open.caption} <a href={open.source}>{open.credit}</a>, {open.licence}. The other pictures are credited on their articles.</p></div>

@@ -103,3 +103,39 @@ Thirty articles written on 28 December 2026. Their publication date is real. Nin
 ## Photographic edition
 
 No story date and no publication date changed. Only `dateModified` moved, to December 28, 2026, on the articles that were edited.
+
+## The California Dream
+
+Twenty-nine articles written on December 29, 2026, with that date as the date of publication. Articles about an event carry its date; the others say which period they cover and have no story date.
+
+| Article | Date or period shown | Presence |
+|---|---|---|
+| `a-few-blocks-from-the-future` | 2018 to December 2026 | Took part in civic meetings |
+| `a-few-months-to-build-something-that-matters` | Programs as published in December 2026 | Documentary |
+| `a-james-bond-party-in-the-age-of-ai-agents` | December 10, 2026, San Francisco | Attended |
+| `a-saturday-night-in-santa-cruz` | May 16, 2026, Santa Cruz Beach Boardwalk | Attended. No return trip is told |
+| `atherton-the-quiet-address-of-silicon-valleys-wealth` | 1860 to 2026 | Documentary |
+| `basketball-the-american-way` | Around the beginning of April 2026, Chase Center | Attended one game. Date and opponent to be confirmed |
+| `california-is-still-the-american-dream` | August 2025 to December 2026 | Essay on the whole stay |
+| `californias-126-billion-dollar-train` | 2008 to December 2026 | Documentary |
+| `can-california-afford-to-lose-its-billionaires` | December 2025 to December 2026 | Documentary |
+| `could-starfleet-become-real-in-san-francisco` | Proposal, as of late December 2026 | Documentary |
+| `friday-night-robot-fights-in-san-francisco` | September 2025 to December 2026 | Attended several evenings, one with a human opponent. The number of guests is the author’s recollection |
+| `healthcare-in-america-through-french-eyes` | 1929 to December 2026 | Documentary |
+| `highway-1-the-road-that-defines-california` | 1919 to December 2026 | Knows parts of the road only |
+| `learning-to-surf-in-california` | August 2025, Half Moon Bay | First lessons at Half Moon Bay in August 2025, then practice at Pacifica and Ocean Beach |
+| `los-angeles-and-san-francisco-two-californian-dreams` | January 2025 to December 2026 | Visited Los Angeles in January 2025 and August 2026 |
+| `monterey-and-the-world-beneath-the-pacific` | 1851 to November 2026 | Knows the beaches. No visit to the aquarium or the laboratories is claimed |
+| `mountain-view-the-heart-of-silicon-valley` | 1842 to 2026 | Documentary |
+| `oakland-beyond-the-headlines` | 1852 to 2026 | Went several times. The Black Panther sites are documentary |
+| `palo-alto-where-it-all-started` | 1886 to 2026 | Documentary |
+| `raising-money-for-core-the-world-behind-the-application-forms` | Autumn 2026, San Francisco Bay Area and France | First-hand: two applications, two refusals |
+| `reading-about-power-at-stanford` | Autumn 2022 to May 2026 | Attended an evening about the book. Place and date to be confirmed |
+| `sand-hill-road-where-silicon-valley-gets-its-money` | 1958 to 2026 | Documentary |
+| `south-park-before-social-media-changed-the-world` | 1852 to 2017 | Documentary |
+| `the-ai-boom-is-coming-for-san-franciscos-rent` | 2015 to November 2026 | Documentary |
+| `the-california-i-knew-before-i-arrived` | 1878 to 2026 | Essay |
+| `the-day-i-went-to-the-musk-openai-trial` | April and May 2026 | Was in Oakland during the trial. The day is unknown, and presence in the courtroom is not claimed |
+| `the-night-california-burned` | January 2025, Los Angeles | Was in Los Angeles in January 2025. Remembers a bus at night, and nothing else is claimed |
+| `the-people-who-keep-san-francisco-going` | 2020 to December 2026 | Came across the initiatives. Volunteering is not claimed |
+| `why-california-is-not-always-sunny` | Climate normals, 1991 to 2020 | Documentary |

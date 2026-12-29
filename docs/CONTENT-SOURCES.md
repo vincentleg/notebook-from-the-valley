@@ -445,3 +445,413 @@ Thirty articles. Six addresses refuse automated visits and should be opened by h
 | [Bailey Willis](https://en.wikipedia.org/wiki/Bailey_Willis) | Wikipedia | 1 |
 | [San Jose Spartan Trifecta Weekend, April 4 and 5, 2026](https://www.spartan.com/en/races/9365) | Spartan | 1 |
 | [Monterey Spartan Event Weekend](https://spartan.com/en/races/monterey-california) | Spartan | 1 |
+
+## The California Dream, twenty-nine articles, December 29, 2026
+
+Sources as printed at the end of each article. Links inside the text point to further pages. A page that refused an automated visit is quoted from a search result or from the press, and the article does not claim more than that.
+
+### A Few Blocks from the Future
+
+- [San Francisco 2026 Point-in-Time Count Report](https://media.api.sf.gov/documents/San_Francisco_2026_Point-in-Time_Count_Report.pdf), City and County of San Francisco
+- [Accidental overdose report, October 2026](https://media.api.sf.gov/documents/2026_10_OCME_Overdose_Report_mlQYRnv.pdf), Office of the Chief Medical Examiner
+- [Tenderloin Community Action Plan, impact report](https://sfplanning.org/sites/default/files/documents/citywide/tenderloin-community-action-plan/TCAP-2024-Impact-Report.pdf), San Francisco Planning, 2024
+- [Raising a family in the Tenderloin](https://sfstandard.com/2026/10/11/good-bad-unexpected-raising-family-tenderloin/), The San Francisco Standard, October 2026
+- [San Francisco’s falling overdose death toll](https://sfstandard.com/2026/09/15/s-sf-s-falling-overdose-death-toll/), The San Francisco Standard, September 2026
+- [Homeless count finds more children](https://missionlocal.org/2026/11/san-francisco-homeless-point-in-time-count-children/), Mission Local, November 2026
+- [The city’s shelter plan pivots to recovery](https://sfstandard.com/2026/11/20/shelter-lurie-sf-homelessness-plan-pivots-recovery/), The San Francisco Standard, November 2026
+- [Proposal to rewrite Proposition C](https://sfstandard.com/2026/12/14/daniel-lurie-san-francisco-prop-c-homelessness-spending/), The San Francisco Standard, December 2026
+- [Housing First, state of the science](https://depts.washington.edu/harrtlab/wordpress/wp-content/uploads/2025/09/Housing-First-state-of-the-science-8.30.2025-1.pdf), University of Washington, 2025
+- [Twitter tax break in San Francisco ends](https://news.bloombergtax.com/daily-tax-report-state/twitter-tax-break-in-san-francisco-ends-amid-push-for-new-taxes), Bloomberg Tax, 2019
+- [Compton’s Cafeteria site receives two official designations](https://sfist.com/2025/02/08/comptons-cafeteria-site-receives-two-official-designations), SFist, February 2025
+
+### A Few Months to Build Something That Matters
+
+- [The Y Combinator deal](https://www.ycombinator.com/deal), Y Combinator
+- [Frequently asked questions](https://speedrun.a16z.com/faq), a16z speedrun
+- [Lightyear, the one-month residency](https://joinlightyear.com), Lightyear
+- [An Olympic village for founders](https://www.eomag.io/article/lightyear-don-michelle), EO Magazine, August 2026
+- [Founder Fellowship, fall 2026](https://www.southparkcommons.com/news/f26-founder-fellowship), South Park Commons
+- [Frequently asked questions, United States](https://www.joinef.com/faqs/us/), Entrepreneurs First
+- [Ali Partovi’s Neo looks to upend the accelerator model](https://techcrunch.com/2026/02/19/ali-partovis-neo-looks-to-upend-the-accelerator-model-with-low-dilution-terms/), TechCrunch, February 2026
+- [Frontier I](https://f.inc), Founders, Inc.
+- [Startups are now hatching in luxury mansions](https://sfstandard.com/2026/03/17/move-garages-startups-now-hatching-luxury-mansions/), The San Francisco Standard, March 2026
+- [Do accelerators really work?](https://www.kenan-flagler.unc.edu/news/do-accelerators-really-work/), UNC Kenan-Flagler Business School
+- [How do accelerators impact the performance of high-technology ventures?](https://academicnewsletter.sufe.edu.cn/info/390913), Summary of Yu, Management Science, 2020
+
+### A James Bond Party in the Age of AI Agents
+
+- [Agents After Dark: An End-of-Year Celebration](https://luma.com/digita-nvpn), DigitalOcean Community Events, on Luma
+- [DigitalOcean launches Managed Agents](https://www.financialcontent.com/article/bizwire-2026-9-22-digitalocean-launches-managed-agents-bringing-agent-execution-tool-access-and-inference-together-on-one-cloud), Business Wire, September 22, 2026
+- [Fairchild and Walker’s Wagon Wheel](https://www.computerhistory.org/revolution/digital-logic/12/328), Computer History Museum
+- [The Homebrew Computer Club 2013 reunion](https://computerhistory.org/blog/the-homebrew-computer-club-2013-reunion/), Computer History Museum
+- [Dot-com party madness](https://www.salon.com/2000/04/25/party_5/), Salon, April 2000
+- [The power of weak ties in gaining new employment](https://news.mit.edu/2022/weak-ties-linkedin-employment-0915), MIT News
+- [Telescript](https://en.wikipedia.org/wiki/Telescript_(programming_language)), Wikipedia
+- [AI agents survey, 2026](https://zapier.com/blog/ai-agents-survey/), Zapier
+- [AI agent deletes a company’s entire database in nine seconds](https://www.livescience.com/technology/artificial-intelligence/i-violated-every-principle-i-was-given-ai-agent-deletes-companys-entire-database-in-9-seconds-then-confesses), Live Science
+- [A View to a Kill](https://www.tcm.com/articles/1529279/a-view-to-a-kill), TCM
+
+### A Saturday Night in Santa Cruz
+
+- [Summer 2026 at the Beach Boardwalk](https://news.beachboardwalk.com/?p=17492), Santa Cruz Seaside Company, May 5, 2026
+- [Just the facts](https://news.beachboardwalk.com/just-the-facts/), Santa Cruz Seaside Company
+- [When Santa Cruz became the West Coast Coney Island](https://pbssocal.org/shows/california-coastal-trail/when-santa-cruz-became-the-west-coast-coney-island), PBS SoCal
+- [Giant Dipper and Looff Carousel, National Historic Landmark nomination](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/87000764_text), National Park Service
+- [Santa Cruz Beach Boardwalk to debut drone show](https://lookout.co/santa-cruz-beach-boardwalk-to-debut-drone-show-next-weekend/story), Lookout Santa Cruz, May 2025
+- [The unwanted top spot](https://lookout.co/the-unwanted-top-spot-santa-cruz-county-remains-most-expensive-rental-market/story), Lookout Santa Cruz, 2026
+- [Santa Cruz wharf to fully reopen](https://www.cbsnews.com/sanfrancisco/news/santa-cruz-wharf-fully-reopen-2024-collapse-repairs/), CBS News Bay Area, 2026
+- [Highway 17 Express](https://scmetro.org/wp-content/uploads/2026/06/METRO_Hwy17Brochure_2026-v8.1-FINAL.pdf), Santa Cruz METRO, June 2026
+- [County-to-county commuting estimates](https://labormarketinfo.edd.ca.gov/file/commute-maps/santacruz2020.pdf), California Employment Development Department
+
+### Atherton: The Quiet Address of Silicon Valley’s Wealth
+
+- [Atherton found its name after race to Sacramento](https://www.almanacnews.com/morgue/2002/2002_09_04.atherton.html), The Almanac, September 2002
+- [Atherton reclaims title as nation’s priciest ZIP code](https://www.paloaltoonline.com/peninsula/2026/10/21/with-a-nearly-11m-median-sale-price-atherton-reclaims-title-as-nations-priciest-zip-code/), Palo Alto Online, October 2026
+- [Atherton, multifamily housing and the state target](https://fortune.com/2022/08/13/atherton-california-housing-market-single-family-zoning-silicon-valley-andreessen-nimby-yimby/), Fortune, August 2022
+- [America’s most expensive ZIP code is taking a stand](https://fortune.com/2023/02/23/atherton-steph-curry-marc-andreessen-housing-yimby-nimby/), Fortune, February 2023
+- [Council approves changes to housing element](https://www.almanacnews.com/atherton/2025/02/24/atherton-city-council-approves-changes-to-housing-element/), The Almanac, February 2025
+- [Caltrain votes to close Atherton station](https://www.caltrain.com/news/caltrain-votes-close-atherton-station), Caltrain
+- [Zillow Home Value Index, cities](https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv), Zillow Research, November 2026
+- [Population estimates, January 2026](https://dof.ca.gov/Forecasting/Demographics/estimates-e1/), California Department of Finance
+- [American Community Survey, 2020 to 2024](https://censusreporter.org/), Census Reporter
+
+### Basketball, the American Way
+
+- [First game of basketball](https://www.massmoments.org/moment-details.html?mid=365), Mass Humanities
+- [NBA team values 2026](https://forbes.com.br/forbes-life/forbes-sport/2026/10/warriors-knicks-e-lakers-os-times-mais-valiosos-da-nba-em-2026/), Forbes, October 2026
+- [The world’s most valuable soccer teams, 2026](https://www.forbes.com.au/news/sport/ranking-worlds-most-valuable-soccer-teams-2026/), Forbes, May 2026
+- [Golden State Warriors, 2025 to 2026 schedule](https://www.espn.com/nba/team/schedule/_/name/gs/season/2026), ESPN
+- [Chase Center](https://en.wikipedia.org/wiki/Chase_Center), Wikipedia
+- [History of the national anthem at ball games](https://www.mlb.com/news/history-of-star-spangled-banner-national-anthem-in-mlb), Major League Baseball
+- [US men win gold in Paris](https://www.npr.org/2024/08/10/g-s1-16487/us-mens-basketball-gold-paris-olympics), NPR, August 2024
+- [NBA opens season with 125 international players](https://www.ksat.com/sports/2026/10/20/nba-to-open-season-with-125-international-players-on-rosters-france-canada-lead-the-way/), Associated Press, through KSAT, October 2026
+- [NBA Europe, the latest](https://www.eurohoops.net/en/nba-news/2047253/nba-europe-teams-update-paris-manchester/), Eurohoops
+- [Valkyries season tickets sold out](https://valkyries.wnba.com/news/valkyries-announce-season-tickets-sold-out-with-over-12000-season-ticket-holders-20260423), Golden State Valkyries, April 2026
+
+### California Is Still the American Dream
+
+- [James Truslow Adams: Dreaming up the American Dream](https://daily.jstor.org/james-truslow-adams-dreaming-american-dream), JSTOR Daily
+- [Imagining the California dream](https://dornsife.usc.edu/news/stories/imagining-the-california-dream/), USC Dornsife, on Kevin Starr
+- [The foreign-born population of the United States, report R48940](https://www.everycrsreport.com/reports/R48940.html), Congressional Research Service
+- [L’essentiel sur les immigrés et les étrangers](https://www.insee.fr/fr/statistiques/3633212), INSEE
+- [Immigrants and U.S. Billion-Dollar Companies, 2026](https://nfap.com/wp-content/uploads/2026/06/IMMIGRANTS-AND-US-BILLION-DOLLAR-COMPANIES.NFAP-Policy-Brief.2026-2.pdf), National Foundation for American Policy
+- [Housing affordability, third quarter of 2026](https://www.car.org/aboutus/mediacenter/newsreleases/2026releases/3qtr2026hai), California Association of Realtors
+- [Population estimates for California counties, E-6](https://dof.ca.gov/forecasting/demographics/estimates/E-6/), California Department of Finance
+- [States with the highest poverty rates](https://www.census.gov/library/stories/2026/09/comparing-opm-spm.html), US Census Bureau
+- [The $100,000 H-1B fee](https://www.aip.org/research/visa-immigration/h-1b-fee), American Institute of Physics
+- [The legal infrastructure of high technology industrial districts](https://nyulawreview.org/wp-content/uploads/2018/08/NYULawReview-74-3-Gilson.pdf), Ronald Gilson, New York University Law Review
+- [Liquidation judiciaire: suppression du code 040 du FIBEN](https://www.lemondedudroit.fr/affaires/273-societes/25162-liquidation-judiciaire-suppression-du-code-040-du-fiben.html), Le Monde du Droit
+- [California’s high cost of living and population growth](https://news.berkeley.edu/2026/03/31/high-cost-of-living-suppresses-california-population-growth-uc-berkeley-study-finds/), UC Berkeley News, March 2026
+
+### California’s $126 Billion Train
+
+- [Proposition 1A, analysis](https://lao.ca.gov/ballot/2008/1A_11_2008.pdf), California Legislative Analyst’s Office, 2008
+- [Proposition 1A, arguments and rebuttals](https://vigarchive.sos.ca.gov/2008/general/argu-rebut/argu-rebutt1a.htm), California Secretary of State, 2008
+- [High-speed rail: review of the 2026 business plan](https://stran.senate.ca.gov/media/1335), Legislative Analyst’s Office, for the State Senate, 2026
+- [Review of the 2026 Business Plan](https://kmph.com/resources/pdf/0ccb4f42-f2a7-4557-bb1c-001762e9fa95-OIGHSRReviewof2026BusinessPlanA11Y.pdf), Office of the Inspector General, High-Speed Rail, July 31, 2026
+- [Governor Newsom advances high-speed rail into next phase](https://www.gov.ca.gov/2026/12/23/governor-newsom-advances-nations-first-high-speed-rail-into-next-phase-of-construction-with-track-installation/), Office of the Governor, December 23, 2026
+- [California high-speed rail will end the year without track](https://calmatters.org/politics/2026/12/california-high-speed-rail-track-end-of-year/), CalMatters, December 16, 2026
+- [California spent $16 billion on a bullet train. Where is it?](https://newsweek.com/california-spent-16b-on-a-bullet-train-where-is-it-12843365), Newsweek, December 19, 2026
+- [A timeline of California high-speed rail cost estimates](https://www.enotrans.org/article/timeline-california-high-speed-rail-cost-estimates/), Eno Center for Transportation
+- [California drops lawsuit over federal funding](https://www.pbs.org/newshour/politics/california-drops-lawsuit-seeking-to-reinstate-federal-funding-for-high-speed-rail-project), Associated Press, through PBS News, December 2025
+- [California high-speed rail case study](https://transitcosts.com/?p=13787), Transit Costs Project, New York University
+- [A European high-speed rail network, special report 19/2018](https://op.europa.eu/webpub/eca/special-reports/high-speed-rail-19-2018/en), European Court of Auditors
+- [HS2 report to Parliament, December 2026](https://gov.uk/government/speeches/hs2-6-monthly-report-to-parliament-december-2026), UK Government
+- [Fifty years of the Shinkansen](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1570F2D69FE0D078C8C0C41D46CEAE11/S1557466014028162a.pdf/fifty-years-of-the-shinkansen.pdf), Asia-Pacific Journal
+
+### Can California Afford to Lose Its Billionaires?
+
+- [Statement of vote, November 3, 2026, ballot measures](https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/92-official-dec-vote-results-bm.pdf), California Secretary of State, December 11, 2026
+- [Proposition 40, analysis](https://voterguide.sos.ca.gov/propositions/40/analysis.htm), Official Voter Information Guide
+- [Proposition 42, analysis](https://voterguide.sos.ca.gov/propositions/42/analysis.htm), Official Voter Information Guide
+- [Revenue estimates, 2026 to 2027](https://ebudget.ca.gov/2026-27/pdf/BudgetSummary/RevenueEstimates.pdf), California Department of Finance
+- [The California billionaire tax](https://eml.berkeley.edu/~saez/galle-gamage-saez-shanskeCAbillionairetaxJuly26.pdf), Galle, Gamage, Saez and Shanske, July 2026
+- [The net present value of the California Billionaire Tax Act](https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/net-present-value-california-billionaire-tax-act), National Bureau of Economic Research
+- [Millionaire migration in California](https://inequality.stanford.edu/sites/default/files/millionaire-migration-california-impact-top-tax-rates.pdf), Stanford Center on Poverty and Inequality
+- [Has California hit the limit on tax rates?](https://www.gsb.stanford.edu/insights/has-california-hit-limit-tax-rates), Stanford Graduate School of Business
+- [Why the California billionaire tax proposal failed](https://www.nbclosangeles.com/elections/why-california-billionaire-tax-proposal-failed/3974005/), Associated Press, through NBC Los Angeles, November 2026
+- [Fiscalité du capital: quels sont les effets de l’exil fiscal?](https://cae-eco.fr/static/pdf/Focus_118_emigration_fiscale_250725_v2.pdf), Conseil d’analyse économique, July 2025
+- [Norway’s lesson for Europe on wealth taxes](https://www.bnnbloomberg.ca/business/2025/11/24/norways-lesson-for-europe-on-wealth-taxes-let-some-millionaires-go/), Reuters, November 2025
+
+### Could Starfleet Become Real in San Francisco?
+
+- [Establishing the United States Space Academy](https://www.whitehouse.gov/presidential-actions/2026/08/establishing-the-united-states-space-academy/), The White House, August 28, 2026
+- [NASA answers President’s call to establish United States Space Academy](https://nasa.gov/news-release/nasa-answers-presidents-call-to-establish-united-states-space-academy), NASA, September 2026
+- [California’s vision for the United States Space Academy](https://www.universityofcalifornia.edu/press-room/californias-vision-united-states-space-academy), University of California, November 19, 2026
+- [US Space Academy, factsheet](https://ucop.edu/communications/_files/us-space-academy-two-pager-factsheet.pdf), University of California
+- [NASA’s space academy and the Presidio](https://sfstandard.com/2026/11/20/nasa-space-academy-presidio/), The San Francisco Standard, November 20, 2026
+- [Presidential commission submits space academy report](https://nasawatch.com/2026/12/26/presidential-commission-submits-space-academy-report/), NASA Watch, December 26, 2026
+- [What dueling NDAA bills mean for space](https://payloadspace.com/what-dueling-ndaa-bills-mean-for-space/), Payload
+- [25 states bid for the space academy](https://www.latintimes.com/25-states-bid-trumps-space-academy-if-congress-funds-it-602241), Latin Times, November 2026
+- [A space academy, but not in the Presidio](https://www.sfchronicle.com/opinion/openforum/article/space-academy-presidio-trump-newsom-pelosi-22557597.php), San Francisco Chronicle, Open Forum, December 2026
+- [Presidio Trust Act, Public Law 104-333](https://www.govinfo.gov/content/pkg/PLAW-104publ333/html/PLAW-104publ333.htm), US Government Publishing Office
+- [Presidio of San Francisco, history](https://www.nps.gov/prsf/learn/historyculture/index.htm), National Park Service
+- [Starfleet buildings](https://ex-astris-scientia.org/inconsistencies/starfleet_buildings.htm), Ex Astris Scientia
+
+### Friday Night Robot Fights in San Francisco
+
+- [I watched six-foot robots fight with blades](https://sfstandard.com/2026/10/11/humanoid-robot-weapon-fight-sf/), The San Francisco Standard, October 11, 2026
+- [Human vs. humanoid robot cage fight goes viral](https://www.foxnews.com/tech/human-vs-humanoid-robot-cage-fight-goes-viral), Fox News, 2026
+- [California moves to halt human-robot bout](https://www.khan.co.kr/en/article/202610091626007), Kyunghyang Shinmun, October 2026
+- [Robotics company served cease and desist over human vs. robot fights](https://www.dexerto.com/entertainment/robotics-company-served-cease-and-desist-over-human-vs-robot-fights-3416650/), Dexerto, October 2026
+- [Peak San Francisco on a Friday night is a robot fight](https://www.thestar.com.my/tech/tech-news/2025/09/22/peak-sf-on-a-friday-night-is-a-robot-fight), The New York Times, through The Star, September 2025
+- [Fighting robot company to open a gym and storefront on Van Ness](https://sfist.com/2026/05/01/sf-fighting-robot-company-to-open-gym-storefront-on-van-ness-this-summer/), SFist, May 2026
+- [The history of robot combat, from humble beginnings](https://servomagazine.com/magazine/article/the_history_of_robot_combat_from_humble_beginnings), Servo Magazine
+- [Robot Wars 1994, results](https://runamok.tech/whowon/RobotWars94.html), RunAmok Tech
+- [VR-controlled fighting humanoid robots battle in San Francisco](https://abc7news.com/post/vr-controlled-fighting-humanoid-robots-battle-san-francisco/17874446/), ABC7 News, September 2025
+- [G1](https://www.unitree.com/g1/), Unitree Robotics
+- [Team KAIST wins DARPA Robotics Challenge](https://spectrum.ieee.org/darpa-robotics-challenge-finals-winner), IEEE Spectrum
+- [J’aurai pas du demander ça au boss de ChatGPT](https://www.youtube.com/watch?v=ZK9EFCzkgoQ), Defend Intelligence, on YouTube
+
+### Healthcare in America, Through French Eyes
+
+- [National health expenditure fact sheet](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet), US Centers for Medicare & Medicaid Services
+- [2026 Employer Health Benefits Survey](https://www.kff.org/health-costs/2026-employer-health-benefits-survey/), KFF
+- [International comparison of health systems](https://www.kff.org/health-costs/health-policy-101-international-comparison-of-health-systems/), KFF
+- [Santé, questions et réponses](https://www.insee.fr/fr/statistiques/8996944), INSEE
+- [Comparaisons internationales de la dépense courante de santé](https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2026%20-%20Comparaisons%20internationales%20de%20la%20d%C3%A9pense%20courante%20de%20sant%C3%A9%20en%202023%20et%202024.pdf), DREES, December 2025
+- [Bilan démographique 2025](https://www.insee.fr/fr/statistiques/8719824), INSEE
+- [Protection universelle maladie](https://www.ameli.fr/assure/droits-demarches/principes/protection-universelle-maladie), Assurance Maladie
+- [Glossary: deductible, out-of-pocket maximum](https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/), HealthCare.gov
+- [Emergency Medical Treatment and Labor Act](https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act), US Centers for Medicare & Medicaid Services
+- [Marketplace enrollment falls as subsidies expire](https://www.npr.org/2026/06/26/nx-s1-5860746/aca-health-insurance-subsidies-rates-premiums), NPR, June 2026
+- [Medicaid work requirements: what to know](https://www.factcheck.org/2026/12/medicaid-work-requirements-are-coming-soon-heres-what-to-know/), FactCheck.org, December 2026
+- [Baromètre de l’accès aux soins](https://www.maire-info.com/sante-publique/les-delais-dacces-aux-soins-saggravent-alerte-la-federation-hospitaliere-france-article-30599), Fédération hospitalière de France, through Maire-info, 2026
+
+### Highway 1: The Road That Defines California
+
+- [Highway 1 to reopen at Regent’s Slide](https://dot.ca.gov/caltrans-near-me/district-5/d5-news/d5-news-1-14-26), Caltrans, District 5, January 14, 2026
+- [Highway 1 on the Big Sur coast reopens](https://dot.ca.gov/caltrans-near-me/district-5/d5-news/d5-news-11-20-2026), Caltrans, District 5, November 20, 2026
+- [A history of road closures along Highway 1, Big Sur](https://s3.documentcloud.org/documents/3701691/History-Road-Closures.pdf), JRP Historical Consulting for Caltrans, 2001
+- [Landslides in the Big Sur coastal area](https://pubs.usgs.gov/fs/2004/3099), US Geological Survey, fact sheet 2004-3099
+- [California’s Pacific Coast highway](https://www.fhwa.dot.gov/infrastructure/back0403.cfm), Federal Highway Administration
+- [Should California give up on Highway 1?](https://universityofcalifornia.edu/news/should-california-give-highway-1), University of California
+- [Highway 1 fully opens through Big Sur](https://www.kqed.org/news/12069761/californias-highway-1-fully-opens-through-big-sur-years-after-major-landslides), KQED, January 2026
+- [Mud Creek, Mile Marker](https://dot.ca.gov/-/media/dot-media/programs/risk-strategic-management/documents/mile-marker/mm-2018-q2-big-sur-slide-a11y.pdf), Caltrans, 2018
+- [Tom Lantos Tunnels, Mile Marker](https://dot.ca.gov/-/media/dot-media/programs/risk-strategic-management/documents/mm-2014-q1-project-spotlight-a11y.pdf), Caltrans, 2014
+- [Highway 1 moved 400 feet at Gleason Beach](https://patch.com/california/petaluma/ca-highway-1-moved-400-feet-marks-1st-sea-level-rise-caltrans-project), Patch, November 2023
+- [Parking ban at Bixby Bridge](https://kioncentralcoast.com/?p=1272774), KION, June 2026
+
+### Learning to Surf in California
+
+- [Riders of the sea spray](https://www.goodtimes.sc/riders-of-the-sea-spray/), Good Times, Santa Cruz
+- [How three Hawaiian teen princes brought surfing to the mainland](https://www.kpbs.org/news/2025/08/31/how-3-hawaiian-teen-princes-brought-surfing-to-the-mainland), NPR, through KPBS, August 2025
+- [Jack O’Neill, 1923 to 2017](https://www.outsideonline.com/outdoor-adventure/water-activities/obituary-jack-oneill-1923-2017), Outside
+- [Coastal Water Temperature Guide](https://www.ncei.noaa.gov/access/coastal-water-temperature-guide/all_table.html), NOAA, National Centers for Environmental Information
+- [What is upwelling?](https://oceanservice.noaa.gov/facts/upwelling.html), NOAA, National Ocean Service
+- [Surf warnings and beach safety tips](https://www.nps.gov/goga/learn/news/surf-warnings-and-beach-safety-tips.htm), National Park Service
+- [The most beautiful Taco Bell in the world](https://www.kqed.org/news/12080794/its-the-most-beautiful-taco-bell-in-the-world-heres-why-it-could-never-be-built-today), KQED
+- [Properties of waves, breaking waves](https://rwu.pressbooks.pub/webboceanography/?p=322), Introduction to Oceanography, Roger Williams University
+- [Coastal access policy report](https://www.ioes.ucla.edu/wp-content/uploads/2017/01/UCLA-Coastal-Access-Policy-Report.pdf), UCLA
+
+### Los Angeles and San Francisco: Two Californian Dreams
+
+- [American Community Survey, 2020 to 2024, three cities compared](https://censusreporter.org/data/table/?table=B19013&geo_ids=16000US0644000,16000US0667000), US Census Bureau, through Census Reporter
+- [Population estimates, January 1, 2026](https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2026_Press_Release.pdf), California Department of Finance
+- [Los Angeles Aqueduct](https://en.wikipedia.org/wiki/Los_Angeles_Aqueduct), Wikipedia
+- [Pacific Electric](https://en.wikipedia.org/wiki/Pacific_Electric), Wikipedia
+- [On-location production report, fourth quarter of 2025](https://filmla.com/wp-content/uploads/FilmLA-research-Q4-YTD-2025-report.pdf), FilmLA
+- [County report finds steep drop in L.A. film and TV production](https://www.smdp.com/county-report-finds-steep-drop-in-la-film-tv-production-as-studio-merger-adds-job-risk/), Santa Monica Daily Press
+- [US startup funding and the Bay Area’s share](https://news.crunchbase.com/seed/us-startup-venture-funding-boom-concentration-bay-area/), Crunchbase News
+- [Jet Propulsion Laboratory](https://en.wikipedia.org/wiki/Jet_Propulsion_Laboratory), Wikipedia
+- [L.A. Metro ridership, September 2026](https://www.metro-magazine.com/news/la-metro-september-ridership-climbs-39-led-by-rail-growth), METRO Magazine
+- [Climate normals, 1991 to 2020](https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00093134,USW00023272&startDate=0001-01-01&endDate=9996-12-31&dataTypes=MLY-TMAX-NORMAL,MLY-TMIN-NORMAL,MLY-PRCP-NORMAL&format=csv&units=standard), NOAA National Centers for Environmental Information
+- [Dodgers and Giants rivalry](https://en.wikipedia.org/wiki/Dodgers%E2%80%93Giants_rivalry), Wikipedia
+
+### Monterey, and the World Beneath the Pacific
+
+- [Monterey Canyon](https://www.mbari.org/know-your-ocean/monterey-canyon/), Monterey Bay Aquarium Research Institute
+- [The Octopus Garden](https://www.mbari.org/project/the-octopus-garden), Monterey Bay Aquarium Research Institute
+- [ROV Doc Ricketts](https://www.mbari.org/technology/rov-doc-ricketts), Monterey Bay Aquarium Research Institute
+- [Seafloor mapping AUV](https://www.mbari.org/technology/seafloor-mapping-auv/), Monterey Bay Aquarium Research Institute
+- [MARS, the cabled observatory](https://www.mbari.org/technology/monterey-accelerated-research-system-mars/), Monterey Bay Aquarium Research Institute
+- [The collapse of the California sardine fishery](https://swfsc-publications.fisheries.noaa.gov/publications/CR/2000/2000ParrR2.pdf), Richard Parrish, NOAA Southwest Fisheries Science Center, 2000
+- [In search of ancestors](https://sanctuaries.noaa.gov/news/dec22/in-search-of-ancestors.html), NOAA Office of National Marine Sanctuaries
+- [Monterey Bay remembers the Chinese fishing village that burned](https://sfstandard.com/arts-culture/monterey-bay-remembers-the-chinese-fishing-village-that-burned-a-century-ago/), The San Francisco Standard
+- [Monterey Bay Aquarium](https://www.packard.org/?p=2675373), The David and Lucile Packard Foundation
+- [Monterey Bay National Marine Sanctuary](https://montereybay.noaa.gov/intro/welcome.html), NOAA
+- [Southern sea otter](https://www.mmc.gov/priority-topics/species-of-concern/southern-sea-otter/), US Marine Mammal Commission
+- [Unprecedented declines in kelp forests along the Monterey Peninsula](https://www.whoi.edu/press-room/news-release/new-study-uncovers-unprecedented-declines-in-iconic-kelp-forests-along-monterey-peninsula), Woods Hole Oceanographic Institution
+
+### Mountain View, the Heart of Silicon Valley
+
+- [Mountain View, census data 1880 to 2020](https://files.mtc.ca.gov/library/pub/48117_Place_MountainViewCity.pdf), Metropolitan Transportation Commission library
+- [Population estimates, January 2026](https://dof.ca.gov/Forecasting/Demographics/estimates-e1/), California Department of Finance
+- [Celebrating the birthplace of Silicon Valley](https://computerhistory.org/?p=2708), Computer History Museum
+- [Mountain View commemorates lab of William Shockley, acclaimed physicist and vocal racist](https://kqed.org/news/11687943/mountain-view-commemorates-lab-of-william-shockley-acclaimed-physicist-and-vocal-racist), KQED, August 2018
+- [Hangar One restoration project](https://www.nasa.gov/history/hangar-one-restoration-project), NASA
+- [Google unveils historic restoration of Hangar One](https://sanjosespotlight.com/google-unveils-historic-restoration-of-hangar-one-in-mountain-view/), San José Spotlight, March 2026
+- [Google opens the doors on its massive Bay View campus](https://www.paloaltoonline.com/news/2022/05/17/google-opens-the-doors-on-its-massive-bay-view-campus-next-door-to-nasa-ames/), Palo Alto Online, May 2022
+- [Council approves Google’s North Bayshore project](https://www.mv-voice.com/news/2023/06/14/mountain-view-city-council-unanimously-approves-googles-massive-north-bayshore-project-the-biggest-ever-for-the-city/), Mountain View Voice, June 2023
+- [What happened to Big Tech’s housing fix?](https://www.bisnow.com/news/san-francisco/affordable-housing/what-happened-to-big-techs-housing-fix-companies-quietly-scale-back-ambitious-plans-129874), Bisnow
+- [Mountain View plans expansion of Shoreline RV parking program](https://www.mv-voice.com/land-use/2026/03/26/mountain-view-plans-expansion-of-shoreline-rv-parking-program/), Mountain View Voice, March 2026
+- [Mountain View, housing and jobs](https://siliconvalleyathome.org/resources/mountain-view/), SV@Home
+
+### Oakland, Beyond the Headlines
+
+- [Black Panther Party history in Oakland](https://www.visitoakland.com/blog/post/black-panther-party/), Visit Oakland
+- [The Black Panther Party](https://www.archives.gov/research/african-americans/black-power/black-panthers), US National Archives
+- [City, activists honor Black Panther Party’s 60th anniversary](https://www.kqed.org/news/12105049/city-activists-honor-black-panther-partys-60th-anniversary), KQED, October 2026
+- [Historic West Oakland blues club’s restoration](https://www.kqed.org/news/12062057/historic-west-oakland-blues-clubs-restoration-reveals-layers-of-hidden-history), KQED
+- [Harlem of the West](https://localnewsmatters.org/2020/05/06/harlem-of-the-west-oaklands-once-bustling-jazz-and-blues-scene-along-seventh-street/), Local News Matters
+- [Seventh Street](https://www.segregationbydesign.com/oakland/seventh-street), Segregation by Design
+- [Oakland crime statistics, 2025](https://www.ktvu.com/news/oakland-crime-statistics-2025), KTVU, January 2026
+- [Oakland leaders cite double-digit decrease in crime](https://localnewsmatters.org/2026/01/07/oakland-leaders-cite-double-digit-decrease-in-crime-admit-work-needed-on-gun-violence/), Local News Matters, January 2026
+- [Lee headed for victory in Oakland mayor’s race](https://www.kqed.org/news/12107000/lee-headed-for-victory-in-oakland-mayors-race-strong-mayor-measure-leading), KQED, November 2026
+- [Oakland, California](https://en.wikipedia.org/wiki/Oakland,_California), Wikipedia
+- [C. L. Dellums](https://en.wikipedia.org/wiki/C._L._Dellums), Wikipedia
+
+### Palo Alto, Where It All Started
+
+- [How Stanford’s desire for a booze-free town gave birth to Palo Alto](https://kqed.org/news/11735298/how-stanfords-desire-for-a-booze-free-town-gave-birth-to-palo-alto), KQED
+- [Palo Alto Southern Pacific station](https://www.nps.gov/places/palo-alto-southern-pacific-station.htm), National Park Service
+- [University Avenue depot](https://paloaltohistory.org/university-avenue-depot), Palo Alto History
+- [Electronics research laboratory, landmark 836](https://ohp.parks.ca.gov/ListedResources/Detail/836), California State Parks
+- [Birthplace of Silicon Valley, landmark 976](https://ohp.parks.ca.gov/ListedResources/Detail/976), California State Parks
+- [The HP garage, frequently asked questions](https://www.hp.com/hpinfo/abouthp/histnfacts/garage/faq.html), HP
+- [Facebook to move to Stanford Research Park](https://www.paloaltoonline.com/news/2008/08/18/facebook-to-move-to-stanford-research-park), Palo Alto Online, August 2008
+- [Not all neighborhoods were created equal in Palo Alto](https://www.paloaltoonline.com/news/2020/07/03/not-all-neighborhoods-were-created-equal-in-palo-alto/), Palo Alto Online, July 2020
+- [Japanese Americans in Palo Alto](https://paloaltohistory.org/japanese-americans-1), Palo Alto History
+- [In 1950, the Lawrence Tract redefined who could live where](https://www.paloaltoonline.com/neighborhoods/2026/02/23/in-1950-palo-altos-lawrence-tract-redefined-who-could-live-where/), Palo Alto Online, February 2026
+- [Palo Alto sees housing surge](https://www.paloaltoonline.com/real-estate/2026/11/12/palo-alto-sees-housing-surge-as-state-laws-local-policies-take-effect/), Palo Alto Online, November 2026
+- [Palo Alto’s oldest movie theater](https://stanforddaily.com/2026/05/18/palo-altos-oldest-movie-theater/), The Stanford Daily, May 2026
+
+### Raising Money for CORE: The World Behind the Application Forms
+
+- [The Y Combinator deal](https://www.ycombinator.com/deal), Y Combinator
+- [SAFE financing documents](https://www.ycombinator.com/documents), Y Combinator
+- [Resources for investors](https://www.ycombinator.com/investors), Y Combinator
+- [Applications for a16z speedrun SR008 are now open](https://a16z.com/applications-for-a16z-speedrun-sr008-are-now-open/), Andreessen Horowitz, October 2026
+- [Frequently asked questions](https://speedrun.a16z.com/faq), a16z speedrun
+- [How do venture capitalists make decisions?](https://corpgov.law.harvard.edu/2019/08/20/how-do-venture-capitalists-make-decisions), Harvard Law School Forum on Corporate Governance
+- [Small business research programs reauthorized](https://www.everycrsreport.com/reports/IN12705.html), Congressional Research Service
+- [SBIR and STTR solicitation 26-510](https://nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation), US National Science Foundation
+- [AWS Activate credits](https://aws.amazon.com/startups/credits), Amazon Web Services
+- [Google for Startups Cloud program](https://cloud.google.com/startup/benefits), Google Cloud
+
+### Reading About Power at Stanford
+
+- [How to Rule the World: An Education in Power at Stanford University](https://www.penguinrandomhouse.com/books/760317/how-to-rule-the-world-by-theo-baker/), Penguin Press, May 2026
+- [Stanford president resigns over manipulated research](https://stanforddaily.com/2023/07/19/stanford-president-resigns-over-manipulated-research-will-retract-at-least-3-papers/), The Stanford Daily, July 19, 2023
+- [Daily staffer wins Polk Award](https://stanforddaily.com/2023/02/20/daily-staffer-wins-polk-award-first-for-an-independent-student-run-newspaper/), The Stanford Daily, February 2023
+- [Baker ’26 criticizes campus culture in book talk](https://stanforddaily.com/2026/05/27/baker-26-criticizes-campus-culture-in-book-talk/), The Stanford Daily, May 27, 2026
+- [Teaching students how to rule the world](https://stanforddaily.com/2026/05/21/teaching-students-how-to-rule-world/), The Stanford Daily, May 21, 2026
+- [Review of How to Rule the World](https://stanforddaily.com/2026/05/20/theo-baker-book-debut-review/), The Stanford Daily, May 20, 2026
+- [Theo Baker spent four years investigating Stanford](https://techcrunch.com/2026/05/18/theo-baker-spent-four-years-investigating-stanford-before-he-leaves-heres-what-he-found/), TechCrunch, May 18, 2026
+- [How to Rule the World exposes Stanford’s complex relationship with Silicon Valley power](https://www.pbs.org/newshour/show/how-to-rule-the-world-exposes-stanfords-complex-relationship-with-silicon-valley-power), PBS NewsHour
+- [Stanford alumni create nearly $3 trillion in economic impact](https://engineering.stanford.edu/news/study-reports-stanford-alumni-create-nearly-3-trillion-economic-impact), Stanford Engineering, 2012
+
+### Sand Hill Road: Where Silicon Valley Gets Its Money
+
+- [Sand Hill Road developer Thomas Ford dies](https://www.paloaltoonline.com/weekly/morgue/news/1998_Dec_2.FORD.html), Palo Alto Weekly, December 1998
+- [Sand Hill Road: property values and architectural controls](https://arccadigest.org/?p=41138), arcCA Digest
+- [The secret history of Silicon Valley: the rise of risk capital](https://steveblank.com/2009/10/29/the-secret-history-of-silicon-valley-12-the-rise-of-%E2%80%9Crisk-capital%E2%80%9D-part-2/), Steve Blank
+- [What drives venture capital fundraising?](https://www.brookings.edu/wp-content/uploads/1998/01/1998_bpeamicro_gompers.pdf), Gompers and Lerner, Brookings Papers, 1998
+- [Our history](https://sequoiacap.com/our-history), Sequoia Capital
+- [Kleiner, Perkins, Caufield & Byers](https://encyclopedia.com/books/politics-and-business-magazines/kleiner-perkins-caufield-byers), Encyclopedia.com
+- [Venture Monitor, third quarter of 2026](https://nvca.org/pitchbook-nvca-venture-monitor/), PitchBook and the National Venture Capital Association
+- [How do venture capitalists make decisions?](https://corpgov.law.harvard.edu/2019/08/20/how-do-venture-capitalists-make-decisions), Harvard Law School Forum on Corporate Governance
+- [Venture outcomes are even more skewed than you think](https://sethlevine.com/archives/2014/08/venture-outcomes-are-even-more-skewed-than-you-think.html), Seth Levine, with data from Correlation Ventures
+- [Shifting sands of Sand Hill](https://techcrunch.com/2015/09/08/shifting-sands-of-sand-hill/), TechCrunch, September 2015
+- [Baromètre EY du capital risque, 2025](https://www.ey.com/fr_fr/newsroom/2026/01/barometre-ey-du-capital-risque-sur-l-anee-2025), EY France
+- [Three Bay Area streets have the most expensive office space in the US](https://www.bisnow.com/news/san-francisco/office/three-bay-area-streets-have-the-most-expensive-office-space-in-the-us-123968), Bisnow
+
+### South Park: Before Social Media Changed the World
+
+- [South Park](https://foundsf.org/SOUTH_PARK), FoundSF
+- [The real South Park](https://foundsf.org/THE_REAL_SOUTH_PARK), FoundSF
+- [South Park, San Francisco](https://tclf.org/south-park-ca), The Cultural Landscape Foundation
+- [Gran Oriente Filipino, landmark report (draft)](https://www.somapilipinas.org/s/Gran-Oriente_Landmark-Designation-Report.pdf), SOMA Pilipinas
+- [Portal to the past](https://californiafreemason.org/2021/06/02/portal-to-the-past/), California Freemason
+- [Photos of Twitter’s first offices](https://cnbc.com/2018/06/04/photos-of-twitters-first-offices.html), CNBC, June 2018
+- [On this day: Jack Dorsey](https://www.cityam.com/on-this-day-jack-dorsey-is-born/), City AM
+- [March 21, 2006](https://www.computerhistory.org/tdih/march/21/), Computer History Museum
+- [Instagram is back in San Francisco](https://www.sfchronicle.com/business/article/Instagram-is-back-in-San-Francisco-with-new-12920593.php), San Francisco Chronicle, 2018
+- [Shifting sands of Sand Hill](https://techcrunch.com/2015/09/08/shifting-sands-of-sand-hill/), TechCrunch, September 2015
+- [San Francisco’s oldest park to get a facelift](https://nbcbayarea.com/news/local/san-franciscos-oldest-park-to-get-36m-facelift/78623), NBC Bay Area, 2015
+
+### The AI Boom Is Coming for San Francisco’s Rent
+
+- [Zillow Observed Rent Index, cities and ZIP codes, November 2026](https://files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv), Zillow Research
+- [2025 Housing Inventory](https://sfplanning.org/sites/default/files/resources/2026-04/2025_Housing_Inventory.pdf), San Francisco Planning
+- [Annual report on eviction notices, 2025 to 2026](https://media.api.sf.gov/documents/Rent_Board_Annual_Eviction_Report_25-26_2HGK2Cl.pdf), San Francisco Rent Board
+- [AI’s role in San Francisco’s economic recovery](https://imfg.org/wp-content/uploads/2026/08/Ted-Egan-IMFG-SofC-August-6-2026-1.pdf), Ted Egan, Office of the Controller, August 2026
+- [Family Zoning Plan](https://sfplanning.org/family-zoning-plan), San Francisco Planning
+- [AI giant Anthropic raises more than $100 billion in record-setting IPO](https://www.stlpr.org/npr/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo), NPR, November 19, 2026
+- [Anthropic’s IPO and the Bay Area](https://www.kqed.org/news/12106480/anthropic-ipo-open-ai-when-will-go-public-effect-on-san-francisco-bay-area), KQED, November 2026
+- [OpenAI files confidentially for an IPO](https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/), TechCrunch, June 2026
+- [Rental records in San Francisco](https://sfstandard.com/2026/07/02/rental-records-san-francisco/), The San Francisco Standard, July 2026
+- [Housing production heads for a thirty-year low](https://sfstandard.com/2026/12/03/housing-production-sf-thirty-year-low/), The San Francisco Standard, December 2026
+- [OpenAI and Anthropic invest in stalled housing](https://missionlocal.org/2026/12/openai-anthropic-housing-investment-san-francisco/), Mission Local, December 2026
+- [Is the AI boom to blame for rising evictions and rents?](https://abc7news.com/story/is-ai-boom-blame-rising-evictions-rents-sf-heres-what-found/20191421/), ABC7 News, December 24, 2026
+
+### The California I Knew Before I Arrived
+
+- [Truth and art in The Social Network](https://www.belfercenter.org/publication/truth-and-art-social-network), Belfer Center, Harvard Kennedy School
+- [The Social Network, filming locations](https://movie-locations.com/movies/s/Social-Network.php), Movie-Locations
+- [Woz dispels one of the biggest myths about Apple’s founding](https://bgr.com/2014/12/04/did-steve-jobs-start-apple-in-his-garage/), BGR, December 2014
+- [Birthplace of Silicon Valley, landmark 976](https://ohp.parks.ca.gov/ListedResources/Detail/976), California Office of Historic Preservation
+- [A made-for-TV compression algorithm](https://spectrum.ieee.org/a-madefortv-compression-algorithm), IEEE Spectrum
+- [HBO’s Silicon Valley and its real-world impact](https://fortune.com/2015/06/10/hbo-silicon-valley-real-tech-world-impact/), Fortune, June 2015
+- [Calling Dr. Spock](https://www.nybooks.com/articles/1968/03/28/calling-dr-spock/), The New York Review of Books, March 1968
+- [The San Francisco landmark you’ve never heard of, unless you’re French](https://www.kqed.org/news/11958380/the-san-francisco-landmark-youve-never-heard-of-unless-youre-french), KQED
+- [June 1878: Muybridge photographs a galloping horse](https://spectrum.ieee.org/june-1878-muybridge-photographs-a-galloping-horse), IEEE Spectrum
+- [The Social Reckoning is off to a weak start](https://techcrunch.com/2026/10/11/aaron-sorkins-social-reckoning-is-off-to-a-weak-start/), TechCrunch, October 2026
+- [West Coast years of a French New Wave filmmaker](https://www.documentary.org/column/west-coast-years-french-new-wave-filmmaker), Documentary Magazine
+
+### The Day I Went to the Musk–OpenAI Trial
+
+- [Jury dismisses all claims in Elon Musk’s lawsuit against OpenAI](https://www.kpbs.org/news/science-technology/2026/05/18/jury-dismisses-all-claims-in-elon-musks-lawsuit-against-openai-ceo-sam-altman), NPR, through KPBS, May 18, 2026
+- [Jury sides with OpenAI, saying the lawsuit was not filed on time](https://www.pbs.org/newshour/nation/jury-sides-with-openai-saying-elon-musks-lawsuit-was-not-filed-on-time), Associated Press, through PBS News
+- [OpenAI beats Musk suit over for-profit restructuring](https://law360.com/telecom/articles/2478555/openai-beats-musk-suit-over-for-profit-restructuring), Law360
+- [Week one of the Musk v. Altman trial: what it was like in the room](https://www.technologyreview.com/2026/05/04/1136826/week-one-of-the-musk-v-altman-trial-what-it-was-like-in-the-room/), MIT Technology Review
+- [Audio access to Musk v. Altman](https://cand.uscourts.gov/node/32731), US District Court, Northern District of California
+- [Musk drops fraud claims before trial](https://fortune.com/2026/04/25/elon-musk-fraud-claims-openai-sam-altman-trial/), Fortune, April 25, 2026
+- [Judge denies Musk’s request to block OpenAI’s conversion](https://fortune.com/2025/03/05/judge-denies-elon-musk-request-block-openai-for-profit-conversion/), Associated Press, through Fortune, March 2025
+- [Our structure](https://openai.com/our-structure/), OpenAI
+- [OpenAI LP](https://openai.com/index/openai-lp/), OpenAI, March 2019
+- [Musk and Altman face off over the future of OpenAI](https://www.npr.org/2026/04/28/nx-s1-5801597/musk-and-altman-to-face-off-over-the-future-of-openai-in-trial), NPR, April 28, 2026
+- [Musk slams verdict](https://www.cnbc.com/2026/05/18/musk-altman-openai-trial-verdict.html), CNBC, May 18, 2026
+
+### The Night California Burned
+
+- [Wildfires, 31st death confirmed](https://me.lacounty.gov/2025/press-releases/wildfires-update-31st-death-related-to-the-january-wildfires-confirmed/), Los Angeles County Medical Examiner, July 2025
+- [Palisades and Eaton fires fully contained](https://www.cbsnews.com/news/los-angeles-palisades-eaton-fire-full-containment), CBS News
+- [Death count for 2025 LA County wildfires likely hundreds higher](https://www.bu.edu/sph/news/articles/2025/death-count-for-2025-la-county-wildfires-likely-hundreds-higher-than-official-records-show/), Boston University School of Public Health
+- [Climate change increased the likelihood of wildfire disaster in Los Angeles](https://www.worldweatherattribution.org/climate-change-increased-the-likelihood-of-wildfire-disaster-in-highly-exposed-los-angeles-area/), World Weather Attribution
+- [Report about Eaton and Palisades fires finds failings in emergency response](https://laist.com/news/climate-environment/l-a-county-report-about-eaton-and-palisades-fires-finds-failings-in-emergency-response), LAist, September 2025
+- [Why the hydrants lost pressure](https://laist.com/news/climate-environment/palisades-reservoir-fire-hydrants-report), LAist, on the state’s review, November 2025
+- [Edison tower sparked Eaton fire, county report finds](https://www.ksl.com/article/51605950/southern-california-edison-tower-sparked-devastating-la-countys-eaton-fire-report-finds), KSL, August 2026
+- [Verdict in the Palisades fire retrial](https://www.ktvu.com/news/palisade-fire-retrial-jonathan-rinderknecht-guilty), KTVU, November 2026
+- [Insurance after the Los Angeles fires](https://calmatters.org/economy/2026/01/insurance-after-los-angeles-fires/), CalMatters, January 2026
+- [Slow recovery could cost LA County billions more](https://patch.com/california/los-angeles/slow-recovery-palisades-eaton-fires-could-cost-la-county-billions-more), Patch, December 2026
+- [Changes to Los Angeles Metro lines due to wildfires](https://www.nbclosangeles.com/news/local/list-of-changes-to-los-angeles-metro-bus-and-rail-lines-due-to-wildfires/3598772/), NBC Los Angeles, January 2025
+- [Incident reports](https://www.fire.ca.gov/incidents/2025/1/7/eaton-fire), CAL FIRE
+
+### The People Who Keep San Francisco Going
+
+- [Annual report 2025](https://www.sfmfoodbank.org/annual-report-2025/), San Francisco-Marin Food Bank
+- [Showing up for community during the shutdown](https://www.sfmfoodbank.org/blog/showing-up-for-community-during-the-shutdown/), San Francisco-Marin Food Bank
+- [2025 impact report](https://extrafood.org/assets/documents/2025_Impact_Report.pdf), ExtraFood
+- [Refuse Refuse SF](https://www.refuserefusesf.org/), Refuse Refuse
+- [A man on a mission, and that mission is trash](https://missionlocal.org/2022/03/a-man-on-a-mission-and-that-mission-is-trash/), Mission Local, 2022
+- [Coastal Cleanup Day 2026](https://dot.ca.gov/news-releases/news-release-2026-020), Caltrans
+- [Volunteer in the park](https://presidio.gov/volunteer), The Presidio
+- [31% of Americans are volunteering, a 24-year high](https://theconversation.com/31-of-americans-are-volunteering-marking-a-24-year-high-297345), The Conversation
+- [La France bénévole, 2026](https://recherches-solidarites.org/wp-content/uploads/2026/05/CP-La-France-benevole-26-05-2026.pdf), Recherches & Solidarités
+- [Les Restos du Cœur, 2025 to 2026](https://www.journaldeleconomie.fr/pourquoi-les-restos-du-coeur-accueillent-plus-de-monde-alors-que-linflation-ralentit/), Journal de l’économie
+- [Democracy in America, volume 2](https://www.gutenberg.org/files/816/816-h/816-h.htm), Alexis de Tocqueville, Project Gutenberg
+
+### Why California Is Not Always Sunny
+
+- [US Climate Normals, 1991 to 2020](https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals), NOAA, National Centers for Environmental Information
+- [Climate of San Francisco](https://www.weather.gov/media/mtr/climate/SFD_CLIMATE.pdf), National Weather Service, Jan Null
+- [Another foggy day in San Francisco](https://science.nasa.gov/earth/earth-observatory/another-foggy-day-in-san-francisco-79119), NASA Earth Observatory
+- [Ode to summer fog](https://baynature.org/magazine/summer2026/ode-to-summer-fog/), Bay Nature, summer 2026
+- [Fog has declined in past century along California’s redwood coast](https://news.berkeley.edu/2010/02/16/fog_redwoods/), UC Berkeley News, 2010
+- [Ocean Beach](https://www.nps.gov/goga/planyourvisit/oceanbeach.htm), National Park Service
+- [Why the Mission is sunny](https://missionlocal.org/2013/08/street-science-why-the-mission-is-sunny/), Mission Local, 2013
+- [The coldest winter I ever spent](https://quoteinvestigator.com/2011/11/30/coldest-winter/), Quote Investigator
+- [Weather and climate](https://www.nps.gov/deva/learn/nature/weather-and-climate.htm), National Park Service, Death Valley
+
+Not read directly: Theo Baker’s book (publisher’s page, extracts and press), the full 2026 business plan of the High-Speed Rail Authority (Legislative Analyst’s Office and press), the site of HF0. General dates in a few picture timelines come from common knowledge.

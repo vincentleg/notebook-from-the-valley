@@ -1,0 +1,10 @@
+---
+// A film kept on its own site. Nothing is requested from YouTube until the reader asks for it; without JavaScript this is a link.
+interface Props { id: string; title: string; by: string; length?: string; lang?: string }
+const { id, title, by, length, lang } = Astro.props;
+---
+<figure class="film wide" data-r data-film={id} data-title={title}><div class="fi-stage"><svg viewBox="0 0 1600 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" class="fi-0" /><path class="fi-1" d="M0 640C260 560 420 700 700 620S1180 520 1600 640V900H0Z" /><path class="fi-2" d="M0 740C300 660 560 800 860 720S1330 660 1600 760V900H0Z" /><path class="fi-3" d="M0 240H1600M0 280H1600M0 320H1600" /></svg><div class="fi-text"><p class="fi-t">{title}</p><p>{by}{length && `, ${length}`}{lang && `, in ${lang}`}</p><a class="fi-go" href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></div></div><figcaption>The player is loaded from YouTube only if you press the button. YouTube then receives your request and applies its own terms.</figcaption></figure>
+<script>
+  for (const f of document.querySelectorAll<HTMLElement>('.film')) { const go = f.querySelector<HTMLAnchorElement>('.fi-go')!, b = document.createElement('button'); b.type = 'button'; b.className = 'fi-go'; b.textContent = 'Play the film here'; go.className = 'fi-out'; go.before(b);
+    b.addEventListener('click', () => { const i = document.createElement('iframe'); i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.film}?autoplay=1`; i.title = f.dataset.title!; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; f.querySelector('.fi-stage')!.replaceChildren(i); i.focus(); }); }
+</script>

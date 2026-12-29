@@ -154,3 +154,19 @@ Covers: see `DESIGN-SYSTEM.md` and `MEDIA-RIGHTS.md`. A photograph replaced as a
 - **About.** Twelve professional steps, former employers described and never named; thirty events with the confirmed role. Data and sources: `src/data/profile.ts`.
 - **Confirmed by the author afterwards:** exhibitor at CES 2026; @Scale at Meta headquarters in 2026; AI Talks in Palo Alto in October 2025.
 - **Still to come from the author:** the names of the Google, OpenAI and Anthropic hackathons.
+
+## The California Dream, December 29, 2026 (awaiting validation)
+
+Twenty-nine new articles, 111 in all. No article removed, no address changed.
+
+| Point | Decision |
+|---|---|
+| Presence | What the author attended is told as attended. A subject only studied is told as such, on the maps as well: three signs separate places visited, documented and historical |
+| Memory | Where the author recalls little, the article says so (January 2025, the trial, the basketball game). No scene, dialogue or encounter was invented |
+| Opinions | Those that go beyond the author’s own words are listed in a private sheet for validation |
+| Status of facts | OpenAI’s listing is described as delayed, Proposition 40 as rejected, the space academy as a proposal, the railway estimate as an estimate, and the trial as dismissed for lateness, without a ruling on the substance |
+| Privacy | No employer, relative, guest, address of a private person, medical detail or application document |
+| Dates | Articles about an event carry its date. The others state the period they cover. The publication date is the real one for all |
+| Dossier | “The California Dream”, five chapters, a letter, a map of ties that is not an itinerary |
+| Front page | A lead essay, five covers, then selections by subject. No article appears twice |
+| Older articles | One or two links added in eighteen of them, where they help the reader. Nothing else changed in their text |

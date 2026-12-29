@@ -155,3 +155,23 @@ Six components, styled in `src/styles/california.css`. Each is complete without 
 - Contact: the reasons on the left, the letter on the right. Red marks the action and the errors, and errors are always written out.
 - Fonts: Literata keeps optical sizes 12 to 72 and weights 400 to 700; Overpass weights 400 to 700. Both are cut to Latin-1 and the signs in use, 80 KB for the two that load first.
 - Maps go through `compact()` in `src/lib/survey.ts`: whole units, relative steps. `.cv-pic` uses `content-visibility`, so a cover loads when the reader approaches it.
+
+## The California Dream, December 29, 2026
+
+No library was added. GSAP, ScrollTrigger, Motion, Lenis, D3, MapLibre and Three.js were considered: every effect wanted here is done with SVG, CSS and a few lines of script, and none of them would have been worth its weight on a phone.
+
+| Component | Data | Use |
+|---|---|---|
+| `<Lines id>` | `lines.json` | One to four series over time on one axis. A slider reads the values, a table holds them |
+| `<Canyon />` | `geo-state.json` | Sea floor off Monterey, from above and in section, joined by one slider |
+| `<Dilution />` | none | A fictional company, three sliders, the arithmetic of a post-money SAFE |
+| `<Film id>` | none | A film on YouTube. Nothing is requested before the reader presses the button |
+| `<Duo a b>` | `photos.json` | Two photographs facing each other |
+| `<Map id>` | `maps.json`, `geo-state.json` | Now also the state, neighborhoods, burned areas and three kinds of places: visited, documented, historical |
+| `<Explore id>` | `src/figures/` | Seven new drawings: humanoid, path of funding, space campus (a concept, and it says so), wave, marine layer, landslide, two ways to a doctor |
+
+**A dossier by chapters.** When a dossier has `chapters`, the page is `Dream.astro`: a photograph across the screen, a letter, maps, then a photograph and a lead story for each chapter, on alternating grounds.
+
+**Ties, not routes.** The curved lines on the maps of the dossier join the places the author went to with the one where he lived. The caption says that they are not itineraries.
+
+**Series colours.** `#1F77A8`, `#C4561A`, `#7A4FB5`, `#2E8B57`, in that order, checked for colour vision deficiency. Every line is also named at its end.

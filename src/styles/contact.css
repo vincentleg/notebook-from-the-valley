@@ -12,3 +12,4 @@
 @media (min-width: 40rem) { .ct-two, .ct-ways ul { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 62rem) { .ct-form { grid-template-columns: 4fr 8fr; } .ct-desk { margin-top: -1rem; } .ct-ways header { grid-template-columns: 1fr 1fr; align-items: end; } .ct-ways ul { grid-template-columns: repeat(4, 1fr); } .ct-doors { grid-template-columns: 1fr 1fr; } .ct-doors a + a { border-left: 1px solid #3C4B43; } }
 @media (prefers-reduced-motion: no-preference) { .ct-open h1 { animation: ct-up 1s var(--out) backwards; } @keyframes ct-up { from { translate: 0 .18em; } } @supports (animation-timeline: view()) { .ct-open > picture img { animation: ct-sky linear both; animation-timeline: scroll(); animation-range: 0 80svh; } } @keyframes ct-sky { to { translate: 0 9%; } } }
+@media (max-width: 24rem) { .ct-doors a { padding-inline: 1rem; min-width: 0; } .ct-doors strong { font-size: 1.5rem; } }

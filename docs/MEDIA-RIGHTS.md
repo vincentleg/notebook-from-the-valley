@@ -3,7 +3,7 @@
 | Material | Author | Status |
 |---|---|---|
 | 48 plates and open grounds | Drawn by code for this publication | Used |
-| 168 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
+| 257 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
 | Front page photograph (`src/assets/hero/golden-gate.jpg`) and the bridge tower cut out of the same picture (`tower.webp`) | Brocken Inaglory, CC BY-SA 3.0 | Used, credited on the page. The cutout is an adaptation and keeps the same licence |
 | Relief of the Golden Gate on the front page | Contours computed from Terrain Tiles on AWS (`scripts/hero/relief.mjs`) | Used, credited on the page |
 | Coastlines and borders of the maps | Natural Earth, public domain | Used |
@@ -19,7 +19,7 @@ To use a photograph, see step 4 of `PUBLISHING.md`. Personal photographs of GTC,
 
 ## Photographs
 
-The register is `src/data/photos.json`; the site can only show a photograph listed there, and prints its credit and licence. Licences were read on each Wikimedia Commons page on 27 December 2026.
+The register is `src/data/photos.json`; the site can only show a photograph listed there, and prints its credit and licence. Licences were read at each source page on 27, 28 and 29 December 2026, when the file was downloaded.
 
 Two covers, The Dalles and Apple Park, carry contour lines drawn over the photograph. The caption says so. Images under CC BY-SA are only cropped and resized, and those versions remain under the same licence. A free licence covers copyright, not the personality rights of the people shown: Sam Altman, Fei-Fei Li and three other participants, Marc Andreessen and Garry Tan appear at public or professional events, in articles about them. No face or scene was altered.
 
@@ -51,7 +51,7 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [hp-garage](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_garage_and_house_exterior_in_Palo_Alto,_Silicon_Valley,_California_(_HP_garage_).jpg) | Arild Finne Nybø | CC BY-SA 2.0 | Inside the site |
 | [golden-gate-1933](https://commons.wikimedia.org/wiki/File:View_of_early_Golden_Gate_Bridge_construction_around_Fort_Point,_1933.jpg) | National Park Service | Public domain | Inside the site |
 | [golden-gate-fog](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg) | Brocken Inaglory | CC BY-SA 3.0 | Inside the site |
-| [hoover-tower](https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_November_2012_003.jpg) | King of Hearts | CC BY-SA 3.0 | Cover: stanford-defcon-technology-and-national-security |
+| [hoover-tower](https://commons.wikimedia.org/wiki/File:Hoover_Tower_2023_02.jpg) | Olaf2 | CC BY-SA 4.0 | Cover: stanford-defcon-technology-and-national-security |
 | [googleplex](https://commons.wikimedia.org/wiki/File:Googleplex_-_June_2019_(5865).jpg) | Gregory Varnum | CC BY-SA 4.0 | Inside the site |
 | [moscone-west](https://commons.wikimedia.org/wiki/File:Moscone_Center,_San_Francisco_(2597721410).jpg) | Rob Young | CC BY 2.0 | Cover: inside-techcrunch-disrupt-2026 |
 | [palace-of-fine-arts](https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_-_San_Francisco,_CA_-_DSC02408.jpg) | Daderot | CC0 | Cover: vercel-ship-2026-building-for-the-agentic-web |
@@ -110,11 +110,11 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [nvidia-wall](https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_lighting_effect.jpg) | Daniel J. Prostak | CC BY-SA 4.0 | Cover: nvidia-the-company-powering-the-ai-revolution |
 | [network-rack](https://commons.wikimedia.org/wiki/File:Eqiadwmf_9046.jpg) | RobH | CC BY-SA 3.0 | Inside the site |
 | [open-compute-server](https://commons.wikimedia.org/wiki/File:Open_Compute_Server_Front.jpg) | Robert.Harker | CC BY-SA 3.0 | Inside the site |
-| [half-racks](https://commons.wikimedia.org/wiki/File:Half_filled_server_racks.jpg) | Alexis Lê-Quôc from New York, United States | CC BY-SA 2.0 | Inside the site |
+| [half-racks](https://commons.wikimedia.org/wiki/File:Half_filled_server_racks.jpg) | Alexis Lê-Quôc | CC BY-SA 2.0 | Inside the site |
 | [transformer](https://commons.wikimedia.org/wiki/File:Transformer-Limestone-Generating-Station.JPG) | Jasonbook99 | CC BY-SA 3.0 | Inside the site |
 | [backup-batteries](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg) | Jelson25 | CC BY 3.0 | Inside the site |
 | [disney-museum](https://commons.wikimedia.org/wiki/File:Walt_Disney_Family_Museum_by_Joy_of_Museums.jpg) | Joyofmuseums | CC BY-SA 4.0 | Cover: a-hackathon-in-walt-disneys-museum |
-| [multiplane](https://commons.wikimedia.org/wiki/File:Disney_1937_multiplane_camera.jpg) | HarshLight from San Jose, CA, USA | CC BY 2.0 | Inside the site |
+| [multiplane](https://commons.wikimedia.org/wiki/File:Disney_1937_multiplane_camera.jpg) | HarshLight | CC BY 2.0 | Inside the site |
 | [japan-plaza](https://commons.wikimedia.org/wiki/File:Japantown-plaza-14jul2005.jpg) | Christopher Beland | Public domain | Inside the site |
 | [fanuc-robots](https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg) | Phasmatisnox | CC BY 3.0 | Cover: a-japanese-american-conversation-about-ai |
 | [prune-orchard](https://commons.wikimedia.org/wiki/File:Prune_Orchard_near_Santa_Clara,_California_(3655751146).jpg) | OSU Special Collections & Archives | No known copyright restrictions | Cover: why-silicon-valley-is-called-silicon-valley |
@@ -132,7 +132,7 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [slac-gallery](https://commons.wikimedia.org/wiki/File:SLAC_long_view.jpg) | Justin Lebar | CC BY-SA 3.0 | Cover: a-particle-accelerator-in-startup-country |
 | [wendy-welder](https://commons.wikimedia.org/wiki/File:Wendy_Welder_Richmond_Shipyards.jpg) | Ann Rosener | Public domain | Inside the site |
 | [eastine-cowner](https://commons.wikimedia.org/wiki/File:Liberty_Ship_scaler_HD-SN-99-02466.JPG) | E. F. Joseph | Public domain | Cover: before-the-bay-built-chips-it-built-ships |
-| [oakland-terminal](https://commons.wikimedia.org/wiki/File:Port_of_Oakland.jpg) | Daniel Parks from Berkeley, United States | CC BY 2.0 | Inside the site |
+| [oakland-terminal](https://commons.wikimedia.org/wiki/File:Port_of_Oakland.jpg) | Daniel Parks | CC BY 2.0 | Inside the site |
 | [oakland-cranes](https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_Port_of_Oakland.jpg) | Cullen328 | CC BY-SA 4.0 | Inside the site |
 | [genentech](https://commons.wikimedia.org/wiki/File:Genentechheadquarters.jpg) | Coolcaesar at English Wikipedia | CC BY-SA 3.0 | Inside the site |
 | [south-city-sign](https://commons.wikimedia.org/wiki/File:South_San_Francisco_gateway_sign.jpg) | Coolcaesar at en.wikipedia | CC BY-SA 3.0 | Inside the site |
@@ -155,7 +155,7 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [bridge-rivet](https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_Rivet_1937.jpg) | Centpacrr at English Wikipedia | CC BY-SA 3.0 | Inside the site |
 | [presidio-1822](https://commons.wikimedia.org/wiki/File:Victor_Adam_after_Louis_Choris_-_Vue_du_Presidio_san_Francisco,_1822.jpg) | Victor Adam after Louis Choris, restored by Adam Cuerden | Public domain | Inside the site |
 | [tunnel-tops](https://commons.wikimedia.org/wiki/File:Presidio_of_San_Francisco_(2023)-L1003404.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside the site |
-| [salt-ponds](https://commons.wikimedia.org/wiki/File:Salt_evaporation_ponds_on_San_Francisco_Bay.jpg) | Doc Searls from Santa Barbara, USA | CC BY 2.0 | Inside the site |
+| [salt-ponds](https://commons.wikimedia.org/wiki/File:Salt_evaporation_ponds_on_San_Francisco_Bay.jpg) | Doc Searls | CC BY 2.0 | Inside the site |
 | [south-bay-ponds](https://commons.wikimedia.org/wiki/File:South_San_Francisco_Bay_salt_ponds_and_wildlife_refuges.jpg) | Dicklyon | CC BY-SA 4.0 | Cover: the-bay-is-the-valleys-largest-piece-of-infrastructure |
 | [eden-landing](https://commons.wikimedia.org/wiki/File:Eden_Landing_Ecological_Reserve_San_Francisco_Bay_Area.jpg) | Mercurywoodrose | CC BY-SA 3.0 | Inside the site |
 | [fairchild-building](https://commons.wikimedia.org/wiki/File:Fairchild_Bldg.jpg) | Dick Lyon | Copyrighted free use | Inside the site |
@@ -189,10 +189,99 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [campanile-mist](https://commons.wikimedia.org/wiki/File:CampanileMtTamalpiasSunset-original.jpg) | Tristan Harward | CC BY-SA 2.5 | Cover: berkeley-is-not-stanford |
 | [admiring-san-francisco](https://commons.wikimedia.org/wiki/File:Admiring_SF.jpg) | Cadbytimm | CC BY-SA 4.0 | Cover: the-o-1-visa-earning-the-right-to-return |
 | [columbus-tower-night](https://commons.wikimedia.org/wiki/File:2013-01-13_01-20_San_Francisco_075_Columbus_Tower_(8455815910).jpg) | Allie_Caulfield from Germany | CC BY 2.0 | Cover: an-evening-with-openai-in-san-francisco |
-| [chinatown-dusk](https://commons.wikimedia.org/wiki/File:Chinatown_San_Francisco_076B3139_(16583939113).jpg) | Bruce Tuten from Savannah, Georgia, United States | CC BY 2.0 | Cover: chinatown-and-the-older-american-dream |
+| [chinatown-dusk](https://commons.wikimedia.org/wiki/File:Chinatown_San_Francisco_076B3139_(16583939113).jpg) | Bruce Tuten | CC BY 2.0 | Cover: chinatown-and-the-older-american-dream |
 | [market-street-night](https://commons.wikimedia.org/wiki/File:A_view_of_San_Francisco_from_Twin_Peaks_2019-09-29-2.jpg) | Alexey Komarov | CC BY-SA 4.0 | Cover: what-silicon-valley-taught-me-about-ambition |
 | [bioreactor-loading](https://commons.wikimedia.org/wiki/File:Loading_bioreactor.jpg) | USDA | Public domain | Cover: the-other-silicon-valley |
 | [chip-die](https://commons.wikimedia.org/wiki/File:3472C_1_%D0%9C.jpg) | VektorF | CC BY-SA 4.0 | Cover: from-gpt-6-astra-to-gpt-6-3-the-changing-economics-of-ai-work |
+| [sand-hill-dusk](https://commons.wikimedia.org/wiki/File:Sand_Hill_Rd.jpg) | Antti T. Nissinen | CC BY 2.0 | Cover: sand-hill-road-where-silicon-valley-gets-its-money |
+| [sandhill-kleiner](https://commons.wikimedia.org/wiki/File:SVB_Kleiner_Perkins_Menlo_Park_April_2023.jpg) | King of Hearts | CC BY-SA 4.0 | Inside the site |
+| [bucks-bar](https://commons.wikimedia.org/wiki/File:Bar_at_Buck%27s,_Hangout_of_Silicon_Valley_Venture_Capital_Dealmakers.jpg) | Intel Free Press | CC BY 2.0 | Inside the site |
+| [university-avenue](https://commons.wikimedia.org/wiki/File:University_Avenue_at_Waverley_Street,_Palo_Alto,_California,_April_24,_2020.jpg) | Brian Sterling | CC BY-SA 2.0 | Cover: palo-alto-where-it-all-started |
+| [university-avenue-1894](https://commons.wikimedia.org/wiki/File:University_Avenue,_facing_El_Palo_Alto,_1894.png) | J. F. Parkinson | Public domain | Inside the site |
+| [google-hq](https://commons.wikimedia.org/wiki/File:Google_Headquarters_Google_Logo_(52639793897).jpg) | Anthony Quintano | CC BY 2.0 | Cover: mountain-view-the-heart-of-silicon-valley |
+| [bay-view](https://commons.wikimedia.org/wiki/File:Google_Bay_View_complex.jpg) | Dicklyon | CC BY-SA 4.0 | Inside the site |
+| [alza-palms](https://commons.wikimedia.org/wiki/File:Google_Alza_Campus.jpg) | Runner1928 | CC BY-SA 3.0 | Inside the site |
+| [atherton-tower](https://commons.wikimedia.org/wiki/File:Holbrook-Palmer_Park_Atherton_California.jpg) | LPS.1 | CC0 | Cover: atherton-the-quiet-address-of-silicon-valleys-wealth |
+| [atherton-sign](https://commons.wikimedia.org/wiki/File:Atherton_station_sign,_December_2020.jpg) | Pi.1415926535 | CC BY-SA 4.0 | Inside the site |
+| [atherton-fence](https://commons.wikimedia.org/wiki/File:Atherton_station_-_May_2023.jpg) | Adam Moss | CC BY-SA 2.0 | Inside the site |
+| [robot-ring](https://commons.wikimedia.org/wiki/File:2018_%EB%8C%80%EC%A0%84%EB%A1%9C%EB%B4%87%EC%9C%B5%ED%95%A9%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C_4.jpg) | Alexey82kr | CC BY-SA 4.0 | Inside the site |
+| [robot-darpa](https://commons.wikimedia.org/wiki/File:Atlas_frontview_2013.jpg) | DARPA | Public domain | Inside the site |
+| [robot-sparks](https://commons.wikimedia.org/wiki/File:Apolkalipse-ThundeRatz.jpg) | Trsumo | CC BY-SA 4.0 | Cover: friday-night-robot-fights-in-san-francisco |
+| [megabot](https://commons.wikimedia.org/wiki/File:MegaBot_at_Maker_Faire_2015.gk.jpg) | Grendelkhan | CC BY-SA 3.0 | Inside the site |
+| [twin-peaks-houses](https://commons.wikimedia.org/wiki/File:San_Francisco_Twin_Peaks_Houses_at_Sunset_7105221677_o.jpg) | Tony Webster | CC BY-SA 3.0 | Cover: the-ai-boom-is-coming-for-san-franciscos-rent |
+| [mission-rock](https://commons.wikimedia.org/wiki/File:Mission_Rock_Aerial_-_July_2026.jpg) | Lexi Mattick | CC BY 4.0 | Inside the site |
+| [victorian-facades](https://commons.wikimedia.org/wiki/File:Victorian_facades_on_16th_Street_in_San_Francisco.jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside the site |
+| [golden-gate-embers](https://commons.wikimedia.org/wiki/File:Golden_Gate_Sunset._(10183218034).jpg) | Bernard Spragg | CC0 | Cover: could-starfleet-become-real-in-san-francisco |
+| [letterman-campus](https://commons.wikimedia.org/wiki/File:Letterman_Digital_Arts_Center,_Building_D_(front_view).jpg) | Frank Schulenburg | CC BY-SA 4.0 | Inside the site |
+| [crissy-field](https://commons.wikimedia.org/wiki/File:Crissy_Field_August_2006_(5522116970).jpg) | Bill Larkins | CC BY-SA 2.0 | Inside the site |
+| [bixby-coast](https://commons.wikimedia.org/wiki/File:Beachside_Bridge_(Unsplash).jpg) | James Besser | CC0 | Cover: highway-1-the-road-that-defines-california |
+| [highway-one](https://commons.wikimedia.org/wiki/File:Highway_1,_Big_Sur_(10936555564).jpg) | Henrique Pinto | CC0 | Inside the site |
+| [bixby-drone](https://commons.wikimedia.org/wiki/File:Bixby_Bridge_Big_Sur_drone.jpg) | Jav72 | CC BY-SA 4.0 | Inside the site |
+| [golden-hills](https://commons.wikimedia.org/wiki/File:Big_Sur_(Unsplash_ZgzPkzJtvYU).jpg) | Andrew Coelho | CC0 | Cover: california-is-still-the-american-dream |
+| [dream-inside](https://commons.wikimedia.org/wiki/File:Beach_of_Big_Sur.jpg) | Michael Durana | CC0 | Inside the site |
+| [surf-watchers](https://commons.wikimedia.org/wiki/File:Surfers_watching_the_waves_from_a_cliff_(8323018224).jpg) | Don DeBold | CC BY 2.0 | Cover: learning-to-surf-in-california |
+| [linda-mar](https://commons.wikimedia.org/wiki/File:Linda_Mar_Surfer.jpg) | surfcrs | CC BY 2.0 | Inside the site |
+| [surf-fall](https://commons.wikimedia.org/wiki/File:Oooops,_I%27m_falling_(51411338292).jpg) | bluesbby | CC BY 2.0 | Inside the site |
+| [cliff-house](https://commons.wikimedia.org/wiki/File:%22Cliff_House_and_Seal_Rocks.%22_-_NARA_-_520071.jpg) | Unknown photographer, National Archives | Public domain | Inside the site |
+| [boardwalk-dusk](https://commons.wikimedia.org/wiki/File:The_last_bit_of_light_hits_the_Santa_Cruz_Beach_Boardwalk_(8420773787).jpg) | Angelo DeSantis | CC BY 2.0 | Inside the site |
+| [boardwalk-old](https://commons.wikimedia.org/wiki/File:View_of_Santa_Cruz_Beach_Boardwalk%27s_Casino_and_Plunge_buildings_from_the_pier,_ca.1907-1911_(CHS-2826).jpg) | Unknown photographer | Public domain | Inside the site |
+| [boardwalk-day](https://commons.wikimedia.org/wiki/File:Santa_Cruz_Beach_Boardwalk_2023-07-16_(1).jpg) | The wub | CC BY-SA 4.0 | Inside the site |
+| [sea-lions](https://commons.wikimedia.org/wiki/File:California_Sea_Lions_at_Santa_Cruz_-_Flickr_-_GregTheBusker.jpg) | Greg Schechter | CC BY 2.0 | Inside the site |
+| [rock-roll-sign](https://commons.wikimedia.org/wiki/File:%22Rock_%26_Roll%22_sign_at_Santa_Cruz_Beach_Boardwalk_in_Santa_Cruz,_the_county_seat_and_largest_city_of_Santa_Cruz_County,_California_LCCN2013630666.tif) | Carol M. Highsmith | Public domain | Inside the site |
+| [aquarium-silhouettes](https://commons.wikimedia.org/wiki/File:Monterey_Bay_Aquarium_(4131581656).jpg) | Håkan Dahlström | CC BY 2.0 | Cover: monterey-and-the-world-beneath-the-pacific |
+| [lampocteis](https://commons.wikimedia.org/wiki/File:Lampocteis_at_the_Monterey_Bay_Aquarium.jpg) | Ryan Schwark | CC0 | Inside the site |
+| [packard-consoles](https://commons.wikimedia.org/wiki/File:RV_David_Packard_consoles_20250325.jpg) | Wünderbrot | CC0 | Inside the site |
+| [packard-crane](https://commons.wikimedia.org/wiki/File:RV_David_Packard_AUV_crane_20250325.jpg) | Wünderbrot | CC0 | Inside the site |
+| [cannery-old](https://commons.wikimedia.org/wiki/File:CALIFORNIA-MONTEREY_BAY_-_NARA_-_543320.jpg) | Dick Rowan | Public domain | Inside the site |
+| [bat-stars](https://commons.wikimedia.org/wiki/File:Bat_stars_(Patiria_miniata)_in_a_Monterey_Bay_tide_pool.jpg) | Evan Baldonado | CC BY 4.0 | Inside the site |
+| [griffith-los-angeles](https://commons.wikimedia.org/wiki/File:Griffith_Observatory,_Los_Angeles1.jpg) | dconvertini | CC BY-SA 2.0 | Cover: los-angeles-and-san-francisco-two-californian-dreams |
+| [la-duo](https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline_from_the_Griffith_Observatory_terrace.jpg) | Z3lvs | CC0 | Inside the site |
+| [sf-duo](https://commons.wikimedia.org/wiki/File:Salesforce_Tower_alongside_181_Fremont.jpg) | Yair92002 | CC BY-SA 4.0 | Inside the site |
+| [pasadena-bridge](https://commons.wikimedia.org/wiki/File:Colorado_Street_Bridge_Neighborhood.jpg) | RReiring | CC BY-SA 4.0 | Inside the site |
+| [union-station](https://commons.wikimedia.org/wiki/File:Los_Angeles_(California,_USA),_Union_Station_--_2012_--_4938.jpg) | Dietmar Rabich | CC BY-SA 4.0 | Inside the site |
+| [eaton-night](https://commons.wikimedia.org/wiki/File:20240107-Eaton-Fire-Washington-Blvd-Start.jpg) | Grigory Heaton | CC BY-SA 4.0 | Cover: the-night-california-burned |
+| [venice-smoke](https://commons.wikimedia.org/wiki/File:Fires_in_Venice_California_1-7-2025_(1)_(54255215409).jpg) | Larry Koester | CC BY 2.0 | Inside the site |
+| [air-tanker](https://commons.wikimedia.org/wiki/File:20250113-dc-10-air-tanker-eaton-fire-0.jpg) | Grigory Heaton | CC BY-SA 4.0 | Inside the site |
+| [burned-ridge](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_20250114-FS-ANF--32_(54268045169).jpg) | Andrew Avitt, USDA Forest Service | Public domain | Inside the site |
+| [bridge-above-fog](https://commons.wikimedia.org/wiki/File:California-201707-Mavic-044_(36100762231).jpg) | CucombreLibre | CC BY 2.0 | Cover: why-california-is-not-always-sunny |
+| [fog-lone-mountain](https://commons.wikimedia.org/wiki/File:Early_morning_fog_over_San_Francisco_and_Golden_Gate_Bridge_original.jpg) | Brocken Inaglory | CC BY-SA 3.0 | Inside the site |
+| [big-sur-fog](https://commons.wikimedia.org/wiki/File:Big_Sur_-_Sea_fog.JPG) | Japiot | CC BY-SA 3.0 | Inside the site |
+| [death-valley](https://commons.wikimedia.org/wiki/File:Death_Valley_(15911851836).jpg) | 白士 李 | CC BY 2.0 | Inside the site |
+| [core-cover](https://images.nasa.gov/details/iss034e035542) | NASA, Expedition 34 | Public domain | Cover: raising-money-for-core-the-world-behind-the-application-forms |
+| [hanford-viaduct](https://commons.wikimedia.org/wiki/File:Hanford_Viaduct_2024.jpg) | California High-Speed Rail Authority | Public domain | Cover: californias-126-billion-dollar-train |
+| [san-joaquin-viaduct](https://commons.wikimedia.org/wiki/File:San_Joaquin_Viaduct,_2021-02-10_IMG_0271.jpg) | California High-Speed Rail Authority | Public domain | Inside the site |
+| [wasco-viaduct](https://commons.wikimedia.org/wiki/File:CAHSR_Dji_0879.jpg) | California High-Speed Rail Authority | Public domain | Inside the site |
+| [viaduct-2019](https://commons.wikimedia.org/wiki/File:Sj_river_january_2019_08.jpg) | State of California | Public domain | Inside the site |
+| [jones-street](https://commons.wikimedia.org/wiki/File:Jones_Street_from_Nob_Hill,_August_2020.JPG) | Pi.1415926535 | CC BY-SA 3.0 | Cover: a-few-blocks-from-the-future |
+| [nitecap](https://commons.wikimedia.org/wiki/File:Nitecap_bar_sign_in_San_Francisco,_California_LCCN2013630146.tif) | Carol M. Highsmith | Public domain | Inside the site |
+| [oakland-lake](https://commons.wikimedia.org/wiki/File:Cathedral_on_Lake_Merritt.jpg) | Poshotenk | CC BY-SA 4.0 | Cover: oakland-beyond-the-headlines |
+| [oakland-inside](https://commons.wikimedia.org/wiki/File:Aerial_view_of_West_Oakland_rail_yards,_December_2022.JPG) | Pi.1415926535 | CC BY-SA 4.0 | Inside the site |
+| [paramount](https://commons.wikimedia.org/wiki/File:Paramount_Theater_(4583365798).jpg) | Sandra Cohen-Rose and Colin Rose | CC BY-SA 2.0 | Inside the site |
+| [panther-flier](https://commons.wikimedia.org/wiki/File:Flier_for_the_Black_Community_Survival_Conference.jpg) | Black Panther Party, 1972 | Public domain | Inside the site |
+| [capitol-cover](https://commons.wikimedia.org/wiki/File:Blue_hour_front_view_of_California_State_Capitol_dllu_2018.jpg) | Dllu | CC BY-SA 4.0 | Cover: can-california-afford-to-lose-its-billionaires |
+| [food-bank-bags](https://commons.wikimedia.org/wiki/File:Alameda_Food_Bank_Thanksgiving_volunteers_111119-G-FY356-025.jpg) | Chief Petty Officer Sarah Foster | Public domain | Inside the site |
+| [food-bank-cart](https://commons.wikimedia.org/wiki/File:Alameda_Food_Bank_Thanksgiving_volunteers_111119-G-FY356-031.jpg) | Chief Petty Officer Sarah Foster | Public domain | Inside the site |
+| [tgv](https://commons.wikimedia.org/wiki/File:TGV_Duplex_LGV_M%C3%A9diterran%C3%A9e_(FR84).jpg) | jean-louis Zimmermann | CC BY 2.0 | Inside the site |
+| [san-francisco-twin-peaks](https://commons.wikimedia.org/wiki/File:San_Francisco_from_Twin_Peaks_September_2013_panorama_5_edit.jpg) | King of Hearts | CC BY-SA 3.0 | Inside the site |
+| [oakland-courthouse](https://commons.wikimedia.org/wiki/File:Ronald_Dellums_Federal_Building.jpg) | V Smoothe | CC BY 2.0 | Cover: the-day-i-went-to-the-musk-openai-trial |
+| [trial-inside](https://commons.wikimedia.org/wiki/File:Oakland_Federal_Building.jpg) | Urbanist471 | CC BY-SA 4.0 | Inside the site |
+| [health-cover](https://commons.wikimedia.org/wiki/File:American_Library_Association_-_Hospitals_by_State_A_thru_I_-_Library_Service,_Letterman_General_Hospital,_Presidio_of_San_Francisco,_California_-_NARA_-_20801154.jpg) | American Library Association, National Archives | Public domain | Cover: healthcare-in-america-through-french-eyes |
+| [fire-escapes](https://commons.wikimedia.org/wiki/File:Uptown_Tenderloin_Historic_District_2012-09-22_15-18-03.jpg) | mutante | CC BY-SA 3.0 | Inside the site |
+| [nba-cover](https://commons.wikimedia.org/wiki/File:San_Francisco_-_Chase_Center_001.jpg) | Américo Toledano | CC BY-SA 4.0 | Cover: basketball-the-american-way |
+| [chase-court](https://commons.wikimedia.org/wiki/File:San_Francisco_-_Chase_Center_004.jpg) | Américo Toledano | CC BY-SA 4.0 | Inside the site |
+| [chase-works](https://commons.wikimedia.org/wiki/File:Chase_Arena_May_2019_-_1.jpg) | Cullen328 | CC BY-SA 3.0 | Inside the site |
+| [curry-paris](https://commons.wikimedia.org/wiki/File:Curry_and_James,_Team_USA,_Olympic_Games_2024.jpg) | Clément Bardot | CC BY-SA 4.0 | Inside the site |
+| [imaginary-cover](https://commons.wikimedia.org/wiki/File:Skyline_Drive-In_Theater,_Barstow,_California_(47073564334).jpg) | Michael Kilgore | CC BY 2.0 | Cover: the-california-i-knew-before-i-arrived |
+| [van-nuys](https://commons.wikimedia.org/wiki/File:Van_Nuys_Drive-In,_Van_Nuys,_California_LCCN2017708189.tif) | John Margolies | Public domain | Inside the site |
+| [stanford-power](https://commons.wikimedia.org/wiki/File:Encina_Hall.jpg) | Effeietsanders | CC BY-SA 4.0 | Cover: reading-about-power-at-stanford |
+| [south-park](https://commons.wikimedia.org/wiki/File:South_Park_Facing_SW_-_Playground.jpg) | Lexi Mattick | CC BY 4.0 | Inside the site |
+| [south-park-old](https://commons.wikimedia.org/wiki/File:South_Park,_San_Francisco,_from_Robert_N._Dennis_collection_of_stereoscopic_views_2.png) | Unknown photographer, Robert N. Dennis collection | Public domain | Inside the site |
+| [soma-aerial](https://commons.wikimedia.org/wiki/File:Clyde_Sunderland,_Photographer_November_9,_1936_AERIAL_VIEW_OF_SUSPENSION_BRIDGE_TO_YERBA_BUENA_ISLAND_AND_BEYOND_FROM_SAN_FRANCISCO._-_San_Francisco_Oakland_Bay_Bridge,_HAER_CAL,38-SANFRA,141-325.tif) | Clyde Sunderland, Historic American Engineering Record | Public domain | Cover: south-park-before-social-media-changed-the-world |
+| [party-inside](https://commons.wikimedia.org/wiki/File:221_Main_Street_Terrace_-_Night_View_-_View_Deck_01.jpg) | Daniel Prostak | CC BY-SA 4.0 | Inside the site |
+| [party-cover](https://commons.wikimedia.org/wiki/File:View_of_the_Transamerica_Pyramid_and_Coit_Tower.jpg) | Jiuguang Wang | CC BY-SA 2.0 | Cover: a-james-bond-party-in-the-age-of-ai-agents |
+| [programs-cover](https://commons.wikimedia.org/wiki/File:Fort_Mason_-_March_2018_(0089).jpg) | Gregory Varnum | CC BY-SA 4.0 | Cover: a-few-months-to-build-something-that-matters |
+| [volunteers-cover](https://commons.wikimedia.org/wiki/File:Camissonia_at_CrissyField_SF_2121w_(19514466278).jpg) | JKehoe_Photos | CC BY 2.0 | Cover: the-people-who-keep-san-francisco-going |
+| [boardwalk-night](https://commons.wikimedia.org/wiki/File:Santa_Cruz,_CA_USA_-_Big_Dipper_85th_Anniversary_-_Santa_Cruz_Beach_Boardwalk_-_panoramio_(3).jpg) | MARELBU | CC BY 3.0 | Cover: a-saturday-night-in-santa-cruz |
 
 ### Notes on the California edition
 

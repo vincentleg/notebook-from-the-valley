@@ -73,3 +73,23 @@ Contact and profile: `node --test tests/unit/contact.test.mjs` needs no network.
 
 Unit 33 passed. Chromium 176, Firefox 63, WebKit 62 passed. Content 82 articles, 0 errors. Secrets 0 problems.
 Lighthouse mobile, performance and LCP: front page 98, 2.4 s (was 93, 3.2 s); About 100, 1.9 s; Contact 99, 2.0 s; the bridge 99, 2.1 s. Desktop: front page and About 100. Accessibility and best practices 100 everywhere. SEO 69 because the site still asks not to be indexed.
+
+## Results, December 29, 2026 (The California Dream, 111 articles)
+
+- Unit 33 passed. Browser: Chromium 213, Firefox 63, WebKit 62 passed. Two skipped, as before. One test counted articles in the archive filter and was brought up to date.
+- New: `tests/e2e/dream.spec.ts` covers the dossier, its maps, the slider of the line charts, the canyon, the dilution calculator, the film that loads on request and the label on the space campus concept.
+- Content: 111 articles, 0 errors. Secrets: 0 problems. No employer or relative named. No EXIF block in the photographs.
+- Six widths (320, 390, 768, 1024, 1440, 1920) on 35 pages: no overflow. The contact page overflowed by 4 px at 320 and was corrected.
+- External links of the new articles: 371 addresses, all answered.
+
+Lighthouse, one run each, local build. Accessibility and best practices 100, blocking time 0 ms, layout shift 0 everywhere. SEO 69 because the site asks not to be indexed.
+
+| Page | Mobile | Mobile LCP | Desktop | Desktop LCP |
+|---|---|---|---|---|
+| Front page | 98 | 2.4 s | 100 | 0.5 s |
+| About | 100 | 1.9 s | 100 | 0.4 s |
+| The California Dream | 98 | 2.3 s | 100 | 0.6 s |
+| California’s $126 Billion Train | 99 | 2.1 s | 100 | 0.6 s |
+| Friday Night Robot Fights | 99 | 2.2 s | 100 | 0.6 s |
+
+Not tested: a real phone, a screen reader with a person.

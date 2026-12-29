@@ -10,7 +10,7 @@ const c = charts[Astro.props.id] as C, w = (v: number) => `${Math.round((v / c.m
   <table role="table">
     <caption><strong>{c.title}</strong> <span>{c.unit}</span></caption>
     <thead class="vh" role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Item</th><th role="columnheader" scope="col">Value</th><th role="columnheader" scope="col">Note</th></tr></thead>
-    <tbody role="rowgroup">{c.rows.map((r, i) => <tr role="row" style={`--i:${i}`}><th role="rowheader" scope="row">{r.label}</th><td role="cell" class="c-bar" style={`--v:${w(r.value)};--h:${w(r.high ?? r.value)}${r.high ? `;--part:${w((r.value / r.high) * c.max)}` : ''}`}><span class="c-track" aria-hidden="true">{r.high && <i class="c-high"></i>}<i class="c-fill"></i></span><b>{c.prefix}{r.show ?? r.value}{c.suffix}</b></td><td role="cell" class="c-note">{r.note}</td></tr>)}</tbody>
+    <tbody role="rowgroup">{c.rows.map((r, i) => <tr role="row" style={`--i:${i}`}><th role="rowheader" scope="row">{r.label}</th><td role="cell" class="c-bar" style={`--v:${w(r.value)};--h:${w(r.high ?? r.value)}${r.high ? `;--part:${w((r.value / r.high) * c.max)}` : ''}`}><span class="c-track" aria-hidden="true">{r.high && <i class="c-high"></i>}<i class="c-fill"></i></span><b>{c.prefix}{r.show ?? r.value.toLocaleString('en-US')}{c.suffix}</b></td><td role="cell" class="c-note">{r.note}</td></tr>)}</tbody>
   </table>
   <figcaption>Source: <a href={c.url}>{c.source}</a></figcaption>
 </figure>

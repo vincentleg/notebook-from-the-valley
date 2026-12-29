@@ -52,7 +52,11 @@ const authors = defineCollection({ loader: glob({ base: 'src/content/authors', p
 const pages = defineCollection({ loader: glob({ base: 'src/content/pages', pattern: '*.md' }), schema: z.object({ title: z.string(), description: z.string(), dateNote: z.string().optional() }) });
 const dossiers = defineCollection({
   loader: glob({ base: 'src/content/dossiers', pattern: '*.yaml' }),
-  schema: z.object({ title: z.string(), description: z.string(), intro: z.string(), articles: z.array(reference('articles')), strata: z.array(z.object({ name: z.string(), link: z.string(), quote: z.string(), article: reference('articles') })).default([]),
+  schema: z.object({ title: z.string(), description: z.string(), intro: z.string(), articles: z.array(reference('articles')),
+    // A large dossier opens on a photograph and is read by chapters. The first article of a chapter leads it.
+    photo: z.string().optional(), letter: z.array(z.string()).default([]), maps: z.array(z.string()).default([]),
+    chapters: z.array(z.object({ title: z.string(), line: z.string(), photo: z.string(), articles: z.array(reference('articles')).min(3) })).default([]),
+    strata: z.array(z.object({ name: z.string(), link: z.string(), quote: z.string(), article: reference('articles') })).default([]),
     // A dossier is either a cross-section (strata) or a chronology (entries, each of one of the declared kinds).
     kinds: z.record(z.string(), z.string()).default({}),
     entries: z.array(z.object({ date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/), label: z.string(), title: z.string(), text: z.string(), place: z.string(), kind: z.string(), article: reference('articles').optional() })).default([]) }),

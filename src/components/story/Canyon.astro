@@ -1,0 +1,28 @@
+---
+// Monterey Canyon from above and in section, along the same line. Sea floor from GMRT (Ryan and others, 2009, CC BY 4.0), reduced by scripts/maps/state.mjs.
+import far from '@/data/geo-state.json';
+const { box: [w, s, e, n], levels, axis } = far.canyon, W = 1000, H = Math.round((W * (n - s)) / ((e - w) * Math.cos((36.75 * Math.PI) / 180))), f = (v: number) => Math.round(v * 10) / 10;
+const px = ([x, y]: number[]) => [f(((x - w) / (e - w)) * W), f(((n - y) / (n - s)) * H)], ring = (r: number[][]) => r.map((p, i) => `${i ? 'L' : 'M'}${px(p).join(' ')}`).join('') + 'Z', way = axis.map((p, i) => `${i ? 'L' : 'M'}${px(p).join(' ')}`).join('');
+const FAR = axis.at(-1)![3], SH = 360, sx = (km: number) => f(70 + (km / FAR) * 900), sy = (m: number) => f(20 + (-m / 3400) * 300), floor = axis.map((p, i) => `${i ? 'L' : 'M'}${sx(p[3])} ${sy(p[2])}`).join('');
+const SEE: [number, string][] = [[0, 'The surface. Sea otters, boats and most of what a visitor sees.'], [-30, 'Kelp stops about here. Recreational divers rarely go much deeper.'], [-200, 'The end of useful sunlight. Plants cannot live below.'], [-500, 'Twilight. Many of the animals here make their own light.'], [-1000, 'Permanent night, at about the depth of the canyon’s inner reaches.'], [-1820, 'As deep as the Grand Canyon is, measured from rim to river.'], [-2500, 'Cold, dark and quiet between the avalanches of sand.'], [-3000, 'The beginning of the abyssal plain.']];
+---
+<figure class="canyon wide" data-r>
+  <p class="c-title"><strong>The canyon under the bay</strong> <span>The sea floor off Monterey, from above and along the canyon’s floor</span></p>
+  <svg class="cy-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the sea floor off Monterey. A canyon begins at the harbor of Moss Landing, winds southwest through the shelf and reaches depths beyond three thousand meters.">
+    <rect width={W} height={H} class="cy-land" />{levels.map((l, i) => <path class={`cy-${i}`} fill-rule="evenodd" d={l.rings.map((r) => ring(r as number[][])).join('')} />)}
+    <path class="cy-way" pathLength="1" d={way} />
+    {([['Santa Cruz', [-122.03, 36.974], 'middle', -16], ['Moss Landing', [-121.787, 36.804], 'end', -18], ['Monterey', [-121.895, 36.602], 'middle', 34]] as [string, number[], 'middle' | 'end', number][]).map(([t, p, a, dy]) => <g class="cy-town"><circle cx={px(p)[0]} cy={px(p)[1]} r="6" /><text x={Math.min(px(p)[0], 900)} y={px(p)[1] + dy} text-anchor={a}>{t}</text></g>)}
+    <circle class="cy-dot" r="11" cx={px(axis[0])[0]} cy={px(axis[0])[1]} />
+  </svg>
+  <svg class="cy-cut" viewBox={`0 0 1000 ${SH}`} role="img" aria-label={`Section along the canyon floor, from the shore to ${Math.round(FAR)} kilometers out, where it lies about ${-axis.at(-1)![2]} meters down.`}>
+    <rect x="70" y="20" width="900" height="300" class="cy-water" />{[0, 1000, 2000, 3000].map((m) => <><path class="cy-grid" d={`M70 ${sy(-m)}H970`} /><text x="60" y={sy(-m) + 6} text-anchor="end">{m.toLocaleString('en-US')} m</text></>)}{[0, 25, 50, 75, 100].map((k) => k < FAR && <text x={sx(k)} y={SH - 12} text-anchor="middle">{k} km</text>)}
+    <path class="cy-bed" d={`${floor}V320H70Z`} /><path class="cy-floor" d={floor} /><g class="cy-line"><path d="M0 20V320" /><circle r="9" cx="0" cy="20" /></g>
+  </svg>
+  <div class="cy-read" hidden data-axis={JSON.stringify(axis.map((p) => [...px(p), sx(p[3]), sy(p[2]), p[2], p[3]]))} data-see={JSON.stringify(SEE)}><label for="cy-in">Follow the canyon floor out to sea</label><input id="cy-in" type="range" min="0" max={axis.length - 1} value="0" /><p aria-live="polite"></p></div>
+  <figcaption>Distances are measured along the canyon’s winding floor. In the section the depth is drawn about ten times steeper than it is. Sea floor: <a href="https://www.gmrt.org/">Global Multi-Resolution Topography</a>, Ryan and others, 2009, CC BY 4.0, simplified.</figcaption>
+</figure>
+<script>
+  for (const f of document.querySelectorAll<HTMLElement>('.canyon')) { const r = f.querySelector<HTMLElement>('.cy-read')!, A = JSON.parse(r.dataset.axis!) as number[][], S = JSON.parse(r.dataset.see!) as [number, string][], i = r.querySelector('input')!, p = r.querySelector('p')!, dot = f.querySelector('.cy-dot')!, line = f.querySelector('.cy-line')!;
+    const show = () => { const [x, y, cx, cy, z, km] = A[Number(i.value)], b = document.createElement('b'); dot.setAttribute('cx', String(x)); dot.setAttribute('cy', String(y)); line.setAttribute('transform', `translate(${cx} 0)`); line.querySelector('circle')!.setAttribute('cy', String(cy)); b.textContent = `${Math.round(km)} km out, ${Math.max(0, -z).toLocaleString('en-US')} m down.`; p.replaceChildren(b, ' ' + S.findLast((q) => z <= q[0] || q[0] === 0)![1]); i.setAttribute('aria-valuetext', b.textContent); };
+    r.hidden = false; i.addEventListener('input', show); show(); }
+</script>

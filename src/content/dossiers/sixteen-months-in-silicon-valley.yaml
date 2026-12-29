@@ -50,23 +50,38 @@ articles:
   - a-hackathon-in-walt-disneys-museum
   - humanx-walking-through-the-ai-economy
   - training-for-a-spartan-race-in-california
+  - learning-to-surf-in-california
+  - friday-night-robot-fights-in-san-francisco
+  - basketball-the-american-way
+  - the-day-i-went-to-the-musk-openai-trial
+  - a-saturday-night-in-santa-cruz
+  - reading-about-power-at-stanford
+  - raising-money-for-core-the-world-behind-the-application-forms
+  - a-james-bond-party-in-the-age-of-ai-agents
+  - california-is-still-the-american-dream
 entries:
   - { date: "2025-08", label: August, title: Arrival, text: "I leave France for the San Francisco Bay Area to represent a French computing company. I had visited for a week in January and seen a hockey game.", place: San Francisco Bay Area, kind: life, article: building-ai-infrastructure-between-europe-and-silicon-valley }
   - { date: "2025-08", label: The months that follow, title: Other people with the same question, text: "French newcomers, those who came decades ago, and the Californians who opened a door.", place: San Francisco Bay Area, kind: life, article: between-two-countries-the-french-community-in-california }
+  - { date: "2025-08", label: August, title: Cold water, text: "A first surf lesson at Half Moon Bay, with an instructor who turns out to be French.", place: "Half Moon Bay, California", kind: life, article: learning-to-surf-in-california }
   - { date: "2025-08", label: Every week, title: Without a car, text: "Caltrain, BART, buses and a good deal of walking between San Francisco and San José.", place: San Francisco Bay Area, kind: life, article: silicon-valley-without-a-car }
   - { date: "2025-09-22", label: September 22, title: A microphone, text: "I speak for a sponsor at an AI Talks evening hosted by Qlay. Another AI Talks follows in October, in Palo Alto.", place: San Francisco, kind: learn, article: speaking-about-edge-ai-in-america }
+  - { date: "2025-09", label: From the autumn on, title: Robots in a ring, text: "Humanoids box in San Francisco, badly and to applause. I go back many times.", place: San Francisco, kind: life, article: friday-night-robot-fights-in-san-francisco }
   - { date: "2026-01-06", label: Early January, title: CES, text: "Las Vegas, on the exhibitors’ side of the table.", place: Las Vegas, kind: road, article: from-ces-exhibitor-to-innovation-judge }
   - { date: "2026-01-08", label: January 8, title: A car with nobody in it, text: "An account of a first ride in a Waymo. The ride itself was earlier.", place: San Francisco, kind: life, article: waymo-the-first-time-i-felt-like-i-was-living-in-the-future }
   - { date: "2026-01-15", label: January 15, title: Evenings with name tags, text: "A guide to a region where going out means going to an event.", place: San Francisco Bay Area, kind: life, article: in-silicon-valley-networking-is-the-new-nightlife }
   - { date: "2026-03-16", label: March 16, title: NVIDIA GTC opens, text: "San Jose. A processor is presented as a complete rack, plumbing included.", place: San Jose, kind: learn }
   - { date: "2026-03-18", label: March 18, title: The invisible university, text: "An attempt to describe an education with no campus and no diploma.", place: San Francisco Bay Area, kind: learn, article: the-invisible-university-of-silicon-valley }
+  - { date: "2026-04", label: Around the beginning of April, title: A night of NBA basketball, text: "One game at Chase Center, and a lesson in how to fill a timeout.", place: San Francisco, kind: life, article: basketball-the-american-way }
   - { date: "2026-04-04", label: April 4 and 5, title: "Oakdale, with a stone", text: "My first American Spartan race, beside a reservoir on the edge of the Central Valley.", place: "Oakdale, California", kind: life, article: training-for-a-spartan-race-in-california }
   - { date: "2026-04-06", label: April 6 to 9, title: HumanX, text: "Four days at Moscone with a full conference badge, among those who sell AI, buy it and finance it.", place: San Francisco, kind: learn, article: humanx-walking-through-the-ai-economy }
   - { date: "2026-04-07", label: April 7, title: A first reckoning, text: "What I had understood, before the end of the first year.", place: San Francisco Bay Area, kind: life, article: one-year-in-silicon-valley }
   - { date: "2026-04-15", label: April 15, title: Outside Apple Park, text: "A visit to a building that most visitors see from across the road.", place: Cupertino, kind: life, article: visiting-apple-park-where-vision-becomes-reality }
+  - { date: "2026-05", label: Spring, title: Musk against OpenAI, text: "I go to Oakland for a trial about what a promise to humanity is worth in court.", place: Oakland, kind: learn, article: the-day-i-went-to-the-musk-openai-trial }
+  - { date: "2026-05-16", label: May 16, title: Drones over the Boardwalk, text: "Santa Cruz opens its summer with a light show above a wooden roller coaster.", place: "Santa Cruz, California", kind: life, article: a-saturday-night-in-santa-cruz }
   - { date: "2026-05-18", label: May 18, title: The founders of Cerebras at Stanford, text: "A late afternoon session, a few days after their company went public.", place: Stanford, kind: learn, article: cerebras-supernova-the-race-to-make-ai-think-faster }
   - { date: "2026-05-19", label: May 19, title: Google I/O, text: "Mountain View, the next day, and a keynote about agents. With CES and GTC, the third stage I saw for one report.", place: Mountain View, kind: learn, article: what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing }
   - { date: "2026-05-30", label: May 30 and 31, title: Hills and sandbags, text: "A second Spartan race, at Toro Park.", place: "Salinas, California", kind: life, article: training-for-a-spartan-race-in-california }
+  - { date: "2026-05", label: After its release in May, title: A book about power, text: "An event around Theo Baker’s investigation of Stanford.", place: San Francisco Bay Area, kind: learn, article: reading-about-power-at-stanford }
   - { date: "2026-06", label: June, title: The governor comes to talk, text: "An evening about California’s future, organized by Garry’s List.", place: San Francisco, kind: life, article: inside-garrys-list-discussing-californias-future-with-governor-newsom }
   - { date: "2026-06-05", label: June 5, title: The notebook opens, text: "The first site had gone online a few days earlier. This page says why.", place: San Francisco Bay Area, kind: build, article: these-are-my-notes-from-the-valley }
   - { date: "2026-06-13", label: June, title: Looking for a seat, text: "The World Cup is played in Santa Clara. I look for a ticket and do not find one.", place: Santa Clara, kind: life, article: a-world-cup-in-my-backyard-without-a-ticket }
@@ -84,6 +99,7 @@ entries:
   - { date: "2026-09-22", label: September 22, title: Sharks against Golden Knights, text: "Preseason. San Jose loses in a shootout.", place: San Jose, kind: life, article: a-night-with-the-san-jose-sharks }
   - { date: "2026-09-29", label: September 29, title: The Globee results, text: "The awards for which I had reviewed more than fifty submissions name their winners.", place: Online, kind: judge, article: judging-innovation-beyond-the-pitch }
   - { date: "2026-10", label: Autumn, title: The season of hackathons, text: "After Bitrig’s hackathon at Y Combinator, my first, about thirty in all. In October alone: Intent Firewall, Steward, HANDSHAKE and CORE Genesis.", place: San Francisco Bay Area, kind: build, article: what-thirty-hackathons-taught-me-about-silicon-valley }
+  - { date: "2026-10", label: Autumn, title: The application forms, text: "CORE looks for money. Y Combinator and speedrun say no.", place: San Francisco Bay Area, kind: build, article: raising-money-for-core-the-world-behind-the-application-forms }
   - { date: "2026-10-03", label: October 3, title: A museum for a day, text: "A hackathon on commerce in the Walt Disney Family Museum, and a prototype named Intent Firewall.", place: San Francisco, kind: build, article: a-hackathon-in-walt-disneys-museum }
   - { date: "2026-10-07", label: October 7, title: Stanford DEFCON, text: "A student conference about chips, factories, electricity and national security, and the students who protested against it.", place: Stanford, kind: learn, article: stanford-defcon-technology-and-national-security }
   - { date: "2026-10-14", label: October 14, title: TechCrunch Disrupt, text: "One day among three hundred startups.", place: San Francisco, kind: learn, article: inside-techcrunch-disrupt-2026 }
@@ -95,5 +111,6 @@ entries:
   - { date: "2026-11-19", label: November 19 to 21, title: Formula 1 week, text: "Activations by Mercedes, Pepsi and Williams, and a race with 352 overtakes, by the official count.", place: Las Vegas, kind: road, article: las-vegas-where-formula-1-meets-technology }
   - { date: "2026-11-20", label: The same week, title: A car with no front, text: "What Zoox brought to race week.", place: Las Vegas, kind: road, article: beyond-waymo-my-encounter-with-zoox }
   - { date: "2026-11-26", label: November 26, title: Thanksgiving, text: "Turkey, with French company.", place: United States, kind: life, article: an-american-thanksgiving-with-french-friends }
+  - { date: "2026-12-10", label: December 10, title: A spy at a party for agents, text: "DigitalOcean’s end-of-year evening, on the theme of espionage.", place: San Francisco, kind: life, article: a-james-bond-party-in-the-age-of-ai-agents }
   - { date: "2026-12-15", label: December 15, title: Return, text: "Back to France, with the intention of coming back.", place: France, kind: life, article: back-in-france-with-unfinished-business-in-america }
   - { date: "2026-12-27", label: December 27, title: What next, text: "An honest look at the visa that might make it possible.", place: France, kind: life, article: the-o-1-visa-earning-the-right-to-return }
