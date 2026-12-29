@@ -96,11 +96,14 @@ Not tested: a real phone, a screen reader with a person.
 
 ## Essays, December 29, 2026
 
-- Ordinary build: Chromium 214 passed and 5 skipped, Firefox 63 passed, WebKit 62 passed and 1 skipped. The skipped tests need drafts, or another engine. Do not run the two builds at the same time: they share a content cache.
-- Build with the ten drafts: `essays.spec.ts` passes in Chromium, Firefox and WebKit (12). It covers the six widths, accessibility, the models at the keyboard, and the absence of drafts from the feed and the sitemap.
-- External addresses in the essays: 133, all answered (two PubMed pages with 203).
+With the ten essays public, 121 articles:
 
-| Page, with drafts | Mobile | Mobile LCP | Desktop |
+- Unit tests: 39 passed. Chromium 228 passed and 1 skipped, Firefox 67 passed, WebKit 66 passed and 1 skipped.
+- `essays.spec.ts` runs in the three engines: the ten essays at six widths, accessibility, the models at the keyboard, text-only reading, one visible date, and their presence in the feed, the sitemap, the archive and the front page.
+- External addresses in the publications dated that day: 505. 504 answer; one state PDF has a certificate chain that the checker cannot verify.
+- Do not run an ordinary build and a build with drafts at the same time: they share a content cache.
+
+| Page | Mobile | Mobile LCP | Desktop |
 |---|---|---|---|
 | Front page | 98 | 2.4 s | 100 |
 | Essays | 99 | 2.0 s | 100 |

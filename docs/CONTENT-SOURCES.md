@@ -855,3 +855,131 @@ Sources as printed at the end of each article. Links inside the text point to fu
 - [Weather and climate](https://www.nps.gov/deva/learn/nature/weather-and-climate.htm), National Park Service, Death Valley
 
 Not read directly: Theo Baker’s book (publisher’s page, extracts and press), the full 2026 business plan of the High-Speed Rail Authority (Legislative Analyst’s Office and press), the site of HF0. General dates in a few picture timelines come from common knowledge.
+
+## The Conditions of Progress, ten essays, December 29, 2026
+
+Sources as printed at the end of each essay. Several studies were read as abstracts, and are marked so.
+
+### The Last Mile of Progress
+
+- [Diarrhoeal disease, fact sheet](https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease), World Health Organization
+- [Market update: oral rehydration salts and zinc](https://www.unicef.org/supply/market-update-oral-rehydration-salts-ors-and-zinc), UNICEF Supply Division
+- [The Dynamo and the Computer](https://gwern.net/doc/economics/automation/1990-david.pdf), Paul David, American Economic Review, 1990
+- [Computer and Dynamo: the modern productivity paradox (table 3)](https://gwern.net/doc/economics/automation/1989-david.pdf), Paul David, 1989
+- [The Cray-2](https://www.computerhistory.org/revolution/supercomputers/10/68/275), Computer History Museum
+- [Liquid cooling market forecast to 2030](https://www.delloro.com/newsroom/data-center-liquid-cooling-market-forecast-2030/), Dell’Oro Group, December 2026
+- [The Hardest Chip to Make](https://cooperkramer.substack.com/p/the-hardest-chip-to-make), Cooper Kramer, 2026
+- [Technology Development and the Collapse of IDM 2.0](https://roblh.substack.com/p/technology-development-and-the-collapse), Rob L’Heureux
+- [Why It’s Hard to Innovate in Construction](https://www.construction-physics.com/p/why-its-hard-to-innovate-in-construction), Brian Potter, Construction Physics
+- [Surgical checklists in Ontario, Canada (abstract)](https://pubmed.ncbi.nlm.nih.gov/24620866/), New England Journal of Medicine, 2014
+
+### Intelligence Is Becoming Abundant. Infrastructure Is Not.
+
+- [GB300 NVL72, specifications](https://www.nvidia.com/en-us/data-center/gb300-nvl72.md), NVIDIA
+- [NVL72 AI factory reference architecture, components](https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components), NVIDIA
+- [GB300 NVL72 product guide](https://lenovopress.lenovo.com/lp2357.pdf), Lenovo Press
+- [NVIDIA GB200 NVL72 by HPE, QuickSpecs (weight, footprint)](https://support.hpe.com/hpesc/public/api/document/a50009224enw), Hewlett Packard Enterprise
+- [Global Data Center Survey 2026](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0), Uptime Institute, July 2026
+- [United States Data Center Energy Usage Report, 2025 update](https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025), Lawrence Berkeley National Laboratory, June 2026
+- [Queued Up, 2026 edition](https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf), Lawrence Berkeley National Laboratory
+- [Key Questions on Energy and AI](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary), International Energy Agency, April 2026
+- [The price of progress: algorithmic efficiency and the falling cost of AI inference](https://arxiv.org/abs/2511.23455v2), Gundlach, Lynch, Mertens and Thompson, revised March 2026 (preprint)
+- [PJM capacity shortfall surges to 16.3 GW](https://www.powermag.com/blog/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/), POWER, December 23, 2026
+- [Transformers in 2026: shortage, scramble or self-inflicted crisis?](https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/), POWER, January 2, 2026
+
+### Can More Computing Mean Less Environmental Damage?
+
+- [Randomized trial of contrail avoidance with American Airlines (preprint)](https://arxiv.org/html/2603.06909v1), Google Research and American Airlines, March 2026
+- [Controlling commercial cooling systems using reinforcement learning (preprint)](https://arxiv.org/abs/2211.07357), DeepMind and Trane, 2022
+- [DeepMind AI reduces Google data centre cooling bill by 40%](https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/), Google DeepMind, 2016
+- [Energy-Aware Earth System Science (preprint)](https://arxiv.org/pdf/2610.23216), arXiv, October 2026
+- [Energy and AI: AI and climate change](https://www.iea.org/reports/energy-and-ai/ai-and-climate-change), International Energy Agency, 2025
+- [Energy efficiency and economy-wide rebound effects: a review](https://eprints.whiterose.ac.uk/171952), Brockway, Sorrell and others, 2021
+- [The Rebound Effect, an assessment of the evidence](https://ukerc.ac.uk/publications/the-rebound-effect-an-assessment-of-the-evidence-for-economy-wide-energy-savings-from-improved-energy-efficiency/download), UK Energy Research Centre, 2007
+- [Life-cycle emissions of AI hardware (preprint)](https://arxiv.org/html/2502.01671v1), Google, February 2025
+- [Life cycle assessment of data center cooling, presentation and abstract](https://www.microsoft.com/en-us/research/publication/using-life-cycle-assessment-to-drive-innovation-for-sustainable-cool-clouds/), Microsoft Research, 2025
+
+### Why We Can Build Artificial Intelligence but Not a Railway
+
+- [SunZia comes online](https://patternenergy.com/sunzia-comes-online/), Pattern Energy, June 2026
+- [Transit Costs Project, final report](https://transitcosts.com/transit-costs-study-final-report/), New York University
+- [Infrastructure Costs](https://www.aeaweb.org/articles?id=10.1257/app.20200398), Brooks and Liscow, American Economic Journal: Applied Economics, 2023
+- [Environmental impact statement timelines, 2025 report](https://nepa.gov/sites/default/files/documents/CEQ_EIS_Timeline_Report_2025-1-13.pdf), US Council on Environmental Quality
+- [Why America Can’t Build](https://www.palladiummag.com/2022/06/09/why-america-cant-build/), Brian Balkus, Palladium, 2022
+- [Sketch of a Theory of Construction](https://www.construction-physics.com/p/sketch-of-a-theory-of-construction), Brian Potter, Construction Physics
+- [Data center opposition, first quarter of 2026](https://fortune.com/2026/06/16/data-center-opposition-construction-delays-blocks-report/), Fortune, June 2026, on figures from Data Center Watch
+- [LGV Est, socio-economic review](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/016386-01_bilan_loti_cle734b42.pdf), French Ministry for the Ecological Transition
+- [Bordeaux-Toulouse, the Prime Minister’s protocol](https://www.banquedesterritoires.fr/ferroviaire-sebastien-lecornu-affirme-le-caractere-irreversible-de-la-lgv-bordeaux-toulouse), Banque des Territoires, May 2026
+- [The Cypress Freeway and West Oakland](https://pmc.ncbi.nlm.nih.gov/articles/PMC6862437/), Environmental Health Perspectives and others, PMC
+
+### Housing Is Innovation Infrastructure
+
+- [Who Becomes an Inventor in America? (abstract)](https://www.nber.org/papers/w24062), Bell and others, NBER
+- [The Effect of High-Tech Clusters on the Productivity of Top Inventors (abstract)](https://www.aeaweb.org/articles?id=10.1257/aer.20191277), Enrico Moretti, American Economic Review, 2021
+- [Housing Constraints and Spatial Misallocation (abstract)](https://www.aeaweb.org/articles?id=10.1257/mac.20170388), Hsieh and Moretti, 2019
+- [Housing Constraints and Spatial Misallocation: Comment (abstract)](https://www.aeaweb.org/articles?id=10.1257/mac.20230141), Brian Greaney, 2026
+- [Observed Rent Index, metropolitan areas](https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv), Zillow, November 2026
+- [Housing development indicators](https://vitalsigns.mtc.ca.gov/indicators/housing-development), Metropolitan Transportation Commission
+- [Development pipeline, third quarter 2026](https://sfplanning.org/sites/default/files/documents/reports/Housing_Production_Development_Pipeline-2026Q3.pdf), San Francisco Planning
+- [Everybody is wrong about ED 1](https://www.futureis.la/p/everybody-is-wrong-about-ed-1), Oren Hadar, The Future Is LA
+- [Does Georgism Work? Is land really a big deal?](https://www.astralcodexten.com/p/does-georgism-work-is-land-really), Lars Doucet, 2021
+- [Housing, urban growth and inequalities](https://researchonline.lse.ac.uk/id/eprint/100738/), Rodríguez-Pose and Storper, Urban Studies, 2020
+
+### Human Potential Does Not Have a Passport
+
+- [Invisible Geniuses: could the knowledge frontier advance faster? (abstract)](https://www.aeaweb.org/articles?id=10.1257/aeri.20190457), Agarwal and Gaulé, American Economic Review: Insights, 2020
+- [The Contribution of High-Skilled Immigrants to Innovation in the United States (abstract)](https://www.nber.org/papers/w30797), Bernstein and others, NBER, revised August 2025
+- [The Global Race for Talent (abstract)](https://econpapers.repec.org/RePEc:oup:qjecon:v:140:y:2025:i:1:p:165-238.), Marta Prato, Quarterly Journal of Economics, 2025
+- [The Effects of High-Skilled Immigration Policy on Firms: evidence from visa lotteries (abstract)](https://www.nber.org/papers/w20668), Doran, Gelber and Isen, NBER, revised 2022
+- [V.I.E, the program](https://www.businessfrance.fr/nos-expertises/vie), Business France
+- [Stay rates of foreign doctorate recipients](https://ncses.nsf.gov/pubs/nsf25325), US National Center for Science and Engineering Statistics
+- [Talent export discipline](https://www.noidlesitting.com/p/talent-export-discipline), Luke Eure, No Idle Sitting, 2026
+- [Prevailing wage benchmarking](https://ifp.org/prevailing-wage-benchmarking/), Connor O’Brien and others, Institute for Progress, 2026
+
+### The Economics of Being Allowed to Fail
+
+- [Performance persistence in entrepreneurship](https://gwern.net/doc/economics/2010-gompers.pdf), Gompers, Kovner, Lerner and Scharfstein, 2010
+- [Can Unemployment Insurance Spur Entrepreneurial Activity? Evidence from France (abstract)](https://dspace.mit.edu/handle/1721.1/136225), Hombert, Schoar, Sraer and Thesmar, Journal of Finance, 2020
+- [How French reforms affected new firms, a summary](https://mitsloan.mit.edu/node/26842), MIT Sloan
+- [Job-protected leave and entrepreneurship (abstract)](https://www.nber.org/papers/w22446), Gottlieb, Townsend and Xu, NBER, revised 2021
+- [The Matthew effect in science funding](https://pmc.ncbi.nlm.nih.gov/articles/PMC5948972/), Bol, de Vaan and van de Rijt, PNAS, 2018
+- [Debtor rights, credit supply, and innovation (abstract)](https://econpapers.repec.org/RePEc:inm:ormnsc:v:63:y:2017:i:10:p:3311-3327), Cerqueiro and others, Management Science, 2017
+- [Motivating Innovation (abstract)](https://faculty.haas.berkeley.edu/manso/papers/motivating-innovation.html), Gustavo Manso, Journal of Finance, 2011
+- [Decree 2013-799 of September 2, 2013](https://www.dalloz-actualite.fr/document/decr-n-2013-799-2-sept-2013-jo-4-sept), Dalloz actualité
+
+### The Hidden Cost of Fragile Progress
+
+- [Dominion zone loss of load event, July 22, 2026](https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf), PJM, presentation of August 6, 2026
+- [Incident review: simultaneous voltage-sensitive load reductions](https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf), NERC, on the event of July 10, 2024
+- [The February 2021 cold weather outages in Texas and the South Central United States](https://www.nerc.com/pa/rrm/ea/Documents/February_2021_Cold_Weather_Report.pdf), FERC and NERC, final report
+- [Summary of the Amazon DynamoDB service disruption, October 2025](https://aws.amazon.com/message/101925/), Amazon Web Services
+- [Channel File 291 incident, root cause analysis](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf), CrowdStrike, August 2024
+- [Why does the cloud stop computing? Lessons from hundreds of service outages](https://www.ece.iastate.edu/%7Emai/docs/papers/2016_SoCC_COS.pdf), Gunawi and others, 2016
+- [Global Data Center Survey 2026](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0), Uptime Institute
+- [What Is the Value of Infrastructure Maintenance?](https://www.lincolninst.edu/app/uploads/2024/04/what-is-the-value-of-infrastructure-maintenance_0.pdf), Felix Rioja, Lincoln Institute of Land Policy
+
+### The Coordination Problem of an Intelligent Civilization
+
+- [Some highlights of the evolution of the Incident Command System](https://firescope.caloes.ca.gov/SiteCollectionDocuments/Some%20Highlights%20of%20the%20Evolution%20of%20the%20ICS.pdf), FIRESCOPE, California Office of Emergency Services
+- [Designing Organizations for an Information-Rich World](https://gwern.net/doc/design/1971-simon.pdf), Herbert Simon, 1971
+- [Beyond Markets and States: Polycentric Governance of Complex Economic Systems](https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf), Elinor Ostrom, Nobel lecture, 2009
+- [The Use of Knowledge in Society](https://www.econlib.org/library/Essays/hykKnw.html), Friedrich Hayek, 1945
+- [How social influence can undermine the wisdom of crowd effect](https://pmc.ncbi.nlm.nih.gov/articles/PMC3107299/), Lorenz and others, PNAS, 2011
+- [Network dynamics of social influence in the wisdom of crowds](https://pmc.ncbi.nlm.nih.gov/articles/PMC5495222/), Becker, Brackbill and Centola, PNAS, 2017
+- [Towards a Science of Scaling Agent Systems (abstract)](https://arxiv.org/abs/2512.08296), Kim and others, revised April 2026 (preprint)
+- [Generative AI enhances individual creativity but reduces the collective diversity of novel content](https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532/), Doshi and Hauser, Science Advances, 2024
+- [Smallpox](https://www.who.int/health-topics/smallpox), World Health Organization
+- [Montreal Protocol](https://ozone.unep.org/treaties/montreal-protocol), United Nations Environment Programme, Ozone Secretariat
+
+### What Europe Can Learn from California’s Culture of Experimentation
+
+- [The future of European competitiveness](https://commission.europa.eu/topics/competitiveness/draghi-report_en), Mario Draghi, European Commission, September 2024
+- [The Draghi report two years on: what has been achieved?](https://www.bde.es/wbe/en/noticias-eventos/blog/el-informe-draghi-dos-anos-despues-que-se-ha-cumplido.html), Banco de España, 2026
+- [Cost of Failure, Disruptive Innovation and Targeted Flexicurity](https://iep.unibocconi.eu/sites/default/files/media/attach/WP_Cost%20of%20Failure%2C%20Disruptive%20Innovation%20and%20Targeted%20Flexicurity.pdf), Coatanlem and Coste, Bocconi University, working paper, 2025
+- [University Innovation and the Professor’s Privilege (abstract)](https://www.nber.org/papers/w22057), Hvide and Jones, NBER, 2016
+- [Turning Academics into Entrepreneurs](https://progressireland.org/turning-academics-into-entrepreneurs/), Sam Enright, Progress Ireland, 2025
+- [The Fate of the Orange Petunia](https://oldworldoptimist.substack.com/p/the-fate-of-the-orange-petunia), Marius Drozdzewski, Old World Optimist, 2026
+- [Wrongful Discharge Laws and Innovation (abstract)](https://www.nber.org/papers/w18516), Acharya, Baghai and Subramanian, NBER
+- [Revisiting the European performance gap vis-à-vis the United States](https://www.banque-france.fr/index.php/en/publications-and-statistics/publications/revisiting-european-performance-gap-vis-vis-united-states), Banque de France, 2025
+- [Next Frontier AI Challenge, press release](https://cms.system.sprind.org/uploads/Pressemitteilung_17_07_26_NFAI_DE_c748668fe3.pdf), SPRIND, July 2026
+- [The birth of the Web](https://home.cern/science/computing/the-birth-of-the-web), CERN

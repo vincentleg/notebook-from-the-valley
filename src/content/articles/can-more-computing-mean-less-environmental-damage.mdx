@@ -1,0 +1,134 @@
+---
+title: "Can More Computing Mean Less Environmental Damage?"
+slug: can-more-computing-mean-less-environmental-damage
+description: "Yes, under conditions that can be written on a napkin. The arithmetic is short, and the most important column in it is empty."
+author: vincent-leguide
+datePublished: 2026-12-29
+topic: infrastructure-energy
+secondaryTopics: [artificial-intelligence, emerging-technology]
+format: essay
+tags: [energy efficiency, rebound effect, sustainable computing, data centers, climate]
+status: published
+photo: essay-computing
+collection: conditions-of-progress
+order: 3
+chapter: matter
+step: "The balance"
+question: "Under what conditions does adding computing power reduce the damage we do, and when does it only add to it?"
+doubt: "Two findings would change my mind. A measurement showing that the computing behind real efficiency projects is a large part of what they save would make me far more severe. And a serious study showing that most of the new AI load already does this kind of work would make me far more hopeful than I am."
+sources:
+  - title: "Randomized trial of contrail avoidance with American Airlines (preprint)"
+    publisher: "Google Research and American Airlines, March 2026"
+    url: https://arxiv.org/html/2603.06909v1
+  - title: "Controlling commercial cooling systems using reinforcement learning (preprint)"
+    publisher: "DeepMind and Trane, 2022"
+    url: https://arxiv.org/abs/2211.07357
+  - title: "DeepMind AI reduces Google data centre cooling bill by 40%"
+    publisher: "Google DeepMind, 2016"
+    url: https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/
+  - title: "Energy-Aware Earth System Science (preprint)"
+    publisher: "arXiv, October 2026"
+    url: https://arxiv.org/pdf/2610.23216
+  - title: "Energy and AI: AI and climate change"
+    publisher: "International Energy Agency, 2025"
+    url: https://www.iea.org/reports/energy-and-ai/ai-and-climate-change
+  - title: "Energy efficiency and economy-wide rebound effects: a review"
+    publisher: "Brockway, Sorrell and others, 2021"
+    url: https://eprints.whiterose.ac.uk/171952
+  - title: "The Rebound Effect, an assessment of the evidence"
+    publisher: "UK Energy Research Centre, 2007"
+    url: https://ukerc.ac.uk/publications/the-rebound-effect-an-assessment-of-the-evidence-for-economy-wide-energy-savings-from-improved-energy-efficiency/download
+  - title: "Life-cycle emissions of AI hardware (preprint)"
+    publisher: "Google, February 2025"
+    url: https://arxiv.org/html/2502.01671v1
+  - title: "Life cycle assessment of data center cooling, presentation and abstract"
+    publisher: "Microsoft Research, 2025"
+    url: https://www.microsoft.com/en-us/research/publication/using-life-cycle-assessment-to-drive-innovation-for-sustainable-cool-clouds/
+---
+
+Look up on a cold, clear day and you may see one of the strangest pieces of the climate problem, drawn in white across the sky. Some of the trails that airplanes leave behind last for hours and spread into thin cloud, which holds in heat. Most flights leave none that matter. A few, passing through the wrong layer of air, make most of the trouble. If you knew where those layers were, you could fly a little lower for twenty minutes.
+
+Knowing where they are is a computing problem. In 2025 Google and American Airlines treated it like a medicine, with a proper trial. Flights were drawn at random, and some were offered a route that a model had corrected. Of those that actually flew the corrected route, [62% fewer trails](https://arxiv.org/html/2603.06909v1) formed. No significant difference in fuel was found.
+
+It is as clean a case as one could wish for. More computing, less damage. Now the second number from the same trial. Over all the flights that had been eligible, the reduction was 11.6%.
+
+The model had not got worse between those two sentences. Of 1,232 eligible flights, 112 were flown as planned. Pilots, dispatchers, weather, traffic, habit: nine corrected flights in ten met the rest of the world.
+
+## Four numbers
+
+I have [a professional interest](/what-an-immersion-tank-taught-me-about-ai/) in the title of this essay. For several years I worked on cooling computers with less energy, and I would like the answer to be yes. That is a good reason for writing the reasoning down where others can check it.
+
+It needs four numbers.
+
+The first is what the system used *before*: a building, a fleet, a factory. The second is the share that the clever machine can really save, measured against something, and counting only the occasions on which its advice is followed. The third is the rebound, the part of a saving that is spent on doing more of the same. The fourth is the energy of the computing itself.
+
+From these you get a threshold. It is the smallest saving at which the machine pays for its own electricity, and below it, cleverness is a new way of heating the planet.
+
+<Payback />
+
+Play with it for a minute and something appears which surprised me, coming from the hardware side. The energy of the computing is very often the least of it. The advice that steers a large building may cost a few kilowatt-hours a year. One weather forecast by an AI model takes about [a thousandth of a kilowatt-hour](https://arxiv.org/pdf/2610.23216) to run. Set against a physical flow, fuel or steam or cooling, computing is nearly free.
+
+It stops being free when you use a very large machine. Take the rack from [the previous essay](/intelligence-is-becoming-abundant-infrastructure-is-not/), at 135 kilowatts, running all year, with the building around it. That is about 1,350 megawatt-hours. If its advice saves 10% on heating and cooling, it has to look after 13,500 megawatt-hours of buildings before it has saved anything. With a rebound of 30% it needs more than 19,000. That is a district. The rack had better not be writing birthday poems between two calculations.
+
+<Pull>Set against a physical flow, fuel or steam or cooling, computing is nearly free. It stops being free when you use a very large machine.</Pull>
+
+## The empty column
+
+I wanted to fill the four numbers for the famous examples, those that appear in every presentation on AI and the climate. Here is what I was able to find.
+
+<Sides data={{
+  title: 'What we are told, and what we are not', sub: 'Projects often cited, from the documents of those who ran them',
+  heads: ['Project', 'What was found', 'How we know', 'Energy used by the computing'],
+  rows: [
+    ['Google’s data centers, 2016', '40% less energy for cooling', 'The company, showing a typical day at one site', 'Not given'],
+    ['Two buildings with Trane, 2022', 'About 9% and 13% less for cooling', 'Live experiment against the existing controls', 'Not given'],
+    ['Contrails, 2025', '62% fewer when flown as planned, 11.6% over all eligible flights', 'Randomized trial', 'I did not find it'],
+    ['Traffic lights, 2026', 'Up to 10% fewer emissions at intersections', 'The company. A maximum, from a model of emissions', 'Not given'],
+    ['European weather forecasts, 2025', 'About 1,000 times less energy than the older method', 'The forecasting center', 'Only as a ratio'],
+  ],
+  caption: 'Compiled in December 2026 from the sources listed below, and from the project pages of Google Green Light and the ECMWF. The 40% concerns cooling, which was a small part of the site’s consumption.',
+}} />
+
+I looked for the last column first, and it is nearly blank. These are the showpieces, made by some of the most capable engineers in the world, and they do not say what the machine consumed to obtain the result. Perhaps the quantity is trivial. In most of these cases I would bet on it. But we do not publish the sugar content of a product only when it is high.
+
+The weather offers a warning about guesses. When researchers this year [rebuilt the energy account](https://arxiv.org/pdf/2610.23216) of the best-known AI forecasters, they found that for a system giving four forecasts a day over a year, more than 99% of the energy had gone into the training. Counting only the forecasts had put the models in the wrong order. They added that no operational weather system, old or new, publishes a measured figure. I find it a very modest thing to ask for.
+
+## The man who widened the road
+
+The rebound deserves more than a slider, for it is where good intentions go to be spent.
+
+You insulate the house and then heat the spare room. The car uses less and you move farther out. Around such direct effects the economists are fairly calm. For heating and driving in rich countries, a large British review concluded that [less than 30%](https://ukerc.ac.uk/publications/the-rebound-effect-an-assessment-of-the-evidence-for-economy-wide-energy-savings-from-improved-energy-efficiency/download) of the saving is lost. Over a whole economy it is another matter, since the money saved goes and buys something else. The most careful recent survey I know estimates that rebound [may erode more than half](https://eprints.whiterose.ac.uk/171952) of the expected savings, while insisting on how uncertain this is.
+
+For AI there is no measurement that I could find. There is one good reason to expect it to be high. The rebound is weakest where people have had enough. Nobody heats a room to 30 degrees because it has become cheap. But has anyone had enough of answers? The demand for computing has no 21 degrees at which one takes off the sweater.
+
+Hence a rule of thumb that I would defend. A saving holds where the demand is *full*: the heating of a school, the route of a ship that will sail in any case, the losses in a pipe. It leaks where the demand is *hungry*, and computing itself is the hungriest thing we have made.
+
+## What the box is made of
+
+So far I have counted only electricity, as my profession tends to. There is also the object.
+
+Google has published something rare, a life-cycle study of its own AI chips. For a recent one, the making accounts for [about a quarter](https://arxiv.org/html/2502.01671v1) of its lifetime emissions if you credit the company for the clean electricity it buys, and about a tenth if you look at the electricity actually on the grid. The same chip, two honest figures. As power becomes cleaner the making weighs more, and the question moves from “how much does it draw?” to “how long do we keep it?” In a phone, which spends its life waiting, the making is most of the footprint. This is one of the reasons why computing locally is less innocent than it looks.
+
+As for cooling, here is a result that my former self would have framed in part and hidden in part. Microsoft compared the methods over their whole life cycle. Plates and immersion baths cut greenhouse gas emissions by 15 to 21% against air, and water by 31 to 52%. Those are splendid figures for people in my trade. The study then changes a different variable, and supplies the building with renewable electricity. Emissions fall by [85 to 90%](https://www.microsoft.com/en-us/research/publication/using-life-cycle-assessment-to-drive-innovation-for-sustainable-cool-clouds/), whatever the cooling. We had been polishing the second decimal.
+
+## The heat we throw away
+
+There remains the waste, and it is where I feel most hopeful, because the idea is almost rustic. All of the electricity that enters a data center comes out as heat. Somebody nearby is paying for heat.
+
+<Photo id="cooling-doors" />
+
+In Paris, a site belonging to Equinix sends its own to [the network that warms the Olympic swimming pool](https://datacenterknowledge.com/sustainability/paris-2024-excess-data-center-heat-used-to-warm-olympic-swimming-pools) and a thousand homes. The water leaves the machines at 28 degrees, too cool to be of use, so heat pumps bring it to 65. They consume electricity, and the press releases tend to skip that line. In Stockholm some twenty suppliers, several of them data centers, sold more than 100 gigawatt-hours in 2022. It was enough for 30,000 modern apartments. It was also [1.5% of what the network’s customers needed](https://eu-mayors.ec.europa.eu/sites/default/files/2023-10/2023_CoMo_CaseStudy_Stockholm_SE.pdf).
+
+I like both halves of that sentence, and I think that they should always be printed together. Reusing heat is worth doing and will not absolve anybody. It works when there is a neighbor, a network and a winter. Here the liquid does have an argument that nobody can take from it, for water leaves a modern AI rack much warmer than air leaves an old one, and warm water is something that you can sell.
+
+## The conditions
+
+May I answer my own question, then? More computing means less damage when five things are true together.
+
+The machine steers something physical and much larger than itself. Its advice is really followed, and somebody counts how often. The demand it serves is close to full. It is as small as the task allows. And its electricity is clean, or it can wait for the hours when it is.
+
+These describe a particular kind of AI, and it is not the kind that fills the buildings. The programs that save energy are specialized and rather old-fashioned: control, routing, prediction. What drives the construction is large, general and conversational. We put both under one word, and then the promise of the first is used to excuse the bill of the second. The International Energy Agency calculates that existing applications, if everyone adopted them, could avoid [1.4 billion tons of carbon dioxide in 2035](https://www.iea.org/reports/energy-and-ai/ai-and-climate-change), several times what data centers emit. The agency adds that nothing guarantees it, and that rebound could cancel it. The “if” is carrying a great deal of weight in that sentence.
+
+I came back to these questions this autumn among the fellows of [Climatebase](/a-climate-fellowship-in-the-middle-of-the-ai-boom/), many of whom have a trade first and the climate second, as I do. It has made me less interested in whether AI is good or bad for the planet. The question is too large to be wrong about. I would rather ask each project for its four numbers, and look at how it behaves when it comes to the fourth.
+
+If I could change a single habit it would be that one. Next to the energy saved, print the energy used to save it. The figure would generally be small and the authors would be proud of it. And in the cases where they were reluctant to print it, we would have learned something too.

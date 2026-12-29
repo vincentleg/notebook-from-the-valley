@@ -3,7 +3,7 @@
 | Material | Author | Status |
 |---|---|---|
 | 48 plates and open grounds | Drawn by code for this publication | Used |
-| 257 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
+| 270 photographs, prints and paintings | See the register below | Used under a free licence or in the public domain |
 | Front page photograph (`src/assets/hero/golden-gate.jpg`) and the bridge tower cut out of the same picture (`tower.webp`) | Brocken Inaglory, CC BY-SA 3.0 | Used, credited on the page. The cutout is an adaptation and keeps the same licence |
 | Relief of the Golden Gate on the front page | Contours computed from Terrain Tiles on AWS (`scripts/hero/relief.mjs`) | Used, credited on the page |
 | Coastlines and borders of the maps | Natural Earth, public domain | Used |
@@ -282,6 +282,19 @@ Two covers, The Dalles and Apple Park, carry contour lines drawn over the photog
 | [programs-cover](https://commons.wikimedia.org/wiki/File:Fort_Mason_-_March_2018_(0089).jpg) | Gregory Varnum | CC BY-SA 4.0 | Cover: a-few-months-to-build-something-that-matters |
 | [volunteers-cover](https://commons.wikimedia.org/wiki/File:Camissonia_at_CrissyField_SF_2121w_(19514466278).jpg) | JKehoe_Photos | CC BY 2.0 | Cover: the-people-who-keep-san-francisco-going |
 | [boardwalk-night](https://commons.wikimedia.org/wiki/File:Santa_Cruz,_CA_USA_-_Big_Dipper_85th_Anniversary_-_Santa_Cruz_Beach_Boardwalk_-_panoramio_(3).jpg) | MARELBU | CC BY 3.0 | Cover: a-saturday-night-in-santa-cruz |
+| [essay-lastmile](https://commons.wikimedia.org/wiki/File:In_the_roundhouse_at_a_chicago_and_northwestern_railroad_yard_1a34655u.tif) | Jack Delano | Public domain | Cover: the-last-mile-of-progress |
+| [essay-infra](https://commons.wikimedia.org/wiki/File:Transformer_at_TVA%27s_Chickamauga_Dam_near_Chattanooga,_Tenn._LCCN2017878441.tif) | Palmer, Alfred T., photographer | Public domain | Cover: intelligence-is-becoming-abundant-infrastructure-is-not |
+| [essay-generators](https://commons.wikimedia.org/wiki/File:Gorskii_04414u.jpg) | Sergei Prokudin-Gorskii | Public domain | Inside the site |
+| [essay-computing](https://images.nasa.gov/details/PIA11062) | NASA/JPL/UCSD/JSC | Public domain | Cover: can-more-computing-mean-less-environmental-damage |
+| [essay-rail](https://commons.wikimedia.org/wiki/File:General_view_of_one_of_the_classification_yards_of_the_Chicago_and_Northwestern_(i.e._North_Western)_Railroad,_Chicago,_Ill._LCCN2017878065.tif) | Delano, Jack, photographer | Public domain | Cover: why-we-can-build-artificial-intelligence-but-not-a-railway |
+| [essay-housing](https://commons.wikimedia.org/wiki/File:Sunset_District_Drone_Shot_07APR2018.png) | Drngogo | CC BY-SA 4.0 | Cover: housing-is-innovation-infrastructure |
+| [essay-passport](https://commons.wikimedia.org/wiki/File:The_Registry_Room,_Ellis_Island%27s_Great_Hall_(32dd2c98-1dd8-b71b-0baa-d21a283d8f42).jpg) | National Park Service | Public domain | Cover: human-potential-does-not-have-a-passport |
+| [essay-fail](https://commons.wikimedia.org/wiki/File:Vanguard_rocket_explodes.jpg) | U.S. Navy | Public domain | Cover: the-economics-of-being-allowed-to-fail |
+| [essay-fragile](https://images.nasa.gov/details/iss030e010008) | NASA | Public domain | Cover: the-hidden-cost-of-fragile-progress |
+| [essay-coordination](https://images.nasa.gov/details/S70-35014) | NASA | Public domain | Cover: the-coordination-problem-of-an-intelligent-civilization |
+| [essay-apollo](https://images.nasa.gov/details/s70-34986) | NASA | Public domain | Inside the site |
+| [essay-europe](https://commons.wikimedia.org/wiki/File:The_Very_Large_Telescope-_unique_and_powerful_(pao_3613-cc).jpg) | ESO/A. Ghizzi Panizza | CC BY 4.0 | Cover: what-europe-can-learn-from-californias-culture-of-experimentation |
+| [essay-concorde](https://commons.wikimedia.org/wiki/File:24.02.69_Concorde_roule_et_l%C3%A8ve_le_nez_(1969)_-_53Fi1864.jpg) | André Cros | CC BY-SA 4.0 | Inside the site |
 
 ### Notes on the California edition
 

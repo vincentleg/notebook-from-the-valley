@@ -177,6 +177,7 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 |---|---|
 | Dates | One date per article: that of the event or of the period told, by month when the day is not known. The real publication date stays in the metadata. No address changed |
 | Section | `/essays/`, in the main navigation. The Conditions of Progress opens it; the essays already published follow |
-| New essays | Written as drafts for the author to review. They are not in this repository until each is published |
+| New essays | Ten, published on December 29, 2026 after the author’s approval, under their real publication date. Drafted with AI tools, as the editorial policy says. All ten are named on the front page |
+| Older articles | One link added in seven of them, towards the essay that takes the subject further. Their text is unchanged |
 | Honesty | Every essay ends on what would change the author’s mind, and says which figures are models |
 | About | A passage on the question behind the work, and on CORE |

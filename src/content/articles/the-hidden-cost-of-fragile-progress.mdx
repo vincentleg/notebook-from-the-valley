@@ -1,0 +1,139 @@
+---
+title: "The Hidden Cost of Fragile Progress"
+slug: the-hidden-cost-of-fragile-progress
+description: "One morning in July, 3,800 megawatts of data centers left the Virginia grid within about a minute. Every one of them had done exactly what it was designed to do."
+author: vincent-leguide
+datePublished: 2026-12-29
+topic: infrastructure-energy
+secondaryTopics: [artificial-intelligence]
+format: essay
+tags: [resilience, infrastructure, electricity, cloud, maintenance]
+status: published
+photo: essay-fragile
+collection: conditions-of-progress
+order: 8
+chapter: together
+step: "Spare parts"
+question: "How can a system be at the same time the most advanced we have ever built and one of the easiest to bring down?"
+doubt: "The frequency of outages has been falling for years while everything became more concentrated. If the severe ones also became rarer and shorter over the next decade, without any effort of the kind I ask for here, I would conclude that concentration makes us safer and that this essay was nostalgia with a spreadsheet."
+sources:
+  - title: "Dominion zone loss of load event, July 22, 2026"
+    publisher: "PJM, presentation of August 6, 2026"
+    url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf
+  - title: "Incident review: simultaneous voltage-sensitive load reductions"
+    publisher: "NERC, on the event of July 10, 2024"
+    url: https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf
+  - title: "The February 2021 cold weather outages in Texas and the South Central United States"
+    publisher: "FERC and NERC, final report"
+    url: https://www.nerc.com/pa/rrm/ea/Documents/February_2021_Cold_Weather_Report.pdf
+  - title: "Summary of the Amazon DynamoDB service disruption, October 2025"
+    publisher: "Amazon Web Services"
+    url: https://aws.amazon.com/message/101925/
+  - title: "Channel File 291 incident, root cause analysis"
+    publisher: "CrowdStrike, August 2024"
+    url: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
+  - title: "Why does the cloud stop computing? Lessons from hundreds of service outages"
+    publisher: "Gunawi and others, 2016"
+    url: https://www.ece.iastate.edu/%7Emai/docs/papers/2016_SoCC_COS.pdf
+  - title: "Global Data Center Survey 2026"
+    publisher: "Uptime Institute"
+    url: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0
+  - title: "What Is the Value of Infrastructure Maintenance?"
+    publisher: "Felix Rioja, Lincoln Institute of Land Policy"
+    url: https://www.lincolninst.edu/app/uploads/2024/04/what-is-the-value-of-infrastructure-maintenance_0.pdf
+---
+
+At four minutes to eight on the morning of July 22, 2026, something went wrong on a power line in northern Virginia, and the equipment that protects the line dealt with it. The fault was cleared as it should be. It happens on every grid.
+
+For a fraction of a second the voltage had dipped. In dozens of buildings around, the systems that guard computers noticed. They had been designed by careful people to act before anything could be damaged. So they left the public grid and went over to their own batteries and generators. As the first ones left, the voltage rose, and this persuaded others. In about a minute [some 3,800 megawatts](https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf) of demand had vanished, the output of several large power stations, with nowhere to go.
+
+The operators recovered the balance within nine minutes. Hardly anyone outside the profession heard about it. No computer lost its work.
+
+I find this the most instructive accident of the year, because nothing in it broke. Each data center protected itself perfectly. The disturbance *was* the perfect protection, multiplied by the number of neighbors who had bought the same kind.
+
+## Seven words that are not synonyms
+
+In the trade we use a handful of words as though they were one. It is worth separating them, and I will give the meaning that I use here.
+
+A system **performs** when it does a great deal, quickly and cheaply. It is **reliable** when it rarely fails. It is **robust** when it withstands the shocks that somebody thought of. It is **redundant** when there are two of the thing. It is **repairable** when a person with ordinary skills can put it back, with parts that exist. It is **resilient** when it goes on being useful, or becomes so again quickly, after a shock that nobody had thought of. And all of these have a **cost of upkeep**, which arrives every year and is never inaugurated.
+
+A racing car performs. A tractor is repairable. Most of what we have built in the last twenty years has chosen the first and assumed that the others would follow. The data centers of Virginia were reliable in a superlative degree. Their reliability had been bought one building at a time, and nobody had been asked what it would do to the street.
+
+It had even been announced. On July 10, 2024, in the same region and by the same mechanism, [about 1,500 megawatts](https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf) had left at once. The body responsible for the reliability of the American grid published a clear analysis. Two years later it was two and a half times larger. The rules that would oblige such customers to ride through a dip were still being written.
+
+## The second copy
+
+When engineers want safety their first instinct is to have two of everything. It is a good instinct. In my trade the words “single point of failure” have roughly the force of a swear word.
+
+<Photo id="backup-batteries" />
+
+But two of a thing protect you only from what happens to one of them. Move the second slider.
+
+<Copies />
+
+With nothing in common, each copy divides the risk again. With one failure in ten that strikes all of them together, the second copy helps a good deal and the third hardly at all. What remains is the part they share. And systems share more each year: the same supplier, the same update, the same authentication, the same certificate, the same road.
+
+You can watch this happen in the great failures of recent years. I have put side by side some that were documented by the people concerned, with one question in the third column. There was a backup. Did it help?
+
+<Sides data={{
+  title: 'The backup, on the day', sub: 'Events since 2021, from official or company reports',
+  heads: ['Event', 'What went first', 'What was there to catch it', 'How long'],
+  rows: [
+    ['Texas grid, February 2021', 'Generators and gas supply froze', 'Other generators, frozen too. Little connection with the neighbors, who could not send much', 'Up to four days for some. At least 210 deaths'],
+    ['Security update, July 2024', 'One file, expecting 21 fields and given 20', 'Copies and spare machines, which received the same file', 'Hours to days. About 8.5 million computers'],
+    ['Taiwan earthquake, April 2024', 'The ground', 'Drills, dampers, engineers on call', 'Over 70% of TSMC’s tools back in 10 hours, all in 3 days'],
+    ['Amazon’s Virginia region, October 2025', 'An empty entry in an address book', 'Redundant automatic workers. Two of them, in the wrong order, had caused it', 'About 14 and a half hours'],
+    ['Virginia grid, July 2026', 'A brief dip in voltage', 'Private generators, which worked, and thereby spread it', 'Balance back in 9 minutes'],
+  ],
+  caption: 'Chosen by the author because the causes are well documented. They are examples and not a statistical sample. Taiwan:', source: 'TrendForce, April 2024', url: 'https://www.trendforce.com/news/2024/04/19/news-tsmc-to-recognize-ntd-3-billion-earthquake-loss/',
+}} />
+
+In three of the five, the thing meant to save the day took part in the accident. Researchers who read the reports of [597 failures in online services](https://www.ece.iastate.edu/%7Emai/docs/papers/2016_SoCC_COS.pdf) had seen it ten years ago. Having no single point of failure, they concluded, is less a matter of redundancy than of the perfection of the whole chain of recovery. And who tests that chain, on a day when everything is fine?
+
+<Pull>Two of a thing protect you only from what happens to one of them.</Pull>
+
+## In defense of the giants
+
+It would be easy to go on in this tone, and to end up in a cabin with a generator. The evidence does not allow it.
+
+Failures are becoming *less* frequent. In 2020, 74% of data center operators told the Uptime Institute that they had suffered an outage that mattered in the past three years. In 2026 it was [47%](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0). During those years the work moved steadily from small rooms to large specialists. The server under the stairs of a medium-sized company was no paradise of resilience. It had simply never been in the newspapers.
+
+Concentration can also recover very fast. Look again at the third line of the table. The factories that make most of the world’s advanced chips sit on an island that shakes, and this is a legitimate cause for insomnia. They were running again in three days after the strongest earthquake there in a quarter of a century, because the owner had decided long before that they would be.
+
+And isolation is no refuge. In the freeze of 2021 the neighbors of Texas suffered as well, and got through by importing [nearly 13,000 megawatts](https://www.nerc.com/pa/rrm/ea/Documents/February_2021_Cold_Weather_Report.pdf) from farther away. Texas had preferred to depend on nobody. It came within minutes of losing everything.
+
+So I do not believe that size is the culprit, or connection, or speed. What does the harm is a certain kind of silence. The same surveys show that the outages which do occur are more expensive. We have traded many small troubles for a few large ones. It may be an excellent trade. I am only sure that nobody was asked to sign it.
+
+## Why nobody pays for it
+
+At [Stanford last October](/stanford-defcon-technology-and-national-security/) I followed two days of discussions on technology and national security. My professional habit, faced with a machine that is described as strategic, is to look for the power supply, the spare parts, and the person who can switch it off. It is a habit that makes one slightly tiresome in the presence of a new airplane.
+
+It comes from [the building of data centers](/building-ai-infrastructure-between-europe-and-silicon-valley/), where one learns that resilience is a cost with a date and a benefit without one. The generator is in this year’s budget. The night on which it will be needed is not in any budget. If it never comes, you spent the money for nothing, and if it does come and all goes well, nobody will know that there was anything to thank you for. A manager who removes the spare looks efficient for exactly as long as the luck lasts, which may be until promotion.
+
+Upkeep suffers from the same disease. A review of road programs found that maintaining what exists returned [almost twice as much](https://www.lincolninst.edu/app/uploads/2024/04/what-is-the-value-of-infrastructure-maintenance_0.pdf) as mainly building anew, and its author confessed that the neglect “remains somewhat of a puzzle”. In Brazil, in the early 1980s, six thousand kilometers of road were paved in the time it took for eight thousand others to fall apart. I am not sure that it is a puzzle. Try inaugurating a road that has not collapsed.
+
+To this must now be added a problem of queues. If a large transformer burns today, its replacement may take two years or more. The factories that would make it are full, in part because of the new data centers. The spare parts of the old world are being bought by the new one.
+
+## Five questions for a system you depend on
+
+I am wary of scores that add up to 100. They let a splendid mark in one subject hide a zero in another. What I propose is a set of questions to be put to the owner of any system that others rely on, be it a grid, a cloud or a hospital’s computers. An answer of “we do not know” is allowed, and should be recorded.
+
+**What do your backups have in common?** Name it. It exists.
+
+**When did you last use them on purpose?** A generator that has not carried the building this year is a sculpture.
+
+**How long do you last without the thing you never think about?** Water, the network, the supplier of one gas, the two people who know the password. In hours, in days, in weeks.
+
+**If the largest piece is destroyed tonight, on what date does it work again?** The answer should be a date, and it should come with the name of a factory.
+
+**When you protect yourself, where does the shock go?** This is the question that nobody asked in Virginia.
+
+The last one is the one I would fight for. Resilience is usually discussed as a possession, something that a firm or a country has. It behaves more like water. Raise a wall around your own field and it goes to the next. A data center that vanishes from the grid to protect its computers, a country that stops exporting masks, a bank that closes its credit lines on the first bad morning: each has been prudent, and each has made somebody else’s morning worse.
+
+## The price of the unimpressive
+
+Progress that breaks easily is a kind of loan. We enjoy the performance now, and the interest is charged later, on a day that we do not choose, and often to people who had never heard of the contract. In Texas it fell on those who had the least insulation.
+
+I do not want slower machines. I would like the people who keep the spare, test the generator and repaint the bridge to be counted among the authors of what we admire. When a new system is presented, there is always a slide for what it can do. I would add one, with three lines on it: what it needs, what it shares, and how long it takes to come back.
+
+It would be the least impressive slide of the presentation. In Virginia, at four minutes to eight, it would have been the only one that mattered.
