@@ -33,3 +33,19 @@ test('the essays are in the feed, the sitemap and the archive, and on the front 
   const text = (await (await request.get('/feed/')).text()) + (await (await request.get('/sitemap-0.xml')).text()), archive = await (await request.get('/archive/')).text(), home = await (await request.get('/')).text();
   for (const p of paths) { expect(text.split(p).length, p).toBeGreaterThan(2); expect(archive).toContain(`href="${p}"`); expect(home).toContain(`href="${p}"`); }
 });
+test('the section offers a place to begin, three ways in and every essay once on the shelf', async ({ page }) => {
+  await page.goto('/essays/');
+  await expect(page.locator('.es-first h3 a')).toHaveAttribute('href', '/intelligence-is-becoming-abundant-infrastructure-is-not/');
+  await expect(page.locator('.es-ways ol')).toHaveCount(3); await expect(page.locator('.es-ways li')).toHaveCount(9);
+  const shelf = await page.locator('.es-shelf li > a').evaluateAll((l) => l.map((a) => (a as HTMLAnchorElement).pathname)); expect(new Set(shelf).size).toBe(shelf.length); expect(shelf).toHaveLength(27);
+  const on = await page.locator('.es-on a').evaluateAll((l) => l.map((a) => (a as HTMLAnchorElement).pathname)); expect(new Set(on)).toEqual(new Set(await all(page)));
+});
+test('the cost of idle machines follows the sliders and the named cases', async ({ page }) => {
+  await page.goto('/intelligence-is-becoming-abundant-infrastructure-is-not/'); const m = page.locator('.busy'), big = m.locator('[data-o=e]');
+  await expect(big).toHaveText('1.8×'); await m.getByRole('button', { name: 'A training cluster' }).click(); await expect(big).toHaveText('1.1×');
+  await m.locator('input[name=busy]').focus(); await page.keyboard.press('End'); await expect(big).toHaveText('1×');
+});
+test('figures never cover the contents in the margin', async ({ page }) => {
+  for (const w of [1360, 1440, 1600, 1700]) { await page.setViewportSize({ width: w, height: 900 }); await page.goto('/intelligence-is-becoming-abundant-infrastructure-is-not/');
+    const gap = await page.evaluate(() => Math.min(...[...document.querySelectorAll('.prose > figure')].map((f) => f.getBoundingClientRect().left)) - document.querySelector('.es-rail ol')!.getBoundingClientRect().right); expect(gap, `at ${w}`).toBeGreaterThan(0); }
+});

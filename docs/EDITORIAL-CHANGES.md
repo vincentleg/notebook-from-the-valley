@@ -181,3 +181,14 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 | Older articles | One link added in seven of them, towards the essay that takes the subject further. Their text is unchanged |
 | Honesty | Every essay ends on what would change the author’s mind, and says which figures are models |
 | About | A passage on the question behind the work, and on CORE |
+
+## Essays, December 31, 2026 (awaiting validation)
+
+| Point | Decision |
+|---|---|
+| Intelligence Is Becoming Abundant. Infrastructure Is Not. | Extended. New: density over time, cold plate against immersion, why some things spread and others wait (copies and consents), breakdowns, idle machines, the price elasticity of AI, a proposal of three published numbers. Address and publication date unchanged; the modification date is in the metadata |
+| Correction in it | The first version said that no one asks how busy the machines are. European law asks for their capacity, not their use. The passage now says so |
+| New model | `Busy.astro`: electricity and machines per unit of work, by time at work and power at rest. Assumptions printed under it |
+| Essays page | The essay above is now the place to begin. Three short ways in. The 27 other essays are arranged by four questions, with a last group for the personal ones. No subject of the site changed |
+| Essay pages | A link to the sources beside the reading time. Wide figures no longer run under the contents between 1,344 and 1,648 pixels |
+| About | What California taught, the four questions, and what the author is not |

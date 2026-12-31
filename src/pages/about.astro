@@ -1,5 +1,6 @@
 ---
 // The author, the work and the publication. Facts come from the author’s portfolio and from articles already published here; former employers are described and never named.
+import { PILLARS, START } from '@/data/collections';
 import { getCollection, getEntry } from 'astro:content';
 import { Image, Picture } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
@@ -35,7 +36,7 @@ const MARKS = [
 ];
 const YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], pos = (y: number) => `${(((y - 2019) / 8) * 100).toFixed(1)}%`;
 const SIFT = [['year', 'Year', [['2025', '2025'], ['2026', '2026']]], ['field', 'Field', Object.entries(DOMAINS)], ['place', 'Place', Object.entries(PLACES).filter(([k]) => OUTINGS.some((o) => o.place === k))], ['role', 'Role', Object.entries(ROLES)]] as [string, string, [string, string][]][];
-const PICKS = ['why-silicon-valley-is-called-silicon-valley', 'the-bay-is-the-valleys-largest-piece-of-infrastructure', 'the-rise-of-physical-ai', 'between-two-countries-the-french-community-in-california'].map(by);
+const PICKS = [START, 'why-silicon-valley-is-called-silicon-valley', 'the-rise-of-physical-ai', 'between-two-countries-the-french-community-in-california'].map(by);
 const jsonLd = [{ '@type': 'ProfilePage', url: u, name: page.title, description: page.description, inLanguage: 'en', mainEntity: await identity(Astro.site!) }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: 'About', item: u }] }];
 ---
 <Base title={`About Vincent Leguide | ${SITE_NAME}`} description={page.description} image="/og/default.jpg" jsonLd={jsonLd} bodyClass="is-about">
@@ -124,12 +125,17 @@ const jsonLd = [{ '@type': 'ProfilePage', url: u, name: page.title, description:
     <div class="ab-why">
       <p>I founded Notebook from the Valley because what I heard in California rarely matched what I had read about it. The articles were about products and valuations. The conversations were about why something did not work yet.</p>
       <p>It is an independent publication, written and published by one person. It covers technology and also what stands around it: orchards, shipyards, an old Army base, a rodeo, a bridge that everyone photographs. I write some of it from what I saw and some of it from archives, and each page says which.</p>
+      <h3>What California taught me</h3>
+      <p>That being asked what you are building, by a stranger, changes what you dare to answer. That the same region can finance almost anything and struggles to house the people who work there. And that a good machine is the beginning of a conversation with a building, a utility and a budget, which I had known in France and had taken for a French problem.</p>
       <h3>What I mean by progress</h3>
       <p>A technology interests me for what someone becomes able to do with it. A faster model is a beginning. I would like the way we power and cool our machines to receive as much ambition as the models themselves, and I believe that a small team with a real problem still teaches us more than a large promise.</p>
       <p>I am an optimist who asks for the figures. Progress has costs, they fall on particular people and particular places, and they belong in the story.</p>
       <h3>What I am trying to understand</h3>
       <p>In California I met good ideas every week. Some were on their way to changing something, and others will never leave the slide on which I saw them. I would like to know what separates the two. My trade makes me look at infrastructure first, because a machine that works in a workshop still has to be certified, delivered, cooled, paid for and repaired by somebody who was not there when it was invented.</p>
-      <p><a href="/core-virtual-earth/">CORE</a>, the project I founded, comes from the same question. We are going to have a great deal of intelligence, and we still have to learn to use it together on real problems. The <a href="/essays/">essays</a> are where I try to think this through, and where I say what would change my mind.</p>
+      <p>For now it comes down to four questions.</p>
+      <ul class="ab-asks">{PILLARS.map((p) => <li>{p.question}</li>)}</ul>
+      <p>I bring to them what a trade teaches, and no more than that. I am not an engineer by training, an economist or an academic. When a page leans on their work, it names them.</p>
+      <p><a href="/core-virtual-earth/">CORE</a>, the project I founded, comes from the same place. We are going to have a great deal of intelligence, and we still have to learn to use it together on real problems. The <a href="/essays/">essays</a> are where I try to think this through, and where I say what would change my mind.</p>
     </div>
   </section>
 

@@ -1,11 +1,12 @@
 ---
 title: "Intelligence Is Becoming Abundant. Infrastructure Is Not."
 slug: intelligence-is-becoming-abundant-infrastructure-is-not
-description: "The price of a given piece of machine intelligence halves every few months. A transformer takes two and a half years. What happens between those two clocks."
+description: "The price of a given piece of machine intelligence halves every few months. A transformer takes two and a half years. In between, how busy are the machines we have?"
 seo:
   description: "The physical limits of AI, seen from one GPU rack: power, cooling, transformers, grids. Machine intelligence halves in price in months; a transformer takes years."
 author: vincent-leguide
 datePublished: 2026-12-29
+dateModified: 2026-12-31
 topic: infrastructure-energy
 secondaryTopics: [artificial-intelligence]
 format: essay
@@ -17,7 +18,7 @@ order: 2
 chapter: matter
 step: "Electricity and heat"
 question: "What are the real physical limits on the abundance of artificial intelligence, and which of them can be bought off with money, talent or time?"
-doubt: "If transformers, turbines and grid connections became as quick to obtain as chips, and the price of using the best models still did not fall, my explanation would be wrong and the scarcity would lie somewhere else. The same is true if data centers built since 2025 turned out to stand half empty: the limit would have been demand, and I would have mistaken a queue for a wall."
+doubt: "If transformers, turbines and grid connections became as quick to obtain as chips, and the price of using the best models still did not fall, my explanation would be wrong and the scarcity would lie somewhere else. The same is true if data centers built since 2025 turned out to stand half empty: the limit would have been demand, and I would have mistaken a queue for a wall. My claim about idle machines can be checked too: if operators published their figures and the processors that answer our questions proved to be busy most of the day, the last part of this essay would fall."
 sources:
   - title: "GB300 NVL72, specifications"
     publisher: "NVIDIA"
@@ -52,6 +53,30 @@ sources:
   - title: "Transformers in 2026: shortage, scramble or self-inflicted crisis?"
     publisher: "POWER, January 2, 2026"
     url: https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/
+  - title: "Provisioning to Runtime Optimization of a 100 MW-Scale AI Cluster"
+    publisher: "Meta engineers, arXiv, revised October 2026 (preprint)"
+    url: https://arxiv.org/abs/2605.24461
+  - title: "The Energy Cost of Execution-Idle in GPU Clusters"
+    publisher: "Lei and others, arXiv, April 2026 (preprint)"
+    url: https://arxiv.org/abs/2604.04745
+  - title: "The Llama 3 Herd of Models, section 3.3.4 on reliability"
+    publisher: "Meta, 2024"
+    url: https://arxiv.org/abs/2407.21783
+  - title: "Delegated Regulation (EU) 2024/1364, annex II, indicators reported by data centers"
+    publisher: "European Commission"
+    url: https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj
+  - title: "Delegated Regulation of September 21, 2026, on a common rating scheme for data centers, articles 5 and 6"
+    publisher: "European Commission, text sent to the Council"
+    url: https://data.consilium.europa.eu/doc/document/ST-13444-2026-INIT/en/pdf
+  - title: "Report on the energy efficiency and sustainability of data centers, COM(2026) 500"
+    publisher: "European Commission, September 2026"
+    url: https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_500_EN_ACT_part1_v4.pdf
+  - title: "Is Jevons Paradox holding?"
+    publisher: "OpenRouter, November 26, 2026 (a marketplace’s own data)"
+    url: https://openrouter.ai/blog/insights/is-jevons-paradox-holding
+  - title: "The Slow Explosion"
+    publisher: "Jason Crawford, December 18, 2026"
+    url: https://newsletter.rootsofprogress.org/p/the-slow-explosion
 ---
 
 The best way to understand artificial intelligence is to stand behind it. In front there is a sentence appearing on a screen. Behind there is warm air, or a hose.
@@ -92,6 +117,22 @@ At five kilowatts air is a perfectly good servant. At 142 you would have to push
 
 There is a detail here that I like, because no brochure mentions it. NVIDIA describes this rack as fully liquid-cooled. Its partners’ data sheets say that ten to fifteen percent of the heat still goes into the room. Ten to fifteen percent of 142 kilowatts is between 14 and 21. The part that does not count is, by itself, two or three times an ordinary rack.
 
+It did not use to be like this, and it is not finished.
+
+<Chart data={{
+  title: 'What one cabinet asks for', unit: 'Kilowatts per rack, as designed or announced by the maker', max: 600,
+  source: 'NVIDIA reference architectures and announcements; Uptime Institute for the average', url: 'https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-architecture.html',
+  rows: [
+    { label: 'The average rack in service, 2026', value: 7.8, note: 'All trades and all ages together.' },
+    { label: 'H100 servers, in NVIDIA’s own layout', value: 40, note: 'Just over 40. Four large servers cooled by air, the serious machine of 2023.' },
+    { label: 'GB300 rack, 2025', value: 142, note: 'The one on our table.' },
+    { label: 'Its announced successor', value: 227, note: 'Highest setting, from a server maker’s guide.' },
+    { label: 'Kyber, shown in 2025 for 2027', value: 600, note: 'A plan, and an order of magnitude. Not a machine that one can buy.' },
+  ],
+}} />
+
+These are watts, and watts are not intelligence. The newer racks do far more with each of them. For the building, though, only the watts count. A room designed in 2022 for the best machine in the world was too weak for the best machine in the world by 2025, and nothing in the room had broken.
+
 ## What the density is for
 
 It is tempting to conclude that liquid cooling is more efficient and that this is why everybody wants it. It is the favorite argument of my trade, and it is only partly right.
@@ -115,7 +156,25 @@ The same company also sells a server with eight processors cooled by air, the DG
 
 The power is nearly the same. What the liquid buys is closeness. Seventy-two processors within two meters of copper can work on one thought. Spread over three or ten cabinets, they spend their time waiting for each other. The modern AI rack is dense for the reason that a trading floor used to be noisy: the value lies in how quickly the participants can interrupt one another.
 
-I find this clarifying, and slightly humbling for my profession. We believed that we were selling energy savings. The market bought proximity, and accepted the plumbing as its price. Baths of liquid, which do cool everything beautifully, have mostly been left aside. [Microsoft says](https://news.microsoft.com/source/features/sustainability/microsoft-quantifies-environmental-impacts-of-datacenter-cooling-from-cradle-to-grave-in-new-nature-study/) that it has studied immersion and does not use it in its data centers. A cold plate fits the cabinet, the technician and the contract that already exist.
+This was humbling for my profession. We believed that we were selling energy savings. The market bought proximity, and accepted the plumbing as its price.
+
+It also explains which plumbing it accepted. There are two families, and people who have never had wet hands tend to confuse them.
+
+<Sides data={{
+  title: 'A plate or a bath', sub: 'Two ways of putting liquid near a processor',
+  heads: ['', 'Direct to chip (the cold plate)', 'Immersion (the bath)'],
+  rows: [
+    ['What touches what', 'Water with additives runs through a metal plate pressed on the chip. The liquid never touches the electronics', 'The whole server lies in a fluid that does not conduct electricity'],
+    ['Heat it takes', 'Most of it. Fans still deal with the rest', 'Practically all of it, and there are no fans'],
+    ['To change a part', 'Slide the server out, undo two connectors', 'Lift the server out of the tank, let it drain, work on something wet'],
+    ['What can go wrong slowly', 'Corrosion, deposits, a leak at a connector', 'Materials that do not like the fluid, and a fluid that must stay clean'],
+    ['What it asks of the building', 'Pipes. The cabinet stays a cabinet', 'Tanks, a stronger floor, a hoist, another way of using the room'],
+    ['Where it stands', 'The ordinary choice for the densest AI racks', 'A specialty'],
+  ],
+  caption: 'Simplified by the author, for the single-phase version of each. In a life-cycle comparison by Microsoft, the plates did about as well as the baths on emissions:', source: 'Microsoft, 2025', url: 'https://www.microsoft.com/en-us/research/publication/using-life-cycle-assessment-to-drive-innovation-for-sustainable-cool-clouds/',
+}} />
+
+The bath is the better answer to the question that I used to ask, which was how to remove the heat. The plate answers another one: how to remove enough heat while changing as little as possible for everybody else. [Microsoft says](https://news.microsoft.com/source/features/sustainability/microsoft-quantifies-environmental-impacts-of-datacenter-cooling-from-cradle-to-grave-in-new-nature-study/) that it has studied immersion and does not use it in its data centers. Remember the third line of that table, about changing a part. It will matter again when we come to what these machines do on an ordinary day.
 
 So the physical world was not lying in wait as an obstacle at the end of the road. It was in the design from the first day. The intelligence is made of the closeness, the closeness makes the heat, the heat calls for the liquid, and the liquid calls for a building that did not exist three years ago.
 
@@ -146,9 +205,23 @@ Suppose that you order a transformer today. If those rates hold, by the time it 
 
 <Pull>A technology improves at the speed of its fastest part and arrives at the speed of its slowest.</Pull>
 
-I have not found a better sentence for what I watched for a year and a half. The industry lives by the first clock. Its hiring, its valuations and its anxiety are set to it. But each of its products has to pass through all the others, and the last of them was built for a world in which the demand for electricity barely moved.
+That is the shortest account I can give of what I watched for a year and a half. The industry lives by the first clock. Its hiring, its valuations and its anxiety are set to it. But each of its products has to pass through all the others, and the last of them was built for a world in which the demand for electricity barely moved.
 
 You can see the gears grinding. On December 22 the operator of the largest American electric grid, which serves thirteen states and the greatest concentration of data centers on Earth, held its auction to secure capacity for 2029 and 2030. It came out [16.3 gigawatts short](https://www.powermag.com/blog/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/) of what it wanted, at the highest price that the rules allow. In July it had been 6.8 short. One must be careful with this. It is a gap in a plan, three years ahead, and nobody has announced darkness. It is also what a queue looks like when it reaches the door.
+
+## Copies and consents
+
+Other people have noticed these two speeds. Jason Crawford, who writes about the history of progress, argued this month that AI will transform the economy [over decades and not years](https://newsletter.rootsofprogress.org/p/the-slow-explosion), because every process is held back by the part of it that has not been automated. I agree with the calendar. It leaves me with a mechanic’s question: why should the slow parts be slow? “They are physical” is hardly an answer. Processors are physical, and a new one comes out every year.
+
+Here is the explanation that I would defend. The fast clock belongs to whatever can be *copied*. Somebody finds a cleverer way of running a model, and within months it is in everybody’s machines. The discovery is made once. Even the chip works in this way, up to a point: an enormous effort goes into the first one, and the factory repeats it.
+
+The slow clock belongs to whatever must be *agreed to again in each place*. The transformer that satisfied a utility in Ohio has proved nothing to a utility in Bavaria. The floor has to be calculated for this building, the line has to cross this valley, the fire officer who must sign has never met the one who signed last time. Everything that was learned at the first site is true at the second, and nobody at the second is obliged to believe it.
+
+<Pull>Copies are free. Consent has to be manufactured on site.</Pull>
+
+Even the richest go around it when they can. Meta recently filled five of its buildings with 83,000 processors of the generation just before our rack, which cannot work without a liquid. The buildings had been designed for air, and had [no cooling water to offer](https://arxiv.org/abs/2605.24461). The engineers did not wait for new pipes. Beside each cabinet of computers they stood two more, which take the heat out of the liquid and give it back to the air of the room. The most sought-after machine in the world was made to fit the house, and not the other way round.
+
+So the line between fast and slow does not run between software and hardware. It runs between the things that need no new yes and the things that do. This has the merit of being testable. If I am right, the physical parts of AI that speed up over the next five years will be the ones that manage to look like copies: a substation built in a factory to a drawing already approved, a cooling loop delivered on a skid, a site that has said yes once for everything that will follow. Whatever remains a first time for someone will stay slow, however much is paid.
 
 ## Why money does not simply fix it
 
@@ -182,38 +255,77 @@ The edge is the right place for a decision that cannot wait, for data that shoul
 
 Read that way, electricity is not what is missing. What is missing is electricity on the worst afternoons of August, and a contract that says who will wait.
 
+*Then a cheaper answer will simply create more questions.* This is the oldest objection of all. William Stanley Jevons noticed in 1865 that better steam engines made England burn more coal. For most of this year AI has behaved as he would have predicted. On OpenRouter, a marketplace where programs buy answers from many models, a one percent fall in price brought [more than five percent more use](https://openrouter.ai/blog/insights/is-jevons-paradox-holding) in the spring. By the autumn it brought 1.2. Buyers were still taking everything that the lower prices offered, and had almost ceased to spend more.
+
+It is one shop, and it counts money, not electricity. It has dipped before and recovered. I draw a modest conclusion from it. Jevons described a tendency, which has a strength, and the strength can be measured and can change. Those who say that efficiency will save us and those who say that it never does are both reciting.
+
 *And if it is all a bubble?* Then there will be empty buildings, and I will have described a queue at a shop that closed. New construction in the United States [did fall in the third quarter](https://www.opis.com/resources/energy-market-news-from-opis/us-data-center-construction-slowed-in-q3-vs-q2-2026-cleanview/) of this year, by 28% from its record, before picking up again in October. I cannot rule it out. I notice only that transformers, lines and trained electricians would be useful to whoever came next. The last bubble left websites selling dog food, which we have forgotten, and fiber under the streets, which we still use.
 
-## The number nobody publishes
+## An ordinary Tuesday
 
-The most interesting line in the government’s latest forecast is one that few people have quoted.
+So far I have written as though the difficulty were to get the machines installed. Everybody does. The ribbon is cut, the photograph is taken, and the essay ends.
 
-The Berkeley laboratory expects American data centers to use [649 terawatt-hours in 2030](https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025), a little under 12% of the country’s electricity, with bounds of 521 and 843. Then it does what honest forecasters do, and shakes its own assumptions to see which ones matter.
+Then comes a Tuesday. When Meta trained one of its large models on 16,384 processors, it kept a log for 54 days. The work was [interrupted 466 times](https://arxiv.org/abs/2407.21783), and 419 of those interruptions were not planned. That is one surprise every three hours. More than three quarters came from the hardware, or were suspected of it. The engineers had automated nearly everything, needed to step in seriously only three times, and still kept the machine at useful work for over 90% of the time. It is a remarkable result, and it took some of the best-paid people in the world.
+
+Most of the owners of such machines are not Meta. And training is the easy case, since it is one long job that never sleeps. The machines that answer our questions have to be ready when we ask, and we ask at ten in the morning.
+
+How busy are they, then? The best public answer is in an American government report, and it is a confession. The Berkeley laboratory, which forecasts the electricity of data centers, has to assume a figure. It now supposes that the servers which answer questions will be working [about 20% of the time](https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025) in 2030. Two years ago it assumed 40. It changed its mind after talking to people in the industry, and it says plainly that there is no verifiable data.
+
+It matters because a processor at rest is not switched off. Berkeley assumes that it draws a fifth of its full power. Some of the experts whom it consulted said that the truth might be a half, because operators keep the machines on their toes in order to answer faster. A team that followed 756 processors at a university for a month found a state for which it had to invent a name, *execution-idle*: the program is loaded, nothing is happening, and the power stays up. It took [about a tenth](https://arxiv.org/abs/2604.04745) of the energy of the jobs.
+
+<Busy />
+
+Leave the sliders where Berkeley puts them. Each piece of useful work costs almost twice the electricity that it needs, and five times the machine. We speak of the price of a processor and the price of a kilowatt-hour. The price of *work* depends on a third thing, which is what the machine does the rest of the day.
+
+One must be fair to an idle machine. A fire engine spends most of its life parked, and nobody calls it a waste. Some of this emptiness is the price of an answer that comes at once, and I am as impatient as anybody. But a fire brigade knows how often it goes out.
+
+## The largest power plant we have not looked for
+
+Now move only the first slider, from 20 to 30. Half as much work again is done, for about a fifth more electricity. No line has been built. Nobody has waited for a transformer. In the language of this essay, it is an improvement that needs no new consent. It moves at the speed of the first clock.
+
+It is not a fantasy either. The Meta engineers whom I mentioned have described how they planned those five buildings, 150 megawatts in all. The limit was the building, since its power was fixed. So they did something that looks absurd in a shortage of chips, and held each processor back. At about 80% of its permitted power it loses little speed, and the electricity saved feeds more processors. By their simulation the whole site does some 9% more work at 1,000 watts per processor than it would at the maximum of 1,200. It is what thirteen more megawatts would have given, found in a setting.
+
+They could do it because they own the chips, the software, the room and the meter. Elsewhere these often belong to different companies, and none of them sees the whole. The landlord knows the power and not the work. The tenant knows the work and not the power. The utility knows neither, and is asked for a new line.
 
 <Chart data={{
   title: 'What moves the forecast', unit: 'American data centers in 2030, terawatt-hours, when one assumption changes', max: 800,
   source: 'Lawrence Berkeley National Laboratory, 2025 update, published June 2026', url: 'https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update',
   rows: [
-    { label: 'The machines wear out sooner', value: 590, note: 'Shorter life for processors.' },
+    { label: 'Fewer machines are shipped', value: 578, note: '15% fewer processors of every kind: 71 less.' },
+    { label: 'The machines wear out sooner', value: 590, note: 'A life one year shorter: 59 less.' },
     { label: 'Reference case', value: 649, note: '11.8% of the country’s electricity.' },
-    { label: 'More processors are shipped', value: 664, note: 'Fifteen more than the reference.' },
-    { label: 'They are used and left idling differently', value: 782, note: 'Same machines. Higher assumptions for occupation and for power drawn at rest: 133 more.' },
+    { label: 'More specialized chips are shipped', value: 664, note: '15% more of the ones called ASICs: 15 more.' },
+    { label: 'They are used and left idling differently', value: 782, note: 'Same machines. Work and power at rest both go from 20 to 30%: 133 more.' },
   ],
 }} />
 
-Shipping more processors changes the total by fifteen. Changing what the processors do all day, and what they draw when they do nothing, changes it by 133. The decisive unknown in the most debated industrial question of the decade is how busy the machines are.
+The same report shows what the ignorance costs. Berkeley shakes its assumptions one at a time to see which of them matters. Shipping 15% fewer processors takes 71 terawatt-hours off the total for 2030. Changing what the machines do all day, and what they draw while they wait, adds 133. The two trials are not of the same size, so this is no contest. Still, of all the things that the report was unsure about, this one moved the result most, and it is the one that a meter could settle.
 
-Hardly anybody says. Google has disclosed that ten percent of the energy of a request goes to machines standing ready. I know of no other large operator that has published the equivalent. We have newspaper maps of every planned site, and next to nothing on how much of the existing ones is asleep.
+## Three numbers
 
-My own trade has its share in this. We talk willingly about the new equipment, its temperature and its elegance. The more useful question is about the old: which machines are running, for whom, and would anyone notice if one were switched off? It is an awkward subject, and it sells nothing.
+Europe has come nearest to asking. Since 2024 any data center there above 500 kilowatts must report to a common database. In the first round [770 of them](https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_500_EN_ACT_part1_v4.pdf) did, a little over a third of those that should have. The annex lists what they are asked. The energy, the water, the floor area, the refrigerant. For the servers, the law wants [their capacity](https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj), meaning how much work they could do according to the manufacturer.
 
-So here is what I would ask for, before the next gigawatt. Let the large operators publish, once a year and for each region, the share of the time that their processors are working and the power they draw when they are not. It would cost them little. It would tell the grid what is really needed, and show the rest of us whether we are looking at a shortage of machines or a shortage of tidiness.
+It does not ask how much they did.
+
+The gap is narrow, and there is a date on which it could be closed. The new text that creates a European label for data centers says that it will be reviewed [by the end of 2028](https://data.consilium.europa.eu/doc/document/ST-13444-2026-INIT/en/pdf), and mentions among the possibilities a measure of how well the computing equipment uses its energy. It also treats the figures of each site as a commercial secret. Here is what I would propose for that review, and to any American operator who cared to go first. Three numbers, once a year, for each region.
+
+**How much of the time the processors were doing useful work**, with the definition printed beside it, because a chip can be “100% utilized” while it waits for its memory.
+
+**What they drew when they were doing none.** This is a reading on a meter.
+
+**The energy used per unit of work delivered**, the unit being declared by the operator and kept the same from year to year. An hour of training and a million words of answers cannot be compared. Each can be compared with itself.
+
+The objections are serious. Competitors would learn something, so let the figures be grouped by region and published a year late. Operators would polish them, so let an auditor see the meter. A high figure could be obtained by giving the machines foolish work, and this is why the first number should never travel without the third. And a landlord cannot report what tenants do not say. That is a clause to be added to a lease.
+
+Google, to its credit, has told us that [ten percent of the energy](https://arxiv.org/html/2508.15734v1) of a request goes to machines standing ready. I know of no other large operator that has published the equivalent. We have newspaper maps of every planned site, and next to nothing on how much of the existing ones is asleep.
+
+My own trade has its share in this. We talk willingly about the new equipment, its temperature and its elegance. The more useful question is about the old: which machines are running, for whom, and would anyone notice if one were switched off? It is an awkward subject, and it sells nothing. But before the next gigawatt, it would tell the grid what is really needed, and show the rest of us whether we are looking at a shortage of machines or a shortage of tidiness.
 
 ## What abundance would look like
 
 We have an image of abundance that comes from software: a copy costs nothing, so there is enough for everyone. Physical abundance has always had another shape. Water became abundant in cities when somebody laid pipes to the poorer streets, and went on repairing them. The spring had been there all along.
 
-If I am right, intelligence is now at the stage of the spring. The next years will be decided by people who seldom appear in conversations about it: those who wind copper, those who negotiate a right of way, those who train the winders, the engineer who persuades a utility to accept a customer able to pause. None of them is slowing the future down. They are the part of it that takes time.
+If I am right, intelligence is now at the stage of the spring. The next years will be decided by people who seldom appear in conversations about it: those who wind copper, those who negotiate a right of way, those who train the winders, the engineer who persuades a utility to accept a customer able to pause, the operator who goes round at night looking for machines that are awake for nobody. None of them is slowing the future down. They are the part of it that takes time.
 
 It also changes the question that one should put to a country, mine included. We ask who has the best model. A model can be matched in a year. I would ask how long it takes there to connect a building, and whether that number is getting better or worse. In America it has gone from 22 months to 61 for a power plant since 2008, over the very years in which the machines learned to speak.
 

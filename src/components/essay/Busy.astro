@@ -1,0 +1,23 @@
+---
+// What a unit of useful work costs when the machine waits for part of the day. The assumptions are printed under the figure.
+import { occupied } from '@/lib/models';
+interface Props { busy?: number; rest?: number }
+const { busy = 20, rest = 20 } = Astro.props, m = occupied(busy / 100, rest / 100), pct = (v: number) => `${Math.round(v * 100)}%`, x = (v: number) => (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v)));
+const F = [['Time spent on useful work', 'busy', 5, 100, busy], ['Power drawn at rest, as a share of full power', 'rest', 0, 60, rest]] as const;
+---
+<figure class="model wide busy" data-r>
+  <p class="c-title"><strong>What a piece of work really costs</strong> <span>One machine, over a year</span></p>
+  <div class="mo-in"><div class="mo-set">{F.map(([l, n, a, b, v]) => <label><span>{l}</span><output>{v}%</output><input type="range" name={n} min={a} max={b} step="5" value={v} disabled /></label>)}
+    <div class="mo-marks">{[['Berkeley’s reference for 2030', 20, 20], ['Its higher case', 30, 30], ['A training cluster', 80, 20]].map(([l, b, r]) => <button type="button" data-b={b} data-w={r} hidden>{l}</button>)}</div></div>
+  <div class="mo-out"><p class="mo-big"><b data-o="e">{x(m.energy)}×</b> <span>the electricity that the same work would need on a machine that never waited</span></p>
+    <div class="bu-day" aria-hidden="true" style={`--b:${busy}%;--w:${rest}%`}><i></i><i></i></div>
+    <p class="mo-say" aria-live="polite">The machine draws {pct(m.power)} of its full power on average, and {pct(m.waiting)} of its electricity is spent waiting. Each unit of work also needs {x(m.machines)} times as much machine.</p></div></div>
+  <figcaption>The assumptions: full power while working, a constant draw at rest, and nothing in between. Real machines also run at part load, and grouping requests changes the result. In the drawing, the width is the year and the height is the power. The formula and the starting values are those of the <a href="https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update">Lawrence Berkeley National Laboratory</a>, which stresses that they are assumptions.</figcaption>
+</figure>
+<script>
+  import { occupied } from '@/lib/models';
+  for (const f of document.querySelectorAll<HTMLElement>('.busy')) { const i = [...f.querySelectorAll('input')], [b, w] = i, day = f.querySelector<HTMLElement>('.bu-day')!, x = (v: number) => (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v))), pct = (v: number) => `${Math.round(v * 100)}%`;
+    const run = () => { const m = occupied(Number(b.value) / 100, Number(w.value) / 100); i.forEach((e) => { (e.previousElementSibling as HTMLElement).textContent = `${e.value}%`; }); f.querySelector('[data-o=e]')!.textContent = `${x(m.energy)}×`; day.style.setProperty('--b', `${b.value}%`); day.style.setProperty('--w', `${w.value}%`);
+      f.querySelector('.mo-say')!.textContent = b.value === '100' ? 'A machine that never waits. Nobody has one.' : `The machine draws ${pct(m.power)} of its full power on average, and ${pct(m.waiting)} of its electricity is spent waiting. Each unit of work also needs ${x(m.machines)} times as much machine.`; };
+    i.forEach((e) => { e.disabled = false; e.addEventListener('input', run); }); f.querySelectorAll('button').forEach((k) => { k.hidden = false; k.addEventListener('click', () => { b.value = k.dataset.b!; w.value = k.dataset.w!; run(); }); }); run(); }
+</script>

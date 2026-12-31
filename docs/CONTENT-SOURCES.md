@@ -887,6 +887,17 @@ Sources as printed at the end of each essay. Several studies were read as abstra
 - [PJM capacity shortfall surges to 16.3 GW](https://www.powermag.com/blog/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/), POWER, December 23, 2026
 - [Transformers in 2026: shortage, scramble or self-inflicted crisis?](https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/), POWER, January 2, 2026
 
+Added on December 31, 2026:
+
+- **Idle power, utilization, forecasts**: Berkeley laboratory, 2025 update (June 2026), read in the PDF. Reference: power at rest 20% of rated, utilization of inference servers 20% in 2030, 40% in the 2024 report; sensitivity cases 578, 590, 664 and 782 TWh against 649. The report says that verifiable data are lacking.
+- **Meta, 150 MW site**: arXiv 2605.24461v3, preprint. The 9% is a simulated figure, at 1,000 watts against 1,200.
+- **Execution-idle**: arXiv 2604.04745, preprint. One academic cluster of 756 processors, 31 days; not representative of industry.
+- **Interruptions**: Llama 3 paper, section 3.3.4.
+- **Europe**: Delegated Regulation 2024/1364, annex II; COM(2026) 500; text of the 2026 regulation as sent to the Council. Whether its scrutiny period has ended was not verified.
+- **Price and use**: OpenRouter, its own marketplace, November 26, 2026. One seller, paid use only.
+- **600 kW rack**: announced by NVIDIA in 2025 for 2027; calendar not confirmed. Order of magnitude only.
+- **Plate against bath**: table by the author, simplified, except the comparison of emissions (Microsoft).
+
 ### Can More Computing Mean Less Environmental Damage?
 
 - [Randomized trial of contrail avoidance with American Airlines (preprint)](https://arxiv.org/html/2603.06909v1), Google Research and American Airlines, March 2026

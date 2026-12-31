@@ -41,7 +41,7 @@ const jsonLd = [
       <p class="eh-in"><a href="/essays/">{C.title}</a> <span>{C.chapters[d.chapter!].title}, essay {d.order} of {path.length}</span><span class="vh" data-pagefind-filter="format">Essay</span><span class="vh" data-pagefind-filter="topic">{topic.data.title}</span></p>
       <h1 class={size}><Rise text={nb(d.title)} /></h1>
       <figure class="eh-pic"><Picture src={cover.src} alt={cover.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1800, 2400]} sizes="(min-width: 62rem) 72vw, 130vw" quality={52} loading="eager" fetchpriority="high" style={`--fo:${cover.focus ?? '50% 50%'};--ft:${cover.focusTall ?? cover.focus ?? '50% 50%'}`} data-plate={d.slug} /><figcaption>{cover.caption} <span class="credit">{cover.kind}: <a href={cover.source}>{cover.credit}</a>, {cover.licence}</span></figcaption></figure>
-      <div class="eh-side"><p class="eh-q">{d.question}</p><p class="byline" data-pagefind-ignore><span>By <a href="/about/" rel="author">Vincent Leguide</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span></p>
+      <div class="eh-side"><p class="eh-q">{d.question}</p><p class="byline" data-pagefind-ignore><span>By <a href="/about/" rel="author">Vincent Leguide</a></span> <When article={a} long data-pagefind-meta="date" /> <span>{minutes(a)} min read</span> {d.sources.length > 0 && <a href="#src-h">{d.sources.length} sources</a>}</p>
         <button type="button" class="eh-quiet" aria-pressed="false" hidden>Text only, larger type</button></div>
     </header>
     <div class="es-body">

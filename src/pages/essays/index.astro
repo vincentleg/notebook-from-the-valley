@@ -7,19 +7,22 @@ import Plate from '@/components/editorial/Plate.astro';
 import When from '@/components/editorial/When.astro';
 import Edge from '@/components/story/Edge.astro';
 import Rise from '@/components/story/Rise.astro';
-import { CONDITIONS as C } from '@/data/collections';
+import { CONDITIONS as C, START, WAYS, PILLARS } from '@/data/collections';
 import { coverOf } from '@/lib/photos';
 import { published, collectionOf, url, minutes, nb, isDraft, SITE_NAME, type Article } from '@/lib/content';
 import { publication } from '@/lib/author';
 import '@/styles/essays.css';
-const all = await published(), path = collectionOf(all, C.id), first = path.find((a) => a.data.order === 1), shot = first && coverOf(first);
+const all = await published(), path = collectionOf(all, C.id), first = path.find((a) => a.data.slug === START) ?? path[0], shot = first && coverOf(first);
 const rest = all.filter((a) => a.data.format === 'essay' && !a.data.collection), months = rest.length;
 const chapters = Object.entries(C.chapters).map(([id, c]) => ({ id, ...c, list: path.filter((a) => a.data.chapter === id && a !== first) })).filter((c) => c.list.length);
+const by = new Map(all.map((a) => [a.data.slug, a])), pick = (l: string[]) => l.flatMap((s) => by.get(s) ?? []);
+const ways = WAYS.map((w) => ({ ...w, list: pick(w.slugs) })), named = new Set(PILLARS.flatMap((p) => p.notes));
+const shelf = [...PILLARS.map((p) => ({ ...p, on: pick(p.path), list: pick(p.notes) })), { id: 'notebook', title: 'And the notebook itself', question: 'Places, arrivals, departures. Not everything has to answer a question.', on: [] as Article[], list: rest.filter((a) => !named.has(a.data.slug)) }].filter((g) => g.list.length);
 const time = (l: Article[]) => l.reduce((n, a) => n + minutes(a), 0);
 const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url: new URL('/essays/', Astro.site).href, inLanguage: 'en', publisher: publication(Astro.site!), hasPart: [...path, ...rest].filter((a) => !isDraft(a)).map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(url(a), Astro.site).href })) }, { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Essays', '/essays/']].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(p, Astro.site).href })) }];
 ---
 <Base title={`Essays | ${SITE_NAME}`} description="Essays on technology, human ambition and the conditions that turn an invention into progress, by Vincent Leguide." jsonLd={jsonLd} image={first && `/og/${first.data.slug}.jpg`} imageAlt={shot?.alt} bodyClass="is-essays">
-  <header class="wrap es-open"><h1><Rise text="Essays" /></h1><p>A report says what happened. An essay says what I make of it, and gives you the means to disagree.</p></header>
+  <header class="wrap es-open"><h1><Rise text="Essays" /></h1><p>A report says what happened. An essay says what I make of it, and gives you the means to disagree. Most of these turn around one question: what has to be true around an invention before it changes anybody’s life?</p></header>
   {first && <>
     <section class="es-col" data-tint="night" aria-labelledby="es-c">
       <div class="wrap es-head"><h2 id="es-c">{C.title}</h2><p class="es-line">{C.line}</p></div>
@@ -31,6 +34,8 @@ const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url:
       <div><p class="es-n">Begin here</p><h3 id="es-1"><a href={url(first)}>{nb(first.data.title)}</a></h3><p>{first.data.description}</p><p class="meta"><When article={first} /> <span>{minutes(first)} min</span></p></div>
     </article>
     <Edge seed={4.6} class="e-paper on-night" />
+    <section class="wrap es-ways" data-tint="paper" aria-labelledby="es-ways"><h2 id="es-ways">Three ways in</h2>
+      <div>{ways.map((w) => <section><h3>{w.title}</h3><p>{w.line}</p><ol>{w.list.map((a) => <li><a href={url(a)}>{nb(a.data.title)}</a></li>)}</ol><p class="meta">{time(w.list)} minutes in all</p></section>)}</div></section>
     {chapters.map((c, i) => <section class:list={['wrap', 'es-ch', i % 2 && 'is-flip']} data-tint="paper" aria-labelledby={`c-${c.id}`}>
       <header><h2 id={`c-${c.id}`}>{c.title}</h2><p>{c.line}</p></header>
       <ol>{c.list.map((a, k) => <li data-topic={a.data.topic.id}><Plate article={a} decorative ratio={['16/10', '4/5', '3/2'][k]} /><div><h3><a href={url(a)}>{nb(a.data.title)}</a></h3><p class="es-q">{a.data.question}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></div></li>)}</ol>
@@ -39,7 +44,9 @@ const jsonLd = [{ '@type': 'CollectionPage', name: `Essays | ${SITE_NAME}`, url:
     <Edge seed={2.7} class="e-wood on-paper" />
   </>}
   <section class="es-shelf" data-tint={first ? 'wood' : 'paper'} aria-labelledby="es-r"><div class="wrap">
-    <header><h2 id="es-r">{first ? 'From the notebook' : 'The library'}</h2><p>{months} essays written during the stay and after it, on work, ambition, places and the way back.</p></header>
-    <ol>{rest.map((a) => <li data-topic={a.data.topic.id}><a href={url(a)}>{nb(a.data.title)}</a><p>{a.data.description}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></li>)}</ol>
+    <header><h2 id="es-r">{first ? 'From the notebook' : 'The library'}</h2><p>{months} essays written during the stay and after it, on work, ambition, places and the way back. They are arranged here by the question they help with.</p></header>
+    {shelf.map((g) => <section class="es-q4" aria-labelledby={`q-${g.id}`}>
+      <header><h3 id={`q-${g.id}`}>{g.title}</h3><p class="es-q">{g.question}</p>{g.on.length > 0 && <p class="es-on">In the collection: {g.on.map((a, i) => <>{i > 0 && ', '}<a href={url(a)}>{nb(a.data.title)}</a></>)}.</p>}</header>
+      <ol>{g.list.map((a) => <li data-topic={a.data.topic.id}><a href={url(a)}>{nb(a.data.title)}</a><p>{a.data.description}</p><p class="meta"><When article={a} /> <span>{minutes(a)} min</span></p></li>)}</ol></section>)}
   </div></section>
 </Base>

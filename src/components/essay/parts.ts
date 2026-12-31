@@ -11,4 +11,5 @@ import Payback from './Payback.astro';
 import Tries from './Tries.astro';
 import Copies from './Copies.astro';
 import Groups from './Groups.astro';
-export const parts = { Pull, Photo, Timeline, Chart, Lines, Scale, Sides, Yeses, Heat, Payback, Tries, Copies, Groups };
+import Busy from './Busy.astro';
+export const parts = { Pull, Photo, Timeline, Chart, Lines, Scale, Sides, Yeses, Heat, Payback, Tries, Copies, Groups, Busy };

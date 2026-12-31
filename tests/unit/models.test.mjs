@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { flow, allYes, net, threshold, tries, atLeastOne, down, groups } from '../../src/lib/models.ts';
+import { flow, allYes, net, threshold, tries, atLeastOne, down, groups, occupied } from '../../src/lib/models.ts';
 const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
 test('heat: water carries the same heat in some 3,400 times less volume than air', () => { near(flow(1.206, 1, 'air'), 1, 1e-9); near(flow(100, 10, 'air') / flow(100, 10, 'water'), 3456, 5); });
 test('twelve parties at nine chances in ten leave less than one in three', () => near(allYes(0.9, 12), 0.282, 0.001));
 test('the threshold is exactly where the net saving is nil', () => { const t = threshold(1000, 0.3, 14); near(t, 0.02, 1e-9); near(net(1000, t, 0.3, 14), 0, 1e-9); assert.equal(threshold(1000, 1, 14), Infinity); });
+test('a machine that works a fifth of the time costs nearly twice the energy and five times the machine', () => { const m = occupied(0.2, 0.2); near(m.power, 0.36, 1e-9); near(m.energy, 1.8, 1e-9); near(m.machines, 5, 1e-9); near(m.waiting, 0.444, 0.001); near(occupied(0.3, 0.2).power / m.power, 1.222, 0.001); near(occupied(1, 0.5).energy, 1, 1e-9); });
 test('tries: whole ones only, and the chance grows with them', () => { assert.equal(tries(18, 6), 3); assert.equal(tries(17, 6), 2); near(atLeastOne(0.1, 7), 0.522, 0.001); });
 test('a shared cause sets the floor that more copies cannot lower', () => { near(down(0.01, 1, 0.1), 0.01, 1e-12); assert.ok(down(0.01, 2, 0.1) > 0.001); near(down(0.01, 5, 0.1), 0.001, 1e-6); near(down(0.01, 2, 0), 0.0001, 1e-9); });
 test('groups: writing first beats speaking in turn, and a shared source takes most of the gain back', () => { const g = Object.fromEntries(['alone', 'aloud', 'written', 'shared'].map((w) => [w, groups(w)])); near(g.alone, 20, 0.6); near(g.written, 20 / 3, 0.3); assert.ok(g.written < g.aloud && g.aloud < g.alone); near(g.shared, 20 * Math.sqrt(0.5 / 9 + 0.5), 0.6); assert.equal(groups('aloud'), groups('aloud')); });
