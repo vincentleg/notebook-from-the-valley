@@ -6,6 +6,7 @@ seo:
   description: "Why do some inventions change the world while others stay prototypes? An essay on adoption, from oral rehydration salts to immersion cooling, with seven questions."
 author: vincent-leguide
 datePublished: 2026-12-29
+dateModified: 2026-12-31
 topic: infrastructure-energy
 secondaryTopics: [emerging-technology]
 format: essay
@@ -37,6 +38,9 @@ sources:
   - title: "Liquid cooling market forecast to 2030"
     publisher: "Dell’Oro Group, December 2026"
     url: https://www.delloro.com/newsroom/data-center-liquid-cooling-market-forecast-2030/
+  - title: "When We Forecast AGI, Do We Mean In The Lab Or In The Field?"
+    publisher: "Steve Newman, September 2023"
+    url: https://secondthoughts.ai/p/agi-timelines
   - title: "The Hardest Chip to Make"
     publisher: "Cooper Kramer, 2026"
     url: https://cooperkramer.substack.com/p/the-hardest-chip-to-make
@@ -61,19 +65,21 @@ I keep coming back to that figure, because it ruins so many conversations about 
 
 My own education took place far from any hospital, beside a tank of oil with computers in it.
 
-I worked for several years on [immersion cooling](/what-an-immersion-tank-taught-me-about-ai/), and it is a technology that is easy to love. Put a server in a liquid that does not conduct electricity, and the heat leaves quietly, with no fans. It works on the first day. Visitors smile. Then somebody asks who will repair it on a Sunday, and the invention turns out to have been the short part of the conversation.
+I worked for several years in a field called [immersion cooling](/what-an-immersion-tank-taught-me-about-ai/), and it is a technology that is easy to love. Put a server in a liquid that does not conduct electricity, and the heat leaves quietly, with no fans. The physics was settled long before I arrived.
 
-What was hard came from everywhere else. The floor had to bear the weight. Each part had to survive in the liquid. The technician had to be trained, the insurer reassured, the warranty discussed, the supplier of the fluid still in business five years later. None of these questions is about physics. Each of them can stop the project, and the people who answer them have never met.
+It taught me to separate two things that we usually call by one name: the technical innovation, and its adoption. Open the guides that this industry has published for itself and you will find rather little about heat. They are about the weight on the floor, the parts that must survive in the liquid, the training of technicians, the warranty, the standard that does not exist yet. A technology has to become affordable, fit the buildings already standing, find people who know how to look after it, and enter organizations that have other things to do. None of this is physics. Any of it can stop a project.
 
-The figure below is the simplest model that I can make of that experience. It assumes that everybody involved is favorable, and even very favorable.
+The figure below is the simplest model that I can make of such a situation. It assumes that everybody involved is favorable, and even very favorable.
 
 <Yeses />
 
 Twelve parties, each nine-tenths convinced, and the thing happens fewer than three times in ten. The invention has no enemy. It has twelve friends with reservations.
 
+The model cheats in one respect. It supposes that each party decides alone. In life a first yes makes the second easier, and one well-placed no can end the matter for everyone. That is a reason to care about the order in which people are asked, and I do not know of anyone who teaches it.
+
 ## Forty years of being right
 
-Is this only the complaint of a man with a tank? Let me take the whole field, of which I was a small part.
+Is this only the complaint of a man who liked tanks? Let me take the public history of the whole field.
 
 <Timeline data={{ label: 'Liquid and computers, a slow marriage', items: [
   ['1985', 'The Cray-2 supercomputer runs with its circuits immersed in a clear fluorinated liquid. It works very well.'],
@@ -87,7 +93,7 @@ Thirty-five years after a brilliant demonstration, the technology was in retreat
 
 Three other things had happened. The chips became so hot that air could no longer pretend, so the refusal acquired a cost. The largest seller of the machines published a drawing, so that a hundred suppliers could make parts which fit together. And the version that spread was the modest one. Instead of a bath, a metal plate with water inside, pressed against the chip, in a cabinet that still looks like a cabinet. One study quoted in the trade press put immersion at [about a million dollars per megawatt, against $650,000](https://www.datacenterknowledge.com/cooling/why-immersion-cooling-still-hasn-t-gone-mainstream) for the plate. The same article gives a reason that I find more telling than the price. The plate keeps the room as its people know it.
 
-It is a strange thing to admit, for someone who preferred the bath. The better solution to the problem lost to the better solution to the *situation*.
+It is a strange thing to admit, for someone who is fond of the bath. The better solution to the problem lost to the better solution to the *situation*.
 
 <Pull>The invention has no enemy. It has twelve friends with reservations.</Pull>
 
@@ -107,13 +113,13 @@ The motor was the invention. The one-story factory was the progress. They were a
 
 ## Three people who disagree with me a little
 
-Other people are working on this question, and some of them know a factory from the inside. Three have made me change a sentence.
+Other people are working on this question, and some of them know a factory from the inside. Steve Newman, writing about artificial intelligence in 2023, was already asking whether we mean [in the lab or in the field](https://secondthoughts.ai/p/agi-timelines), and his list of what separates the two, from cost to reliability to adoption, is a cousin of mine. Three more have made me change a sentence.
 
 Cooper Kramer, an engineer in the semiconductor industry, tells [the story of silicon carbide](https://cooperkramer.substack.com/p/the-hardest-chip-to-make). Wolfspeed spent some thirty years making this difficult material ordinary, and went bankrupt in 2025, just as others began to profit from what it had learned. He draws an uncomfortable lesson. When the pioneer pays for all the uncertainty and the followers inherit the knowledge, the reasonable thing to do is to wait. So the last mile is long partly because everyone on it is watching to see who will walk first.
 
-Rob L’Heureux worked at Intel early in his career. He [describes a culture](https://roblh.substack.com/p/technology-development-and-the-collapse) in which the engineers who developed the process could say no to everyone, and he sees in it one cause of the company’s trouble when it tried to manufacture for others. A foundry lives by saying yes to strangers. This corrects my tank-side view. I tend to blame the customer for not changing. Sometimes it is the inventor who has never learned to serve.
+Rob L’Heureux worked at Intel early in his career. He [describes a culture](https://roblh.substack.com/p/technology-development-and-the-collapse) in which the engineers who developed the process could say no to everyone, and he sees in it one cause of the company’s trouble when it tried to manufacture for others. A foundry lives by saying yes to strangers. This corrects a bias of mine. It is tempting to blame the customer for not changing. Sometimes it is the inventor who has never learned to serve.
 
-Brian Potter goes further, and defends the one who refuses. [In construction](https://www.construction-physics.com/p/why-its-hard-to-innovate-in-construction), a new method that goes well saves a little, and one that goes badly ruins you. Declining it may be a perfectly rational calculation. I think that he is right, and that it changes the tone in which one should speak about all this. The mechanic who does not want your tank is often the only person in the room who has thought about Sunday.
+Brian Potter goes further, and defends the one who refuses. [In construction](https://www.construction-physics.com/p/why-its-hard-to-innovate-in-construction), a new method that goes well saves a little, and one that goes badly ruins you. Declining it may be a perfectly rational calculation. I think that he is right, and that it changes the tone in which one should speak about all this. The mechanic who does not want the new machine may be the only person in the room who has thought about Sunday.
 
 ## A grid
 
@@ -131,7 +137,7 @@ Here, then, is what I would propose. When I am shown a promising technology, and
     ['Does it get cheaper as it spreads?', 'Each site is a new project', 'Each unit teaches the next one'],
     ['Will the person who benefits be the one who pays?', 'No. The savings land in somebody else’s budget', 'Yes, and in the same year'],
   ],
-  caption: 'A proposal by the author, drawn from the cases in this essay and from his work with cooling systems. It has not been tested on a large sample.',
+  caption: 'A proposal by the author, drawn from the public cases in this essay. It has not been tested on a large sample.',
 }} />
 
 It is meant to be read like a chain, by its weakest link. A brilliant answer to six questions does not make up for the seventh.
@@ -152,7 +158,7 @@ One should also resist the pretty idea that invention ends where the road begins
 
 ## Applause
 
-In California I attended a great many demonstrations. There is always a moment when the thing moves, or speaks, and the room applauds. I have applauded too, and gladly. A region where people clap for a machine that works once is a happy place to live.
+In California I attended a great many demonstrations. There is always a moment when the thing moves, or speaks, and the room applauds. I have applauded too, and gladly. I would not want to live in a place that had lost the habit.
 
 I have wondered since what it would look like to applaud the other moment. It would have to be some ordinary morning, years later, when the machine is working in a town that its inventor has never heard of, repaired by a person who finds it slightly boring. No one would know which morning it was. There would be no one to clap.
 

@@ -192,3 +192,6 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 | Essays page | The essay above is now the place to begin. Three short ways in. The 27 other essays are arranged by four questions, with a last group for the personal ones. No subject of the site changed |
 | Essay pages | A link to the sources beside the reading time. Wide figures no longer run under the contents between 1,344 and 1,648 pixels |
 | About | What California taught, the four questions, and what the author is not |
+| The ten essays | Reread for what they attribute to the author. No sale, client, incident or technical operation is told as a personal memory: cases come from public sources. Added: independence of the twelve agreements and Steve Newman’s earlier distinction (1), gains and costs that fall in different places (3), progress as a collective matter (6), a balanced opening on Europe and the United States (10). Addresses and publication dates unchanged |
+| Two uncertain facts | The date of the 600 kW rack is described as disputed. The European label is described as adopted by the Commission and not as law |
+| CORE | Described everywhere in these essays and on About as a project in development whose usefulness is not demonstrated |

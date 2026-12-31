@@ -895,7 +895,9 @@ Added on December 31, 2026:
 - **Interruptions**: Llama 3 paper, section 3.3.4.
 - **Europe**: Delegated Regulation 2024/1364, annex II; COM(2026) 500; text of the 2026 regulation as sent to the Council. Whether its scrutiny period has ended was not verified.
 - **Price and use**: OpenRouter, its own marketplace, November 26, 2026. One seller, paid use only.
-- **600 kW rack**: announced by NVIDIA in 2025 for 2027; calendar not confirmed. Order of magnitude only.
+- **600 kW rack**: [announced by NVIDIA in 2025 for the second half of 2027](https://www.datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027/). In July 2026 the press reported an analyst’s view that it had slipped to 2028; NVIDIA answered that its roadmap was intact (read through [a secondary account](https://www.spheron.network/blog/nvidia-kyber-rack-delayed-to-2028-what-it-means-for-rubin-ul/)). The essay states the dispute and rests nothing on the date.
+- **European label for data centers**: [adopted by the Commission on September 21, 2026](https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf), subject to scrutiny by Parliament and Council, in force twenty days after publication in the Official Journal. No publication found on December 31, 2026. The essay does not present it as law.
+- **Heat reuse in Europe**: 67 data centers, about 1.8% of the heat, in COM(2026) 500, section 2.2.3.
 - **Plate against bath**: table by the author, simplified, except the comparison of emissions (Microsoft).
 
 ### Can More Computing Mean Less Environmental Damage?

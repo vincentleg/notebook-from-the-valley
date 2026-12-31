@@ -66,7 +66,7 @@ sources:
     publisher: "European Commission"
     url: https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj
   - title: "Delegated Regulation of September 21, 2026, on a common rating scheme for data centers, articles 5 and 6"
-    publisher: "European Commission, text sent to the Council"
+    publisher: "European Commission, adopted; publication in the Official Journal not found on December 31, 2026"
     url: https://data.consilium.europa.eu/doc/document/ST-13444-2026-INIT/en/pdf
   - title: "Report on the energy efficiency and sustainability of data centers, COM(2026) 500"
     publisher: "European Commission, September 2026"
@@ -127,15 +127,15 @@ It did not use to be like this, and it is not finished.
     { label: 'H100 servers, in NVIDIA’s own layout', value: 40, note: 'Just over 40. Four large servers cooled by air, the serious machine of 2023.' },
     { label: 'GB300 rack, 2025', value: 142, note: 'The one on our table.' },
     { label: 'Its announced successor', value: 227, note: 'Highest setting, from a server maker’s guide.' },
-    { label: 'Kyber, shown in 2025 for 2027', value: 600, note: 'A plan, and an order of magnitude. Not a machine that one can buy.' },
+    { label: 'Kyber, shown in 2025 for 2027', value: 600, note: 'A plan. Analysts have reported a slip to 2028. NVIDIA answers that its roadmap is intact.' },
   ],
 }} />
 
-These are watts, and watts are not intelligence. The newer racks do far more with each of them. For the building, though, only the watts count. A room designed in 2022 for the best machine in the world was too weak for the best machine in the world by 2025, and nothing in the room had broken.
+These are watts, and watts are not intelligence. The newer racks do far more with each of them. For the building, though, only the watts count. (The last line is a promise whose date is disputed, and nothing here depends on it.) A room designed in 2022 for the best machine in the world was too weak for the best machine in the world by 2025, and nothing in the room had broken.
 
 ## What the density is for
 
-It is tempting to conclude that liquid cooling is more efficient and that this is why everybody wants it. It is the favorite argument of my trade, and it is only partly right.
+It is tempting to conclude that liquid cooling is more efficient and that this is why everybody wants it. It is the favorite argument of the cooling industry, and it is only partly right.
 
 <Photo id="cray-2" />
 
@@ -156,9 +156,9 @@ The same company also sells a server with eight processors cooled by air, the DG
 
 The power is nearly the same. What the liquid buys is closeness. Seventy-two processors within two meters of copper can work on one thought. Spread over three or ten cabinets, they spend their time waiting for each other. The modern AI rack is dense for the reason that a trading floor used to be noisy: the value lies in how quickly the participants can interrupt one another.
 
-This was humbling for my profession. We believed that we were selling energy savings. The market bought proximity, and accepted the plumbing as its price.
+There is something humbling in this for anyone who comes from cooling. The industry had been offering energy savings. The market bought proximity, and accepted the plumbing as its price.
 
-It also explains which plumbing it accepted. There are two families, and people who have never had wet hands tend to confuse them.
+It also explains which plumbing it accepted. There are two families, and they are often confused.
 
 <Sides data={{
   title: 'A plate or a bath', sub: 'Two ways of putting liquid near a processor',
@@ -174,7 +174,7 @@ It also explains which plumbing it accepted. There are two families, and people 
   caption: 'Simplified by the author, for the single-phase version of each. In a life-cycle comparison by Microsoft, the plates did about as well as the baths on emissions:', source: 'Microsoft, 2025', url: 'https://www.microsoft.com/en-us/research/publication/using-life-cycle-assessment-to-drive-innovation-for-sustainable-cool-clouds/',
 }} />
 
-The bath is the better answer to the question that I used to ask, which was how to remove the heat. The plate answers another one: how to remove enough heat while changing as little as possible for everybody else. [Microsoft says](https://news.microsoft.com/source/features/sustainability/microsoft-quantifies-environmental-impacts-of-datacenter-cooling-from-cradle-to-grave-in-new-nature-study/) that it has studied immersion and does not use it in its data centers. Remember the third line of that table, about changing a part. It will matter again when we come to what these machines do on an ordinary day.
+The bath is the better answer to the question that brought me to this subject, which was how to remove the heat. The plate answers another one: how to remove enough heat while changing as little as possible for everybody else. [Microsoft says](https://news.microsoft.com/source/features/sustainability/microsoft-quantifies-environmental-impacts-of-datacenter-cooling-from-cradle-to-grave-in-new-nature-study/) that it has studied immersion and does not use it in its data centers. Remember the third line of that table, about changing a part. It will matter again when we come to what these machines do on an ordinary day.
 
 So the physical world was not lying in wait as an obstacle at the end of the road. It was in the design from the first day. The intelligence is made of the closeness, the closeness makes the heat, the heat calls for the liquid, and the liquid calls for a building that did not exist three years ago.
 
@@ -307,7 +307,7 @@ Europe has come nearest to asking. Since 2024 any data center there above 500 ki
 
 It does not ask how much they did.
 
-The gap is narrow, and there is a date on which it could be closed. The new text that creates a European label for data centers says that it will be reviewed [by the end of 2028](https://data.consilium.europa.eu/doc/document/ST-13444-2026-INIT/en/pdf), and mentions among the possibilities a measure of how well the computing equipment uses its energy. It also treats the figures of each site as a commercial secret. Here is what I would propose for that review, and to any American operator who cared to go first. Three numbers, once a year, for each region.
+The gap is narrow, and there is a date on which it could be closed. In September the Commission adopted a text that would create a European label for data centers. At the time of writing I have found no sign of it in the Official Journal, so it should not be counted as law. It provides for a review [by the end of 2028](https://data.consilium.europa.eu/doc/document/ST-13444-2026-INIT/en/pdf), and names among the possibilities a measure of how well the computing equipment uses its energy. It would also keep the figures of each site confidential, apart from those on the label. Here is what I would propose for that review, and to any American operator who cared to go first. Three numbers, once a year, for each region.
 
 **How much of the time the processors were doing useful work**, with the definition printed beside it, because a chip can be “100% utilized” while it waits for its memory.
 
@@ -319,9 +319,11 @@ The objections are serious. Competitors would learn something, so let the figure
 
 Google, to its credit, has told us that [ten percent of the energy](https://arxiv.org/html/2508.15734v1) of a request goes to machines standing ready. I know of no other large operator that has published the equivalent. We have newspaper maps of every planned site, and next to nothing on how much of the existing ones is asleep.
 
-My own trade has its share in this. We talk willingly about the new equipment, its temperature and its elegance. The more useful question is about the old: which machines are running, for whom, and would anyone notice if one were switched off? It is an awkward subject, and it sells nothing. But before the next gigawatt, it would tell the grid what is really needed, and show the rest of us whether we are looking at a shortage of machines or a shortage of tidiness.
+Those of us who care about hardware have a share in this. We talk willingly about the new equipment, its temperature and its elegance. The more useful question is about the old: which machines are running, for whom, and would anyone notice if one were switched off? It is a less attractive subject. But before the next gigawatt, it would tell the grid what is really needed, and show the rest of us whether we are looking at a shortage of machines or a shortage of tidiness.
 
 ## What abundance would look like
+
+I came to artificial intelligence through servers, cooling and electricity, and one conviction has grown with every year. The future of AI depends as much on our capacity to build its infrastructure, and then to run it well, as on our capacity to improve its models. The first receives a small part of the attention given to the second.
 
 We have an image of abundance that comes from software: a copy costs nothing, so there is enough for everyone. Physical abundance has always had another shape. Water became abundant in cities when somebody laid pipes to the poorer streets, and went on repairing them. The spring had been there all along.
 
