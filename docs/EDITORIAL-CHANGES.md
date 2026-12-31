@@ -182,7 +182,7 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 | Honesty | Every essay ends on what would change the author’s mind, and says which figures are models |
 | About | A passage on the question behind the work, and on CORE |
 
-## Essays, December 31, 2026 (awaiting validation)
+## Essays, December 31, 2026 (validated by the author)
 
 | Point | Decision |
 |---|---|
@@ -195,3 +195,5 @@ Twenty-nine new articles, 111 in all. No article removed, no address changed.
 | The ten essays | Reread for what they attribute to the author. No sale, client, incident or technical operation is told as a personal memory: cases come from public sources. Added: independence of the twelve agreements and Steve Newman’s earlier distinction (1), gains and costs that fall in different places (3), progress as a collective matter (6), a balanced opening on Europe and the United States (10). Addresses and publication dates unchanged |
 | Two uncertain facts | The date of the 600 kW rack is described as disputed. The European label is described as adopted by the Commission and not as law |
 | CORE | Described everywhere in these essays and on About as a project in development whose usefulness is not demonstrated |
+| Transparency of data centers | The author’s position: aggregated, standardized and comparable indicators, which respect commercial confidentiality and the security of the sites |
+| What an Immersion Tank Taught Me About AI | Kept. The personal passages say only that the author took part in design and integration. Tests, repairs and materials are described as general knowledge of the field |

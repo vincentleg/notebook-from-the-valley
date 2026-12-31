@@ -1,13 +1,13 @@
 ---
 title: "What an Immersion Tank Taught Me About AI"
 slug: what-an-immersion-tank-taught-me-about-ai
-description: "Before California, I spent years in France designing tanks in which computers work under liquid. It turned out to be a good place from which to watch the AI boom arrive."
+description: "Before California, I worked in France in a field where computers run under liquid. It turned out to be a good place from which to watch the AI boom arrive."
 seo:
-  description: "Immersion cooling explained by someone who designed the tanks: how computers work under liquid, what goes wrong, and why the AI boom made cooling matter."
+  description: "Immersion cooling explained by someone who comes from the field: how computers work under liquid, what goes wrong, and why the AI boom made cooling matter."
 author: vincent-leguide
 datePublished: 2026-12-28T14:06:00Z
 dateline: "2025-08"
-dateModified: 2026-12-28T21:00:00Z
+dateModified: 2026-12-31T18:00:00Z
 covers: "1985 to today"
 coverage: "1985/2026"
 topic: infrastructure-energy
@@ -47,7 +47,7 @@ Lowering a running computer into a tank of liquid goes against everything we wer
 
 Nothing happens. That is the demonstration. The liquid does not conduct electricity, so the circuits do not notice that they are wet. The fans have been taken out. The machine goes on calculating at the bottom of what looks like a very clean fish tank, in a silence that people who know server rooms find more disturbing than the liquid.
 
-For nearly five years before I moved to the United States, this was part of my work. In France I took part in the design of immersion cooling systems: concepts of tanks, drawings, integration of the components, how the object should look and be used, and then the explaining of it, to customers and at trade shows. I came to AI infrastructure through a door marked plumbing.
+For nearly five years before I moved to the United States, this was my professional world. In France I took part in the design and integration of immersion cooling systems, and in explaining what they were for. I came to AI infrastructure through a door marked plumbing. What follows is general knowledge of the field. It describes no company, no product and no installation.
 
 ## Heat first
 
@@ -65,19 +65,19 @@ A tank is one of those objects that look finished on the first day. It is a box,
 
 Liquid is lazy. It takes the easiest way round, and the easiest way is between the servers, where there is nothing to cool. Making it go through the heat sinks means guiding it, closing gaps, thinking about the bottom of the tank more than the top. Heat sinks themselves are a surprise: the ones on the market were shaped for fast air, with thin fins set close together, and in a thicker fluid flowing slowly the best shape is a different one. We spend a century perfecting an object for one environment and then wonder why it is mediocre in another.
 
-The thermal paste between the chip and its cooler, which nobody thinks about, may dissolve little by little in certain fluids. Labels come off and float. Some plastics harden and some rubbers swell. A cable jacket gives up its plasticizer and becomes brittle. You learn that a server is a collection of materials chosen by people who all assumed the presence of air. A list of compatible parts, tested patiently, is worth more than a clever tank.
+The thermal paste between the chip and its cooler, which nobody thinks about, may dissolve little by little in certain fluids. Labels come off and float. Some plastics harden and some rubbers swell. A cable jacket gives up its plasticizer and becomes brittle. The field has learned that a server is a collection of materials chosen by people who all assumed the presence of air. A list of compatible parts, tested patiently, is worth more than a clever tank.
 
 Then there is the liquid that leaves. It climbs inside cables, between the strands, by capillarity, and comes out at the other end, in the network switch. It drips from a server that is lifted out. It makes the floor slippery, and it does not come out of trousers.
 
-And there is the hand. A technician has to be able to take one machine out, at two in the morning, without help, without a bath, and without stopping the others. This is where industrial design stops being decoration. The height of the edge, the way the lid opens, the place where the server hangs while it drains, the drawing in the manual: if these are wrong, the best thermal performance in the world will be abandoned after the first repair. If I had to pass on one rule for drawing such an object, it would be to begin with that person.
+And there is the hand. A technician has to be able to take one machine out, at two in the morning, without help, without a bath, and without stopping the others. This is where industrial design stops being decoration. The height of the edge, the way the lid opens, the place where the server hangs while it drains, the drawing in the manual: if these are wrong, the best thermal performance in the world will be abandoned after the first repair. If I had to choose one rule for such an object, it would be to begin with that person.
 
 ## Testing, or the art of being told no
 
-I will not give results here. They are not mine to publish, and a number without its conditions would be worthless anyway. What I can describe is the logic.
+There are no results here, and a number without its conditions would be worthless anyway. The logic of a test can be described without them.
 
 You want to know whether a processor under full load stays at a temperature it can live with, and for how long, with the liquid at a temperature you would really have in August. You load it, and you wait. A tank contains hundreds of liters and takes hours to settle, so a test that looks splendid after twenty minutes means nothing. Then you change one thing. GPUs were a separate lesson. Their heat is concentrated on a few square centimeters, and there you see that the difficulty lies in the last millimeter, between the chip and the fluid, more than in the size of the tank.
 
-The habit stayed with me. When I am shown a performance figure, in any field, I ask what the temperature of the room was and how long they waited. It is not always a welcome question, and it saves a lot of time.
+I find the logic useful well beyond cooling. When I am shown a performance figure, in any field, I ask what the temperature of the room was and how long they waited. It is not always a welcome question, and it saves a lot of time.
 
 ## Two families, often confused
 
@@ -99,10 +99,10 @@ So the problem had been met and solved, forty years earlier, by people whose mac
 
 ## What I recognized in California
 
-I arrived in the summer of 2025 expecting to explain why cooling mattered. I found that the subject had moved from the basement to [the keynote](/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/). Racks that would have drawn ten kilowatts in my first years in the trade were being announced at more than a hundred, and at that density air is no longer an option that anyone defends.
+I arrived in the summer of 2025 expecting to explain why cooling mattered. I found that the subject had moved from the basement to [the keynote](/what-nvidia-gtc-ces-google-i-o-and-dell-technologies-world-reveal-about-the-next-decade-of-computing/). Racks had long been designed for around ten kilowatts. New ones were being announced at more than a hundred, and at that density air is no longer an option that anyone defends.
 
 The large operators have chosen the cold plate. I understand why, even as someone whose heart is with the tank. It fits the buildings they have, the suppliers they have and the hands they have. When you must equip a hundred thousand accelerators in a year, the solution that disturbs the fewest people wins. Immersion keeps the places where its qualities matter more than its strangeness: dusty sites, hot climates, small rooms with no machine hall, places where silence counts, computers on the edge.
 
 What the tank taught me about AI has little to do with which of them wins. It is an order of questions. Before “how intelligent is it” comes “where does the heat go.” The answer tells you what the building looks like, how much water it needs, which town will accept it, and whether [the heat can be useful to somebody](/building-ai-infrastructure-between-europe-and-silicon-valley/) or is thrown at the sky. According to the Lawrence Berkeley laboratory, American data centers used 4.4% of the country’s electricity in 2023. All of it ended as warm air or warm water. We argue a great deal about what the machines say, and that is the part of their output which is easiest to turn off.
 
-It also left me with a mild allergy to the word “cloud.” Seen from the workbench, the thing is heavy and warm, it drips, and it has to be wiped up before somebody slips.
+It also left me with a mild allergy to the word “cloud.” Seen from this side, the thing is heavy and warm, it drips, and it has to be wiped up before somebody slips.
