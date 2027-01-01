@@ -22,7 +22,7 @@ http.createServer(async (req, res) => {
   if (p === '/api/contact/' || p === '/api/contact') return contact(req, res, head);
   const go = (to) => { res.writeHead(308, { ...head, location: to + u.search }); res.end(); };
   const slash = p.endsWith('/') || path.extname(p) ? p : `${p}/`;
-  const r = cfg.redirects.find((x) => !x.has && rx(x.source).test(slash)); if (r) return go(r.destination);
+  const r = cfg.redirects.find((x) => (!x.has || x.has.every((c) => c.type === 'query' && u.searchParams.get(c.key) === c.value)) && rx(x.source).test(slash)); if (r) return go(r.destination);
   if (slash !== p) return go(slash);
   p = cfg.rewrites.find((x) => rx(x.source).test(p))?.destination ?? p;
   const file = path.join(DIST, p.endsWith('/') ? `${p}index.html` : p); let status = 200, body = file.startsWith(DIST) && (await fs.readFile(file).catch(() => null)), name = file;

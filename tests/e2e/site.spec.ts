@@ -46,7 +46,7 @@ test('sitemap lists every public page and nothing else', async ({ request }) => 
   const x = await (await request.get('/sitemap-0.xml')).text(), u = [...x.matchAll(/<loc>https:\/\/notebookfromthevalley\.com(.*?)<\/loc>/g)].map((m) => m[1]); expect(u.sort()).toEqual([...all].sort());
 });
 test('historical addresses redirect once, to a page that exists', async ({ request }) => {
-  const map: Record<string, string> = { '/about-2/': '/about/', '/category/article/': '/archive/', '/page/2/': '/archive/', '/author/someone/': '/about/', '/category/article/feed/': '/feed/', '/wp-sitemap.xml': '/sitemap-index.xml' };
+  const map: Record<string, string> = { '/about-2/': '/about/', '/category/article/': '/archive/', '/page/2/': '/archive/', '/author/someone/': '/about/', '/category/article/feed/': '/feed/', '/wp-sitemap.xml': '/sitemap-index.xml', '/?p=553': '/waymo-the-first-time-i-felt-like-i-was-living-in-the-future/', '/fei-fei-li-the-godmother-of-ai/image51/': '/fei-fei-li-the-godmother-of-ai/' };
   for (const [from, to] of Object.entries(map)) { const r = await request.get(from, { maxRedirects: 0 }); expect(r.status(), from).toBe(308); expect(new URL(r.headers().location, 'http://x').pathname).toBe(to); expect((await request.get(to, { maxRedirects: 0 })).status()).toBe(200); }
   for (const p of ['/home-2/', '/home-3/', '/home-4/', '/home-5/', '/home-6/', '/home-7/', '/header-2/', '/header-3/', '/full-width/', '/full-width-post/']) expect((await request.get(p)).status(), p).toBe(404);
 });

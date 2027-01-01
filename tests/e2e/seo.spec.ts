@@ -20,6 +20,6 @@ test('search and the missing page stay out, robots.txt names the sitemap', async
   const r = await (await request.get('/robots.txt')).text(); expect(r).toContain('Allow: /'); expect(r).not.toContain('Disallow'); expect(r).toContain('Sitemap: https://notebookfromthevalley.com/sitemap-index.xml');
 });
 test('the vercel.app address sends readers to the official domain, previews do not', () => {
-  const r = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects.filter((x: { has?: unknown }) => x.has); expect(r).toHaveLength(1); expect(r[0]).toMatchObject({ has: [{ type: 'host', value: 'notebook-from-the-valley.vercel.app' }], destination: 'https://notebookfromthevalley.com/$1', permanent: true });
+  const r = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects.filter((x: { has?: { type: string }[] }) => x.has?.some((h) => h.type === 'host')); expect(r).toHaveLength(1); expect(r[0]).toMatchObject({ has: [{ type: 'host', value: 'notebook-from-the-valley.vercel.app' }], destination: 'https://notebookfromthevalley.com/$1', permanent: true });
 });
 test('the reading lists by subject lead to articles', async ({ page }) => { await page.goto('/topics/'); await expect(page.locator('.t-subj h3')).toHaveCount(8); await page.locator('.t-subj').getByRole('link', { name: 'The Last Mile of Progress' }).click(); await expect(page.locator('h1')).toHaveText('The Last Mile of Progress'); });
